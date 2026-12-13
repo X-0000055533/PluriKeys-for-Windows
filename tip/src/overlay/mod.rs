@@ -61,6 +61,7 @@ use windows_numerics::Vector2;
 
 use self::fonts::{BundledFontStack, is_default_ui_family, normalize_noto_weight};
 use crate::factory::module_hinstance;
+use crate::fp_guard::ffi_guard;
 
 pub(crate) const OVERLAY_CLASS_NAME: PCWSTR = w!("PluriKeysOverlayWindow");
 const HUD_TIMER_ID: usize = 0x504B_0001;
@@ -76,15 +77,19 @@ extern "system" fn overlay_wnd_proc(
 ) -> LRESULT {
     if msg == WM_TIMER {
         if wparam.0 == HUD_TIMER_ID {
-            unsafe {
-                let _ = KillTimer(Some(hwnd), HUD_TIMER_ID);
-                let _ = ShowWindow(hwnd, SW_HIDE);
-            }
-            return LRESULT(0);
+            return ffi_guard(LRESULT(0), || {
+                unsafe {
+                    let _ = KillTimer(Some(hwnd), HUD_TIMER_ID);
+                    let _ = ShowWindow(hwnd, SW_HIDE);
+                }
+                LRESULT(0)
+            });
         }
         if wparam.0 == MARQUEE_TIMER_ID {
-            candidate::on_marquee_timer(hwnd);
-            return LRESULT(0);
+            return ffi_guard(LRESULT(0), || {
+                candidate::on_marquee_timer(hwnd);
+                LRESULT(0)
+            });
         }
     }
     unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
@@ -287,7 +292,10 @@ impl TextEngine {
         Ok(())
     }
 
-    /// Draws single-line text truncated with an ellipsis (`…`) when wider than `rect`.
+    /// Draws single-line text truncated horizontally with an ellipsis (`…`) when
+    /// wider than `rect`, while ensuring the DirectWrite layout box height is at
+    /// least the natural single-line glyph height (`>= font_size * 1.9`) so
+    /// `D2D1_DRAW_TEXT_OPTIONS_CLIP` never slices off CJK / arrow descenders.
     pub(crate) fn draw_text_ellipsis(
         &mut self,
         dc: &ID2D1DeviceContext,
@@ -300,7 +308,7 @@ impl TextEngine {
             return Ok(());
         }
         let max_w = (rect.right - rect.left).max(1.0);
-        let max_h = (rect.bottom - rect.top).max(1.0);
+        let max_h = (rect.bottom - rect.top).max(style.font_size * 1.9).max(1.0);
         let fmt = self.format(style)?;
         let utf16: Vec<u16> = text.encode_utf16().collect();
         let layout = unsafe { self.factory.CreateTextLayout(&utf16, &fmt, max_w, max_h)? };
@@ -459,7 +467,8 @@ impl GpuResources {
             bitmapOptions: D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
             ..Default::default()
         };
-        let target_bmp = unsafe { self.dc.CreateBitmapFromDxgiSurface(&surface, Some(&bmp_props))? };
+        let target_bmp =
+            unsafe { self.dc.CreateBitmapFromDxgiSurface(&surface, Some(&bmp_props))? };
         unsafe {
             self.dc.SetTarget(&target_bmp);
             self.dc.SetDpi(dpi, dpi);
@@ -603,10 +612,11 @@ impl PopupSurface {
             let _ = ShowWindow(self.hwnd, SW_SHOWNA);
         }
 
-        let Some(gpu) = self.gpu.as_mut() else {
-            return Ok(());
+        let need_recreate = match self.gpu.as_mut() {
+            Some(gpu) => gpu.ensure_swap_chain(width_px, height_px, eff_dpi).is_err(),
+            None => return Ok(()),
         };
-        if gpu.ensure_swap_chain(width_px, height_px, eff_dpi).is_err() {
+        if need_recreate {
             self.gpu = GpuResources::create(self.hwnd).ok();
             let Some(gpu2) = self.gpu.as_mut() else {
                 return Ok(());
@@ -614,7 +624,9 @@ impl PopupSurface {
             gpu2.ensure_swap_chain(width_px, height_px, eff_dpi)?;
         }
 
-        let gpu = self.gpu.as_mut().unwrap();
+        let Some(gpu) = self.gpu.as_mut() else {
+            return Ok(());
+        };
         let brush = unsafe { gpu.dc.CreateSolidColorBrush(&rgba(29, 29, 31, 1.0), None)? };
         unsafe {
             gpu.dc.BeginDraw();

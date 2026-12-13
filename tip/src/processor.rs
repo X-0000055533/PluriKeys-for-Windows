@@ -18,9 +18,6 @@
 //! - UILess `ITfUIElement` candidate exposure for fullscreen games and screen readers.
 
 use std::cell::{Cell, RefCell};
-use std::ffi::OsString;
-use std::os::windows::ffi::OsStringExt;
-use std::path::PathBuf;
 use std::process::Command;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -31,7 +28,6 @@ use plurikeys_core::{
     PluriKeysSession, ShortcutAction, TextEffect,
 };
 use windows::Win32::Foundation::{E_FAIL, HWND, LPARAM, POINT, RECT, WPARAM};
-use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::TextServices::{
@@ -61,8 +57,8 @@ use crate::attributes::{
     DisplayAttributeEnumerator, PreeditAttributeInfo, lookup_display_attribute,
     register_preedit_atom,
 };
-use crate::factory::{add_dll_ref, module_hinstance, module_hmodule, release_dll_ref};
-use crate::fp_guard::FpGuard;
+use crate::factory::{add_dll_ref, install_root_candidates, module_hinstance, release_dll_ref};
+use crate::fp_guard::{com_guard, ffi_guard};
 use crate::ids::{
     CMD_CYCLE_LANGUAGE, CMD_EXTENDED_CHARS, CMD_LANG_BASE, CMD_OPEN_MENU, CMD_OPEN_SETTINGS,
     CMD_RELOAD_CONFIG, CMD_TOGGLE_GREEK, CMD_TOGGLE_MATH, CMD_TOGGLE_SPECIAL,
@@ -674,30 +670,33 @@ struct SharedLangBarBridge {
 
 impl LangBarCallback for SharedLangBarBridge {
     fn on_click(&self, command_id: u32, right_click: bool) {
-        let _fp = FpGuard::enter();
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            if right_click || command_id == CMD_OPEN_MENU {
-                st.show_tray_popup_menu();
-            } else {
-                st.handle_command(command_id);
+        ffi_guard((), || {
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                if right_click || command_id == CMD_OPEN_MENU {
+                    st.show_tray_popup_menu();
+                } else {
+                    st.handle_command(command_id);
+                }
             }
-        }
+        });
     }
 
     fn on_menu_select(&self, command_id: u32) {
-        let _fp = FpGuard::enter();
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.handle_command(command_id);
-        }
+        ffi_guard((), || {
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.handle_command(command_id);
+            }
+        });
     }
 
     fn build_menu_entries(&self) -> Vec<MenuEntry> {
-        let _fp = FpGuard::enter();
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.build_menu()
-        } else {
-            Vec::new()
-        }
+        ffi_guard(Vec::new(), || {
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.build_menu()
+            } else {
+                Vec::new()
+            }
+        })
     }
 }
 
@@ -796,26 +795,16 @@ fn is_context_mutable(context: &ITfContext) -> bool {
 }
 
 fn launch_settings_app() {
-    let hmod = module_hmodule();
-    let mut buf = [0u16; 1024];
-    let len = unsafe { GetModuleFileNameW(Some(hmod), &mut buf) } as usize;
-    let mut candidates = Vec::new();
-    if len > 0 && len < buf.len() {
-        let dll = PathBuf::from(OsString::from_wide(&buf[..len]));
-        if let Some(dir) = dll.parent() {
-            candidates.push(dir.join("plurikeys_settings.exe"));
+    for root in install_root_candidates() {
+        for candidate in [
+            root.join("plurikeys_settings.exe"),
+            root.join("x64").join("plurikeys_settings.exe"),
+        ] {
+            if candidate.is_file() {
+                let _ = Command::new(candidate).spawn();
+                return;
+            }
         }
-    }
-    if let Ok(pf) = std::env::var("ProgramFiles") {
-        candidates.push(
-            PathBuf::from(pf)
-                .join("PluriKeys")
-                .join("plurikeys_settings.exe"),
-        );
-    }
-    if let Some(exe) = candidates.into_iter().find(|p| p.is_file()) {
-        let _ = Command::new(exe).spawn();
-        return;
     }
     // Fallback: open config.toml in Notepad if the settings executable is absent.
     if let Some(cfg_path) = PluriKeysConfig::config_path() {
@@ -963,7 +952,15 @@ impl PluriKeysProcessor_Impl {
 
         let raw = RawKeyEvent::from_tsf(wparam, lparam);
 
+        struct KeyBusyGuard<'a>(&'a PluriKeysProcessor);
+        impl Drop for KeyBusyGuard<'_> {
+            fn drop(&mut self) {
+                self.0.key_busy.set(false);
+                self.0.drain_deferred();
+            }
+        }
         self.key_busy.set(true);
+        let _busy_guard = KeyBusyGuard(self);
         let result = (|| -> Result<BOOL> {
             let Ok(mut st) = self.state.try_borrow_mut() else {
                 return Ok(BOOL::from(false));
@@ -1098,81 +1095,82 @@ impl PluriKeysProcessor_Impl {
             Ok(BOOL::from(consumed))
         })();
 
-        self.key_busy.set(false);
-        self.drain_deferred();
         result
     }
 }
 
 impl ITfTextInputProcessor_Impl for PluriKeysProcessor_Impl {
     fn Activate(&self, ptim: Ref<ITfThreadMgr>, tid: u32) -> Result<()> {
-        let _fp = FpGuard::enter();
-        self.activate_inner(ptim, tid)
+        com_guard(|| self.activate_inner(ptim, tid))
     }
 
     fn Deactivate(&self) -> Result<()> {
-        let _fp = FpGuard::enter();
-        let Ok(mut st) = self.state.try_borrow_mut() else {
-            return Ok(());
-        };
-        st.hide_candidate_ui();
-        st.hide_hud();
+        com_guard(|| {
+            let Ok(mut st) = self.state.try_borrow_mut() else {
+                return Ok(());
+            };
+            st.hide_candidate_ui();
+            st.hide_hud();
 
-        if let Some(comp) = st.openclose_compartment.take() {
-            if st.openclose_sink_cookie != TF_INVALID_COOKIE {
+            if let Some(comp) = st.openclose_compartment.take()
+                && st.openclose_sink_cookie != TF_INVALID_COOKIE
+            {
                 if let Ok(source) = comp.cast::<ITfSource>() {
                     let _ = unsafe { source.UnadviseSink(st.openclose_sink_cookie) };
                 }
                 st.openclose_sink_cookie = TF_INVALID_COOKIE;
             }
-        }
 
-        st.mode_btn = None;
-        if let Some(thread_mgr) = st.thread_mgr.take() {
-            if let Ok(key_mgr) = thread_mgr.cast::<ITfKeystrokeMgr>() {
-                let _ = unsafe { key_mgr.UnadviseKeyEventSink(st.client_id) };
-            }
-            if let Ok(source) = thread_mgr.cast::<ITfSource>() {
-                if st.thread_mgr_cookie != TF_INVALID_COOKIE {
-                    let _ = unsafe { source.UnadviseSink(st.thread_mgr_cookie) };
-                    st.thread_mgr_cookie = TF_INVALID_COOKIE;
+            st.mode_btn = None;
+            if let Some(thread_mgr) = st.thread_mgr.take() {
+                if let Ok(key_mgr) = thread_mgr.cast::<ITfKeystrokeMgr>() {
+                    let _ = unsafe { key_mgr.UnadviseKeyEventSink(st.client_id) };
                 }
-                if st.focus_sink_cookie != TF_INVALID_COOKIE {
-                    let _ = unsafe { source.UnadviseSink(st.focus_sink_cookie) };
-                    st.focus_sink_cookie = TF_INVALID_COOKIE;
+                if let Ok(source) = thread_mgr.cast::<ITfSource>() {
+                    if st.thread_mgr_cookie != TF_INVALID_COOKIE {
+                        let _ = unsafe { source.UnadviseSink(st.thread_mgr_cookie) };
+                        st.thread_mgr_cookie = TF_INVALID_COOKIE;
+                    }
+                    if st.focus_sink_cookie != TF_INVALID_COOKIE {
+                        let _ = unsafe { source.UnadviseSink(st.focus_sink_cookie) };
+                        st.focus_sink_cookie = TF_INVALID_COOKIE;
+                    }
+                }
+                if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
+                    for btn in st.langbar_items.drain(..) {
+                        let item: ITfLangBarItem = btn.to_interface();
+                        let _ = unsafe { lb_mgr.RemoveItem(&item) };
+                    }
                 }
             }
-            if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
-                for btn in st.langbar_items.drain(..) {
-                    let item: ITfLangBarItem = btn.to_interface();
-                    let _ = unsafe { lb_mgr.RemoveItem(&item) };
-                }
+            st.ui_mgr = None;
+            st.candidate_popup = None;
+            st.hud_toast = None;
+            if let Ok(mut c) = st.composition.try_borrow_mut() {
+                *c = None;
             }
-        }
-        st.ui_mgr = None;
-        st.candidate_popup = None;
-        st.hud_toast = None;
-        *st.composition.borrow_mut() = None;
-        *st.pending_comp.borrow_mut() = None;
-        st.session.clear();
-        Ok(())
+            if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                *p = None;
+            }
+            st.session.clear();
+            Ok(())
+        })
     }
 }
 
 impl ITfTextInputProcessorEx_Impl for PluriKeysProcessor_Impl {
     fn ActivateEx(&self, ptim: Ref<ITfThreadMgr>, tid: u32, _dwflags: u32) -> Result<()> {
-        let _fp = FpGuard::enter();
-        self.activate_inner(ptim, tid)
+        com_guard(|| self.activate_inner(ptim, tid))
     }
 }
 
 impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
     fn OnInitDocumentMgr(&self, _pdim: Ref<ITfDocumentMgr>) -> Result<()> {
-        Ok(())
+        com_guard(|| Ok(()))
     }
 
     fn OnUninitDocumentMgr(&self, _pdim: Ref<ITfDocumentMgr>) -> Result<()> {
-        Ok(())
+        com_guard(|| Ok(()))
     }
 
     fn OnSetFocus(
@@ -1180,89 +1178,98 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
         pdimfocus: Ref<ITfDocumentMgr>,
         pdimprevfocus: Ref<ITfDocumentMgr>,
     ) -> Result<()> {
-        let _fp = FpGuard::enter();
-        if self.key_busy.get() {
-            return Ok(());
-        }
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.ctrl_shift.reset();
-            *st.caret_rect.borrow_mut() = None;
-
-            // Commit any active composition on the previous document context before focus leaves.
-            let prev_ctx = pdimprevfocus
-                .as_ref()
-                .and_then(|d| unsafe { d.GetTop().ok() });
-            if st.session.is_composing() || st.composition.borrow().is_some() {
-                if let Some(ref ctx) = prev_ctx {
-                    let comp_sink: ITfCompositionSink =
-                        (&*self.as_interface::<ITfCompositionSink>()).clone();
-                    st.commit_boundary_on_context(ctx, &comp_sink);
-                } else {
-                    st.session.clear();
-                    *st.composition.borrow_mut() = None;
-                    *st.pending_comp.borrow_mut() = None;
-                }
+        com_guard(|| {
+            if self.key_busy.get() {
+                return Ok(());
             }
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.ctrl_shift.reset();
+                if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
+                    *cr = None;
+                }
 
-            st.hide_candidate_ui();
-            st.hide_hud();
-            st.refresh_system_preferences();
+                // Commit any active composition on the previous document context before focus leaves.
+                let prev_ctx = pdimprevfocus
+                    .as_ref()
+                    .and_then(|d| unsafe { d.GetTop().ok() });
+                let has_comp = st
+                    .composition
+                    .try_borrow()
+                    .map(|c| c.is_some())
+                    .unwrap_or(false);
+                if st.session.is_composing() || has_comp {
+                    if let Some(ref ctx) = prev_ctx {
+                        let comp_sink: ITfCompositionSink =
+                            (&*self.as_interface::<ITfCompositionSink>()).clone();
+                        st.commit_boundary_on_context(ctx, &comp_sink);
+                    } else {
+                        st.session.clear();
+                        if let Ok(mut c) = st.composition.try_borrow_mut() {
+                            *c = None;
+                        }
+                        if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                            *p = None;
+                        }
+                    }
+                }
 
-            let focus_ctx = pdimfocus.as_ref().and_then(|d| unsafe { d.GetTop().ok() });
-            let comp_sink: ITfCompositionSink =
-                (&*self.as_interface::<ITfCompositionSink>()).clone();
-            st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
-        }
-        Ok(())
+                st.hide_candidate_ui();
+                st.hide_hud();
+                st.refresh_system_preferences();
+
+                let focus_ctx = pdimfocus.as_ref().and_then(|d| unsafe { d.GetTop().ok() });
+                let comp_sink: ITfCompositionSink =
+                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
+            }
+            Ok(())
+        })
     }
 
     fn OnPushContext(&self, _pic: Ref<ITfContext>) -> Result<()> {
-        Ok(())
+        com_guard(|| Ok(()))
     }
 
     fn OnPopContext(&self, _picprev: Ref<ITfContext>) -> Result<()> {
-        Ok(())
+        com_guard(|| Ok(()))
     }
 }
 
 impl ITfKeyEventSink_Impl for PluriKeysProcessor_Impl {
     fn OnSetFocus(&self, fforeground: BOOL) -> Result<()> {
-        let _fp = FpGuard::enter();
-        if self.key_busy.get() {
-            return Ok(());
-        }
-        if !fforeground.as_bool()
-            && let Ok(mut st) = self.state.try_borrow_mut()
-        {
-            st.ctrl_shift.reset();
-            st.hide_candidate_ui();
-            st.hide_hud();
-        }
-        Ok(())
+        com_guard(|| {
+            if self.key_busy.get() {
+                return Ok(());
+            }
+            if !fforeground.as_bool()
+                && let Ok(mut st) = self.state.try_borrow_mut()
+            {
+                st.ctrl_shift.reset();
+                st.hide_candidate_ui();
+                st.hide_hud();
+            }
+            Ok(())
+        })
     }
 
     fn OnTestKeyDown(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
-        let _fp = FpGuard::enter();
-        self.process_key_event(pic, wparam, lparam, true, true)
+        com_guard(|| self.process_key_event(pic, wparam, lparam, true, true))
     }
 
     fn OnTestKeyUp(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
-        let _fp = FpGuard::enter();
-        self.process_key_event(pic, wparam, lparam, false, true)
+        com_guard(|| self.process_key_event(pic, wparam, lparam, false, true))
     }
 
     fn OnKeyDown(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
-        let _fp = FpGuard::enter();
-        self.process_key_event(pic, wparam, lparam, true, false)
+        com_guard(|| self.process_key_event(pic, wparam, lparam, true, false))
     }
 
     fn OnKeyUp(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
-        let _fp = FpGuard::enter();
-        self.process_key_event(pic, wparam, lparam, false, false)
+        com_guard(|| self.process_key_event(pic, wparam, lparam, false, false))
     }
 
     fn OnPreservedKey(&self, _pic: Ref<ITfContext>, _rguid: *const GUID) -> Result<BOOL> {
-        Ok(BOOL::from(false))
+        com_guard(|| Ok(BOOL::from(false)))
     }
 }
 
@@ -1272,77 +1279,83 @@ impl ITfCompositionSink_Impl for PluriKeysProcessor_Impl {
         ecwrite: u32,
         pcomposition: Ref<ITfComposition>,
     ) -> Result<()> {
-        let _fp = FpGuard::enter();
-        if self.key_busy.get() {
-            self.deferred_comp_terminated.set(true);
-            return Ok(());
-        }
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            // Clear GUID_PROP_ATTRIBUTE on the terminated composition range using ecwrite.
-            if let Some(comp) = pcomposition.as_ref()
-                && let Ok(range) = unsafe { comp.GetRange() }
-                && let Some(ref tm) = st.thread_mgr
-                && let Ok(doc_mgr) = unsafe { tm.GetFocus() }
-                && let Ok(ctx) = unsafe { doc_mgr.GetTop() }
-                && let Ok(prop) = unsafe { ctx.GetProperty(&GUID_PROP_ATTRIBUTE) }
-            {
-                let _ = unsafe { prop.Clear(ecwrite, &range) };
+        com_guard(|| {
+            if self.key_busy.get() {
+                self.deferred_comp_terminated.set(true);
+                return Ok(());
             }
-            *st.composition.borrow_mut() = None;
-            *st.pending_comp.borrow_mut() = None;
-            st.session.clear();
-            st.hide_candidate_ui();
-        } else {
-            self.deferred_comp_terminated.set(true);
-        }
-        Ok(())
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                // Clear GUID_PROP_ATTRIBUTE on the terminated composition range using ecwrite.
+                if let Some(comp) = pcomposition.as_ref()
+                    && let Ok(range) = unsafe { comp.GetRange() }
+                    && let Some(ref tm) = st.thread_mgr
+                    && let Ok(doc_mgr) = unsafe { tm.GetFocus() }
+                    && let Ok(ctx) = unsafe { doc_mgr.GetTop() }
+                    && let Ok(prop) = unsafe { ctx.GetProperty(&GUID_PROP_ATTRIBUTE) }
+                {
+                    let _ = unsafe { prop.Clear(ecwrite, &range) };
+                }
+                if let Ok(mut c) = st.composition.try_borrow_mut() {
+                    *c = None;
+                }
+                if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                    *p = None;
+                }
+                st.session.clear();
+                st.hide_candidate_ui();
+            } else {
+                self.deferred_comp_terminated.set(true);
+            }
+            Ok(())
+        })
     }
 }
 
 impl ITfDisplayAttributeProvider_Impl for PluriKeysProcessor_Impl {
     fn EnumDisplayAttributeInfo(&self) -> Result<IEnumTfDisplayAttributeInfo> {
-        let _fp = FpGuard::enter();
-        let item: ITfDisplayAttributeInfo = PreeditAttributeInfo::new().into_interface();
-        Ok(DisplayAttributeEnumerator::new(vec![item]).into_interface())
+        com_guard(|| {
+            let item: ITfDisplayAttributeInfo = PreeditAttributeInfo::new().into_interface();
+            Ok(DisplayAttributeEnumerator::new(vec![item]).into_interface())
+        })
     }
 
     fn GetDisplayAttributeInfo(&self, guid: *const GUID) -> Result<ITfDisplayAttributeInfo> {
-        let _fp = FpGuard::enter();
-        lookup_display_attribute(guid)
+        com_guard(|| lookup_display_attribute(guid))
     }
 }
 
 impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
     fn OnSetThreadFocus(&self) -> Result<()> {
-        let _fp = FpGuard::enter();
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.refresh_system_preferences();
-            let focus_ctx = st
-                .thread_mgr
-                .as_ref()
-                .and_then(|tm| unsafe { tm.GetFocus().ok() })
-                .and_then(|dm| unsafe { dm.GetTop().ok() });
-            let comp_sink: ITfCompositionSink =
-                (&*self.as_interface::<ITfCompositionSink>()).clone();
-            st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
-        }
-        Ok(())
+        com_guard(|| {
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.refresh_system_preferences();
+                let focus_ctx = st
+                    .thread_mgr
+                    .as_ref()
+                    .and_then(|tm| unsafe { tm.GetFocus().ok() })
+                    .and_then(|dm| unsafe { dm.GetTop().ok() });
+                let comp_sink: ITfCompositionSink =
+                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
+            }
+            Ok(())
+        })
     }
 
     fn OnKillThreadFocus(&self) -> Result<()> {
-        let _fp = FpGuard::enter();
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.ctrl_shift.reset();
-            st.hide_candidate_ui();
-            st.hide_hud();
-        }
-        Ok(())
+        com_guard(|| {
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.ctrl_shift.reset();
+                st.hide_candidate_ui();
+                st.hide_hud();
+            }
+            Ok(())
+        })
     }
 }
 
 impl ITfCompartmentEventSink_Impl for PluriKeysProcessor_Impl {
     fn OnChange(&self, _rguid: *const GUID) -> Result<()> {
-        let _fp = FpGuard::enter();
-        Ok(())
+        com_guard(|| Ok(()))
     }
 }

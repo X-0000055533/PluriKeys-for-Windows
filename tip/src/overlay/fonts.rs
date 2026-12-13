@@ -15,23 +15,18 @@
 //!   `Noto Sans Symbols 2`: full extended superscripts/subscripts, currencies,
 //!   arrows, and mathematical/technical symbols.
 
-use std::ffi::OsString;
-use std::os::windows::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
 
 use anyhow::Result;
-use windows::Win32::{
-    Graphics::DirectWrite::{
-        DWRITE_FONT_WEIGHT, DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_NORMAL,
-        DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_UNICODE_RANGE, IDWriteFactory1, IDWriteFactory2, IDWriteFactory3, IDWriteFactory5,
-        IDWriteFontCollection, IDWriteFontCollection1, IDWriteFontFallback,
-        IDWriteFontFallbackBuilder, IDWriteFontSetBuilder1,
-    },
-    System::LibraryLoader::GetModuleFileNameW,
+use windows::Win32::Graphics::DirectWrite::{
+    DWRITE_FONT_WEIGHT, DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_NORMAL,
+    DWRITE_FONT_WEIGHT_SEMI_BOLD, DWRITE_UNICODE_RANGE, IDWriteFactory1, IDWriteFactory2,
+    IDWriteFactory3, IDWriteFactory5, IDWriteFontCollection, IDWriteFontCollection1,
+    IDWriteFontFallback, IDWriteFontFallbackBuilder, IDWriteFontSetBuilder1,
 };
 use windows_core::{HSTRING, Interface, PCWSTR};
 
-use crate::factory::module_hmodule;
+use crate::factory::install_root_candidates;
 
 const BUNDLED_FONT_FILES: &[&str] = &[
     "FiraGO-Regular.ttf",
@@ -171,23 +166,11 @@ pub(crate) fn normalize_noto_weight(weight: DWRITE_FONT_WEIGHT) -> DWRITE_FONT_W
 }
 
 fn find_fonts_dir() -> Option<PathBuf> {
-    let mut candidates = Vec::new();
-    let hmod = module_hmodule();
-    let mut buf = [0u16; 1024];
-    let len = unsafe { GetModuleFileNameW(Some(hmod), &mut buf) } as usize;
-    if len > 0 && len < buf.len() {
-        let dll_path = PathBuf::from(OsString::from_wide(&buf[..len]));
-        if let Some(dir) = dll_path.parent() {
-            candidates.push(dir.join("fonts"));
-            if let Some(parent) = dir.parent() {
-                candidates.push(parent.join("fonts"));
-            }
-        }
-    }
-    if let Ok(pf) = std::env::var("ProgramFiles") {
-        candidates.push(PathBuf::from(pf).join("PluriKeys").join("fonts"));
-    }
-    candidates
+    install_root_candidates()
         .into_iter()
-        .find(|p| p.join("FiraGO-Regular.ttf").is_file() || p.join("IBMPlexSansTC-Regular.otf").is_file())
+        .map(|root| root.join("fonts"))
+        .find(|p| {
+            p.join("FiraGO-Regular.ttf").is_file()
+                || p.join("IBMPlexSansTC-Regular.otf").is_file()
+        })
 }

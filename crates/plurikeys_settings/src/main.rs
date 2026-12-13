@@ -854,6 +854,18 @@ unsafe extern "system" fn settings_wnd_proc(
     wparam: usize,
     lparam: isize,
 ) -> isize {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| unsafe {
+        settings_wnd_proc_inner(raw_hwnd, msg, wparam, lparam)
+    }))
+    .unwrap_or_else(|_| unsafe { DefWindowProcW(raw_hwnd, msg, wparam, lparam) })
+}
+
+unsafe fn settings_wnd_proc_inner(
+    raw_hwnd: *mut c_void,
+    msg: u32,
+    wparam: usize,
+    lparam: isize,
+) -> isize {
     let hwnd = HWND(raw_hwnd);
 
     if msg == WM_CREATE {
@@ -895,7 +907,9 @@ unsafe extern "system" fn settings_wnd_proc(
             unsafe {
                 BeginPaint(hwnd, &mut ps);
             }
-            paint_client_area(raw_hwnd, ctx);
+            let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                paint_client_area(raw_hwnd, ctx);
+            }));
             let _ = unsafe { EndPaint(hwnd, &ps) };
             0
         }

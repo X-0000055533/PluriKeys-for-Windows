@@ -8,6 +8,7 @@
 //!   returned `HICON` handle after use.
 //! - Menu items are built directly via `ITfMenu::AddMenuItem` without round-tripping
 //!   through Win32 `HMENU` resources.
+//! - Every COM entry point runs inside `com_guard` with `try_borrow` / `try_borrow_mut`.
 
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
@@ -18,13 +19,13 @@ use windows::Win32::Graphics::Gdi::HBITMAP;
 use windows::Win32::UI::TextServices::{
     ITfLangBarItem, ITfLangBarItem_Impl, ITfLangBarItemButton, ITfLangBarItemButton_Impl,
     ITfLangBarItemSink, ITfMenu, ITfSource, ITfSource_Impl, TF_LANGBARITEMINFO, TF_LBI_CLK_RIGHT,
-    TF_LBI_TEXT, TF_LBI_ICON, TF_LBI_STATUS, TF_LBI_STATUS_HIDDEN, TF_LBMENUF_CHECKED,
-    TF_LBMENUF_GRAYED,
-    TF_LBMENUF_SEPARATOR, TfLBIClick,
+    TF_LBI_ICON, TF_LBI_STATUS, TF_LBI_STATUS_HIDDEN, TF_LBI_TEXT, TF_LBMENUF_CHECKED,
+    TF_LBMENUF_GRAYED, TF_LBMENUF_SEPARATOR, TfLBIClick,
 };
 use windows::Win32::UI::WindowsAndMessaging::{CopyIcon, DestroyIcon, HICON};
 use windows_core::{BOOL, BSTR, ComObject, GUID, IUnknown, Interface, Ref, Result, implement};
 
+use crate::fp_guard::com_guard;
 use crate::ids::CLSID_PLURIKEYS_TIP;
 
 #[derive(Debug, Clone)]
@@ -140,136 +141,163 @@ impl Drop for LangBarButton {
 
 impl ITfLangBarItem_Impl for LangBarButton_Impl {
     fn GetInfo(&self, pinfo: *mut TF_LANGBARITEMINFO) -> Result<()> {
-        if pinfo.is_null() {
-            return Err(E_INVALIDARG.into());
-        }
-        unsafe { pinfo.write(self.info) };
-        Ok(())
+        com_guard(|| {
+            if pinfo.is_null() {
+                return Err(E_INVALIDARG.into());
+            }
+            unsafe { pinfo.write(self.info) };
+            Ok(())
+        })
     }
 
     fn GetStatus(&self) -> Result<u32> {
-        Ok(self.status.get())
+        com_guard(|| Ok(self.status.get()))
     }
 
     fn Show(&self, fshow: BOOL) -> Result<()> {
-        let cur = self.status.get();
-        let next = if fshow.as_bool() {
-            cur & !TF_LBI_STATUS_HIDDEN
-        } else {
-            cur | TF_LBI_STATUS_HIDDEN
-        };
-        self.status.set(next);
-        self.notify_sinks(TF_LBI_STATUS);
-        Ok(())
+        com_guard(|| {
+            let cur = self.status.get();
+            let next = if fshow.as_bool() {
+                cur & !TF_LBI_STATUS_HIDDEN
+            } else {
+                cur | TF_LBI_STATUS_HIDDEN
+            };
+            self.status.set(next);
+            self.notify_sinks(TF_LBI_STATUS);
+            Ok(())
+        })
     }
 
     fn GetTooltipString(&self) -> Result<BSTR> {
-        Ok(self.tooltip.borrow().clone())
+        com_guard(|| {
+            let tt = self
+                .tooltip
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            Ok(tt.clone())
+        })
     }
 }
 
 impl ITfLangBarItemButton_Impl for LangBarButton_Impl {
     fn OnClick(&self, click: TfLBIClick, _pt: &POINT, _prcarea: *const RECT) -> Result<()> {
-        self.callback
-            .on_click(self.command_id, click == TF_LBI_CLK_RIGHT);
-        Ok(())
+        com_guard(|| {
+            self.callback
+                .on_click(self.command_id, click == TF_LBI_CLK_RIGHT);
+            Ok(())
+        })
     }
 
     fn InitMenu(&self, pmenu: Ref<ITfMenu>) -> Result<()> {
-        if !self.has_menu {
-            return Ok(());
-        }
-        let Some(menu) = pmenu.as_ref() else {
-            return Err(E_INVALIDARG.into());
-        };
-        for entry in self.callback.build_menu_entries() {
-            match entry {
-                MenuEntry::Separator => {
-                    let _ = unsafe {
-                        menu.AddMenuItem(
-                            0,
-                            TF_LBMENUF_SEPARATOR,
-                            HBITMAP::default(),
-                            HBITMAP::default(),
-                            &[],
-                            std::ptr::null_mut(),
-                        )
-                    };
-                }
-                MenuEntry::Item {
-                    id,
-                    label,
-                    checked,
-                    disabled,
-                } => {
-                    let mut flags = 0u32;
-                    if checked {
-                        flags |= TF_LBMENUF_CHECKED;
+        com_guard(|| {
+            if !self.has_menu {
+                return Ok(());
+            }
+            let Some(menu) = pmenu.as_ref() else {
+                return Err(E_INVALIDARG.into());
+            };
+            for entry in self.callback.build_menu_entries() {
+                match entry {
+                    MenuEntry::Separator => {
+                        let _ = unsafe {
+                            menu.AddMenuItem(
+                                0,
+                                TF_LBMENUF_SEPARATOR,
+                                HBITMAP::default(),
+                                HBITMAP::default(),
+                                &[],
+                                std::ptr::null_mut(),
+                            )
+                        };
                     }
-                    if disabled {
-                        flags |= TF_LBMENUF_GRAYED;
+                    MenuEntry::Item {
+                        id,
+                        label,
+                        checked,
+                        disabled,
+                    } => {
+                        let mut flags = 0u32;
+                        if checked {
+                            flags |= TF_LBMENUF_CHECKED;
+                        }
+                        if disabled {
+                            flags |= TF_LBMENUF_GRAYED;
+                        }
+                        let text_w: Vec<u16> = label.encode_utf16().collect();
+                        let _ = unsafe {
+                            menu.AddMenuItem(
+                                id,
+                                flags,
+                                HBITMAP::default(),
+                                HBITMAP::default(),
+                                &text_w,
+                                std::ptr::null_mut(),
+                            )
+                        };
                     }
-                    let text_w: Vec<u16> = label.encode_utf16().collect();
-                    let _ = unsafe {
-                        menu.AddMenuItem(
-                            id,
-                            flags,
-                            HBITMAP::default(),
-                            HBITMAP::default(),
-                            &text_w,
-                            std::ptr::null_mut(),
-                        )
-                    };
                 }
             }
-        }
-        Ok(())
+            Ok(())
+        })
     }
 
     fn OnMenuSelect(&self, wid: u32) -> Result<()> {
-        self.callback.on_menu_select(wid);
-        Ok(())
+        com_guard(|| {
+            self.callback.on_menu_select(wid);
+            Ok(())
+        })
     }
 
     fn GetIcon(&self) -> Result<HICON> {
-        // Must return a copy: TSF owns and destroys the returned HICON.
-        unsafe { CopyIcon(self.icon.get()) }
+        com_guard(|| {
+            // Must return a copy: TSF owns and destroys the returned HICON.
+            unsafe { CopyIcon(self.icon.get()) }
+        })
     }
 
     fn GetText(&self) -> Result<BSTR> {
-        let len = self
-            .info
-            .szDescription
-            .iter()
-            .position(|&c| c == 0)
-            .unwrap_or(self.info.szDescription.len());
-        Ok(BSTR::from_wide(&self.info.szDescription[..len]))
+        com_guard(|| {
+            let len = self
+                .info
+                .szDescription
+                .iter()
+                .position(|&c| c == 0)
+                .unwrap_or(self.info.szDescription.len());
+            Ok(BSTR::from_wide(&self.info.szDescription[..len]))
+        })
     }
 }
 
 impl ITfSource_Impl for LangBarButton_Impl {
     fn AdviseSink(&self, riid: *const GUID, punk: Ref<IUnknown>) -> Result<u32> {
-        if riid.is_null() || punk.is_none() {
-            return Err(E_INVALIDARG.into());
-        }
-        if unsafe { *riid } != ITfLangBarItemSink::IID {
-            return Err(E_FAIL.into());
-        }
-        let sink: ITfLangBarItemSink = punk.unwrap().cast()?;
-        let cookie = self.next_cookie.get();
-        self.next_cookie.set(cookie.wrapping_add(1).max(1));
-        if let Ok(mut sinks) = self.sinks.try_borrow_mut() {
-            sinks.insert(cookie, sink);
-            return Ok(cookie);
-        }
-        Err(E_FAIL.into())
+        com_guard(|| {
+            if riid.is_null() {
+                return Err(E_INVALIDARG.into());
+            }
+            let Some(unk) = punk.as_ref() else {
+                return Err(E_INVALIDARG.into());
+            };
+            if unsafe { *riid } != ITfLangBarItemSink::IID {
+                return Err(E_FAIL.into());
+            }
+            let sink: ITfLangBarItemSink = unk.cast()?;
+            let cookie = self.next_cookie.get();
+            self.next_cookie.set(cookie.wrapping_add(1).max(1));
+            if let Ok(mut sinks) = self.sinks.try_borrow_mut() {
+                sinks.insert(cookie, sink);
+                return Ok(cookie);
+            }
+            Err(E_FAIL.into())
+        })
     }
 
     fn UnadviseSink(&self, dwcookie: u32) -> Result<()> {
-        if let Ok(mut sinks) = self.sinks.try_borrow_mut() {
-            sinks.remove(&dwcookie);
-            return Ok(());
-        }
-        Err(E_FAIL.into())
+        com_guard(|| {
+            if let Ok(mut sinks) = self.sinks.try_borrow_mut() {
+                sinks.remove(&dwcookie);
+                return Ok(());
+            }
+            Err(E_FAIL.into())
+        })
     }
 }

@@ -23,6 +23,11 @@
       <Directory Id="INSTALLFOLDER64" Name="PluriKeys">
         <Component Id="TipDll64" Guid="1a2b3c4d-5e6f-4789-8abc-def012345601">
           <File Id="PluriKeysTip64" Source="build\x64\plurikeys_tip.dll" KeyPath="yes" />
+          <RegistryValue Root="HKLM"
+                         Key="Software\PluriKeys"
+                         Name="InstallDir"
+                         Type="string"
+                         Value="[INSTALLFOLDER64]" />
           <Class Id="{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
                  Context="InprocServer32"
                  Server="PluriKeysTip64"
@@ -74,6 +79,11 @@
       <Directory Id="INSTALLFOLDER32" Name="PluriKeys">
         <Component Id="TipDll32" Guid="1a2b3c4d-5e6f-4789-8abc-def012345603" Bitness="always32">
           <File Id="PluriKeysTip32" Source="build\x86\plurikeys_tip.dll" KeyPath="yes" />
+          <RegistryValue Root="HKLM"
+                         Key="Software\PluriKeys"
+                         Name="InstallDir"
+                         Type="string"
+                         Value="[INSTALLFOLDER64]" />
           <Class Id="{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
                  Context="InprocServer32"
                  Server="PluriKeysTip32"
@@ -85,7 +95,7 @@
 
     <CustomAction Id="RegisterTSF"
                   FileRef="TsfRegFile"
-                  ExeCommand='register --profile-only --dll-path "[INSTALLFOLDER64]plurikeys_tip.dll"'
+                  ExeCommand='register --profile-only --dll-path "[INSTALLFOLDER64]plurikeys_tip.dll" --x86-dll-path "[INSTALLFOLDER32]plurikeys_tip.dll"'
                   Execute="deferred"
                   Impersonate="no"
                   Return="check" />

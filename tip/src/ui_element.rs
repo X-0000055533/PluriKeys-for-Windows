@@ -14,6 +14,7 @@ use windows::Win32::UI::TextServices::{
 };
 use windows_core::{BOOL, BSTR, ComObject, GUID, Result, implement};
 
+use crate::fp_guard::com_guard;
 use crate::ids::GUID_UIELEMENT_CANDIDATE_LIST;
 
 #[derive(Default)]
@@ -55,8 +56,7 @@ impl CandidateUiElement {
         items: Vec<String>,
         selection: usize,
     ) {
-        {
-            let mut st = this.state.borrow_mut();
+        if let Ok(mut st) = this.state.try_borrow_mut() {
             st.items = items;
             st.selection = selection;
             st.doc_mgr = doc_mgr;
@@ -92,64 +92,88 @@ impl CandidateUiElement {
         {
             let _ = unsafe { mgr.EndUIElement(id) };
         }
-        let mut st = this.state.borrow_mut();
-        st.items.clear();
-        st.selection = 0;
-        st.doc_mgr = None;
+        if let Ok(mut st) = this.state.try_borrow_mut() {
+            st.items.clear();
+            st.selection = 0;
+            st.doc_mgr = None;
+        }
     }
 }
 
 impl ITfUIElement_Impl for CandidateUiElement_Impl {
     fn GetDescription(&self) -> Result<BSTR> {
-        Ok(BSTR::from("PluriKeys Candidate List"))
+        com_guard(|| Ok(BSTR::from("PluriKeys Candidate List")))
     }
 
     fn GetGUID(&self) -> Result<GUID> {
-        Ok(GUID_UIELEMENT_CANDIDATE_LIST)
+        com_guard(|| Ok(GUID_UIELEMENT_CANDIDATE_LIST))
     }
 
     fn Show(&self, bshow: BOOL) -> Result<()> {
-        self.shown.set(bshow.as_bool());
-        Ok(())
+        com_guard(|| {
+            self.shown.set(bshow.as_bool());
+            Ok(())
+        })
     }
 
     fn IsShown(&self) -> Result<BOOL> {
-        Ok(BOOL::from(self.shown.get()))
+        com_guard(|| Ok(BOOL::from(self.shown.get())))
     }
 }
 
 impl ITfCandidateListUIElement_Impl for CandidateUiElement_Impl {
     fn GetUpdatedFlags(&self) -> Result<u32> {
-        Ok(TF_CLUIE_STRING
-            | TF_CLUIE_COUNT
-            | TF_CLUIE_SELECTION
-            | TF_CLUIE_PAGEINDEX
-            | TF_CLUIE_CURRENTPAGE)
+        com_guard(|| {
+            Ok(TF_CLUIE_STRING
+                | TF_CLUIE_COUNT
+                | TF_CLUIE_SELECTION
+                | TF_CLUIE_PAGEINDEX
+                | TF_CLUIE_CURRENTPAGE)
+        })
     }
 
     fn GetDocumentMgr(&self) -> Result<ITfDocumentMgr> {
-        self.state
-            .borrow()
-            .doc_mgr
-            .clone()
-            .ok_or_else(|| E_FAIL.into())
+        com_guard(|| {
+            let st = self
+                .state
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            st.doc_mgr.clone().ok_or_else(|| E_FAIL.into())
+        })
     }
 
     fn GetCount(&self) -> Result<u32> {
-        Ok(self.state.borrow().items.len() as u32)
+        com_guard(|| {
+            let st = self
+                .state
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            Ok(st.items.len() as u32)
+        })
     }
 
     fn GetSelection(&self) -> Result<u32> {
-        Ok(self.state.borrow().selection as u32)
+        com_guard(|| {
+            let st = self
+                .state
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            Ok(st.selection as u32)
+        })
     }
 
     fn GetString(&self, uindex: u32) -> Result<BSTR> {
-        let st = self.state.borrow();
-        let item = st
-            .items
-            .get(uindex as usize)
-            .ok_or_else(|| windows_core::Error::from(E_INVALIDARG))?;
-        Ok(BSTR::from(item.as_str()))
+        com_guard(|| {
+            let st = self
+                .state
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            let item = st
+                .items
+                .get(uindex as usize)
+                .ok_or_else(|| windows_core::Error::from(E_INVALIDARG))?;
+            Ok(BSTR::from(item.as_str()))
+        })
     }
 
     fn GetPageIndex(
@@ -158,21 +182,23 @@ impl ITfCandidateListUIElement_Impl for CandidateUiElement_Impl {
         usize_cap: u32,
         pupagecnt: *mut u32,
     ) -> Result<()> {
-        if pupagecnt.is_null() {
-            return Err(E_INVALIDARG.into());
-        }
-        unsafe { pupagecnt.write(1) };
-        if !pindex.is_null() && usize_cap >= 1 {
-            unsafe { pindex.write(0) };
-        }
-        Ok(())
+        com_guard(|| {
+            if pupagecnt.is_null() {
+                return Err(E_INVALIDARG.into());
+            }
+            unsafe { pupagecnt.write(1) };
+            if !pindex.is_null() && usize_cap >= 1 {
+                unsafe { pindex.write(0) };
+            }
+            Ok(())
+        })
     }
 
     fn SetPageIndex(&self, _pindex: *const u32, _upagecnt: u32) -> Result<()> {
-        Ok(())
+        com_guard(|| Ok(()))
     }
 
     fn GetCurrentPage(&self) -> Result<u32> {
-        Ok(0)
+        com_guard(|| Ok(0))
     }
 }

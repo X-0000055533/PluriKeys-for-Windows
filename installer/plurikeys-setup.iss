@@ -1,9 +1,9 @@
-﻿; PluriKeys for Windows — 35-Language Modern Inno Setup Script
+; PluriKeys for Windows — 35-Language Modern Inno Setup Script
 ; SPDX-License-Identifier: MIT
 ; Copyright (c) 2026 PluriKeys Project
 
 #define MyAppName "PluriKeys"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "PluriKeys Project"
 #define MyAppExeName "plurikeys_settings.exe"
 #define TipClsid "{{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
@@ -83,6 +83,9 @@ Source: "..\build\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion recurse
 Source: "..\build\x86\plurikeys_tip.dll"; DestDir: "{commonpf32}\{#MyAppName}"; Flags: ignoreversion restartreplace uninsrestartdelete
 
 [Registry]
+; Shared install root discovery for both 64-bit and 32-bit WOW64 processes (fonts/ & plurikeys_settings.exe)
+Root: HKLM64; Subkey: "Software\{#MyAppName}"; ValueType: string; ValueName: "InstallDir"; ValueData: "{app}"; Flags: uninsdeletekey
+Root: HKLM32; Subkey: "Software\{#MyAppName}"; ValueType: string; ValueName: "InstallDir"; ValueData: "{app}"; Flags: uninsdeletekey
 ; 64-bit COM InprocServer32 registration
 Root: HKLM64; Subkey: "Software\Classes\CLSID\{#TipClsid}"; ValueType: string; ValueName: ""; ValueData: "{#MyAppName}"; Flags: uninsdeletekey
 Root: HKLM64; Subkey: "Software\Classes\CLSID\{#TipClsid}\InprocServer32"; ValueType: string; ValueName: ""; ValueData: "{app}\plurikeys_tip.dll"; Flags: uninsdeletekey
@@ -97,7 +100,7 @@ Name: "{commonprograms}\{cm:SettingsShortcut}"; Filename: "{app}\{#MyAppExeName}
 Name: "{autodesktop}\{cm:SettingsShortcut}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\tsfreg.exe"; Parameters: "register --profile-only --dll-path ""{app}\plurikeys_tip.dll"""; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated
+Filename: "{app}\tsfreg.exe"; Parameters: "register --profile-only --dll-path ""{app}\plurikeys_tip.dll"" --x86-dll-path ""{commonpf32}\{#MyAppName}\plurikeys_tip.dll"""; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated
 Filename: "{app}\tsfreg.exe"; Parameters: "enable"; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchSettings}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 

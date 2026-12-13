@@ -20,6 +20,7 @@
 //! - `GUID_PROP_ATTRIBUTE` and post-commit `SetSelection` are non-fatal.
 //! - 3-tier caret lookup: `GetTextExt` -> `GetGUIThreadInfo` + `ClientToScreen`
 //!   -> `GetScreenExt`, rejecting all-zero `RECT`.
+//! - Every `DoEditSession` callback runs inside `com_guard` (`FpGuard` + `catch_unwind`).
 
 use std::cell::RefCell;
 use std::mem::ManuallyDrop;
@@ -29,13 +30,15 @@ use windows::Win32::Foundation::{POINT, RECT};
 use windows::Win32::Graphics::Gdi::ClientToScreen;
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::TextServices::{
-    GUID_PROP_ATTRIBUTE, INSERT_TEXT_AT_SELECTION_FLAGS, ITfComposition, ITfCompositionSink, ITfContext, ITfContextComposition,
-    ITfEditSession, ITfEditSession_Impl, ITfInsertAtSelection, ITfRange, TF_AE_NONE,
-    TF_ANCHOR_END, TF_DEFAULT_SELECTION, TF_ES_ASYNC, TF_ES_READ, TF_ES_READWRITE, TF_ES_SYNC,
-    TF_IAS_QUERYONLY, TF_SELECTION, TF_SELECTIONSTYLE,
+    GUID_PROP_ATTRIBUTE, INSERT_TEXT_AT_SELECTION_FLAGS, ITfComposition, ITfCompositionSink,
+    ITfContext, ITfContextComposition, ITfEditSession, ITfEditSession_Impl, ITfInsertAtSelection,
+    ITfRange, TF_AE_NONE, TF_ANCHOR_END, TF_DEFAULT_SELECTION, TF_ES_ASYNC, TF_ES_READ,
+    TF_ES_READWRITE, TF_ES_SYNC, TF_IAS_QUERYONLY, TF_SELECTION, TF_SELECTIONSTYLE,
 };
 use windows::Win32::UI::WindowsAndMessaging::{GUITHREADINFO, GetGUIThreadInfo};
 use windows_core::{BOOL, ComObject, Interface, Result, implement};
+
+use crate::fp_guard::com_guard;
 
 #[derive(Debug, Clone, Default)]
 pub(crate) struct PendingComposition {
@@ -201,17 +204,27 @@ impl InsertTextSession {
 
 impl ITfEditSession_Impl for InsertTextSession_Impl {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
-        if self.text.is_empty() {
-            return Ok(());
-        }
-        let utf16: Vec<u16> = self.text.encode_utf16().collect();
-        let insert_at_sel: ITfInsertAtSelection = self.context.cast()?;
-        let range = unsafe { insert_at_sel.InsertTextAtSelection(ec, INSERT_TEXT_AT_SELECTION_FLAGS(0), &utf16)? };
-        set_collapsed_selection(&self.context, ec, &range);
-        if let Some(rc) = query_caret_rect(&self.context, ec, Some(&range)) {
-            *self.caret_out.borrow_mut() = Some(rc);
-        }
-        Ok(())
+        com_guard(|| {
+            if self.text.is_empty() {
+                return Ok(());
+            }
+            let utf16: Vec<u16> = self.text.encode_utf16().collect();
+            let insert_at_sel: ITfInsertAtSelection = self.context.cast()?;
+            let range = unsafe {
+                insert_at_sel.InsertTextAtSelection(
+                    ec,
+                    INSERT_TEXT_AT_SELECTION_FLAGS(0),
+                    &utf16,
+                )?
+            };
+            set_collapsed_selection(&self.context, ec, &range);
+            if let Some(rc) = query_caret_rect(&self.context, ec, Some(&range))
+                && let Ok(mut out) = self.caret_out.try_borrow_mut()
+            {
+                *out = Some(rc);
+            }
+            Ok(())
+        })
     }
 }
 
@@ -252,91 +265,117 @@ impl ComposeEditSession {
 
 impl ITfEditSession_Impl for ComposeEditSession_Impl {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
-        let Some(pending) = self.pending_slot.borrow_mut().take() else {
-            return Ok(());
-        };
-
-        let mut comp_opt = self.composition_slot.borrow().clone();
-
-        // Start a new composition if we don't have one yet and have text to insert.
-        if comp_opt.is_none() && (!pending.commit.is_empty() || !pending.preedit.is_empty()) {
-            let insert_at_sel: ITfInsertAtSelection = self.context.cast()?;
-            let range =
-                unsafe { insert_at_sel.InsertTextAtSelection(ec, TF_IAS_QUERYONLY, &[])? };
-            let ctx_comp: ITfContextComposition = self.context.cast()?;
-            let comp = unsafe { ctx_comp.StartComposition(ec, &range, &self.sink)? };
-            *self.composition_slot.borrow_mut() = Some(comp.clone());
-            comp_opt = Some(comp);
-        }
-
-        let Some(comp) = comp_opt else {
-            return Ok(());
-        };
-
-        let comp_range = unsafe { comp.GetRange()? };
-
-        // 1. Handle committed text (if any) at the start of the composition.
-        if !pending.commit.is_empty() {
-            let commit_w: Vec<u16> = pending.commit.encode_utf16().collect();
-            let preedit_w: Vec<u16> = pending.preedit.encode_utf16().collect();
-
-            if preedit_w.is_empty() {
-                unsafe { comp_range.SetText(ec, 0, &commit_w)? };
-                will_end_composition(&self.context, ec, &comp, &comp_range);
-                let _ = unsafe { comp.EndComposition(ec) };
-                *self.composition_slot.borrow_mut() = None;
+        com_guard(|| {
+            let pending = self
+                .pending_slot
+                .try_borrow_mut()
+                .ok()
+                .and_then(|mut s| s.take());
+            let Some(pending) = pending else {
                 return Ok(());
+            };
+
+            let mut comp_opt = self
+                .composition_slot
+                .try_borrow()
+                .ok()
+                .and_then(|s| s.clone());
+
+            // Start a new composition if we don't have one yet and have text to insert.
+            if comp_opt.is_none() && (!pending.commit.is_empty() || !pending.preedit.is_empty()) {
+                let insert_at_sel: ITfInsertAtSelection = self.context.cast()?;
+                let range =
+                    unsafe { insert_at_sel.InsertTextAtSelection(ec, TF_IAS_QUERYONLY, &[])? };
+                let ctx_comp: ITfContextComposition = self.context.cast()?;
+                let comp = unsafe { ctx_comp.StartComposition(ec, &range, &self.sink)? };
+                if let Ok(mut slot) = self.composition_slot.try_borrow_mut() {
+                    *slot = Some(comp.clone());
+                }
+                comp_opt = Some(comp);
+            }
+
+            let Some(comp) = comp_opt else {
+                return Ok(());
+            };
+
+            let comp_range = unsafe { comp.GetRange()? };
+
+            // 1. Handle committed text (if any) at the start of the composition.
+            if !pending.commit.is_empty() {
+                let commit_w: Vec<u16> = pending.commit.encode_utf16().collect();
+                let preedit_w: Vec<u16> = pending.preedit.encode_utf16().collect();
+
+                if preedit_w.is_empty() {
+                    unsafe { comp_range.SetText(ec, 0, &commit_w)? };
+                    will_end_composition(&self.context, ec, &comp, &comp_range);
+                    let _ = unsafe { comp.EndComposition(ec) };
+                    if let Ok(mut slot) = self.composition_slot.try_borrow_mut() {
+                        *slot = None;
+                    }
+                    return Ok(());
+                } else {
+                    let mut combined = commit_w.clone();
+                    combined.extend_from_slice(&preedit_w);
+                    unsafe { comp_range.SetText(ec, 0, &combined)? };
+
+                    // Clear preedit display attribute on the whole range before advancing past commit.
+                    if let Ok(prop) = unsafe { self.context.GetProperty(&GUID_PROP_ATTRIBUTE) } {
+                        let _ = unsafe { prop.Clear(ec, &comp_range) };
+                    }
+
+                    // Advance composition start past committed prefix (never shift by 0).
+                    let shift_range = unsafe { comp_range.Clone()? };
+                    let mut shifted = 0i32;
+                    let _ = unsafe {
+                        shift_range.ShiftStart(
+                            ec,
+                            commit_w.len() as i32,
+                            &mut shifted,
+                            std::ptr::null(),
+                        )
+                    };
+                    let _ = unsafe { comp.ShiftStart(ec, &shift_range) };
+                }
             } else {
-                let mut combined = commit_w.clone();
-                combined.extend_from_slice(&preedit_w);
-                unsafe { comp_range.SetText(ec, 0, &combined)? };
+                // 2. Pure preedit update (or clearing preedit).
+                let preedit_w: Vec<u16> = pending.preedit.encode_utf16().collect();
+                unsafe { comp_range.SetText(ec, 0, &preedit_w)? };
 
-                // Clear preedit display attribute on the whole range before advancing past commit.
-                if let Ok(prop) = unsafe { self.context.GetProperty(&GUID_PROP_ATTRIBUTE) } {
-                    let _ = unsafe { prop.Clear(ec, &comp_range) };
-                }
-
-                // Advance composition start past committed prefix (never shift by 0).
-                let shift_range = unsafe { comp_range.Clone()? };
-                let mut shifted = 0i32;
-                let _ = unsafe {
-                    shift_range.ShiftStart(ec, commit_w.len() as i32, &mut shifted, std::ptr::null())
-                };
-                let _ = unsafe { comp.ShiftStart(ec, &shift_range) };
-            }
-        } else {
-            // 2. Pure preedit update (or clearing preedit).
-            let preedit_w: Vec<u16> = pending.preedit.encode_utf16().collect();
-            unsafe { comp_range.SetText(ec, 0, &preedit_w)? };
-
-            if preedit_w.is_empty() {
-                will_end_composition(&self.context, ec, &comp, &comp_range);
-                let _ = unsafe { comp.EndComposition(ec) };
-                *self.composition_slot.borrow_mut() = None;
-                return Ok(());
-            }
-        }
-
-        // Apply dotted preedit underline (non-fatal for bare/sandboxed hosts).
-        if let Some(ref atom_var) = self.preedit_attr_atom
-            && let Ok(active_range) = unsafe { comp.GetRange() }
-            && let Ok(prop) = unsafe { self.context.GetProperty(&GUID_PROP_ATTRIBUTE) }
-        {
-            let _ = unsafe { prop.SetValue(ec, &active_range, atom_var) };
-        }
-
-        // Move caret to end of preedit and refresh caret coordinates immediately.
-        if let Ok(active_range) = unsafe { comp.GetRange() } {
-            set_collapsed_selection(&self.context, ec, &active_range);
-            if let Some(rc) = query_caret_rect(&self.context, ec, Some(&active_range)) {
-                *self.caret_out.borrow_mut() = Some(rc);
-                if let Some(cb) = self.on_caret_updated.borrow().as_ref() {
-                    cb(rc);
+                if preedit_w.is_empty() {
+                    will_end_composition(&self.context, ec, &comp, &comp_range);
+                    let _ = unsafe { comp.EndComposition(ec) };
+                    if let Ok(mut slot) = self.composition_slot.try_borrow_mut() {
+                        *slot = None;
+                    }
+                    return Ok(());
                 }
             }
-        }
 
-        Ok(())
+            // Apply dotted preedit underline (non-fatal for bare/sandboxed hosts).
+            if let Some(ref atom_var) = self.preedit_attr_atom
+                && let Ok(active_range) = unsafe { comp.GetRange() }
+                && let Ok(prop) = unsafe { self.context.GetProperty(&GUID_PROP_ATTRIBUTE) }
+            {
+                let _ = unsafe { prop.SetValue(ec, &active_range, atom_var) };
+            }
+
+            // Move caret to end of preedit and refresh caret coordinates immediately.
+            if let Ok(active_range) = unsafe { comp.GetRange() } {
+                set_collapsed_selection(&self.context, ec, &active_range);
+                if let Some(rc) = query_caret_rect(&self.context, ec, Some(&active_range)) {
+                    if let Ok(mut out) = self.caret_out.try_borrow_mut() {
+                        *out = Some(rc);
+                    }
+                    if let Ok(cb_guard) = self.on_caret_updated.try_borrow()
+                        && let Some(cb) = cb_guard.as_ref()
+                    {
+                        cb(rc);
+                    }
+                }
+            }
+
+            Ok(())
+        })
     }
 }
 
@@ -364,18 +403,25 @@ impl EndCompositionSession {
 
 impl ITfEditSession_Impl for EndCompositionSession_Impl {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
-        let Some(comp) = self.composition_slot.borrow_mut().take() else {
-            return Ok(());
-        };
-        if let Ok(range) = unsafe { comp.GetRange() } {
-            if let Some(ref text) = self.final_text {
-                let utf16: Vec<u16> = text.encode_utf16().collect();
-                let _ = unsafe { range.SetText(ec, 0, &utf16) };
+        com_guard(|| {
+            let comp = self
+                .composition_slot
+                .try_borrow_mut()
+                .ok()
+                .and_then(|mut s| s.take());
+            let Some(comp) = comp else {
+                return Ok(());
+            };
+            if let Ok(range) = unsafe { comp.GetRange() } {
+                if let Some(ref text) = self.final_text {
+                    let utf16: Vec<u16> = text.encode_utf16().collect();
+                    let _ = unsafe { range.SetText(ec, 0, &utf16) };
+                }
+                will_end_composition(&self.context, ec, &comp, &range);
             }
-            will_end_composition(&self.context, ec, &comp, &range);
-        }
-        let _ = unsafe { comp.EndComposition(ec) };
-        Ok(())
+            let _ = unsafe { comp.EndComposition(ec) };
+            Ok(())
+        })
     }
 }
 
@@ -403,15 +449,24 @@ impl CaretQuerySession {
 
 impl ITfEditSession_Impl for CaretQuerySession_Impl {
     fn DoEditSession(&self, ec: u32) -> Result<()> {
-        let range = if let Some(comp) = self.composition_slot.borrow().as_ref() {
-            unsafe { comp.GetRange().ok() }
-        } else {
-            current_selection_range(&self.context, ec).ok().flatten()
-        };
-        if let Some(rc) = query_caret_rect(&self.context, ec, range.as_ref()) {
-            *self.caret_out.borrow_mut() = Some(rc);
-        }
-        Ok(())
+        com_guard(|| {
+            let active_comp = self
+                .composition_slot
+                .try_borrow()
+                .ok()
+                .and_then(|s| s.clone());
+            let range = if let Some(ref comp) = active_comp {
+                unsafe { comp.GetRange().ok() }
+            } else {
+                current_selection_range(&self.context, ec).ok().flatten()
+            };
+            if let Some(rc) = query_caret_rect(&self.context, ec, range.as_ref())
+                && let Ok(mut out) = self.caret_out.try_borrow_mut()
+            {
+                *out = Some(rc);
+            }
+            Ok(())
+        })
     }
 }
 

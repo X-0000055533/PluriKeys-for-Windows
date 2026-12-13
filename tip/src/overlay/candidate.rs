@@ -50,9 +50,9 @@ const MAX_STANDARD_ROWS: usize = 10;
 
 // Extended table & cascade 1:1 geometry (matches plurikeys_core's 8-row viewport)
 const EXT_MAX_ROWS: usize = 8;
-const EXT_HEADER_HEIGHT: f32 = 26.0;
+const EXT_HEADER_HEIGHT: f32 = 28.0;
 const EXT_ROW_HEIGHT: f32 = 30.0;
-const EXT_FOOTER_HEIGHT: f32 = 24.0;
+const EXT_FOOTER_HEIGHT: f32 = 28.0;
 const EXT_SCROLLBAR_WIDTH: f32 = 12.0;
 const EXTENDED_TABLE_WIDTH: f32 = 604.0;
 const CASCADE_LEFT_WIDTH: f32 = 188.0;
@@ -215,7 +215,7 @@ impl CandidatePopup {
     fn render(&mut self, panel: &PanelPresentation, caret: RECT) -> Result<()> {
         let (width_dip, height_dip) = match panel {
             PanelPresentation::Standard(view) => self.measure_standard(view)?,
-            PanelPresentation::Extended(view) => self.measure_extended(view),
+            PanelPresentation::Extended(view) => measure_extended_dimensions(view),
         };
 
         let target_dpi = dpi_for_point(POINT {
@@ -350,26 +350,32 @@ impl CandidatePopup {
         let height = 12.0 + rows_h;
         Ok((width, height))
     }
+}
 
-    fn measure_extended(&self, view: &ExtendedPanelView) -> (f32, f32) {
-        let visible_rows = view.rows.len().min(EXT_MAX_ROWS).max(1);
-        let right_h = EXT_HEADER_HEIGHT
-            + 4.0
-            + (visible_rows as f32) * EXT_ROW_HEIGHT
-            + EXT_FOOTER_HEIGHT
-            + 8.0;
+pub(crate) fn measure_extended_dimensions(view: &ExtendedPanelView) -> (f32, f32) {
+    let visible_rows = view.rows.len().min(EXT_MAX_ROWS).max(1);
+    let right_h = EXT_HEADER_HEIGHT
+        + 4.0
+        + (visible_rows as f32) * EXT_ROW_HEIGHT
+        + 6.0
+        + EXT_FOOTER_HEIGHT;
 
-        if let Some(ref cascade) = view.cascade {
-            let left_rows = cascade.categories.len().min(EXT_MAX_ROWS).max(1);
-            let left_h = 10.0 + (left_rows as f32) * EXT_ROW_HEIGHT + EXT_FOOTER_HEIGHT + 8.0;
-            (
-                CASCADE_LEFT_WIDTH + CASCADE_GAP + EXTENDED_TABLE_WIDTH,
-                right_h.max(left_h),
-            )
-        } else {
-            (EXTENDED_TABLE_WIDTH, right_h)
-        }
+    if let Some(ref cascade) = view.cascade {
+        let left_rows = cascade.categories.len().min(EXT_MAX_ROWS).max(1);
+        let left_h = 8.0 + (left_rows as f32) * EXT_ROW_HEIGHT + 6.0 + EXT_FOOTER_HEIGHT;
+        (
+            CASCADE_LEFT_WIDTH + CASCADE_GAP + EXTENDED_TABLE_WIDTH,
+            right_h.max(left_h),
+        )
+    } else {
+        (EXTENDED_TABLE_WIDTH, right_h)
     }
+}
+
+fn footer_text_top(panel_height: f32, measured_text_h: f32) -> f32 {
+    let band_top = panel_height - EXT_FOOTER_HEIGHT;
+    let usable_h = (EXT_FOOTER_HEIGHT - 2.0).max(1.0);
+    band_top + ((usable_h - measured_text_h) * 0.5).max(3.0)
 }
 
 fn standard_visible_window(total: usize, selected: usize) -> (usize, usize) {
@@ -378,25 +384,24 @@ fn standard_visible_window(total: usize, selected: usize) -> (usize, usize) {
     }
     let half = MAX_STANDARD_ROWS / 2;
     let start = selected
-        .min(total - 1)
         .saturating_sub(half)
         .min(total - MAX_STANDARD_ROWS);
-    (start, (start + MAX_STANDARD_ROWS).min(total))
+    (start, start + MAX_STANDARD_ROWS)
 }
 
-fn marquee_offset(elapsed: f32, overflow_dip: f32) -> f32 {
-    if overflow_dip <= 1.0 || elapsed <= MARQUEE_DELAY_SECS {
+fn marquee_offset(elapsed: f32, max_shift: f32) -> f32 {
+    if max_shift <= 0.5 || elapsed <= MARQUEE_DELAY_SECS {
         return 0.0;
     }
-    let travel_time = overflow_dip / MARQUEE_SPEED;
-    let cycle = MARQUEE_DELAY_SECS + travel_time + MARQUEE_END_PAUSE;
+    let travel = max_shift / MARQUEE_SPEED;
+    let cycle = MARQUEE_DELAY_SECS + travel + MARQUEE_END_PAUSE;
     let phase = elapsed % cycle;
     if phase <= MARQUEE_DELAY_SECS {
         0.0
-    } else if phase <= MARQUEE_DELAY_SECS + travel_time {
-        ((phase - MARQUEE_DELAY_SECS) * MARQUEE_SPEED).min(overflow_dip)
+    } else if phase >= MARQUEE_DELAY_SECS + travel {
+        max_shift
     } else {
-        overflow_dip
+        (phase - MARQUEE_DELAY_SECS) * MARQUEE_SPEED
     }
 }
 
@@ -422,30 +427,30 @@ fn fill_card(
 fn draw_scrollbar(
     dc: &ID2D1DeviceContext,
     brush: &ID2D1SolidColorBrush,
-    track_rect: D2D_RECT_F,
-    total: usize,
-    visible: usize,
+    track: D2D_RECT_F,
+    total_items: usize,
+    visible_items: usize,
     first_visible: usize,
 ) {
-    if total <= visible || visible == 0 {
+    if total_items <= visible_items || visible_items == 0 {
         return;
     }
-    let track_h = (track_rect.bottom - track_rect.top).max(1.0);
-    let thumb_h = (track_h * (visible as f32 / total as f32)).clamp(20.0, track_h);
-    let max_first = (total - visible).max(1) as f32;
-    let ratio = (first_visible as f32 / max_first).clamp(0.0, 1.0);
-    let thumb_top = track_rect.top + (track_h - thumb_h) * ratio;
+    let track_h = (track.bottom - track.top).max(16.0);
+    let thumb_h = ((visible_items as f32 / total_items as f32) * track_h).clamp(18.0, track_h);
+    let max_scroll = total_items.saturating_sub(visible_items).max(1) as f32;
+    let ratio = (first_visible as f32 / max_scroll).clamp(0.0, 1.0);
+    let thumb_top = track.top + ratio * (track_h - thumb_h);
 
     let track_rr = D2D1_ROUNDED_RECT {
-        rect: track_rect,
+        rect: track,
         radiusX: 3.0,
         radiusY: 3.0,
     };
     let thumb_rr = D2D1_ROUNDED_RECT {
         rect: D2D_RECT_F {
-            left: track_rect.left + 1.0,
+            left: track.left,
             top: thumb_top,
-            right: track_rect.right - 1.0,
+            right: track.right,
             bottom: thumb_top + thumb_h,
         },
         radiusX: 3.0,
@@ -523,7 +528,7 @@ fn draw_standard(
                 left: 14.0,
                 top: notice_top,
                 right: width - 14.0,
-                bottom: y + row_h - 3.0,
+                bottom: y + row_h - 2.0,
             },
         )?;
         return Ok(());
@@ -556,7 +561,7 @@ fn draw_standard(
             left: 14.0,
             top: y + 3.0,
             right: 14.0 + gw.max(24.0) + 4.0,
-            bottom: y + row_h - 4.0,
+            bottom: y + row_h - 2.0,
         };
         let drawn = draw_preview_glyph(
             dc,
@@ -579,8 +584,8 @@ fn draw_standard(
         }
 
         let mut x = glyph_rect.right + 8.0;
-        let ann_top = y + ((row_h - 11.5) * 0.44).max(4.0);
-        let hint_top = y + ((row_h - 12.0) * 0.44).max(4.0);
+        let ann_top = y + ((row_h - 11.5) * 0.42).max(4.0);
+        let hint_top = y + ((row_h - 12.0) * 0.42).max(4.0);
         let hint_text = row
             .hint
             .as_deref()
@@ -607,7 +612,7 @@ fn draw_standard(
                     left: x,
                     top: ann_top,
                     right: (x + drawn_w + 1.0).min(width - 12.0),
-                    bottom: y + row_h - 3.0,
+                    bottom: y + row_h - 2.0,
                 },
             )?;
             x += drawn_w + 8.0;
@@ -624,7 +629,7 @@ fn draw_standard(
                     left: x,
                     top: hint_top,
                     right: (width - 12.0).max(x + 1.0),
-                    bottom: y + row_h - 3.0,
+                    bottom: y + row_h - 2.0,
                 },
             )?;
         }
@@ -674,6 +679,9 @@ fn draw_extended(
         color: MUTED,
     };
 
+    let (_, muted_line_h) = text.measure_text("1–8 / 14", &muted_style).unwrap_or((48.0, 17.0));
+    let footer_divider_y = height - EXT_FOOTER_HEIGHT;
+
     let right_left = if let Some(ref cascade) = view.cascade {
         let left_rect = D2D_RECT_F {
             left: 0.5,
@@ -722,9 +730,9 @@ fn draw_extended(
                 &cell_style,
                 &D2D_RECT_F {
                     left: 12.0,
-                    top: y + 6.0,
+                    top: y + 5.0,
                     right: left_content_right - 4.0,
-                    bottom: y + EXT_ROW_HEIGHT - 4.0,
+                    bottom: y + EXT_ROW_HEIGHT - 2.0,
                 },
             )?;
             y += EXT_ROW_HEIGHT;
@@ -738,7 +746,7 @@ fn draw_extended(
                     left: CASCADE_LEFT_WIDTH - EXT_SCROLLBAR_WIDTH + 2.0,
                     top: 10.0,
                     right: CASCADE_LEFT_WIDTH - 4.0,
-                    bottom: height - EXT_FOOTER_HEIGHT - 4.0,
+                    bottom: footer_divider_y - 4.0,
                 },
                 cascade.categories.len(),
                 EXT_MAX_ROWS,
@@ -750,18 +758,33 @@ fn draw_extended(
             .category_range_footer
             .as_deref()
             .unwrap_or(&cascade.category_navigation_hint);
-        text.draw_text_ellipsis(
-            dc,
-            brush,
-            footer_text,
-            &muted_style,
-            &D2D_RECT_F {
-                left: 10.0,
-                top: height - EXT_FOOTER_HEIGHT + 2.0,
-                right: CASCADE_LEFT_WIDTH - 10.0,
-                bottom: height - 4.0,
-            },
-        )?;
+        if !footer_text.is_empty() {
+            unsafe {
+                brush.SetColor(&DIVIDER);
+                dc.FillRectangle(
+                    &D2D_RECT_F {
+                        left: 1.5,
+                        top: footer_divider_y,
+                        right: CASCADE_LEFT_WIDTH - 1.5,
+                        bottom: footer_divider_y + 1.0,
+                    },
+                    brush,
+                );
+            }
+            let left_footer_top = footer_text_top(height, muted_line_h);
+            text.draw_text_ellipsis(
+                dc,
+                brush,
+                footer_text,
+                &muted_style,
+                &D2D_RECT_F {
+                    left: 10.0,
+                    top: left_footer_top,
+                    right: CASCADE_LEFT_WIDTH - 10.0,
+                    bottom: height - 2.0,
+                },
+            )?;
+        }
 
         CASCADE_LEFT_WIDTH + CASCADE_GAP
     } else {
@@ -777,7 +800,7 @@ fn draw_extended(
     };
     fill_card(dc, brush, table_rect, 9.0);
 
-    // Header strip (`EXT_HEADER_HEIGHT = 26.0`)
+    // Header strip (`EXT_HEADER_HEIGHT = 28.0`)
     unsafe {
         brush.SetColor(&HEADER_BG);
         dc.FillRectangle(
@@ -816,6 +839,7 @@ fn draw_extended(
         usable_w * EXT_COL_WEIGHTS[4],
     ];
 
+    let header_top = ((EXT_HEADER_HEIGHT - muted_line_h) * 0.5).max(4.0);
     let mut cx = right_left + 10.0;
     for (col_idx, col_w) in col_widths.iter().enumerate() {
         text.draw_text_ellipsis(
@@ -825,9 +849,9 @@ fn draw_extended(
             &header_style,
             &D2D_RECT_F {
                 left: cx,
-                top: 6.0,
+                top: header_top,
                 right: cx + *col_w - 6.0,
-                bottom: EXT_HEADER_HEIGHT - 2.0,
+                bottom: EXT_HEADER_HEIGHT - 1.0,
             },
         )?;
         cx += *col_w;
@@ -869,7 +893,7 @@ fn draw_extended(
             left: x,
             top: y + 3.0,
             right: x + col_widths[0] - 4.0,
-            bottom: y + EXT_ROW_HEIGHT - 4.0,
+            bottom: y + EXT_ROW_HEIGHT - 2.0,
         };
         let drawn = draw_preview_glyph(
             dc,
@@ -896,9 +920,9 @@ fn draw_extended(
             let style = if i == 0 { &cell_style } else { &muted_style };
             let cell_rect = D2D_RECT_F {
                 left: x,
-                top: y + 6.0,
+                top: y + 5.0,
                 right: (x + w - 6.0).max(x + 1.0),
-                bottom: y + EXT_ROW_HEIGHT - 4.0,
+                bottom: y + EXT_ROW_HEIGHT - 2.0,
             };
             let cell_w = cell_rect.right - cell_rect.left;
             if is_selected && !val.is_empty() {
@@ -940,7 +964,7 @@ fn draw_extended(
                 left: width - EXT_SCROLLBAR_WIDTH + 2.0,
                 top: EXT_HEADER_HEIGHT + 6.0,
                 right: width - 4.0,
-                bottom: height - EXT_FOOTER_HEIGHT - 4.0,
+                bottom: footer_divider_y - 4.0,
             },
             view.rows.len(),
             EXT_MAX_ROWS,
@@ -949,7 +973,21 @@ fn draw_extended(
     }
 
     // Bottom footer bar (navigation hint left, range footer right)
-    let footer_top = height - EXT_FOOTER_HEIGHT + 2.0;
+    if view.navigation_hint.is_some() || view.range_footer.is_some() {
+        unsafe {
+            brush.SetColor(&DIVIDER);
+            dc.FillRectangle(
+                &D2D_RECT_F {
+                    left: right_left + 1.5,
+                    top: footer_divider_y,
+                    right: width - 1.5,
+                    bottom: footer_divider_y + 1.0,
+                },
+                brush,
+            );
+        }
+    }
+    let footer_top = footer_text_top(height, muted_line_h);
     if let Some(ref hint) = view.navigation_hint {
         text.draw_text_ellipsis(
             dc,
@@ -960,7 +998,7 @@ fn draw_extended(
                 left: right_left + 12.0,
                 top: footer_top,
                 right: (width - 110.0).max(right_left + 20.0),
-                bottom: height - 4.0,
+                bottom: height - 2.0,
             },
         )?;
     }
@@ -975,10 +1013,45 @@ fn draw_extended(
                 left: (width - 12.0 - rw).max(right_left + 12.0),
                 top: footer_top,
                 right: width - 12.0,
-                bottom: height - 4.0,
+                bottom: height - 2.0,
             },
         )?;
     }
 
     Ok(needs_marquee)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use plurikeys_core::{DeliveredKey, ExtendedCharactersSession};
+
+    #[test]
+    fn extended_cascade_footer_has_full_line_height_and_row_clearance() {
+        let mut ext = ExtendedCharactersSession::new();
+        let _ = ext.handle_key(DeliveredKey::Text {
+            text: "`".to_string(),
+            uppercase: false,
+            symbol_key: None,
+            caps_lock: false,
+        });
+        let view = ext.panel_view("zh-Hans").expect("cascade panel view");
+        let (w, h) = measure_extended_dimensions(&view);
+        assert_eq!(w, CASCADE_LEFT_WIDTH + CASCADE_GAP + EXTENDED_TABLE_WIDTH);
+
+        let left_rows_bottom = 8.0 + (EXT_MAX_ROWS as f32) * EXT_ROW_HEIGHT - 2.0;
+        let footer_band_top = h - EXT_FOOTER_HEIGHT;
+        assert!(
+            footer_band_top - left_rows_bottom >= 6.0,
+            "expected >= 6 DIP clearance between 8th row and footer divider, got {}",
+            footer_band_top - left_rows_bottom
+        );
+
+        let cjk_line_h = 20.0;
+        let top = footer_text_top(h, cjk_line_h);
+        assert!(
+            top + cjk_line_h <= h - 2.0,
+            "20 DIP CJK footer text must fit cleanly inside panel bottom without clipping"
+        );
+    }
 }

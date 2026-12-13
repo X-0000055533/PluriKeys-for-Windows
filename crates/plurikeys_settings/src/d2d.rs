@@ -180,7 +180,18 @@ fn find_fonts_dir() -> Option<PathBuf> {
             candidates.push(parent.join("fonts"));
         }
     }
-    if let Ok(pf) = std::env::var("ProgramFiles") {
+    if let Ok(key) = windows_registry::LOCAL_MACHINE.open(r"Software\PluriKeys")
+        && let Ok(dir) = key.get_string("InstallDir")
+    {
+        let trimmed = dir.trim();
+        if !trimmed.is_empty() {
+            candidates.push(PathBuf::from(trimmed).join("fonts"));
+        }
+    }
+    if let Some(pw64) = std::env::var_os("ProgramW6432") {
+        candidates.push(PathBuf::from(pw64).join("PluriKeys").join("fonts"));
+    }
+    if let Some(pf) = std::env::var_os("ProgramFiles") {
         candidates.push(PathBuf::from(pf).join("PluriKeys").join("fonts"));
     }
     candidates

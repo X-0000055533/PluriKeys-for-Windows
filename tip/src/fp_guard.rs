@@ -1,13 +1,21 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 PluriKeys Project
 
-//! RAII floating-point environment guard.
+//! RAII floating-point environment guard and `extern "system"` FFI panic barriers.
 //!
 //! Legacy Win32 / Delphi host applications occasionally unmask SSE (`MXCSR`) or
 //! x87 FPU exceptions or modify rounding modes on the UI thread. Entering Rust
 //! and Direct2D layout code with non-default FP flags can raise floating-point
 //! faults inside the host process. `FpGuard` resets the FP control state to
 //! IEEE-754 masked defaults on entry and restores the host state on drop.
+//!
+//! `com_guard` and `ffi_guard` combine `FpGuard` with `std::panic::catch_unwind`
+//! so an unexpected panic inside Rust can never unwind across an `extern "system"`
+//! COM vtable or Win32 callback boundary and crash the host application.
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+
+use windows::Win32::Foundation::E_FAIL;
 
 pub(crate) struct FpGuard {
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -85,5 +93,56 @@ impl Drop for FpGuard {
                 options(nostack, preserves_flags)
             );
         }
+    }
+}
+
+/// Executes a COM method body inside `FpGuard` + `catch_unwind`, converting any
+/// Rust panic into `HRESULT = E_FAIL` while restoring host FPU/SSE flags.
+#[inline]
+pub(crate) fn com_guard<T, F>(f: F) -> windows_core::Result<T>
+where
+    F: FnOnce() -> windows_core::Result<T>,
+{
+    let _fp = FpGuard::enter();
+    match catch_unwind(AssertUnwindSafe(f)) {
+        Ok(res) => res,
+        Err(_) => Err(E_FAIL.into()),
+    }
+}
+
+/// Executes a raw `extern "system"` callback inside `FpGuard` + `catch_unwind`,
+/// returning `on_panic` if a panic is caught while restoring host FPU/SSE flags.
+#[inline]
+pub(crate) fn ffi_guard<T, F>(on_panic: T, f: F) -> T
+where
+    F: FnOnce() -> T,
+{
+    let _fp = FpGuard::enter();
+    match catch_unwind(AssertUnwindSafe(f)) {
+        Ok(val) => val,
+        Err(_) => on_panic,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn com_guard_catches_panics_and_returns_e_fail() {
+        let ok_res: windows_core::Result<u32> = com_guard(|| Ok(42));
+        assert_eq!(ok_res.unwrap(), 42);
+
+        let err_res: windows_core::Result<u32> = com_guard(|| panic!("simulated COM panic"));
+        assert_eq!(err_res.unwrap_err().code(), E_FAIL);
+    }
+
+    #[test]
+    fn ffi_guard_catches_panics_and_returns_fallback() {
+        assert_eq!(ffi_guard(-1i32, || 7i32), 7);
+        assert_eq!(
+            ffi_guard(-1i32, || -> i32 { panic!("simulated FFI panic") }),
+            -1
+        );
     }
 }

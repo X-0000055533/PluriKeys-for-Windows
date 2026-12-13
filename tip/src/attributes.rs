@@ -12,7 +12,7 @@
 
 use std::cell::{Cell, RefCell};
 
-use windows::Win32::Foundation::{E_INVALIDARG, S_FALSE};
+use windows::Win32::Foundation::{E_FAIL, E_INVALIDARG, S_FALSE};
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::TextServices::{
@@ -22,6 +22,7 @@ use windows::Win32::UI::TextServices::{
 };
 use windows_core::{BSTR, ComObject, GUID, Result, implement};
 
+use crate::fp_guard::com_guard;
 use crate::ids::GUID_DISPLAY_ATTR_PREEDIT;
 
 pub(crate) fn preedit_display_attribute() -> TF_DISPLAYATTRIBUTE {
@@ -71,34 +72,52 @@ impl PreeditAttributeInfo {
 
 impl ITfDisplayAttributeInfo_Impl for PreeditAttributeInfo_Impl {
     fn GetGUID(&self) -> Result<GUID> {
-        Ok(self.guid)
+        com_guard(|| Ok(self.guid))
     }
 
     fn GetDescription(&self) -> Result<BSTR> {
-        Ok(self.desc.clone())
+        com_guard(|| Ok(self.desc.clone()))
     }
 
     fn GetAttributeInfo(&self, pda: *mut TF_DISPLAYATTRIBUTE) -> Result<()> {
-        if pda.is_null() {
-            return Err(E_INVALIDARG.into());
-        }
-        unsafe {
-            pda.write(*self.current_attr.borrow());
-        }
-        Ok(())
+        com_guard(|| {
+            if pda.is_null() {
+                return Err(E_INVALIDARG.into());
+            }
+            let cur = self
+                .current_attr
+                .try_borrow()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            unsafe {
+                pda.write(*cur);
+            }
+            Ok(())
+        })
     }
 
     fn SetAttributeInfo(&self, pda: *const TF_DISPLAYATTRIBUTE) -> Result<()> {
-        if pda.is_null() {
-            return Err(E_INVALIDARG.into());
-        }
-        *self.current_attr.borrow_mut() = unsafe { *pda };
-        Ok(())
+        com_guard(|| {
+            if pda.is_null() {
+                return Err(E_INVALIDARG.into());
+            }
+            let mut cur = self
+                .current_attr
+                .try_borrow_mut()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            *cur = unsafe { *pda };
+            Ok(())
+        })
     }
 
     fn Reset(&self) -> Result<()> {
-        *self.current_attr.borrow_mut() = self.default_attr;
-        Ok(())
+        com_guard(|| {
+            let mut cur = self
+                .current_attr
+                .try_borrow_mut()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            *cur = self.default_attr;
+            Ok(())
+        })
     }
 }
 
@@ -120,11 +139,13 @@ impl DisplayAttributeEnumerator {
 
 impl IEnumTfDisplayAttributeInfo_Impl for DisplayAttributeEnumerator_Impl {
     fn Clone(&self) -> Result<IEnumTfDisplayAttributeInfo> {
-        let copy = DisplayAttributeEnumerator {
-            items: self.items.clone(),
-            index: Cell::new(self.index.get()),
-        };
-        Ok(ComObject::new(copy).into_interface())
+        com_guard(|| {
+            let copy = DisplayAttributeEnumerator {
+                items: self.items.clone(),
+                index: Cell::new(self.index.get()),
+            };
+            Ok(ComObject::new(copy).into_interface())
+        })
     }
 
     fn Next(
@@ -133,46 +154,52 @@ impl IEnumTfDisplayAttributeInfo_Impl for DisplayAttributeEnumerator_Impl {
         rginfo: *mut Option<ITfDisplayAttributeInfo>,
         pcfetched: *mut u32,
     ) -> Result<()> {
-        if ulcount > 0 && rginfo.is_null() {
-            return Err(E_INVALIDARG.into());
-        }
-        let mut fetched = 0u32;
-        let mut idx = self.index.get();
-        while fetched < ulcount && idx < self.items.len() {
-            unsafe {
-                rginfo
-                    .add(fetched as usize)
-                    .write(Some(self.items[idx].clone()));
+        com_guard(|| {
+            if ulcount > 0 && rginfo.is_null() {
+                return Err(E_INVALIDARG.into());
             }
-            fetched += 1;
-            idx += 1;
-        }
-        self.index.set(idx);
-        if !pcfetched.is_null() {
-            unsafe { pcfetched.write(fetched) };
-        }
-        if fetched < ulcount {
-            Err(S_FALSE.into())
-        } else {
-            Ok(())
-        }
+            let mut fetched = 0u32;
+            let mut idx = self.index.get();
+            while fetched < ulcount && idx < self.items.len() {
+                unsafe {
+                    rginfo
+                        .add(fetched as usize)
+                        .write(Some(self.items[idx].clone()));
+                }
+                fetched += 1;
+                idx += 1;
+            }
+            self.index.set(idx);
+            if !pcfetched.is_null() {
+                unsafe { pcfetched.write(fetched) };
+            }
+            if fetched < ulcount {
+                Err(S_FALSE.into())
+            } else {
+                Ok(())
+            }
+        })
     }
 
     fn Reset(&self) -> Result<()> {
-        self.index.set(0);
-        Ok(())
+        com_guard(|| {
+            self.index.set(0);
+            Ok(())
+        })
     }
 
     fn Skip(&self, ulcount: u32) -> Result<()> {
-        let cur = self.index.get();
-        let next = cur.saturating_add(ulcount as usize);
-        if next > self.items.len() {
-            self.index.set(self.items.len());
-            Err(S_FALSE.into())
-        } else {
-            self.index.set(next);
-            Ok(())
-        }
+        com_guard(|| {
+            let cur = self.index.get();
+            let next = cur.saturating_add(ulcount as usize);
+            if next > self.items.len() {
+                self.index.set(self.items.len());
+                Err(S_FALSE.into())
+            } else {
+                self.index.set(next);
+                Ok(())
+            }
+        })
     }
 }
 
