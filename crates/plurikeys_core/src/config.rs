@@ -1,0 +1,662 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PluriKeys Project
+
+use std::collections::HashSet;
+use std::fs;
+use std::path::PathBuf;
+
+use serde::{Deserialize, Serialize};
+
+use crate::profile::ProfileCatalog;
+use crate::shortcut::ShortcutPreferences;
+
+pub const EXTENDED_CHARACTERS_ID: &str = "extended-characters";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+#[serde(rename_all = "kebab-case")]
+pub enum GreekMnemonicStyle {
+    #[default]
+    English,
+    Native,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum InterfaceLanguage {
+    #[default]
+    #[serde(rename = "system")]
+    System,
+    #[serde(rename = "zh-Hans")]
+    SimplifiedChinese,
+    #[serde(rename = "en")]
+    English,
+    #[serde(rename = "fr")]
+    French,
+    #[serde(rename = "de")]
+    German,
+    #[serde(rename = "ru")]
+    Russian,
+    #[serde(rename = "cs")]
+    Czech,
+}
+
+impl InterfaceLanguage {
+    pub const ALL: [InterfaceLanguage; 7] = [
+        Self::System,
+        Self::SimplifiedChinese,
+        Self::English,
+        Self::French,
+        Self::German,
+        Self::Russian,
+        Self::Czech,
+    ];
+
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::System => "system",
+            Self::SimplifiedChinese => "zh-Hans",
+            Self::English => "en",
+            Self::French => "fr",
+            Self::German => "de",
+            Self::Russian => "ru",
+            Self::Czech => "cs",
+        }
+    }
+
+    pub fn default_locale_id(self) -> Option<&'static str> {
+        match self {
+            Self::System => None,
+            Self::SimplifiedChinese => Some("zh-Hans"),
+            Self::English => Some("en-US"),
+            Self::French => Some("fr-FR"),
+            Self::German => Some("de-DE"),
+            Self::Russian => Some("ru-RU"),
+            Self::Czech => Some("cs-CZ"),
+        }
+    }
+
+    pub fn from_tag(tag: &str) -> Self {
+        match tag.trim() {
+            "" | "system" | "System" => Self::System,
+            "zh" | "zh-Hans" | "zh-CN" | "zh-SG" => Self::SimplifiedChinese,
+            "en" | "en-US" | "en-GB" => Self::English,
+            "fr" | "fr-FR" | "fr-CA" => Self::French,
+            "de" | "de-DE" | "de-AT" | "de-CH" => Self::German,
+            "ru" | "ru-RU" => Self::Russian,
+            "cs" | "cs-CZ" => Self::Czech,
+            _ => Self::System,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DisplayLocale {
+    pub id: &'static str,
+    pub native_name: &'static str,
+    pub base_language: &'static str,
+}
+
+pub struct DisplayLocaleRegistry;
+
+impl DisplayLocaleRegistry {
+    /// Exact 35 display/annotation locales from macOS `DisplayLocale.swift`.
+    pub const ALL: [DisplayLocale; 35] = [
+        DisplayLocale { id: "zh-Hans", native_name: "简体中文", base_language: "zh" },
+        DisplayLocale { id: "en-US", native_name: "English (United States)", base_language: "en" },
+        DisplayLocale { id: "en-GB", native_name: "English (United Kingdom)", base_language: "en" },
+        DisplayLocale { id: "fr-FR", native_name: "Français (France)", base_language: "fr" },
+        DisplayLocale { id: "fr-CA", native_name: "Français (Canada)", base_language: "fr" },
+        DisplayLocale { id: "de-DE", native_name: "Deutsch (Deutschland)", base_language: "de" },
+        DisplayLocale { id: "de-AT", native_name: "Deutsch (Österreich)", base_language: "de" },
+        DisplayLocale { id: "de-CH", native_name: "Deutsch (Schweiz)", base_language: "de" },
+        DisplayLocale { id: "nl-NL", native_name: "Nederlands (Nederland)", base_language: "nl" },
+        DisplayLocale { id: "cs-CZ", native_name: "Čeština", base_language: "cs" },
+        DisplayLocale { id: "ru-RU", native_name: "Русский", base_language: "ru" },
+        DisplayLocale { id: "be-BY", native_name: "Беларуская (Беларусь)", base_language: "be" },
+        DisplayLocale { id: "es-ES", native_name: "Español (España)", base_language: "es" },
+        DisplayLocale { id: "es-419", native_name: "Español (Latinoamérica)", base_language: "es" },
+        DisplayLocale { id: "pt-PT", native_name: "Português (Portugal)", base_language: "pt" },
+        DisplayLocale { id: "pt-BR", native_name: "Português (Brasil)", base_language: "pt" },
+        DisplayLocale { id: "it-IT", native_name: "Italiano", base_language: "it" },
+        DisplayLocale { id: "pl-PL", native_name: "Polski", base_language: "pl" },
+        DisplayLocale { id: "sk-SK", native_name: "Slovenčina", base_language: "sk" },
+        DisplayLocale { id: "hu-HU", native_name: "Magyar", base_language: "hu" },
+        DisplayLocale { id: "ro-RO", native_name: "Română", base_language: "ro" },
+        DisplayLocale { id: "sl-SI", native_name: "Slovenščina", base_language: "sl" },
+        DisplayLocale { id: "hr-HR", native_name: "Hrvatski", base_language: "hr" },
+        DisplayLocale { id: "sr-Cyrl-RS", native_name: "Српски (ћирилица)", base_language: "sr" },
+        DisplayLocale { id: "sr-Latn-RS", native_name: "Srpski (latinica)", base_language: "sr" },
+        DisplayLocale { id: "bg-BG", native_name: "Български", base_language: "bg" },
+        DisplayLocale { id: "uk-UA", native_name: "Українська", base_language: "uk" },
+        DisplayLocale { id: "fi-FI", native_name: "Suomi", base_language: "fi" },
+        DisplayLocale { id: "sv-SE", native_name: "Svenska", base_language: "sv" },
+        DisplayLocale { id: "da-DK", native_name: "Dansk", base_language: "da" },
+        DisplayLocale { id: "nb-NO", native_name: "Norsk bokmål", base_language: "nb" },
+        DisplayLocale { id: "is-IS", native_name: "Íslenska", base_language: "is" },
+        DisplayLocale { id: "et-EE", native_name: "Eesti", base_language: "et" },
+        DisplayLocale { id: "lv-LV", native_name: "Latviešu", base_language: "lv" },
+        DisplayLocale { id: "lt-LT", native_name: "Lietuvių", base_language: "lt" },
+    ];
+
+    pub fn find(id: &str) -> Option<DisplayLocale> {
+        Self::ALL
+            .into_iter()
+            .find(|loc| loc.id.eq_ignore_ascii_case(id))
+    }
+
+    /// Exact port of macOS `DisplayLocaleRegistry.matching(_:)`.
+    /// Traditional Chinese (`zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO`) deliberately returns `None`
+    /// so resolution falls through to the next preferred language rather than forcing Simplified Chinese.
+    pub fn matching(preference: &str) -> Option<DisplayLocale> {
+        let cleaned = preference.replace('_', "-").to_ascii_lowercase();
+        let parts: Vec<&str> = cleaned.split('-').filter(|s| !s.is_empty()).collect();
+        let &base = parts.first()?;
+
+        for loc in Self::ALL {
+            let low = loc.id.to_ascii_lowercase();
+            if cleaned == low || cleaned.starts_with(&format!("{low}-")) {
+                return Some(loc);
+            }
+        }
+
+        let has = |sub: &str| parts.contains(&sub);
+        match base {
+            "zh" => {
+                if has("hant") || has("tw") || has("hk") || has("mo") {
+                    None
+                } else {
+                    Self::find("zh-Hans")
+                }
+            }
+            "sr" => Self::find(if has("latn") { "sr-Latn-RS" } else { "sr-Cyrl-RS" }),
+            "no" | "nb" => Self::find("nb-NO"),
+            "es" => Self::find(if parts[1..].contains(&"es") { "es-ES" } else { "es-419" }),
+            "pt" => Self::find(if has("br") { "pt-BR" } else { "pt-PT" }),
+            "en" => Self::find(if has("gb") { "en-GB" } else { "en-US" }),
+            "de" => Self::find(if has("at") {
+                "de-AT"
+            } else if has("ch") {
+                "de-CH"
+            } else {
+                "de-DE"
+            }),
+            "fr" => Self::find(if has("ca") { "fr-CA" } else { "fr-FR" }),
+            _ => Self::ALL.into_iter().find(|loc| loc.base_language == base),
+        }
+    }
+
+    pub fn resolve(preferences: &[String]) -> DisplayLocale {
+        for pref in preferences {
+            if let Some(hit) = Self::matching(pref) {
+                return hit;
+            }
+        }
+        Self::find("en-US").unwrap()
+    }
+
+    pub fn selected(
+        precise_id: Option<&str>,
+        ui_locale_setting: &str,
+        system_preferences: &[String],
+    ) -> DisplayLocale {
+        if let Some(pid) = precise_id
+            && let Some(loc) = Self::find(pid)
+        {
+            return loc;
+        }
+        if !ui_locale_setting.is_empty() && !ui_locale_setting.eq_ignore_ascii_case("system") {
+            if let Some(loc) = Self::find(ui_locale_setting) {
+                return loc;
+            }
+            let lang = InterfaceLanguage::from_tag(ui_locale_setting);
+            if let Some(def_id) = lang.default_locale_id()
+                && let Some(loc) = Self::find(def_id)
+            {
+                return loc;
+            }
+            if let Some(loc) = Self::matching(ui_locale_setting) {
+                return loc;
+            }
+        }
+        Self::resolve(system_preferences)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CycleChoice {
+    Language(String),
+    Extended,
+}
+
+impl CycleChoice {
+    pub fn id(&self) -> &str {
+        match self {
+            Self::Language(id) => id.as_str(),
+            Self::Extended => EXTENDED_CHARACTERS_ID,
+        }
+    }
+
+    /// Returns all 31 selectable configurations in canonical order (30 languages + Extended Characters).
+    pub fn all_choices() -> Vec<CycleChoice> {
+        let mut out: Vec<CycleChoice> = ProfileCatalog::global()
+            .profiles
+            .iter()
+            .map(|p| CycleChoice::Language(p.id.clone()))
+            .collect();
+        out.push(CycleChoice::Extended);
+        out
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct PluriKeysConfig {
+    /// Active language profile ID (e.g. "en", "fr", "de", "ru-Cyrl", or "extended-characters").
+    pub active_language: String,
+    /// Ordered list of enabled language profile IDs cycled by Ctrl+Shift.
+    pub enabled_languages: Vec<String>,
+    /// Independent overlay toggles (matching macOS `InputSettings` opt-in defaults).
+    pub special_enabled: bool,
+    pub math_enabled: bool,
+    pub greek_stem_enabled: bool,
+    /// Extended Characters configuration & position in the cycle list.
+    pub extended_characters_enabled: bool,
+    pub extended_characters_position: usize,
+    pub extended_characters_hidden_fallback: Option<String>,
+    /// Mnemonic naming style for GreekSTEM (`\alpha` vs localized native names).
+    pub greek_mnemonic_style: GreekMnemonicStyle,
+    /// UI locale ("system", "zh-Hans", "en", "fr", "de", "ru", "cs", or any 35 precise locale ID).
+    pub ui_locale: String,
+    /// Optional precise 35-locale shard ID (e.g. "de-CH", "fr-CA", "en-GB", "es-419", "pt-BR").
+    pub precise_display_locale: Option<String>,
+    /// Enable Windows-idiomatic `Ctrl + Shift` tap-on-release language cycling.
+    pub ctrl_shift_enabled: bool,
+    /// Optional user-defined custom shortcuts for language switching and module toggles.
+    pub shortcuts: ShortcutPreferences,
+    /// Show bottom-right Fluent HUD when switching languages or toggling overlays.
+    pub show_hud: bool,
+    /// Font family used in the Fluent candidate list and HUD.
+    pub font_family: String,
+    /// Base glyph font size in DIPs for the candidate list.
+    pub font_size: f32,
+}
+
+impl Default for PluriKeysConfig {
+    fn default() -> Self {
+        Self {
+            active_language: "en".to_string(),
+            enabled_languages: vec!["en".to_string()],
+            special_enabled: false,
+            math_enabled: false,
+            greek_stem_enabled: false,
+            extended_characters_enabled: false,
+            extended_characters_position: 0,
+            extended_characters_hidden_fallback: None,
+            greek_mnemonic_style: GreekMnemonicStyle::English,
+            ui_locale: "system".to_string(),
+            precise_display_locale: None,
+            ctrl_shift_enabled: true,
+            shortcuts: ShortcutPreferences::default(),
+            show_hud: true,
+            font_family: "Segoe UI".to_string(),
+            font_size: 16.0,
+        }
+    }
+}
+
+impl PluriKeysConfig {
+    /// Exact port of macOS `InputSettings.normalize()` + `ExtendedCharactersSelection`.
+    pub fn normalize(&mut self) {
+        let catalog = ProfileCatalog::global();
+        let mut seen = HashSet::new();
+        self.enabled_languages.retain(|id| {
+            id != EXTENDED_CHARACTERS_ID && catalog.contains(id) && seen.insert(id.clone())
+        });
+        if self.enabled_languages.is_empty() {
+            self.enabled_languages.push("en".to_string());
+        }
+        self.extended_characters_position = self
+            .extended_characters_position
+            .min(self.enabled_languages.len());
+
+        if !self.extended_characters_enabled {
+            self.extended_characters_hidden_fallback = None;
+            if self.active_language == EXTENDED_CHARACTERS_ID {
+                self.active_language = self.enabled_languages[0].clone();
+            }
+        }
+
+        if let Some(ref hidden) = self.extended_characters_hidden_fallback
+            && !self.enabled_languages.contains(hidden)
+        {
+            self.extended_characters_hidden_fallback = None;
+        }
+
+        if self.active_language != EXTENDED_CHARACTERS_ID {
+            let visible = self.visible_languages();
+            if !visible.iter().any(|id| id == &self.active_language) {
+                if let Some(first_vis) = visible.first() {
+                    self.active_language = (*first_vis).to_string();
+                } else if self.extended_characters_enabled {
+                    self.active_language = EXTENDED_CHARACTERS_ID.to_string();
+                } else {
+                    self.active_language = self.enabled_languages[0].clone();
+                }
+            }
+        }
+
+        if self.font_family.trim().is_empty() {
+            self.font_family = "Segoe UI".to_string();
+        }
+        if !(10.0..=48.0).contains(&self.font_size) {
+            self.font_size = 16.0;
+        }
+        // Windows policy: Ctrl+Shift cycling and bottom-right HUD are always enabled.
+        self.ctrl_shift_enabled = true;
+        self.show_hud = true;
+    }
+
+    pub fn effective_greek_mnemonic_style(&self, profile_id: &str) -> GreekMnemonicStyle {
+        if profile_id == "en" {
+            GreekMnemonicStyle::English
+        } else {
+            self.greek_mnemonic_style
+        }
+    }
+
+    pub fn visible_languages(&self) -> Vec<&str> {
+        self.enabled_languages
+            .iter()
+            .map(String::as_str)
+            .filter(|&id| self.extended_characters_hidden_fallback.as_deref() != Some(id))
+            .collect()
+    }
+
+    /// Exact port of macOS `ExtendedCharactersSelection.orderedVisible(_:)`.
+    pub fn ordered_cycle_choices(&self) -> Vec<CycleChoice> {
+        let mut result: Vec<CycleChoice> = self
+            .visible_languages()
+            .into_iter()
+            .map(|s| CycleChoice::Language(s.to_string()))
+            .collect();
+        if self.extended_characters_enabled {
+            let pos = self.extended_characters_position.min(result.len());
+            result.insert(pos, CycleChoice::Extended);
+        }
+        if result.is_empty() {
+            result.push(CycleChoice::Language("en".to_string()));
+        }
+        result
+    }
+
+    /// Applies a reordered or toggled visible choice list (1..=31 items) back onto `PluriKeysConfig`,
+    /// preserving `extended_characters_position` and `extended_characters_hidden_fallback` 1:1
+    /// with macOS `LanguageConfigurationController.swift`.
+    pub fn apply_ordered_choices(&mut self, choices: Vec<CycleChoice>) -> bool {
+        let catalog = ProfileCatalog::global();
+        let mut deduped: Vec<CycleChoice> = Vec::with_capacity(choices.len());
+        for c in choices {
+            match &c {
+                CycleChoice::Language(id) if !catalog.contains(id) => continue,
+                _ => {}
+            }
+            if !deduped.contains(&c) {
+                deduped.push(c);
+            }
+        }
+        if deduped.is_empty() {
+            return false;
+        }
+
+        let ext_pos = deduped.iter().position(|c| *c == CycleChoice::Extended);
+        let langs: Vec<String> = deduped
+            .into_iter()
+            .filter_map(|c| match c {
+                CycleChoice::Language(id) => Some(id),
+                CycleChoice::Extended => None,
+            })
+            .collect();
+
+        if !langs.is_empty() {
+            self.enabled_languages = langs;
+            self.extended_characters_hidden_fallback = None;
+            if let Some(pos) = ext_pos {
+                self.extended_characters_enabled = true;
+                self.extended_characters_position = pos;
+            } else {
+                self.extended_characters_enabled = false;
+                self.extended_characters_position = 0;
+            }
+        } else if ext_pos.is_some() {
+            // Only Extended Characters remains enabled: hide fallback language just like macOS!
+            let fallback = self
+                .enabled_languages
+                .first()
+                .cloned()
+                .unwrap_or_else(|| "en".to_string());
+            self.enabled_languages = vec![fallback.clone()];
+            self.extended_characters_hidden_fallback = Some(fallback);
+            self.extended_characters_enabled = true;
+            self.extended_characters_position = 0;
+            self.active_language = EXTENDED_CHARACTERS_ID.to_string();
+        } else {
+            return false;
+        }
+
+        self.normalize();
+        true
+    }
+
+    /// Toggles enablement of a single `CycleChoice` (returns `false` when attempting to remove the last enabled item).
+    pub fn toggle_choice(&mut self, choice: CycleChoice) -> bool {
+        let mut current = self.ordered_cycle_choices();
+        if let Some(pos) = current.iter().position(|c| *c == choice) {
+            if current.len() <= 1 {
+                return false;
+            }
+            current.remove(pos);
+        } else {
+            current.push(choice);
+        }
+        self.apply_ordered_choices(current)
+    }
+
+    /// Moves an enabled item from `from_idx` to `to_idx` in the ordered cycle list.
+    pub fn move_choice(&mut self, from_idx: usize, to_idx: usize) -> bool {
+        let mut current = self.ordered_cycle_choices();
+        if from_idx >= current.len() || to_idx >= current.len() || from_idx == to_idx {
+            return false;
+        }
+        let item = current.remove(from_idx);
+        current.insert(to_idx, item);
+        self.apply_ordered_choices(current)
+    }
+
+    /// Sets the Display Language selection (`"system"` or any of the 35 `DisplayLocaleRegistry` IDs),
+    /// matching macOS `SettingsWindowController.changeDisplayLanguage`.
+    pub fn set_display_language_selection(&mut self, selection_id: &str) {
+        if selection_id.eq_ignore_ascii_case("system") || selection_id.trim().is_empty() {
+            self.ui_locale = "system".to_string();
+            self.precise_display_locale = None;
+        } else if let Some(loc) = DisplayLocaleRegistry::find(selection_id) {
+            let iface = InterfaceLanguage::from_tag(loc.id);
+            self.ui_locale = if iface == InterfaceLanguage::System {
+                loc.id.to_string()
+            } else {
+                iface.code().to_string()
+            };
+            self.precise_display_locale = Some(loc.id.to_string());
+        }
+    }
+
+    /// Returns the active ordered cycle IDs (enabled visible languages + Extended Characters at its configured position).
+    pub fn cycle_list(&self) -> Vec<String> {
+        self.ordered_cycle_choices()
+            .into_iter()
+            .map(|c| c.id().to_string())
+            .collect()
+    }
+
+    pub fn resolved_display_locale(&self, system_preferences: &[String]) -> DisplayLocale {
+        DisplayLocaleRegistry::selected(
+            self.precise_display_locale.as_deref(),
+            &self.ui_locale,
+            system_preferences,
+        )
+    }
+
+    /// Secondary low-integrity mirror path (`%USERPROFILE%\AppData\LocalLow\PluriKeys\config.toml`)
+    /// readable by sandboxed / Protected Mode hosts (such as Adobe Acrobat) that block `AppData\Roaming`.
+    pub fn low_integrity_config_path() -> Option<PathBuf> {
+        if let Some(profile) = std::env::var_os("USERPROFILE") {
+            return Some(
+                PathBuf::from(profile)
+                    .join("AppData")
+                    .join("LocalLow")
+                    .join("PluriKeys")
+                    .join("config.toml"),
+            );
+        }
+        let appdata = std::env::var_os("APPDATA")?;
+        let appdata_root = PathBuf::from(appdata).parent()?.to_path_buf();
+        Some(appdata_root.join("LocalLow").join("PluriKeys").join("config.toml"))
+    }
+
+    #[cfg(windows)]
+    fn read_registry_mirror() -> Option<String> {
+        let key = windows_registry::CURRENT_USER.open(r"Software\PluriKeys").ok()?;
+        let text = key.get_string("ConfigToml").ok()?;
+        (!text.trim().is_empty()).then_some(text)
+    }
+
+    #[cfg(not(windows))]
+    fn read_registry_mirror() -> Option<String> {
+        None
+    }
+
+    #[cfg(windows)]
+    fn read_registry_rev_time() -> Option<std::time::SystemTime> {
+        let key = windows_registry::CURRENT_USER.open(r"Software\PluriKeys").ok()?;
+        let rev_str = key.get_string("ConfigRevMs").ok()?;
+        let ms = rev_str.trim().parse::<u64>().ok()?;
+        Some(std::time::UNIX_EPOCH + std::time::Duration::from_millis(ms))
+    }
+
+    #[cfg(not(windows))]
+    fn read_registry_rev_time() -> Option<std::time::SystemTime> {
+        None
+    }
+
+    #[cfg(windows)]
+    fn write_registry_mirror(text: &str) {
+        if let Ok(key) = windows_registry::CURRENT_USER.create(r"Software\PluriKeys") {
+            let _ = key.set_string("ConfigToml", text);
+            let ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_millis() as u64)
+                .unwrap_or(1);
+            let _ = key.set_string("ConfigRevMs", &ms.to_string());
+        }
+    }
+
+    #[cfg(not(windows))]
+    fn write_registry_mirror(_text: &str) {}
+
+    fn write_atomic_file(path: &PathBuf, text: &str) -> std::io::Result<()> {
+        if let Some(parent) = path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let tmp_path = path.with_extension("toml.tmp");
+        if fs::write(&tmp_path, text).is_ok() {
+            if fs::rename(&tmp_path, path).is_err() {
+                let _ = fs::remove_file(&tmp_path);
+                fs::write(path, text)?;
+            }
+        } else {
+            fs::write(path, text)?;
+        }
+        Ok(())
+    }
+
+    fn sync_sandbox_mirrors(text: &str) {
+        Self::write_registry_mirror(text);
+        if let Some(low_path) = Self::low_integrity_config_path() {
+            let _ = Self::write_atomic_file(&low_path, text);
+        }
+    }
+
+    pub fn config_mtime() -> Option<std::time::SystemTime> {
+        if let Some(path) = Self::config_path()
+            && let Ok(meta) = fs::metadata(path)
+            && let Ok(mtime) = meta.modified()
+        {
+            return Some(mtime);
+        }
+        if let Some(rev_time) = Self::read_registry_rev_time() {
+            return Some(rev_time);
+        }
+        let low_path = Self::low_integrity_config_path()?;
+        fs::metadata(low_path).ok()?.modified().ok()
+    }
+
+    pub fn config_path() -> Option<PathBuf> {
+        let appdata = std::env::var_os("APPDATA")?;
+        Some(PathBuf::from(appdata).join("PluriKeys").join("config.toml"))
+    }
+
+    pub fn load() -> Self {
+        let Some(path) = Self::config_path() else {
+            return Self::default();
+        };
+        match fs::read_to_string(&path) {
+            Ok(text) => {
+                let mut cfg: Self = toml::from_str(&text).unwrap_or_default();
+                cfg.normalize();
+                // Keep sandbox-readable mirrors in sync when loaded from an unsandboxed process.
+                if Self::read_registry_mirror().as_deref() != Some(text.as_str()) {
+                    Self::sync_sandbox_mirrors(&text);
+                }
+                cfg
+            }
+            Err(err) => {
+                // Sandboxed hosts (e.g., Adobe Acrobat Protected Mode) block AppData\Roaming.
+                // Fall back to the HKCU registry mirror and AppData\LocalLow mirror before defaults.
+                if let Some(text) = Self::read_registry_mirror()
+                    && let Ok(mut cfg) = toml::from_str::<Self>(&text)
+                {
+                    cfg.normalize();
+                    return cfg;
+                }
+                if let Some(low_path) = Self::low_integrity_config_path()
+                    && let Ok(text) = fs::read_to_string(&low_path)
+                    && let Ok(mut cfg) = toml::from_str::<Self>(&text)
+                {
+                    cfg.normalize();
+                    return cfg;
+                }
+                let mut cfg = Self::default();
+                cfg.normalize();
+                // Only initialize config.toml on genuine first-run NotFound; never write inside sandboxes.
+                if err.kind() == std::io::ErrorKind::NotFound {
+                    let _ = cfg.save();
+                }
+                cfg
+            }
+        }
+    }
+
+    /// Atomically persists `config.toml` via sibling `.tmp` rename (with direct-write fallback)
+    /// and mirrors it to `HKCU\Software\PluriKeys` and `AppData\LocalLow\PluriKeys\config.toml`
+    /// so sandboxed/Protected Mode apps (such as Adobe Acrobat) always read the user's real config.
+    pub fn save(&self) -> std::io::Result<()> {
+        let Some(path) = Self::config_path() else {
+            return Ok(());
+        };
+        let mut normalized = self.clone();
+        normalized.normalize();
+        if let Ok(text) = toml::to_string_pretty(&normalized) {
+            Self::write_atomic_file(&path, &text)?;
+            Self::sync_sandbox_mirrors(&text);
+        }
+        Ok(())
+    }
+}

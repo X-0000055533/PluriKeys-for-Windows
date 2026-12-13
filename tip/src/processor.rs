@@ -1,0 +1,1348 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PluriKeys Project
+
+//! Clean-room PluriKeys TSF Text Input Processor (`PluriKeysProcessor`).
+//!
+//! Incorporates all Windows TSF / Win32 / Sandbox safeguards:
+//! - `FpGuard::enter()` on every COM entry point.
+//! - `RefCell::try_borrow_mut()` + `key_busy` + deferred `composition_terminated`
+//!   drain to eliminate re-entrancy panics.
+//! - Atomic commit-and-passthrough for printable text (preventing `ö` + `e` -> `eö`
+//!   reordering in async hosts) and synchronous commit-before-passthrough inside
+//!   `OnTestKeyDown` for non-text boundary keys (`Enter`, `Tab`, arrows).
+//! - Direct `InsertTextSession` when committing with no active/pending composition.
+//! - Sandbox-tolerant `is_context_mutable()` (`VT_EMPTY` allowed) and non-fatal
+//!   `ITfLangBarItemMgr` / `ITfUIElementMgr` / `GUID_COMPARTMENT_KEYBOARD_OPENCLOSE`
+//!   setup so Acrobat Protected Mode and AppContainer hosts never abort.
+//! - Live `config.toml` hot-reload throttled outside active composition.
+//! - UILess `ITfUIElement` candidate exposure for fullscreen games and screen readers.
+
+use std::cell::{Cell, RefCell};
+use std::ffi::OsString;
+use std::os::windows::ffi::OsStringExt;
+use std::path::PathBuf;
+use std::process::Command;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use plurikeys_core::{
+    CtrlShiftEvent, CtrlShiftTracker, CycleChoice, DeliveredKey, EXTENDED_CHARACTERS_ID,
+    ExtendedCharactersCatalog, LocalizationCatalog, PanelPresentation, PluriKeysConfig,
+    PluriKeysSession, ShortcutAction, TextEffect,
+};
+use windows::Win32::Foundation::{E_FAIL, HWND, LPARAM, POINT, RECT, WPARAM};
+use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
+use windows::Win32::System::Variant::VARIANT;
+use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
+use windows::Win32::UI::TextServices::{
+    GUID_COMPARTMENT_EMPTYCONTEXT, GUID_COMPARTMENT_KEYBOARD_DISABLED,
+    GUID_COMPARTMENT_KEYBOARD_OPENCLOSE, GUID_LBI_INPUTMODE, GUID_PROP_ATTRIBUTE,
+    IEnumTfDisplayAttributeInfo, ITfCompartment, ITfCompartmentEventSink,
+    ITfCompartmentEventSink_Impl, ITfCompartmentMgr, ITfComposition, ITfCompositionSink,
+    ITfCompositionSink_Impl, ITfContext, ITfDisplayAttributeInfo, ITfDisplayAttributeProvider,
+    ITfDisplayAttributeProvider_Impl, ITfDocumentMgr, ITfEditSession, ITfKeyEventSink,
+    ITfKeyEventSink_Impl, ITfKeystrokeMgr, ITfLangBarItem, ITfLangBarItemMgr, ITfSource,
+    ITfTextInputProcessor, ITfTextInputProcessor_Impl, ITfTextInputProcessorEx,
+    ITfTextInputProcessorEx_Impl, ITfThreadFocusSink, ITfThreadFocusSink_Impl, ITfThreadMgr,
+    ITfThreadMgrEventSink, ITfThreadMgrEventSink_Impl, ITfUIElementMgr, TF_INVALID_COOKIE,
+    TF_LBI_STYLE_BTN_BUTTON, TF_LBI_STYLE_BTN_MENU, TF_SD_READONLY,
+};
+use windows::Win32::UI::WindowsAndMessaging::{
+    AppendMenuW, CreatePopupMenu, DestroyMenu, GetCursorPos, HICON, IMAGE_ICON, LR_DEFAULTSIZE,
+    LR_SHARED, LoadImageW, MF_CHECKED, MF_GRAYED, MF_SEPARATOR, MF_STRING, MF_UNCHECKED,
+    TPM_BOTTOMALIGN, TPM_LEFTALIGN, TPM_LEFTBUTTON, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu,
+};
+use windows_core::{
+    BOOL, ComObject, GUID, HSTRING, IUnknownImpl, Interface, PCWSTR, Ref, Result, implement,
+};
+use windows_registry::CURRENT_USER;
+
+use crate::attributes::{
+    DisplayAttributeEnumerator, PreeditAttributeInfo, lookup_display_attribute,
+    register_preedit_atom,
+};
+use crate::factory::{add_dll_ref, module_hinstance, module_hmodule, release_dll_ref};
+use crate::fp_guard::FpGuard;
+use crate::ids::{
+    CMD_CYCLE_LANGUAGE, CMD_EXTENDED_CHARS, CMD_LANG_BASE, CMD_OPEN_MENU, CMD_OPEN_SETTINGS,
+    CMD_RELOAD_CONFIG, CMD_TOGGLE_GREEK, CMD_TOGGLE_MATH, CMD_TOGGLE_SPECIAL,
+    GUID_LANGBAR_LANG_BTN, GUID_LANGBAR_MENU_BTN, IDI_CONFIG, IDI_MAIN_DARK,
+    IDI_MAIN_LIGHT,
+};
+use crate::key_map::RawKeyEvent;
+use crate::langbar::{LangBarButton, LangBarCallback, MenuEntry};
+use crate::overlay::candidate::CandidatePopup;
+use crate::overlay::hud::HudToast;
+use crate::session_ops::{
+    CaretQuerySession, ComposeEditSession, EndCompositionSession, InsertTextSession,
+    PendingComposition, request_read_sync, request_sync_or_async,
+};
+use crate::tray_badge::render_tray_badge;
+use crate::ui_element::CandidateUiElement;
+
+const CONFIG_POLL_INTERVAL: Duration = Duration::from_millis(350);
+
+fn detect_system_ui_languages() -> Vec<String> {
+    let mut prefs = Vec::new();
+    if let Ok(desktop) = CURRENT_USER.open(r"Control Panel\Desktop") {
+        if let Ok(list) = desktop.get_multi_string("PreferredUILanguages") {
+            for item in list {
+                let s = item.trim();
+                if !s.is_empty() {
+                    prefs.push(s.to_string());
+                }
+            }
+        }
+        if let Ok(pending) = desktop.get_string("PreferredUILanguagesPending") {
+            let s = pending.trim();
+            if !s.is_empty() {
+                prefs.push(s.to_string());
+            }
+        }
+    }
+    if let Ok(intl) = CURRENT_USER.open(r"Control Panel\International")
+        && let Ok(locale) = intl.get_string("LocaleName")
+    {
+        let s = locale.trim();
+        if !s.is_empty() {
+            prefs.push(s.to_string());
+        }
+    }
+    if prefs.is_empty() {
+        prefs.push("en-US".to_string());
+    }
+    prefs
+}
+
+/// Returns `true` when the Windows taskbar uses Light theme (`SystemUsesLightTheme`,
+/// falling back to `AppsUseLightTheme`, defaulting to Light), so the tray icon
+/// switches to `IDI_MAIN_DARK` for contrast on light taskbars and `IDI_MAIN_LIGHT`
+/// on dark taskbars.
+fn system_uses_light_theme() -> bool {
+    let Ok(key) = CURRENT_USER.open(r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize")
+    else {
+        return true;
+    };
+    if let Ok(v) = key.get_u32("SystemUsesLightTheme") {
+        return v != 0;
+    }
+    if let Ok(v) = key.get_u32("AppsUseLightTheme") {
+        return v != 0;
+    }
+    true
+}
+
+fn is_safe_printable_text(key: &DeliveredKey) -> Option<&str> {
+    if let DeliveredKey::Text { text, .. } = key
+        && !text.is_empty()
+        && !text.chars().any(|c| c.is_control())
+    {
+        Some(text.as_str())
+    } else {
+        None
+    }
+}
+
+struct ProcessorState {
+    thread_mgr: Option<ITfThreadMgr>,
+    ui_mgr: Option<ITfUIElementMgr>,
+    client_id: u32,
+    thread_mgr_cookie: u32,
+    focus_sink_cookie: u32,
+    openclose_compartment: Option<ITfCompartment>,
+    openclose_sink_cookie: u32,
+    preedit_attr_atom: Option<VARIANT>,
+
+    session: PluriKeysSession,
+    ctrl_shift: CtrlShiftTracker,
+    last_config_poll: Instant,
+    last_tray_key: Option<(String, String, bool)>,
+
+    composition: Rc<RefCell<Option<ITfComposition>>>,
+    pending_comp: Rc<RefCell<Option<PendingComposition>>>,
+    caret_rect: Rc<RefCell<Option<RECT>>>,
+    caret_callback: Rc<RefCell<Option<Box<dyn Fn(RECT)>>>>,
+
+    candidate_popup: Option<Rc<RefCell<CandidatePopup>>>,
+    hud_toast: Option<HudToast>,
+    ui_element: ComObject<CandidateUiElement>,
+
+    mode_btn: Option<ComObject<LangBarButton>>,
+    langbar_items: Vec<ComObject<LangBarButton>>,
+    menu_lang_ids: Vec<String>,
+}
+
+impl ProcessorState {
+    fn new() -> Self {
+        let cfg = PluriKeysConfig::load();
+        let prefs = detect_system_ui_languages();
+        let session = PluriKeysSession::new(cfg).with_system_preferences(prefs);
+        Self {
+            thread_mgr: None,
+            ui_mgr: None,
+            client_id: 0,
+            thread_mgr_cookie: TF_INVALID_COOKIE,
+            focus_sink_cookie: TF_INVALID_COOKIE,
+            openclose_compartment: None,
+            openclose_sink_cookie: TF_INVALID_COOKIE,
+            preedit_attr_atom: None,
+            session,
+            ctrl_shift: CtrlShiftTracker::new(),
+            last_config_poll: Instant::now(),
+            last_tray_key: None,
+            composition: Rc::new(RefCell::new(None)),
+            pending_comp: Rc::new(RefCell::new(None)),
+            caret_rect: Rc::new(RefCell::new(None)),
+            caret_callback: Rc::new(RefCell::new(None)),
+            candidate_popup: None,
+            hud_toast: None,
+            ui_element: CandidateUiElement::new(),
+            mode_btn: None,
+            langbar_items: Vec::new(),
+            menu_lang_ids: Vec::new(),
+        }
+    }
+
+    fn update_overlay_locales(&mut self) {
+        let loc = self.session.effective_display_locale_id();
+        if let Some(ref popup) = self.candidate_popup
+            && let Ok(mut p) = popup.try_borrow_mut()
+        {
+            p.set_locale(loc);
+        }
+        if let Some(ref mut hud) = self.hud_toast {
+            hud.set_locale(loc);
+        }
+    }
+
+    fn refresh_system_preferences(&mut self) {
+        self.session
+            .set_system_preferences(detect_system_ui_languages());
+        self.update_overlay_locales();
+        self.refresh_tray_icon();
+    }
+
+    fn build_tray_icon_and_tooltip(&self, light_taskbar: bool) -> (HICON, bool, String) {
+        let lang_id = self.session.config().active_language.as_str();
+        let display_locale = self.session.effective_display_locale_id();
+        let tooltip = format!("PluriKeys — {}", self.session.hud_banner());
+        if let Some(badge) = render_tray_badge(lang_id, display_locale, light_taskbar) {
+            (badge, true, tooltip)
+        } else {
+            let fallback_id = if light_taskbar {
+                IDI_MAIN_LIGHT
+            } else {
+                IDI_MAIN_DARK
+            };
+            (load_resource_icon(fallback_id), false, tooltip)
+        }
+    }
+
+    fn refresh_tray_icon(&mut self) {
+        let light = system_uses_light_theme();
+        let key = (
+            self.session.config().active_language.clone(),
+            self.session.effective_display_locale_id().to_string(),
+            light,
+        );
+        if self.last_tray_key.as_ref() == Some(&key) {
+            return;
+        }
+        self.last_tray_key = Some(key);
+        if let Some(ref btn) = self.mode_btn {
+            let (icon, owned, tooltip) = self.build_tray_icon_and_tooltip(light);
+            btn.set_icon(icon, owned);
+            btn.set_tooltip(&tooltip);
+        }
+    }
+
+    /// Throttled background config hot-reload. Skipped during active composition
+    /// so mid-stroke config edits never drop or corrupt preedit text.
+    fn poll_config(&mut self) {
+        if self.session.is_composing() {
+            return;
+        }
+        if self.last_config_poll.elapsed() < CONFIG_POLL_INTERVAL {
+            return;
+        }
+        self.last_config_poll = Instant::now();
+        if self.session.sync_config_if_changed() {
+            self.update_overlay_locales();
+            self.refresh_tray_icon();
+        }
+    }
+
+    /// Commits any active composition on `focus_ctx` (if an external config change
+    /// occurred) before reloading the configuration.
+    fn sync_config_with_commit(
+        &mut self,
+        focus_ctx: Option<&ITfContext>,
+        sink: &ITfCompositionSink,
+    ) {
+        if !self.session.has_external_config_change() {
+            return;
+        }
+        if self.session.is_composing() {
+            if let Some(ctx) = focus_ctx {
+                self.commit_boundary_on_context(ctx, sink);
+            } else {
+                self.session.clear();
+                *self.composition.borrow_mut() = None;
+                *self.pending_comp.borrow_mut() = None;
+                self.hide_candidate_ui();
+            }
+        }
+        self.last_config_poll = Instant::now();
+        if self.session.sync_config_if_changed() {
+            self.update_overlay_locales();
+            self.refresh_tray_icon();
+        }
+    }
+
+    fn commit_boundary_on_context(&mut self, context: &ITfContext, sink: &ITfCompositionSink) {
+        let decision = self.session.handle_key(DeliveredKey::Boundary);
+        if !decision.effects.is_empty() {
+            self.flush_effects(context, sink, decision.effects);
+        } else if self.composition.borrow().is_some() {
+            self.end_active_composition(context, true);
+        }
+        self.hide_candidate_ui();
+    }
+
+    fn ensure_overlays(&mut self, parent: HWND) {
+        let loc = self.session.effective_display_locale_id();
+        if self.candidate_popup.is_none()
+            && let Ok(popup) = CandidatePopup::new(parent, loc)
+        {
+            let shared = Rc::new(RefCell::new(popup));
+            CandidatePopup::register_marquee_target(&shared);
+            let weak = Rc::downgrade(&shared);
+            *self.caret_callback.borrow_mut() = Some(Box::new(move |rc: RECT| {
+                if let Some(p) = weak.upgrade()
+                    && let Ok(mut guard) = p.try_borrow_mut()
+                {
+                    guard.reposition(rc);
+                }
+            }));
+            self.candidate_popup = Some(shared);
+        }
+        if self.hud_toast.is_none() {
+            self.hud_toast = HudToast::new(parent, loc).ok();
+        }
+    }
+
+    fn hide_candidate_ui(&mut self) {
+        CandidateUiElement::end(&self.ui_element, self.ui_mgr.as_ref());
+        if let Some(ref popup) = self.candidate_popup
+            && let Ok(mut p) = popup.try_borrow_mut()
+        {
+            p.hide();
+        }
+    }
+
+    fn hide_hud(&self) {
+        if let Some(ref hud) = self.hud_toast {
+            hud.hide();
+        }
+    }
+
+    fn show_hud(&mut self, banner: &str) {
+        if !self.session.config().show_hud {
+            return;
+        }
+        let font_family = self.session.config().font_family.clone();
+        let parent = unsafe { GetFocus() };
+        self.ensure_overlays(parent);
+        if let Some(ref mut hud) = self.hud_toast {
+            let _ = hud.show_banner(banner, &font_family);
+        }
+    }
+
+    fn sync_candidate_ui(&mut self, context: &ITfContext) {
+        let Some(panel) = self.session.panel_presentation() else {
+            self.hide_candidate_ui();
+            return;
+        };
+
+        let (uiless_items, uiless_sel) = match &panel {
+            PanelPresentation::Standard(view) => (
+                view.rows.iter().map(|r| r.glyph.clone()).collect(),
+                view.selected_index,
+            ),
+            PanelPresentation::Extended(view) => (
+                view.rows.iter().map(|r| r.glyph.clone()).collect(),
+                view.selected_index,
+            ),
+        };
+        let doc_mgr = unsafe { context.GetDocumentMgr().ok() };
+        CandidateUiElement::begin_or_update(
+            &self.ui_element,
+            self.ui_mgr.as_ref(),
+            doc_mgr,
+            uiless_items,
+            uiless_sel,
+        );
+
+        if !self.ui_element.should_draw_own_popup() {
+            if let Some(ref popup) = self.candidate_popup
+                && let Ok(mut p) = popup.try_borrow_mut()
+            {
+                p.hide();
+            }
+            return;
+        }
+
+        let parent = active_hwnd(context);
+        self.ensure_overlays(parent);
+
+        if self.caret_rect.borrow().is_none() {
+            let session: ITfEditSession = CaretQuerySession::new(
+                context.clone(),
+                self.composition.clone(),
+                self.caret_rect.clone(),
+            )
+            .into_interface();
+            let _ = request_read_sync(context, self.client_id, &session);
+        }
+
+        let caret = self.caret_rect.borrow().unwrap_or(RECT {
+            left: 120,
+            top: 120,
+            right: 122,
+            bottom: 144,
+        });
+        let font_family = self.session.config().font_family.clone();
+        let font_size = self.session.config().font_size;
+        let glyph_locale = match self.session.config().active_language.as_str() {
+            "bg-Cyrl" => Some("bg-BG"),
+            "sr-Cyrl" => Some("sr-Cyrl-RS"),
+            _ => None,
+        };
+        if let Some(ref popup) = self.candidate_popup
+            && let Ok(mut p) = popup.try_borrow_mut()
+        {
+            p.set_glyph_locale(glyph_locale);
+            let _ = p.show(&panel, caret, &font_family, font_size);
+        }
+    }
+
+    fn flush_effects(
+        &mut self,
+        context: &ITfContext,
+        sink: &ITfCompositionSink,
+        effects: Vec<TextEffect>,
+    ) {
+        if effects.is_empty() {
+            return;
+        }
+        let mut commit = String::new();
+        let mut mark: Option<String> = None;
+        for eff in effects {
+            match eff {
+                TextEffect::Commit(s) => commit.push_str(&s),
+                TextEffect::Mark(s) => mark = Some(s),
+            }
+        }
+        let preedit = mark.unwrap_or_else(|| self.session.marked_text().unwrap_or_default());
+
+        // Fast path: direct InsertTextAtSelection when there is no active or pending
+        // composition and no new preedit (avoids redundant Start+EndComposition).
+        let has_active_or_pending =
+            self.composition.borrow().is_some() || self.pending_comp.borrow().is_some();
+        if !has_active_or_pending && preedit.is_empty() && !commit.is_empty() {
+            let insert_session: ITfEditSession =
+                InsertTextSession::new(context.clone(), commit, self.caret_rect.clone())
+                    .into_interface();
+            let _ = request_sync_or_async(context, self.client_id, &insert_session);
+            return;
+        }
+
+        {
+            let mut slot = self.pending_comp.borrow_mut();
+            if let Some(existing) = slot.as_mut() {
+                existing.commit.push_str(&commit);
+                existing.preedit = preedit;
+            } else {
+                *slot = Some(PendingComposition { commit, preedit });
+            }
+        }
+
+        let edit_session: ITfEditSession = ComposeEditSession::new(
+            context.clone(),
+            self.composition.clone(),
+            sink.clone(),
+            self.pending_comp.clone(),
+            self.preedit_attr_atom.clone(),
+            self.caret_rect.clone(),
+            self.caret_callback.clone(),
+        )
+        .into_interface();
+        let _ = request_sync_or_async(context, self.client_id, &edit_session);
+    }
+
+    fn end_active_composition(&mut self, context: &ITfContext, commit_marked: bool) {
+        let final_text = if commit_marked {
+            self.session.marked_text()
+        } else {
+            Some(String::new())
+        };
+        self.session.clear();
+        *self.pending_comp.borrow_mut() = None;
+        self.hide_candidate_ui();
+        if self.composition.borrow().is_some() {
+            let edit_session: ITfEditSession =
+                EndCompositionSession::new(context.clone(), self.composition.clone(), final_text)
+                    .into_interface();
+            let _ = request_sync_or_async(context, self.client_id, &edit_session);
+        }
+    }
+
+    fn handle_command(&mut self, cmd_id: u32) {
+        self.poll_config();
+        match cmd_id {
+            CMD_CYCLE_LANGUAGE => {
+                if self.session.cycle_language().is_some() {
+                    self.refresh_tray_icon();
+                }
+            }
+            CMD_EXTENDED_CHARS => {
+                let _ = self.session.set_language(EXTENDED_CHARACTERS_ID);
+                self.refresh_tray_icon();
+            }
+            CMD_TOGGLE_SPECIAL => {
+                if !self.session.is_extended_mode() {
+                    let _ = self.session.toggle_special();
+                }
+            }
+            CMD_TOGGLE_MATH => {
+                if !self.session.is_extended_mode() {
+                    let _ = self.session.toggle_math();
+                }
+            }
+            CMD_TOGGLE_GREEK => {
+                if !self.session.is_extended_mode() {
+                    let _ = self.session.toggle_greek_stem();
+                }
+            }
+            CMD_RELOAD_CONFIG => {
+                self.session.reload_config();
+                self.update_overlay_locales();
+                self.refresh_tray_icon();
+            }
+            CMD_OPEN_SETTINGS => {
+                launch_settings_app();
+            }
+            id if id >= CMD_LANG_BASE && id < CMD_EXTENDED_CHARS => {
+                let idx = (id - CMD_LANG_BASE) as usize;
+                if let Some(lang_id) = self.menu_lang_ids.get(idx).cloned() {
+                    let _ = self.session.set_language(&lang_id);
+                    self.refresh_tray_icon();
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn show_tray_popup_menu(&mut self) {
+        let entries = self.build_menu();
+        let Ok(hmenu) = (unsafe { CreatePopupMenu() }) else {
+            return;
+        };
+        for entry in entries {
+            match entry {
+                MenuEntry::Separator => {
+                    let _ = unsafe { AppendMenuW(hmenu, MF_SEPARATOR, 0, PCWSTR::null()) };
+                }
+                MenuEntry::Item {
+                    id,
+                    label,
+                    checked,
+                    disabled,
+                } => {
+                    let mut flags = MF_STRING | if checked { MF_CHECKED } else { MF_UNCHECKED };
+                    if disabled {
+                        flags |= MF_GRAYED;
+                    }
+                    let text = HSTRING::from(label);
+                    let _ =
+                        unsafe { AppendMenuW(hmenu, flags, id as usize, PCWSTR(text.as_ptr())) };
+                }
+            }
+        }
+        let mut pt = POINT::default();
+        let _ = unsafe { GetCursorPos(&mut pt) };
+        let owner = unsafe { GetFocus() };
+        let chosen = unsafe {
+            TrackPopupMenu(
+                hmenu,
+                TPM_LEFTALIGN | TPM_BOTTOMALIGN | TPM_LEFTBUTTON | TPM_RETURNCMD | TPM_NONOTIFY,
+                pt.x,
+                pt.y,
+                Some(0),
+                owner,
+                None,
+            )
+        };
+        let _ = unsafe { DestroyMenu(hmenu) };
+        if chosen.0 > 0 {
+            self.handle_command(chosen.0 as u32);
+        }
+    }
+
+    fn build_menu(&mut self) -> Vec<MenuEntry> {
+        self.refresh_system_preferences();
+        self.poll_config();
+        let loc = self.session.effective_display_locale_id();
+        let catalog = LocalizationCatalog::global();
+        let cfg = self.session.config();
+        let is_ext = self.session.is_extended_mode();
+
+        let mut entries = Vec::new();
+        let mut menu_lang_ids = Vec::new();
+
+        for choice in cfg.ordered_cycle_choices() {
+            match choice {
+                CycleChoice::Language(lang_id) => {
+                    let idx = menu_lang_ids.len();
+                    let label = catalog.profile_display_name(&lang_id, loc);
+                    let checked = cfg.active_language == lang_id;
+                    menu_lang_ids.push(lang_id);
+                    entries.push(MenuEntry::Item {
+                        id: CMD_LANG_BASE + idx as u32,
+                        label,
+                        checked,
+                        disabled: false,
+                    });
+                }
+                CycleChoice::Extended => {
+                    let ext_label = ExtendedCharactersCatalog::global().display_name(loc);
+                    entries.push(MenuEntry::Item {
+                        id: CMD_EXTENDED_CHARS,
+                        label: ext_label,
+                        checked: cfg.active_language == EXTENDED_CHARACTERS_ID,
+                        disabled: false,
+                    });
+                }
+            }
+        }
+
+        entries.push(MenuEntry::Separator);
+        entries.push(MenuEntry::Item {
+            id: CMD_TOGGLE_SPECIAL,
+            label: catalog.symbol_set_name("Special", loc),
+            checked: cfg.special_enabled,
+            disabled: is_ext,
+        });
+        entries.push(MenuEntry::Item {
+            id: CMD_TOGGLE_MATH,
+            label: catalog.symbol_set_name("Math", loc),
+            checked: cfg.math_enabled,
+            disabled: is_ext,
+        });
+        entries.push(MenuEntry::Item {
+            id: CMD_TOGGLE_GREEK,
+            label: catalog.symbol_set_name("GreekSTEM", loc),
+            checked: cfg.greek_stem_enabled,
+            disabled: is_ext,
+        });
+        entries.push(MenuEntry::Separator);
+        entries.push(MenuEntry::Item {
+            id: CMD_OPEN_SETTINGS,
+            label: catalog
+                .ui_text(loc, "menu.settings", "PluriKeys Settings...")
+                .to_string(),
+            checked: false,
+            disabled: false,
+        });
+        entries.push(MenuEntry::Item {
+            id: CMD_RELOAD_CONFIG,
+            label: catalog
+                .ui_text(loc, "menu.reloadConfig", "Reload Configuration")
+                .to_string(),
+            checked: false,
+            disabled: false,
+        });
+
+        self.menu_lang_ids = menu_lang_ids;
+        entries
+    }
+}
+
+struct SharedLangBarBridge {
+    state: Rc<RefCell<ProcessorState>>,
+}
+
+impl LangBarCallback for SharedLangBarBridge {
+    fn on_click(&self, command_id: u32, right_click: bool) {
+        let _fp = FpGuard::enter();
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            if right_click || command_id == CMD_OPEN_MENU {
+                st.show_tray_popup_menu();
+            } else {
+                st.handle_command(command_id);
+            }
+        }
+    }
+
+    fn on_menu_select(&self, command_id: u32) {
+        let _fp = FpGuard::enter();
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.handle_command(command_id);
+        }
+    }
+
+    fn build_menu_entries(&self) -> Vec<MenuEntry> {
+        let _fp = FpGuard::enter();
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.build_menu()
+        } else {
+            Vec::new()
+        }
+    }
+}
+
+#[implement(
+    ITfTextInputProcessor,
+    ITfTextInputProcessorEx,
+    ITfThreadMgrEventSink,
+    ITfKeyEventSink,
+    ITfCompositionSink,
+    ITfDisplayAttributeProvider,
+    ITfThreadFocusSink,
+    ITfCompartmentEventSink
+)]
+pub(crate) struct PluriKeysProcessor {
+    state: Rc<RefCell<ProcessorState>>,
+    key_busy: Cell<bool>,
+    deferred_comp_terminated: Cell<bool>,
+}
+
+impl PluriKeysProcessor {
+    pub(crate) fn create_com() -> ComObject<Self> {
+        add_dll_ref();
+        Self {
+            state: Rc::new(RefCell::new(ProcessorState::new())),
+            key_busy: Cell::new(false),
+            deferred_comp_terminated: Cell::new(false),
+        }
+        .into()
+    }
+
+    fn drain_deferred(&self) {
+        if self.deferred_comp_terminated.replace(false)
+            && let Ok(mut st) = self.state.try_borrow_mut()
+        {
+            *st.composition.borrow_mut() = None;
+            *st.pending_comp.borrow_mut() = None;
+            st.session.clear();
+            st.hide_candidate_ui();
+        }
+    }
+}
+
+impl Drop for PluriKeysProcessor {
+    fn drop(&mut self) {
+        release_dll_ref();
+    }
+}
+
+fn load_resource_icon(res_id: u16) -> HICON {
+    let hinst = module_hinstance();
+    let handle = unsafe {
+        LoadImageW(
+            Some(hinst),
+            PCWSTR(res_id as usize as *const u16),
+            IMAGE_ICON,
+            0,
+            0,
+            LR_DEFAULTSIZE | LR_SHARED,
+        )
+    };
+    handle.map(|h| HICON(h.0)).unwrap_or_default()
+}
+
+fn active_hwnd(context: &ITfContext) -> HWND {
+    if let Ok(view) = unsafe { context.GetActiveView() }
+        && let Ok(hwnd) = unsafe { view.GetWnd() }
+        && !hwnd.is_invalid()
+    {
+        return hwnd;
+    }
+    unsafe { GetFocus() }
+}
+
+/// Checks whether a TSF context can accept keyboard input.
+/// Tolerates `VT_EMPTY` compartments (sandboxed / CUAS / Acrobat hosts).
+fn is_context_mutable(context: &ITfContext) -> bool {
+    if let Ok(status) = unsafe { context.GetStatus() }
+        && (status.dwDynamicFlags & TF_SD_READONLY) != 0
+    {
+        return false;
+    }
+    if let Ok(comp_mgr) = context.cast::<ITfCompartmentMgr>() {
+        for guid in [
+            GUID_COMPARTMENT_KEYBOARD_DISABLED,
+            GUID_COMPARTMENT_EMPTYCONTEXT,
+        ] {
+            if let Ok(comp) = unsafe { comp_mgr.GetCompartment(&guid) }
+                && let Ok(var) = unsafe { comp.GetValue() }
+                && i32::try_from(&var).ok() == Some(1)
+            {
+                return false;
+            }
+        }
+    }
+    true
+}
+
+fn launch_settings_app() {
+    let hmod = module_hmodule();
+    let mut buf = [0u16; 1024];
+    let len = unsafe { GetModuleFileNameW(Some(hmod), &mut buf) } as usize;
+    let mut candidates = Vec::new();
+    if len > 0 && len < buf.len() {
+        let dll = PathBuf::from(OsString::from_wide(&buf[..len]));
+        if let Some(dir) = dll.parent() {
+            candidates.push(dir.join("plurikeys_settings.exe"));
+        }
+    }
+    if let Ok(pf) = std::env::var("ProgramFiles") {
+        candidates.push(
+            PathBuf::from(pf)
+                .join("PluriKeys")
+                .join("plurikeys_settings.exe"),
+        );
+    }
+    if let Some(exe) = candidates.into_iter().find(|p| p.is_file()) {
+        let _ = Command::new(exe).spawn();
+        return;
+    }
+    // Fallback: open config.toml in Notepad if the settings executable is absent.
+    if let Some(cfg_path) = PluriKeysConfig::config_path() {
+        let _ = Command::new("notepad.exe").arg(cfg_path).spawn();
+    }
+}
+
+impl PluriKeysProcessor_Impl {
+    fn activate_inner(&self, ptim: Ref<ITfThreadMgr>, tid: u32) -> Result<()> {
+        let Some(thread_mgr) = ptim.as_ref().cloned() else {
+            return Err(E_FAIL.into());
+        };
+
+        let mut st = self
+            .state
+            .try_borrow_mut()
+            .map_err(|_| windows_core::Error::from(E_FAIL))?;
+        st.thread_mgr = Some(thread_mgr.clone());
+        st.client_id = tid;
+        st.ui_mgr = thread_mgr.cast::<ITfUIElementMgr>().ok();
+        st.preedit_attr_atom = register_preedit_atom().ok();
+
+        // Advise thread manager event sink and focus sink (non-fatal if unsupported).
+        if let Ok(source) = thread_mgr.cast::<ITfSource>() {
+            let tm_sink: ITfThreadMgrEventSink =
+                (&*self.as_interface::<ITfThreadMgrEventSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadMgrEventSink::IID, &tm_sink) }
+            {
+                st.thread_mgr_cookie = cookie;
+            }
+            let focus_sink: ITfThreadFocusSink =
+                (&*self.as_interface::<ITfThreadFocusSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadFocusSink::IID, &focus_sink) }
+            {
+                st.focus_sink_cookie = cookie;
+            }
+        }
+
+        // Non-fatally mark KEYBOARD_OPENCLOSE = 1 and advise compartment sink so
+        // Windows taskbar & hosts recognize PluriKeys as active (safe in Acrobat sandbox).
+        if let Ok(comp_mgr) = thread_mgr.cast::<ITfCompartmentMgr>()
+            && let Ok(comp) = unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }
+        {
+            let _ = unsafe { comp.SetValue(tid, &VARIANT::from(1i32)) };
+            if let Ok(comp_source) = comp.cast::<ITfSource>() {
+                let comp_sink: ITfCompartmentEventSink =
+                    (&*self.as_interface::<ITfCompartmentEventSink>()).clone();
+                if let Ok(cookie) =
+                    unsafe { comp_source.AdviseSink(&ITfCompartmentEventSink::IID, &comp_sink) }
+                {
+                    st.openclose_sink_cookie = cookie;
+                    st.openclose_compartment = Some(comp);
+                }
+            }
+        }
+
+        // Register Language Bar items (strictly non-fatal for sandboxed/Acrobat hosts).
+        if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
+            let bridge: Rc<dyn LangBarCallback> = Rc::new(SharedLangBarBridge {
+                state: self.state.clone(),
+            });
+
+            let light_theme = system_uses_light_theme();
+            let (mode_icon, mode_owned, mode_tooltip) = st.build_tray_icon_and_tooltip(light_theme);
+            st.last_tray_key = Some((
+                st.session.config().active_language.clone(),
+                st.session.effective_display_locale_id().to_string(),
+                light_theme,
+            ));
+            let lang_icon_id = if light_theme {
+                IDI_MAIN_LIGHT
+            } else {
+                IDI_MAIN_DARK
+            };
+
+            let mode_btn = LangBarButton::new(
+                GUID_LBI_INPUTMODE,
+                TF_LBI_STYLE_BTN_BUTTON,
+                "PluriKeys",
+                &mode_tooltip,
+                mode_icon,
+                mode_owned,
+                CMD_CYCLE_LANGUAGE,
+                false,
+                bridge.clone(),
+            );
+            let lang_btn = LangBarButton::new(
+                GUID_LANGBAR_LANG_BTN,
+                TF_LBI_STYLE_BTN_BUTTON,
+                "PluriKeys",
+                "Switch Language (Ctrl+Shift)",
+                load_resource_icon(lang_icon_id),
+                false,
+                CMD_CYCLE_LANGUAGE,
+                false,
+                bridge.clone(),
+            );
+            let menu_btn = LangBarButton::new(
+                GUID_LANGBAR_MENU_BTN,
+                TF_LBI_STYLE_BTN_MENU,
+                "PluriKeys Menu",
+                "PluriKeys Settings & Modes",
+                load_resource_icon(IDI_CONFIG),
+                false,
+                CMD_OPEN_MENU,
+                true,
+                bridge,
+            );
+
+            let mode_item: ITfLangBarItem = mode_btn.to_interface();
+            if unsafe { lb_mgr.AddItem(&mode_item) }.is_ok() {
+                st.mode_btn = Some(mode_btn.clone());
+                st.langbar_items.push(mode_btn);
+            }
+            for btn in [lang_btn, menu_btn] {
+                let item: ITfLangBarItem = btn.to_interface();
+                if unsafe { lb_mgr.AddItem(&item) }.is_ok() {
+                    st.langbar_items.push(btn);
+                }
+            }
+        }
+
+        // Essential step: advise KeyEventSink so keystrokes reach PluriKeys.
+        let key_mgr: ITfKeystrokeMgr = thread_mgr.cast()?;
+        let key_sink: ITfKeyEventSink = (&*self.as_interface::<ITfKeyEventSink>()).clone();
+        unsafe { key_mgr.AdviseKeyEventSink(tid, &key_sink, true)? };
+
+        Ok(())
+    }
+
+    fn process_key_event(
+        &self,
+        pic: Ref<ITfContext>,
+        wparam: WPARAM,
+        lparam: LPARAM,
+        is_key_down: bool,
+        is_test_only: bool,
+    ) -> Result<BOOL> {
+        let Some(context) = pic.as_ref() else {
+            return Ok(BOOL::from(false));
+        };
+        if !is_context_mutable(context) {
+            return Ok(BOOL::from(false));
+        }
+
+        let raw = RawKeyEvent::from_tsf(wparam, lparam);
+
+        self.key_busy.set(true);
+        let result = (|| -> Result<BOOL> {
+            let Ok(mut st) = self.state.try_borrow_mut() else {
+                return Ok(BOOL::from(false));
+            };
+            st.poll_config();
+
+            // 1. Ctrl+Shift tap cycling (only when enabled & no mouse button is held).
+            // Because Ctrl/Shift pass through (FALSE), TSF only invokes OnTestKeyDown/OnTestKeyUp
+            // and never calls OnKeyDown/OnKeyUp for them, so state MUST advance during is_test_only.
+            if !st.session.config().ctrl_shift_enabled || raw.any_mouse_down {
+                st.ctrl_shift.reset();
+            } else if is_key_down {
+                if raw.is_ctrl_vk() {
+                    if is_test_only {
+                        st.ctrl_shift.on_ctrl_down();
+                    }
+                    return Ok(BOOL::from(false));
+                }
+                if raw.is_shift_vk() {
+                    if is_test_only {
+                        st.ctrl_shift.on_shift_down();
+                    }
+                    return Ok(BOOL::from(false));
+                }
+                if is_test_only {
+                    st.ctrl_shift.on_other_key_down();
+                }
+            } else {
+                // Key up: check Ctrl+Shift release inside OnTestKeyUp.
+                if is_test_only && (raw.is_ctrl_vk() || raw.is_shift_vk()) {
+                    let ev = if raw.is_ctrl_vk() {
+                        st.ctrl_shift.on_ctrl_up()
+                    } else {
+                        st.ctrl_shift.on_shift_up()
+                    };
+                    if ev == CtrlShiftEvent::CycleLanguage && st.session.can_cycle_language() {
+                        if st.session.is_composing() {
+                            st.end_active_composition(context, true);
+                        }
+                        if let Some(banner) = st.session.cycle_language() {
+                            st.refresh_tray_icon();
+                            st.show_hud(&banner);
+                        }
+                    }
+                }
+                return Ok(BOOL::from(false));
+            }
+
+            // If ctrl_shift_enabled is false, still let key-up pass through cleanly.
+            if !is_key_down {
+                return Ok(BOOL::from(false));
+            }
+
+            // 2. Custom user shortcuts (Ctrl/Alt/Win chords).
+            if !raw.is_modifier_vk()
+                && let Some(action) = st.session.config().shortcuts.match_event(
+                    raw.vk,
+                    raw.shift,
+                    raw.ctrl,
+                    raw.alt,
+                    raw.win,
+                )
+            {
+                let blocked_in_extended = st.session.is_extended_mode()
+                    && matches!(
+                        action,
+                        ShortcutAction::ToggleSpecial
+                            | ShortcutAction::ToggleMath
+                            | ShortcutAction::ToggleGreekStem
+                    );
+                if !blocked_in_extended {
+                    if is_test_only {
+                        return Ok(BOOL::from(true));
+                    }
+                    if st.session.is_composing() {
+                        st.end_active_composition(context, true);
+                    }
+                    if let Some(banner) = st.session.execute_shortcut(action) {
+                        st.refresh_tray_icon();
+                        st.show_hud(&banner);
+                    }
+                    return Ok(BOOL::from(true));
+                }
+            }
+
+            // 3. Normal text & navigation keys -> PluriKeysSession.
+            let Some(delivered) = raw.to_delivered_key() else {
+                // Non-text chord (e.g., Ctrl+C, Ctrl+V): commit active composition before host handles it.
+                if is_test_only && !raw.is_modifier_vk() && st.session.is_composing() {
+                    st.end_active_composition(context, true);
+                }
+                return Ok(BOOL::from(false));
+            };
+
+            if is_test_only {
+                let mut probe = st.session.clone();
+                let decision = probe.handle_key(delivered.clone());
+                if !decision.consumed && !decision.effects.is_empty() {
+                    if is_safe_printable_text(&delivered).is_some() {
+                        // Atomic commit-and-passthrough for printable text: return TRUE so
+                        // OnKeyDown commits `pending + text` atomically in a single EditSession
+                        // (prevents `ö` + `e` -> `eö` reordering in async hosts).
+                        return Ok(BOOL::from(true));
+                    }
+                    // Non-text boundary key (Enter, Tab, arrows, Boundary): TSF will NOT call
+                    // OnKeyDown when OnTestKeyDown returns FALSE, so flush synchronously now.
+                    let real = st.session.handle_key(delivered);
+                    let comp_sink: ITfCompositionSink =
+                        (&*self.as_interface::<ITfCompositionSink>()).clone();
+                    st.flush_effects(context, &comp_sink, real.effects);
+                    st.sync_candidate_ui(context);
+                }
+                return Ok(BOOL::from(decision.consumed));
+            }
+
+            let mut decision = st.session.handle_key(delivered.clone());
+            let mut consumed = decision.consumed;
+            if !consumed
+                && !decision.effects.is_empty()
+                && let Some(text) = is_safe_printable_text(&delivered)
+            {
+                decision.effects.push(TextEffect::Commit(text.to_string()));
+                consumed = true;
+            }
+            if !decision.effects.is_empty() {
+                let comp_sink: ITfCompositionSink =
+                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                st.flush_effects(context, &comp_sink, decision.effects);
+            }
+            st.sync_candidate_ui(context);
+
+            Ok(BOOL::from(consumed))
+        })();
+
+        self.key_busy.set(false);
+        self.drain_deferred();
+        result
+    }
+}
+
+impl ITfTextInputProcessor_Impl for PluriKeysProcessor_Impl {
+    fn Activate(&self, ptim: Ref<ITfThreadMgr>, tid: u32) -> Result<()> {
+        let _fp = FpGuard::enter();
+        self.activate_inner(ptim, tid)
+    }
+
+    fn Deactivate(&self) -> Result<()> {
+        let _fp = FpGuard::enter();
+        let Ok(mut st) = self.state.try_borrow_mut() else {
+            return Ok(());
+        };
+        st.hide_candidate_ui();
+        st.hide_hud();
+
+        if let Some(comp) = st.openclose_compartment.take() {
+            if st.openclose_sink_cookie != TF_INVALID_COOKIE {
+                if let Ok(source) = comp.cast::<ITfSource>() {
+                    let _ = unsafe { source.UnadviseSink(st.openclose_sink_cookie) };
+                }
+                st.openclose_sink_cookie = TF_INVALID_COOKIE;
+            }
+        }
+
+        st.mode_btn = None;
+        if let Some(thread_mgr) = st.thread_mgr.take() {
+            if let Ok(key_mgr) = thread_mgr.cast::<ITfKeystrokeMgr>() {
+                let _ = unsafe { key_mgr.UnadviseKeyEventSink(st.client_id) };
+            }
+            if let Ok(source) = thread_mgr.cast::<ITfSource>() {
+                if st.thread_mgr_cookie != TF_INVALID_COOKIE {
+                    let _ = unsafe { source.UnadviseSink(st.thread_mgr_cookie) };
+                    st.thread_mgr_cookie = TF_INVALID_COOKIE;
+                }
+                if st.focus_sink_cookie != TF_INVALID_COOKIE {
+                    let _ = unsafe { source.UnadviseSink(st.focus_sink_cookie) };
+                    st.focus_sink_cookie = TF_INVALID_COOKIE;
+                }
+            }
+            if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
+                for btn in st.langbar_items.drain(..) {
+                    let item: ITfLangBarItem = btn.to_interface();
+                    let _ = unsafe { lb_mgr.RemoveItem(&item) };
+                }
+            }
+        }
+        st.ui_mgr = None;
+        st.candidate_popup = None;
+        st.hud_toast = None;
+        *st.composition.borrow_mut() = None;
+        *st.pending_comp.borrow_mut() = None;
+        st.session.clear();
+        Ok(())
+    }
+}
+
+impl ITfTextInputProcessorEx_Impl for PluriKeysProcessor_Impl {
+    fn ActivateEx(&self, ptim: Ref<ITfThreadMgr>, tid: u32, _dwflags: u32) -> Result<()> {
+        let _fp = FpGuard::enter();
+        self.activate_inner(ptim, tid)
+    }
+}
+
+impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
+    fn OnInitDocumentMgr(&self, _pdim: Ref<ITfDocumentMgr>) -> Result<()> {
+        Ok(())
+    }
+
+    fn OnUninitDocumentMgr(&self, _pdim: Ref<ITfDocumentMgr>) -> Result<()> {
+        Ok(())
+    }
+
+    fn OnSetFocus(
+        &self,
+        pdimfocus: Ref<ITfDocumentMgr>,
+        pdimprevfocus: Ref<ITfDocumentMgr>,
+    ) -> Result<()> {
+        let _fp = FpGuard::enter();
+        if self.key_busy.get() {
+            return Ok(());
+        }
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.ctrl_shift.reset();
+            *st.caret_rect.borrow_mut() = None;
+
+            // Commit any active composition on the previous document context before focus leaves.
+            let prev_ctx = pdimprevfocus
+                .as_ref()
+                .and_then(|d| unsafe { d.GetTop().ok() });
+            if st.session.is_composing() || st.composition.borrow().is_some() {
+                if let Some(ref ctx) = prev_ctx {
+                    let comp_sink: ITfCompositionSink =
+                        (&*self.as_interface::<ITfCompositionSink>()).clone();
+                    st.commit_boundary_on_context(ctx, &comp_sink);
+                } else {
+                    st.session.clear();
+                    *st.composition.borrow_mut() = None;
+                    *st.pending_comp.borrow_mut() = None;
+                }
+            }
+
+            st.hide_candidate_ui();
+            st.hide_hud();
+            st.refresh_system_preferences();
+
+            let focus_ctx = pdimfocus.as_ref().and_then(|d| unsafe { d.GetTop().ok() });
+            let comp_sink: ITfCompositionSink =
+                (&*self.as_interface::<ITfCompositionSink>()).clone();
+            st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
+        }
+        Ok(())
+    }
+
+    fn OnPushContext(&self, _pic: Ref<ITfContext>) -> Result<()> {
+        Ok(())
+    }
+
+    fn OnPopContext(&self, _picprev: Ref<ITfContext>) -> Result<()> {
+        Ok(())
+    }
+}
+
+impl ITfKeyEventSink_Impl for PluriKeysProcessor_Impl {
+    fn OnSetFocus(&self, fforeground: BOOL) -> Result<()> {
+        let _fp = FpGuard::enter();
+        if self.key_busy.get() {
+            return Ok(());
+        }
+        if !fforeground.as_bool()
+            && let Ok(mut st) = self.state.try_borrow_mut()
+        {
+            st.ctrl_shift.reset();
+            st.hide_candidate_ui();
+            st.hide_hud();
+        }
+        Ok(())
+    }
+
+    fn OnTestKeyDown(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
+        let _fp = FpGuard::enter();
+        self.process_key_event(pic, wparam, lparam, true, true)
+    }
+
+    fn OnTestKeyUp(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
+        let _fp = FpGuard::enter();
+        self.process_key_event(pic, wparam, lparam, false, true)
+    }
+
+    fn OnKeyDown(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
+        let _fp = FpGuard::enter();
+        self.process_key_event(pic, wparam, lparam, true, false)
+    }
+
+    fn OnKeyUp(&self, pic: Ref<ITfContext>, wparam: WPARAM, lparam: LPARAM) -> Result<BOOL> {
+        let _fp = FpGuard::enter();
+        self.process_key_event(pic, wparam, lparam, false, false)
+    }
+
+    fn OnPreservedKey(&self, _pic: Ref<ITfContext>, _rguid: *const GUID) -> Result<BOOL> {
+        Ok(BOOL::from(false))
+    }
+}
+
+impl ITfCompositionSink_Impl for PluriKeysProcessor_Impl {
+    fn OnCompositionTerminated(
+        &self,
+        ecwrite: u32,
+        pcomposition: Ref<ITfComposition>,
+    ) -> Result<()> {
+        let _fp = FpGuard::enter();
+        if self.key_busy.get() {
+            self.deferred_comp_terminated.set(true);
+            return Ok(());
+        }
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            // Clear GUID_PROP_ATTRIBUTE on the terminated composition range using ecwrite.
+            if let Some(comp) = pcomposition.as_ref()
+                && let Ok(range) = unsafe { comp.GetRange() }
+                && let Some(ref tm) = st.thread_mgr
+                && let Ok(doc_mgr) = unsafe { tm.GetFocus() }
+                && let Ok(ctx) = unsafe { doc_mgr.GetTop() }
+                && let Ok(prop) = unsafe { ctx.GetProperty(&GUID_PROP_ATTRIBUTE) }
+            {
+                let _ = unsafe { prop.Clear(ecwrite, &range) };
+            }
+            *st.composition.borrow_mut() = None;
+            *st.pending_comp.borrow_mut() = None;
+            st.session.clear();
+            st.hide_candidate_ui();
+        } else {
+            self.deferred_comp_terminated.set(true);
+        }
+        Ok(())
+    }
+}
+
+impl ITfDisplayAttributeProvider_Impl for PluriKeysProcessor_Impl {
+    fn EnumDisplayAttributeInfo(&self) -> Result<IEnumTfDisplayAttributeInfo> {
+        let _fp = FpGuard::enter();
+        let item: ITfDisplayAttributeInfo = PreeditAttributeInfo::new().into_interface();
+        Ok(DisplayAttributeEnumerator::new(vec![item]).into_interface())
+    }
+
+    fn GetDisplayAttributeInfo(&self, guid: *const GUID) -> Result<ITfDisplayAttributeInfo> {
+        let _fp = FpGuard::enter();
+        lookup_display_attribute(guid)
+    }
+}
+
+impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
+    fn OnSetThreadFocus(&self) -> Result<()> {
+        let _fp = FpGuard::enter();
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.refresh_system_preferences();
+            let focus_ctx = st
+                .thread_mgr
+                .as_ref()
+                .and_then(|tm| unsafe { tm.GetFocus().ok() })
+                .and_then(|dm| unsafe { dm.GetTop().ok() });
+            let comp_sink: ITfCompositionSink =
+                (&*self.as_interface::<ITfCompositionSink>()).clone();
+            st.sync_config_with_commit(focus_ctx.as_ref(), &comp_sink);
+        }
+        Ok(())
+    }
+
+    fn OnKillThreadFocus(&self) -> Result<()> {
+        let _fp = FpGuard::enter();
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.ctrl_shift.reset();
+            st.hide_candidate_ui();
+            st.hide_hud();
+        }
+        Ok(())
+    }
+}
+
+impl ITfCompartmentEventSink_Impl for PluriKeysProcessor_Impl {
+    fn OnChange(&self, _rguid: *const GUID) -> Result<()> {
+        let _fp = FpGuard::enter();
+        Ok(())
+    }
+}

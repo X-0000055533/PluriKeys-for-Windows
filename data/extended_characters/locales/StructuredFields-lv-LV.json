@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Bultiņa pa kreisi"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Bultiņa uz augšu"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Bultiņa pa labi"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Bultiņa uz leju"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Divvirzienu bultiņa"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Bultiņa uz augšu / Bultiņa uz leju"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Bultiņa uz augšu / Bultiņa pa kreisi"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Bultiņa uz augšu / Bultiņa pa labi"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Bultiņa uz leju / Bultiņa pa labi"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Bultiņa uz leju / Bultiņa pa kreisi"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Bultiņa pa kreisi · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Bultiņa pa labi · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Divvirzienu bultiņa · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dolāra zīme",
+      "note": "Kopīga zīme ASV, Kanādas, Austrālijas un Honkongas dolāram, jaunajam Taivānas dolāram un citām valūtām."
+    },
+    "Currency/00A2": {
+      "name": "Centa zīme",
+      "note": "ASV un Kanādas dolāra, kā arī citu valūtu centu kopīgā zīme; 100 centi = 1 dolārs."
+    },
+    "Currency/00A3": {
+      "name": "Lielbritānijas mārciņa",
+      "note": "Valūtas kods: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Jenas un juaņas zīme",
+      "note": "Japānas jenas un kontinentālajā Ķīnā lietotā Ķīnas juaņa kopīgā zīme."
+    },
+    "Currency/0E3F": {
+      "name": "Taizemes bāts",
+      "note": "Valūtas kods: THB"
+    },
+    "Currency/20A6": {
+      "name": "Nigērijas naira",
+      "note": "Valūtas kods: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Vona zīme",
+      "note": "Korejas pussalā plaši lietota valūtas zīme."
+    },
+    "Currency/20AA": {
+      "name": "Izraēlas šekelis",
+      "note": "Valūtas kods: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Eiro zīme",
+      "note": "Likumīgās valūtas simbols Francijā, Vācijā, Nīderlandē, Austrijā, Spānijā un citās kontinentālās Eiropas valstīs. Dažas valstis un teritorijas ārpus ES eiro arī vienpusēji izmanto kā likumīgu maksāšanas līdzekli vai faktiski kā galveno apgrozības valūtu."
+    },
+    "Currency/20B4": {
+      "name": "Ukrainas grivna",
+      "note": "Valūtas kods: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kazahstānas tenge",
+      "note": "Valūtas kods: KZT"
+    },
+    "Currency/20B9": {
+      "name": "Indijas rūpija",
+      "note": "Valūtas kods: INR"
+    },
+    "Currency/20BD": {
+      "name": "Krievijas rublis",
+      "note": "Valūtas kods: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Bieži lietots saīsinājums: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kirilicas lielais burts Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kirilicas lielais burts Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kirilicas lielais burts ukraiņu Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kirilicas lielais burts baltkrievu-ukraiņu I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kirilicas lielais burts Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kirilicas lielais burts Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kirilicas lielais burts Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kirilicas lielais burts Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kirilicas lielais burts Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kirilicas lielais burts I ar grāvi",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kirilicas lielais burts īsais U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kirilicas lielais burts Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kirilicas lielais burts A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kirilicas lielais burts Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kirilicas lielais burts Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kirilicas lielais burts Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kirilicas lielais burts De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kirilicas lielais burts Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kirilicas lielais burts Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kirilicas lielais burts Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kirilicas lielais burts I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kirilicas lielais burts īsais I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kirilicas lielais burts Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kirilicas lielais burts El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kirilicas lielais burts Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kirilicas lielais burts En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kirilicas lielais burts O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kirilicas lielais burts Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kirilicas lielais burts Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kirilicas lielais burts Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kirilicas lielais burts Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kirilicas lielais burts U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kirilicas lielais burts Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kirilicas lielais burts Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kirilicas lielais burts Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kirilicas lielais burts Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kirilicas lielais burts Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kirilicas lielais burts Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kirilicas lielais burts cietā zīme",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kirilicas lielais burts Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kirilicas lielais burts mīkstinājuma zīme",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kirilicas lielais burts E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kirilicas lielais burts Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kirilicas lielais burts Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kirilicas mazais burts A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kirilicas mazais burts Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kirilicas mazais burts Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kirilicas mazais burts Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kirilicas mazais burts De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kirilicas mazais burts Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kirilicas mazais burts Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kirilicas mazais burts Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kirilicas mazais burts I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kirilicas mazais burts īsais I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kirilicas mazais burts Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kirilicas mazais burts El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kirilicas mazais burts Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kirilicas mazais burts En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kirilicas mazais burts O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kirilicas mazais burts Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kirilicas mazais burts Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kirilicas mazais burts Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kirilicas mazais burts Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kirilicas mazais burts U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kirilicas mazais burts Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kirilicas mazais burts Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kirilicas mazais burts Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kirilicas mazais burts Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kirilicas mazais burts Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kirilicas mazais burts Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kirilicas mazais burts cietā zīme",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kirilicas mazais burts Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kirilicas mazais burts mīkstinājuma zīme",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kirilicas mazais burts E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kirilicas mazais burts Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kirilicas mazais burts Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kirilicas mazais burts Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kirilicas mazais burts Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kirilicas mazais burts ukraiņu Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kirilicas mazais burts baltkrievu-ukraiņu I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kirilicas mazais burts Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kirilicas mazais burts Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kirilicas mazais burts Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kirilicas mazais burts Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kirilicas mazais burts Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kirilicas mazais burts I ar grāvi",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kirilicas mazais burts īsais U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kirilicas mazais burts Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kirilicas lielais burts Ghe ar augšējo āķi",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kirilicas mazais burts Ghe ar augšējo āķi",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Daļskaitlis 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Daļskaitlis 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Daļskaitlis 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Daļskaitlis 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Daļskaitlis 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Daļskaitlis 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Daļskaitlis 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Daļskaitlis 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Daļskaitlis 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Daļskaitlis 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Daļskaitlis 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Daļskaitlis 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Daļskaitlis 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Daļskaitlis 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Daļskaitlis 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Daļskaitlis 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Daļskaitlis 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Daļskaitlis 7/8"
+    },
+    "Greek/0391": {
+      "name": "Grieķu lielais burts alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Grieķu lielais burts bēta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Grieķu lielais burts gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Grieķu lielais burts delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Grieķu lielais burts epsilons",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Grieķu lielais burts zēta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Grieķu lielais burts ēta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Grieķu lielais burts tēta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Grieķu lielais burts jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Grieķu lielais burts kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Grieķu lielais burts lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Grieķu lielais burts mī",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Grieķu lielais burts nī",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Grieķu lielais burts ksī",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Grieķu lielais burts omikrons",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Grieķu lielais burts pī",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Grieķu lielais burts ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Grieķu lielais burts sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Grieķu lielais burts tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Grieķu lielais burts ipsilons",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Grieķu lielais burts fī",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Grieķu lielais burts hī",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Grieķu lielais burts psī",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Grieķu lielais burts omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Grieķu mazais burts alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Grieķu mazais burts bēta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Grieķu mazais burts gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Grieķu mazais burts delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Grieķu mazais burts epsilons",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Grieķu mazais burts zēta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Grieķu mazais burts ēta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Grieķu mazais burts tēta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Grieķu mazais burts jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Grieķu mazais burts kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Grieķu mazais burts lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Grieķu mazais burts mī",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Grieķu mazais burts nī",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Grieķu mazais burts ksī",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Grieķu mazais burts omikrons",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Grieķu mazais burts pī",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Grieķu mazais burts ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Grieķu mazais burts sigma (vārda beigu forma)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Grieķu mazais burts sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Grieķu mazais burts tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Grieķu mazais burts ipsilons",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Grieķu mazais burts fī",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Grieķu mazais burts hī",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Grieķu mazais burts psī",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Grieķu mazais burts omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "gandrīz atvērts priekšējs nenoapaļots patskanis",
+      "note": "[æ] · patskanis"
+    },
+    "IPA/00E7": {
+      "name": "nebalsīgs palatāls frikatīvs",
+      "note": "[ç] · līdzskanis"
+    },
+    "IPA/00F0": {
+      "name": "balsīgs zobu frikatīvs",
+      "note": "[ð] · līdzskanis"
+    },
+    "IPA/00F8": {
+      "name": "pusaizvērts priekšējs noapaļots patskanis",
+      "note": "[ø] · patskanis"
+    },
+    "IPA/0127": {
+      "name": "nebalsīgs faringāls frikatīvs",
+      "note": "[ħ] · līdzskanis"
+    },
+    "IPA/014B": {
+      "name": "balsīgs velārs nazāls",
+      "note": "[ŋ] · līdzskanis"
+    },
+    "IPA/0153": {
+      "name": "pusatvērts priekšējs noapaļots patskanis",
+      "note": "[œ] · patskanis"
+    },
+    "IPA/0250": {
+      "name": "gandrīz atvērts centrāls nenoapaļots patskanis",
+      "note": "[ɐ] · patskanis"
+    },
+    "IPA/0251": {
+      "name": "atvērts aizmugurējs nenoapaļots patskanis",
+      "note": "[ɑ] · patskanis"
+    },
+    "IPA/0251-0303": {
+      "name": "atvērts aizmugurējs nenoapaļots nazalizēts patskanis",
+      "note": "[ɑ̃] · patskanis"
+    },
+    "IPA/0252": {
+      "name": "atvērts aizmugurējs noapaļots patskanis",
+      "note": "[ɒ] · patskanis"
+    },
+    "IPA/0253": {
+      "name": "balsīgs abpuslūpu implozīvs",
+      "note": "[ɓ] · līdzskanis"
+    },
+    "IPA/0254": {
+      "name": "pusatvērts aizmugurējs noapaļots patskanis",
+      "note": "[ɔ] · patskanis"
+    },
+    "IPA/0254-0303": {
+      "name": "pusatvērts aizmugurējs noapaļots nazalizēts patskanis",
+      "note": "[ɔ̃] · patskanis"
+    },
+    "IPA/0255": {
+      "name": "nebalsīgs alveolopalatāls frikatīvs",
+      "note": "[ɕ] · līdzskanis"
+    },
+    "IPA/0256": {
+      "name": "balsīgs retroflekss eksplozīvs slēdzenis",
+      "note": "[ɖ] · līdzskanis"
+    },
+    "IPA/0257": {
+      "name": "balsīgs alveolārs implozīvs",
+      "note": "[ɗ] · līdzskanis"
+    },
+    "IPA/0258": {
+      "name": "pusaizvērts centrāls nenoapaļots patskanis",
+      "note": "[ɘ] · patskanis"
+    },
+    "IPA/0259": {
+      "name": "šva (vidēja atvēruma centrālais patskanis)",
+      "note": "[ə] · patskanis"
+    },
+    "IPA/025A": {
+      "name": "rotizēts šva",
+      "note": "[ɚ] · patskanis"
+    },
+    "IPA/025B": {
+      "name": "pusatvērts priekšējs nenoapaļots patskanis",
+      "note": "[ɛ] · patskanis"
+    },
+    "IPA/025B-0303": {
+      "name": "pusatvērts priekšējs nenoapaļots nazalizēts patskanis",
+      "note": "[ɛ̃] · patskanis"
+    },
+    "IPA/025C": {
+      "name": "pusatvērts centrāls nenoapaļots patskanis",
+      "note": "[ɜ] · patskanis"
+    },
+    "IPA/025D": {
+      "name": "pusatvērts centrāls rotizēts patskanis",
+      "note": "[ɝ] · patskanis"
+    },
+    "IPA/025E": {
+      "name": "pusatvērts centrāls noapaļots patskanis",
+      "note": "[ɞ] · patskanis"
+    },
+    "IPA/025F": {
+      "name": "balsīgs palatāls eksplozīvs slēdzenis",
+      "note": "[ɟ] · līdzskanis"
+    },
+    "IPA/0260": {
+      "name": "balsīgs velārs implozīvs",
+      "note": "[ɠ] · līdzskanis"
+    },
+    "IPA/0261": {
+      "name": "balsīgs velārs eksplozīvs slēdzenis",
+      "note": "[ɡ] · līdzskanis"
+    },
+    "IPA/0262": {
+      "name": "balsīgs uvulārs eksplozīvs slēdzenis",
+      "note": "[ɢ] · līdzskanis"
+    },
+    "IPA/0263": {
+      "name": "balsīgs velārs frikatīvs",
+      "note": "[ɣ] · līdzskanis"
+    },
+    "IPA/0264": {
+      "name": "pusaizvērts aizmugurējs nenoapaļots patskanis",
+      "note": "[ɤ] · patskanis"
+    },
+    "IPA/0265": {
+      "name": "balsīgs labiopalatāls aproksimants",
+      "note": "[ɥ] · līdzskanis"
+    },
+    "IPA/0266": {
+      "name": "balsīgs glotāls frikatīvs",
+      "note": "[ɦ] · līdzskanis"
+    },
+    "IPA/0267": {
+      "name": "frikatīvs ar vienlaicīgu postalveolāru un velāru artikulāciju",
+      "note": "[ɧ] · līdzskanis"
+    },
+    "IPA/0268": {
+      "name": "aizvērts centrāls nenoapaļots patskanis",
+      "note": "[ɨ] · patskanis"
+    },
+    "IPA/026A": {
+      "name": "gandrīz aizvērts gandrīz priekšējs nenoapaļots patskanis",
+      "note": "[ɪ] · patskanis"
+    },
+    "IPA/026A-0308": {
+      "name": "gandrīz aizvērts gandrīz priekšējs nenoapaļots centralizēts patskanis",
+      "note": "[ɪ̈] · patskanis"
+    },
+    "IPA/026B": {
+      "name": "velarizēts alveolārs sānu aproksimants",
+      "note": "[ɫ] · līdzskanis"
+    },
+    "IPA/026C": {
+      "name": "nebalsīgs alveolārs sānu frikatīvs",
+      "note": "[ɬ] · līdzskanis"
+    },
+    "IPA/026D": {
+      "name": "balsīgs retroflekss sānu aproksimants",
+      "note": "[ɭ] · līdzskanis"
+    },
+    "IPA/026E": {
+      "name": "balsīgs alveolārs sānu frikatīvs",
+      "note": "[ɮ] · līdzskanis"
+    },
+    "IPA/026F": {
+      "name": "aizvērts aizmugurējs nenoapaļots patskanis",
+      "note": "[ɯ] · patskanis"
+    },
+    "IPA/0270": {
+      "name": "balsīgs velārs aproksimants",
+      "note": "[ɰ] · līdzskanis"
+    },
+    "IPA/0271": {
+      "name": "balsīgs lūpu-zobu nazāls",
+      "note": "[ɱ] · līdzskanis"
+    },
+    "IPA/0272": {
+      "name": "balsīgs palatāls nazāls",
+      "note": "[ɲ] · līdzskanis"
+    },
+    "IPA/0273": {
+      "name": "balsīgs retroflekss nazāls",
+      "note": "[ɳ] · līdzskanis"
+    },
+    "IPA/0274": {
+      "name": "balsīgs uvulārs nazāls",
+      "note": "[ɴ] · līdzskanis"
+    },
+    "IPA/0275": {
+      "name": "pusaizvērts centrāls noapaļots patskanis",
+      "note": "[ɵ] · patskanis"
+    },
+    "IPA/0276": {
+      "name": "atvērts priekšējs noapaļots patskanis",
+      "note": "[ɶ] · patskanis"
+    },
+    "IPA/0278": {
+      "name": "nebalsīgs abpuslūpu frikatīvs",
+      "note": "[ɸ] · līdzskanis"
+    },
+    "IPA/0279": {
+      "name": "balsīgs alveolārs aproksimants",
+      "note": "[ɹ] · līdzskanis"
+    },
+    "IPA/027A": {
+      "name": "balsīgs alveolārs sānu vienpiesitiena līdzskanis",
+      "note": "[ɺ] · līdzskanis"
+    },
+    "IPA/027B": {
+      "name": "balsīgs retroflekss aproksimants",
+      "note": "[ɻ] · līdzskanis"
+    },
+    "IPA/027D": {
+      "name": "balsīgs retroflekss vienpiesitiena līdzskanis",
+      "note": "[ɽ] · līdzskanis"
+    },
+    "IPA/027E": {
+      "name": "balsīgs alveolārs vienpiesitiena līdzskanis",
+      "note": "[ɾ] · līdzskanis"
+    },
+    "IPA/0280": {
+      "name": "balsīgs uvulārs vibrants",
+      "note": "[ʀ] · līdzskanis"
+    },
+    "IPA/0281": {
+      "name": "balsīgs uvulārs frikatīvs",
+      "note": "[ʁ] · līdzskanis"
+    },
+    "IPA/0282": {
+      "name": "nebalsīgs retroflekss frikatīvs",
+      "note": "[ʂ] · līdzskanis"
+    },
+    "IPA/0283": {
+      "name": "nebalsīgs postalveolārs frikatīvs",
+      "note": "[ʃ] · līdzskanis"
+    },
+    "IPA/0284": {
+      "name": "balsīgs palatāls implozīvs",
+      "note": "[ʄ] · līdzskanis"
+    },
+    "IPA/0288": {
+      "name": "nebalsīgs retroflekss eksplozīvs slēdzenis",
+      "note": "[ʈ] · līdzskanis"
+    },
+    "IPA/0289": {
+      "name": "aizvērts centrāls noapaļots patskanis",
+      "note": "[ʉ] · patskanis"
+    },
+    "IPA/028A": {
+      "name": "gandrīz aizvērts gandrīz aizmugurējs noapaļots patskanis",
+      "note": "[ʊ] · patskanis"
+    },
+    "IPA/028B": {
+      "name": "balsīgs lūpu-zobu aproksimants",
+      "note": "[ʋ] · līdzskanis"
+    },
+    "IPA/028C": {
+      "name": "pusatvērts aizmugurējs nenoapaļots patskanis",
+      "note": "[ʌ] · patskanis"
+    },
+    "IPA/028D": {
+      "name": "nebalsīgs labiovelārs frikatīvs",
+      "note": "[ʍ] · līdzskanis"
+    },
+    "IPA/028E": {
+      "name": "balsīgs palatāls sānu aproksimants",
+      "note": "[ʎ] · līdzskanis"
+    },
+    "IPA/028F": {
+      "name": "gandrīz aizvērts gandrīz priekšējs noapaļots patskanis",
+      "note": "[ʏ] · patskanis"
+    },
+    "IPA/0290": {
+      "name": "balsīgs retroflekss frikatīvs",
+      "note": "[ʐ] · līdzskanis"
+    },
+    "IPA/0291": {
+      "name": "balsīgs alveolopalatāls frikatīvs",
+      "note": "[ʑ] · līdzskanis"
+    },
+    "IPA/0292": {
+      "name": "balsīgs postalveolārs frikatīvs",
+      "note": "[ʒ] · līdzskanis"
+    },
+    "IPA/0294": {
+      "name": "glotāls slēdzenis",
+      "note": "[ʔ] · līdzskanis"
+    },
+    "IPA/0295": {
+      "name": "balsīgs faringāls frikatīvs",
+      "note": "[ʕ] · līdzskanis"
+    },
+    "IPA/0299": {
+      "name": "balsīgs abpuslūpu vibrants",
+      "note": "[ʙ] · līdzskanis"
+    },
+    "IPA/029B": {
+      "name": "balsīgs uvulārs implozīvs",
+      "note": "[ʛ] · līdzskanis"
+    },
+    "IPA/029C": {
+      "name": "nebalsīgs epiglotāls frikatīvs",
+      "note": "[ʜ] · līdzskanis"
+    },
+    "IPA/029D": {
+      "name": "balsīgs palatāls frikatīvs",
+      "note": "[ʝ] · līdzskanis"
+    },
+    "IPA/029F": {
+      "name": "balsīgs velārs sānu aproksimants",
+      "note": "[ʟ] · līdzskanis"
+    },
+    "IPA/02A1": {
+      "name": "epiglotāls eksplozīvs slēdzenis",
+      "note": "[ʡ] · līdzskanis"
+    },
+    "IPA/02A2": {
+      "name": "balsīgs epiglotāls frikatīvs",
+      "note": "[ʢ] · līdzskanis"
+    },
+    "IPA/02B0": {
+      "name": "aspirācijas zīme",
+      "note": "[tʰ] · diakritiskā zīme"
+    },
+    "IPA/02B2": {
+      "name": "palatalizācijas zīme",
+      "note": "[tʲ] · diakritiskā zīme"
+    },
+    "IPA/02B7": {
+      "name": "labializācijas zīme",
+      "note": "[tʷ] · diakritiskā zīme"
+    },
+    "IPA/02C8": {
+      "name": "galvenais uzsvars",
+      "note": "[ˈa] · suprasegmentālā zīme"
+    },
+    "IPA/02CC": {
+      "name": "sekundārais uzsvars",
+      "note": "[ˌa] · suprasegmentālā zīme"
+    },
+    "IPA/03B2": {
+      "name": "balsīgs abpuslūpu frikatīvs",
+      "note": "[β] · līdzskanis"
+    },
+    "IPA/03B8": {
+      "name": "nebalsīgs zobu frikatīvs",
+      "note": "[θ] · līdzskanis"
+    },
+    "IPA/03C7": {
+      "name": "nebalsīgs uvulārs frikatīvs",
+      "note": "[χ] · līdzskanis"
+    },
+    "IPA/2C71": {
+      "name": "balsīgs lūpu-zobu vienpiesitiena līdzskanis",
+      "note": "[ⱱ] · līdzskanis"
+    },
+    "IPA/A78E": {
+      "name": "nebalsīgs retroflekss sānu frikatīvs",
+      "note": "[ꞎ] · līdzskanis"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "franču · itāļu · katalāņu · skotu gēlu",
+      "name": "Latīņu lielais burts A (gravis)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spāņu · portugāļu · čehu · īru",
+      "name": "Latīņu lielais burts A (akūts)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "franču · portugāļu · rumāņu · velsiešu",
+      "name": "Latīņu lielais burts A (cirkumflekss)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugāļu",
+      "name": "Latīņu lielais burts A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "vācu · somu · zviedru · igauņu",
+      "name": "Latīņu lielais burts A (diaerēze)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "zviedru · norvēģu · dāņu",
+      "name": "Latīņu lielais burts A (aplītis virs burta)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "dāņu · norvēģu · islandiešu",
+      "name": "Latīņu lielais burts Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "franču · portugāļu · katalāņu",
+      "name": "Latīņu lielais burts C (sedilla)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "franču · itāļu · katalāņu",
+      "name": "Latīņu lielais burts E (gravis)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "franču · spāņu · ungāru · īru",
+      "name": "Latīņu lielais burts E (akūts)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "franču · portugāļu",
+      "name": "Latīņu lielais burts E (cirkumflekss)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "franču · holandiešu",
+      "name": "Latīņu lielais burts E (diaerēze)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "itāļu · skotu gēlu",
+      "name": "Latīņu lielais burts I (gravis)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spāņu · islandiešu · īru",
+      "name": "Latīņu lielais burts I (akūts)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "franču · rumāņu",
+      "name": "Latīņu lielais burts I (cirkumflekss)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "franču · holandiešu · katalāņu",
+      "name": "Latīņu lielais burts I (diaerēze)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandiešu",
+      "name": "Latīņu lielais burts Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spāņu",
+      "name": "Latīņu lielais burts N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "itāļu · katalāņu · skotu gēlu",
+      "name": "Latīņu lielais burts O (gravis)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spāņu · poļu · čehu · ungāru",
+      "name": "Latīņu lielais burts O (akūts)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "franču · portugāļu",
+      "name": "Latīņu lielais burts O (cirkumflekss)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugāļu · igauņu",
+      "name": "Latīņu lielais burts O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "vācu · zviedru · somu · igauņu",
+      "name": "Latīņu lielais burts O (diaerēze)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "dāņu · norvēģu",
+      "name": "Latīņu lielais burts Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "franču · itāļu · skotu gēlu",
+      "name": "Latīņu lielais burts U (gravis)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spāņu · īru · islandiešu · ungāru",
+      "name": "Latīņu lielais burts U (akūts)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "franču · velsiešu",
+      "name": "Latīņu lielais burts U (cirkumflekss)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "vācu · ungāru · spāņu",
+      "name": "Latīņu lielais burts U (diaerēze)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandiešu · čehu · slovāku",
+      "name": "Latīņu lielais burts Y (akūts)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandiešu",
+      "name": "Latīņu lielais burts Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "vācu",
+      "name": "Burts ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "franču · itāļu · katalāņu · skotu gēlu",
+      "name": "Latīņu mazais burts a (gravis)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spāņu · portugāļu · čehu · īru",
+      "name": "Latīņu mazais burts a (akūts)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "franču · portugāļu · rumāņu · velsiešu",
+      "name": "Latīņu mazais burts a (cirkumflekss)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugāļu",
+      "name": "Latīņu mazais burts a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "vācu · somu · zviedru · igauņu",
+      "name": "Latīņu mazais burts a (diaerēze)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "zviedru · norvēģu · dāņu",
+      "name": "Latīņu mazais burts a (aplītis virs burta)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "dāņu · norvēģu · islandiešu",
+      "name": "Burts æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "franču · portugāļu · katalāņu",
+      "name": "Latīņu mazais burts c (sedilla)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "franču · itāļu · katalāņu",
+      "name": "Latīņu mazais burts e (gravis)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "franču · spāņu · ungāru · īru",
+      "name": "Latīņu mazais burts e (akūts)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "franču · portugāļu",
+      "name": "Latīņu mazais burts e (cirkumflekss)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "franču · holandiešu",
+      "name": "Latīņu mazais burts e (diaerēze)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "itāļu · skotu gēlu",
+      "name": "Latīņu mazais burts i (gravis)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spāņu · islandiešu · īru",
+      "name": "Latīņu mazais burts i (akūts)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "franču · rumāņu",
+      "name": "Latīņu mazais burts i (cirkumflekss)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "franču · holandiešu · katalāņu",
+      "name": "Latīņu mazais burts i (diaerēze)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandiešu",
+      "name": "Burts ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spāņu",
+      "name": "Latīņu mazais burts n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "itāļu · katalāņu · skotu gēlu",
+      "name": "Latīņu mazais burts o (gravis)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spāņu · poļu · čehu · ungāru",
+      "name": "Latīņu mazais burts o (akūts)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "franču · portugāļu",
+      "name": "Latīņu mazais burts o (cirkumflekss)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugāļu · igauņu",
+      "name": "Latīņu mazais burts o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "vācu · zviedru · somu · igauņu",
+      "name": "Latīņu mazais burts o (diaerēze)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "dāņu · norvēģu",
+      "name": "Burts ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "franču · itāļu · skotu gēlu",
+      "name": "Latīņu mazais burts u (gravis)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spāņu · īru · islandiešu · ungāru",
+      "name": "Latīņu mazais burts u (akūts)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "franču · velsiešu",
+      "name": "Latīņu mazais burts u (cirkumflekss)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "vācu · ungāru · spāņu",
+      "name": "Latīņu mazais burts u (diaerēze)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandiešu · čehu · slovāku",
+      "name": "Latīņu mazais burts y (akūts)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandiešu",
+      "name": "Burts þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "franču · velsiešu",
+      "name": "Latīņu mazais burts y (diaerēze)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts A (makrons)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts a (makrons)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu lielais burts A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu mazais burts a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "poļu · lietuviešu",
+      "name": "Latīņu lielais burts A (ogoneks)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "poļu · lietuviešu",
+      "name": "Latīņu mazais burts a (ogoneks)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "poļu · horvātu",
+      "name": "Latīņu lielais burts C (akūts)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "poļu · horvātu",
+      "name": "Latīņu mazais burts c (akūts)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts C (cirkumflekss)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts c (cirkumflekss)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu lielais burts C (ček)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu mazais burts c (ček)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu lielais burts D (ček)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu mazais burts d (ček)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu lielais burts Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Burts đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts E (makrons)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts e (makrons)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu lielais burts E (punkts virs burta)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu mazais burts e (punkts virs burta)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "poļu · lietuviešu",
+      "name": "Latīņu lielais burts E (ogoneks)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "poļu · lietuviešu",
+      "name": "Latīņu mazais burts e (ogoneks)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu lielais burts E (ček)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu mazais burts e (ček)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts G (cirkumflekss)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts g (cirkumflekss)"
+    },
+    "Latin/0120": {
+      "name": "Latīņu lielais burts G (punkts virs burta)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Latīņu mazais burts g (punkts virs burta)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts G (sedilla)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts g (sedilla)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts H (cirkumflekss)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts h (cirkumflekss)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts I (makrons)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts i (makrons)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu lielais burts I (ogoneks)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu mazais burts i (ogoneks)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "holandiešu",
+      "name": "Latīņu lielais burts IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "holandiešu",
+      "name": "Latīņu mazais burts ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts J (cirkumflekss)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts j (cirkumflekss)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts K (sedilla)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts k (sedilla)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu lielais burts L (akūts)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu mazais burts l (akūts)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts L (sedilla)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts l (sedilla)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu lielais burts L (ček)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu mazais burts l (ček)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu lielais burts Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "poļu",
+      "name": "Burts ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu lielais burts N (akūts)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu mazais burts n (akūts)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu lielais burts N (sedilla)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "latviešu",
+      "name": "Latīņu mazais burts n (sedilla)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu lielais burts N (ček)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu mazais burts n (ček)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "ungāru",
+      "name": "Latīņu lielais burts O (dubultakūts)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "ungāru",
+      "name": "Latīņu mazais burts o (dubultakūts)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "franču",
+      "name": "Latīņu lielais burts Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "franču",
+      "name": "Burts œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu lielais burts R (akūts)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovāku",
+      "name": "Latīņu mazais burts r (akūts)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu lielais burts R (ček)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu mazais burts r (ček)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu lielais burts S (akūts)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu mazais burts s (akūts)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts S (cirkumflekss)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts s (cirkumflekss)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu lielais burts S (ček)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu mazais burts s (ček)"
+    },
+    "Latin/0162": {
+      "name": "Latīņu lielais burts T (sedilla)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Latīņu mazais burts t (sedilla)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu lielais burts T (ček)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "čehu · slovāku",
+      "name": "Latīņu mazais burts t (ček)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "latviešu · lietuviešu",
+      "name": "Latīņu lielais burts U (makrons)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "latviešu · lietuviešu",
+      "name": "Latīņu mazais burts u (makrons)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu lielais burts U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Latīņu mazais burts u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu lielais burts U (aplītis virs burta)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "čehu",
+      "name": "Latīņu mazais burts u (aplītis virs burta)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "ungāru",
+      "name": "Latīņu lielais burts U (dubultakūts)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "ungāru",
+      "name": "Latīņu mazais burts u (dubultakūts)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu lielais burts U (ogoneks)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "lietuviešu",
+      "name": "Latīņu mazais burts u (ogoneks)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts W (cirkumflekss)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts w (cirkumflekss)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts Y (cirkumflekss)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts y (cirkumflekss)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "franču · velsiešu",
+      "name": "Latīņu lielais burts Y (diaerēze)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu lielais burts Z (akūts)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu mazais burts z (akūts)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu lielais burts Z (punkts virs burta)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "poļu",
+      "name": "Latīņu mazais burts z (punkts virs burta)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu lielais burts Z (ček)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "čehu · slovāku · horvātu · slovēņu",
+      "name": "Latīņu mazais burts z (ček)"
+    },
+    "Latin/018F": {
+      "name": "Latīņu lielais burts Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu lielais burts DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu divburts ar lielo sākumburtu Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu mazais burts dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu lielais burts LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu divburts ar lielo sākumburtu Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu mazais burts lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu lielais burts NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu divburts ar lielo sākumburtu Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "horvātu · serbu",
+      "name": "Latīņu mazais burts nj"
+    },
+    "Latin/01E6": {
+      "name": "Latīņu lielais burts G (ček)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Latīņu mazais burts g (ček)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Latīņu mazais burts j (ček)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latīņu lielais burts DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latīņu divburts ar lielo sākumburtu Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latīņu mazais burts dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu lielais burts S (komats zem burta)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu mazais burts s (komats zem burta)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu lielais burts T (komats zem burta)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rumāņu",
+      "name": "Latīņu mazais burts t (komats zem burta)"
+    },
+    "Latin/0259": {
+      "name": "Burts ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latīņu lielais burts H (punkts zem burta)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Latīņu mazais burts h (punkts zem burta)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latīņu lielais burts L (punkts zem burta)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Latīņu mazais burts l (punkts zem burta)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts W (gravis)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts w (gravis)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts W (akūts)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts w (akūts)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts W (diaerēze)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts w (diaerēze)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "vācu",
+      "name": "Latīņu lielais burts ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu lielais burts Y (gravis)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "velsiešu",
+      "name": "Latīņu mazais burts y (gravis)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "loģiskais noliegums"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Plus mīnus zīme"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Reizināšanas zīme"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Dalīšanas zīme"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "kompleksie skaitļi"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "naturālie skaitļi"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "racionālie skaitļi"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "reālie skaitļi"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "veselie skaitļi"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Visiem"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "kopas papildinājums"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Parciālais atvasinājums"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Eksistē"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "neeksistē"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tukša kopa"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Pieder kopai"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Nepieder kopai"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "reizinājuma operators"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Summa"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matemātiskā mīnusa zīme"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "mīnuss vai pluss"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "pilna punkta operators"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Kvadrātsakne"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "proporcionāls"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Bezgalība"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "loģiskais UN"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "loģiskais VAI"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Kopu šķēlums"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Kopu apvienojums"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integrālis"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "tātad"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "jo"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "aptuveni vienāds",
+      "note": "Atkarībā no nozares var apzīmēt aptuvenu vienādību, kongruenci vai izomorfismu"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Aptuveni vienāds"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "definēts kā"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "novērtēta vienādība",
+      "note": "Atkarībā no konteksta var apzīmēt novērtējumu vai atbilstību"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "vienāds pēc definīcijas"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "pārbaudāma vienādība"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Nav vienāds"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identisks"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "nav identisks"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Mazāks vai vienāds"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Lielāks vai vienāds"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "daudz mazāks par"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "daudz lielāks par"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "mazāks vai aptuveni vienāds"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "lielāks vai aptuveni vienāds"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Apakškopa"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "virskopa"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Apakškopa vai vienāds"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "virskopa vai vienāda"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "pluss aplī"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "reizinājums aplī"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "reizināšanas punkts"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "kreisā leņķiekava"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "labā leņķiekava"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "kreisā dubultā leņķiekava"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "labā dubultā leņķiekava"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Apgriezta izsaukuma zīme"
+    },
+    "PK/punct/00AB": {
+      "name": "Dubultās leņķpēdiņas"
+    },
+    "PK/punct/00BB": {
+      "name": "Dubultās leņķpēdiņas"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Apgriezta jautājuma zīme"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Vienotājzīme"
+    },
+    "PK/punct/2014": {
+      "name": "Domuzīme"
+    },
+    "PK/punct/2018": {
+      "name": "Atverošās vienkāršās pēdiņas"
+    },
+    "PK/punct/2019": {
+      "name": "Noslēdzošās vienkāršās pēdiņas"
+    },
+    "PK/punct/201A": {
+      "name": "Zemās vienkāršās pēdiņas"
+    },
+    "PK/punct/201C": {
+      "name": "Atverošās pēdiņas"
+    },
+    "PK/punct/201D": {
+      "name": "Aizverošās pēdiņas"
+    },
+    "PK/punct/201E": {
+      "name": "Zemās dubultpēdiņas"
+    },
+    "PK/punct/2026": {
+      "example": "Un tad…",
+      "name": "Daudzpunkte"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Loka minūte"
+    },
+    "PK/punct/2039": {
+      "name": "Vienkāršās leņķpēdiņas"
+    },
+    "PK/punct/203A": {
+      "name": "Vienkāršās leņķpēdiņas"
+    },
+    "PK/spacing/00A0": {
+      "name": "Nedalāmā atstarpe"
+    },
+    "PK/spacing/202F": {
+      "name": "Šaura nedalāmā atstarpe"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kubiskā sakne"
+    },
+    "Pinyin/00E0": {
+      "name": "patskanis a",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/00E1": {
+      "name": "patskanis a",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/00E8": {
+      "name": "patskanis e",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/00E9": {
+      "name": "patskanis e",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/00EA": {
+      "name": "patskanis ê",
+      "note": "Rets patstāvīgs patskaņa [ɛ] pieraksts savienojumos ie un üe (ye un yue bez sākuma līdzskaņa), atšķirīgs no parastā e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "patskanis i",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/00ED": {
+      "name": "patskanis i",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/00F2": {
+      "name": "patskanis o",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/00F3": {
+      "name": "patskanis o",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/00F9": {
+      "name": "patskanis u",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/00FA": {
+      "name": "patskanis u",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/00FC": {
+      "name": "patskanis ü",
+      "note": "ü apzīmē šauru priekšējās rindas noapaļotu patskani. Punktus izlaiž ju, qu, xu, yu, bet saglabā nü un lü."
+    },
+    "Pinyin/0101": {
+      "name": "patskanis a",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/0109": {
+      "name": "piņjiņa saīsinājums ĉ",
+      "note": "Rets ch saīsinājums, ko Hanyu Pinyin pieļauj ķīnzīmju izrunas pierakstā."
+    },
+    "Pinyin/0113": {
+      "name": "patskanis e",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/011B": {
+      "name": "patskanis e",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/012B": {
+      "name": "patskanis i",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/0144": {
+      "name": "zilbisks nazālis n",
+      "note": "kāpjošs tonis (otrais tonis); Rets vārdnīcas pieraksts zilbiskam nazālim n izsauksmē, piemēram, 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "zilbisks nazālis n",
+      "note": "krītoši kāpjošs tonis (trešais tonis); Rets vārdnīcas pieraksts zilbiskam nazālim n izsauksmē, piemēram, 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "piņjiņa saīsinājums ŋ",
+      "note": "Rets ng saīsinājums, ko Hanyu Pinyin pieļauj ķīnzīmju izrunas pierakstā."
+    },
+    "Pinyin/014D": {
+      "name": "patskanis o",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/015D": {
+      "name": "piņjiņa saīsinājums ŝ",
+      "note": "Rets sh saīsinājums, ko Hanyu Pinyin pieļauj ķīnzīmju izrunas pierakstā."
+    },
+    "Pinyin/016B": {
+      "name": "patskanis u",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/01CE": {
+      "name": "patskanis a",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/01D0": {
+      "name": "patskanis i",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/01D2": {
+      "name": "patskanis o",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/01D4": {
+      "name": "patskanis u",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/01D6": {
+      "name": "patskanis ü",
+      "note": "augsts līdzens tonis (pirmais tonis)"
+    },
+    "Pinyin/01D8": {
+      "name": "patskanis ü",
+      "note": "kāpjošs tonis (otrais tonis)"
+    },
+    "Pinyin/01DA": {
+      "name": "patskanis ü",
+      "note": "krītoši kāpjošs tonis (trešais tonis)"
+    },
+    "Pinyin/01DC": {
+      "name": "patskanis ü",
+      "note": "krītošs tonis (ceturtais tonis)"
+    },
+    "Pinyin/01F9": {
+      "name": "zilbisks nazālis n",
+      "note": "krītošs tonis (ceturtais tonis); Rets vārdnīcas pieraksts zilbiskam nazālim n izsauksmē, piemēram, 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "zilbisks nazālis m",
+      "note": "kāpjošs tonis (otrais tonis); Rets vārdnīcas pieraksts zilbiskam nazālim m izsauksmē, piemēram, 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "piņjiņa saīsinājums ẑ",
+      "note": "Rets zh saīsinājums, ko Hanyu Pinyin pieļauj ķīnzīmju izrunas pierakstā."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Paragrāfa zīme"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Autortiesību zīme"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Reģistrētas preču zīmes simbols"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Grāda zīme"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "rindkopas zīme"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "dunča zīme"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "dubultā dunča zīme"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "saraksta punkts"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "promiles zīme"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "zīme uz desmit tūkstošiem"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Loka sekunde"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "trīskāršais prims"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "atsauces zīme"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "četrkāršais prims"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Numura zīme"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "skaņu ieraksta autortiesību zīme"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Preču zīmes simbols"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Diametra simbols"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "mazs melns kvadrāts"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "tukšs saraksta punkts"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "ķeksītis"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "trekns ķeksītis"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "krustiņš"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "trekns krustiņš"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Augšraksts 2",
+      "note": "Kvadrātā"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Augšraksts 3",
+      "note": "Kubā"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Augšraksts 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Augšraksts h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Augšraksts j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Augšraksts r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Augšraksts w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Augšraksts y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Augšraksts l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Augšraksts s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Augšraksts x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Augšraksts a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Augšraksts b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Augšraksts d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Augšraksts e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Augšraksts g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Augšraksts k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Augšraksts m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Augšraksts o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Augšraksts p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Augšraksts t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Augšraksts u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Augšraksts v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Apakšraksts i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Apakšraksts r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Apakšraksts u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Apakšraksts v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Augšraksts c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Augšraksts f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Augšraksts z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Augšraksts 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Augšraksts i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Augšraksts 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Augšraksts 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Augšraksts 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Augšraksts 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Augšraksts 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Augšraksts 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Augšraksts +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Augšraksts -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Augšraksts ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Augšraksts ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Augšraksts )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Augšraksts n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Apakšraksts 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Apakšraksts 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Apakšraksts 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Apakšraksts 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Apakšraksts 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Apakšraksts 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Apakšraksts 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Apakšraksts 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Apakšraksts 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Apakšraksts 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Apakšraksts +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Apakšraksts -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Apakšraksts ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Apakšraksts ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Apakšraksts )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Apakšraksts a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Apakšraksts e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Apakšraksts o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Apakšraksts x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Apakšraksts h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Apakšraksts k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Apakšraksts l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Apakšraksts m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Apakšraksts n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Apakšraksts p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Apakšraksts s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Apakšraksts t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Apakšraksts j"
+    },
+    "literal.grave": {
+      "name": "Gravis"
+    },
+    "literal/!": {
+      "name": "Izsaukuma zīme"
+    },
+    "literal/\"": {
+      "name": "Taisnās dubultpēdiņas"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Procentu zīme"
+    },
+    "literal/'": {
+      "name": "Taisnais apostrofs"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Zvaigznīte"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Plus zīme"
+    },
+    "literal/-": {
+      "name": "Defise-mīnuss"
+    },
+    "literal/.": {
+      "name": "Punkts"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Slīpsvītra"
+    },
+    "literal/<": {
+      "name": "Mazāks par zīmi"
+    },
+    "literal/=": {
+      "name": "Vienādības zīme"
+    },
+    "literal/>": {
+      "name": "Lielāks par zīmi"
+    },
+    "literal/?": {
+      "name": "Jautājuma zīme"
+    },
+    "literal/A": {
+      "name": "Latīņu lielais burts A"
+    },
+    "literal/AA": {
+      "name": "Latīņu burtu savienojums AA"
+    },
+    "literal/AE": {
+      "name": "Latīņu burtu savienojums AE"
+    },
+    "literal/Aa": {
+      "name": "Latīņu burtu savienojums Aa"
+    },
+    "literal/Ae": {
+      "name": "Latīņu burtu savienojums Ae"
+    },
+    "literal/B": {
+      "name": "Latīņu lielais burts B"
+    },
+    "literal/C": {
+      "name": "Latīņu lielais burts C"
+    },
+    "literal/D": {
+      "name": "Latīņu lielais burts D"
+    },
+    "literal/DH": {
+      "name": "Latīņu burtu savienojums DH"
+    },
+    "literal/DZ": {
+      "name": "Latīņu burtu savienojums DZ"
+    },
+    "literal/Dh": {
+      "name": "Latīņu burtu savienojums Dh"
+    },
+    "literal/Dz": {
+      "name": "Latīņu burtu savienojums Dz"
+    },
+    "literal/E": {
+      "name": "Latīņu lielais burts E"
+    },
+    "literal/F": {
+      "name": "Latīņu lielais burts F"
+    },
+    "literal/G": {
+      "name": "Latīņu lielais burts G"
+    },
+    "literal/H": {
+      "name": "Latīņu lielais burts H"
+    },
+    "literal/I": {
+      "name": "Latīņu lielais burts I"
+    },
+    "literal/IJ": {
+      "name": "Latīņu burtu savienojums IJ"
+    },
+    "literal/Ij": {
+      "name": "Latīņu burtu savienojums Ij"
+    },
+    "literal/J": {
+      "name": "Latīņu lielais burts J"
+    },
+    "literal/K": {
+      "name": "Latīņu lielais burts K"
+    },
+    "literal/L": {
+      "name": "Latīņu lielais burts L"
+    },
+    "literal/LJ": {
+      "name": "Latīņu burtu savienojums LJ"
+    },
+    "literal/Lj": {
+      "name": "Latīņu burtu savienojums Lj"
+    },
+    "literal/M": {
+      "name": "Latīņu lielais burts M"
+    },
+    "literal/N": {
+      "name": "Latīņu lielais burts N"
+    },
+    "literal/NJ": {
+      "name": "Latīņu burtu savienojums NJ"
+    },
+    "literal/Nj": {
+      "name": "Latīņu burtu savienojums Nj"
+    },
+    "literal/O": {
+      "name": "Latīņu lielais burts O"
+    },
+    "literal/OE": {
+      "name": "Latīņu burtu savienojums OE"
+    },
+    "literal/Oe": {
+      "name": "Latīņu burtu savienojums Oe"
+    },
+    "literal/P": {
+      "name": "Latīņu lielais burts P"
+    },
+    "literal/Q": {
+      "name": "Latīņu lielais burts Q"
+    },
+    "literal/R": {
+      "name": "Latīņu lielais burts R"
+    },
+    "literal/S": {
+      "name": "Latīņu lielais burts S"
+    },
+    "literal/SS": {
+      "name": "Latīņu burtu savienojums SS"
+    },
+    "literal/Ss": {
+      "name": "Latīņu burtu savienojums Ss"
+    },
+    "literal/T": {
+      "name": "Latīņu lielais burts T"
+    },
+    "literal/TH": {
+      "name": "Latīņu burtu savienojums TH"
+    },
+    "literal/TM": {
+      "name": "Latīņu burtu savienojums TM"
+    },
+    "literal/Th": {
+      "name": "Latīņu burtu savienojums Th"
+    },
+    "literal/U": {
+      "name": "Latīņu lielais burts U"
+    },
+    "literal/UE": {
+      "name": "Latīņu burtu savienojums UE"
+    },
+    "literal/Ue": {
+      "name": "Latīņu burtu savienojums Ue"
+    },
+    "literal/V": {
+      "name": "Latīņu lielais burts V"
+    },
+    "literal/W": {
+      "name": "Latīņu lielais burts W"
+    },
+    "literal/X": {
+      "name": "Latīņu lielais burts X"
+    },
+    "literal/Y": {
+      "name": "Latīņu lielais burts Y"
+    },
+    "literal/Z": {
+      "name": "Latīņu lielais burts Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Cirkumflekss"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Pasvītrojuma zīme"
+    },
+    "literal/a": {
+      "name": "Latīņu mazais burts a"
+    },
+    "literal/aa": {
+      "name": "Latīņu burtu savienojums aa"
+    },
+    "literal/ae": {
+      "name": "Latīņu burtu savienojums ae"
+    },
+    "literal/b": {
+      "name": "Latīņu mazais burts b"
+    },
+    "literal/c": {
+      "name": "Latīņu mazais burts c"
+    },
+    "literal/d": {
+      "name": "Latīņu mazais burts d"
+    },
+    "literal/dh": {
+      "name": "Latīņu burtu savienojums dh"
+    },
+    "literal/dz": {
+      "name": "Latīņu burtu savienojums dz"
+    },
+    "literal/e": {
+      "name": "Latīņu mazais burts e"
+    },
+    "literal/f": {
+      "name": "Latīņu mazais burts f"
+    },
+    "literal/g": {
+      "name": "Latīņu mazais burts g"
+    },
+    "literal/h": {
+      "name": "Latīņu mazais burts h"
+    },
+    "literal/i": {
+      "name": "Latīņu mazais burts i"
+    },
+    "literal/ij": {
+      "name": "Latīņu burtu savienojums ij"
+    },
+    "literal/j": {
+      "name": "Latīņu mazais burts j"
+    },
+    "literal/k": {
+      "name": "Latīņu mazais burts k"
+    },
+    "literal/l": {
+      "name": "Latīņu mazais burts l"
+    },
+    "literal/lj": {
+      "name": "Latīņu burtu savienojums lj"
+    },
+    "literal/m": {
+      "name": "Latīņu mazais burts m"
+    },
+    "literal/n": {
+      "name": "Latīņu mazais burts n"
+    },
+    "literal/nj": {
+      "name": "Latīņu burtu savienojums nj"
+    },
+    "literal/o": {
+      "name": "Latīņu mazais burts o"
+    },
+    "literal/oe": {
+      "name": "Latīņu burtu savienojums oe"
+    },
+    "literal/p": {
+      "name": "Latīņu mazais burts p"
+    },
+    "literal/q": {
+      "name": "Latīņu mazais burts q"
+    },
+    "literal/r": {
+      "name": "Latīņu mazais burts r"
+    },
+    "literal/s": {
+      "name": "Latīņu mazais burts s"
+    },
+    "literal/ss": {
+      "name": "Latīņu burtu savienojums ss"
+    },
+    "literal/t": {
+      "name": "Latīņu mazais burts t"
+    },
+    "literal/th": {
+      "name": "Latīņu burtu savienojums th"
+    },
+    "literal/tm": {
+      "name": "Latīņu burtu savienojums tm"
+    },
+    "literal/u": {
+      "name": "Latīņu mazais burts u"
+    },
+    "literal/ue": {
+      "name": "Latīņu burtu savienojums ue"
+    },
+    "literal/v": {
+      "name": "Latīņu mazais burts v"
+    },
+    "literal/w": {
+      "name": "Latīņu mazais burts w"
+    },
+    "literal/x": {
+      "name": "Latīņu mazais burts x"
+    },
+    "literal/y": {
+      "name": "Latīņu mazais burts y"
+    },
+    "literal/z": {
+      "name": "Latīņu mazais burts z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "ASCII rakstzīme U+007E; Unix tipa ceļos ~ bieži apzīmē mājas direktoriju."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "lv-LV",
+  "reviewed": false,
+  "schema": 1
+}

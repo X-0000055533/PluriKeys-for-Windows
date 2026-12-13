@@ -1,0 +1,5876 @@
+{
+  "version": "6",
+  "profiles": [
+    {
+      "id": "en",
+      "caseName": "english",
+      "displayName": "English",
+      "isCyrillic": false,
+      "typographyBase": "en",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "’",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "$",
+        "£",
+        "€",
+        "Can$",
+        "A$"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "de",
+      "caseName": "german",
+      "displayName": "German",
+      "isCyrillic": false,
+      "typographyBase": "de",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "ae": "ä",
+        "oe": "ö",
+        "ue": "ü",
+        "ss": "ß"
+      },
+      "doubleQuotes": [
+        "„",
+        "“",
+        "»",
+        "«"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘",
+        "›",
+        "‹",
+        "’"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "CHF",
+        "£",
+        "Kč"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "fr",
+      "caseName": "french",
+      "displayName": "French",
+      "isCyrillic": false,
+      "typographyBase": "fr",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "à"
+          },
+          {
+            "text": "â"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ç"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          },
+          {
+            "text": "è"
+          },
+          {
+            "text": "ê"
+          },
+          {
+            "text": "ë"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "î"
+          },
+          {
+            "text": "ï"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ô"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ù"
+          },
+          {
+            "text": "û"
+          },
+          {
+            "text": "ü"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          },
+          {
+            "text": "ÿ"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "ae": "æ",
+        "oe": "œ"
+      },
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "’",
+        "‹",
+        "›"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "CHF",
+        "£",
+        "$ CA"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "nl",
+      "caseName": "dutch",
+      "displayName": "Dutch",
+      "isCyrillic": false,
+      "typographyBase": "nl",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          },
+          {
+            "text": "à"
+          },
+          {
+            "text": "ä"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ç"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          },
+          {
+            "text": "è"
+          },
+          {
+            "text": "ë"
+          },
+          {
+            "text": "ê"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "ï"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          },
+          {
+            "text": "ö"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ü"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "“",
+        "”",
+        "„"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’",
+        "‚"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "$",
+        "€",
+        "£",
+        "CHF"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "it",
+      "caseName": "italian",
+      "displayName": "Italian",
+      "isCyrillic": false,
+      "typographyBase": "it",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "à"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "è"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "ì"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ò"
+          },
+          {
+            "text": "ó"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ù"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»",
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "’",
+        "‘"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "CHF",
+        "£"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "es",
+      "caseName": "spanish",
+      "displayName": "Spanish",
+      "isCyrillic": false,
+      "typographyBase": "es",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          },
+          {
+            "text": "ñ"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ú"
+          },
+          {
+            "text": "ü"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»",
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "—",
+        "–"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "£",
+        "CHF"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": true
+    },
+    {
+      "id": "pt",
+      "caseName": "portuguese",
+      "displayName": "Portuguese",
+      "isCyrillic": false,
+      "typographyBase": "pt",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          },
+          {
+            "text": "à"
+          },
+          {
+            "text": "â"
+          },
+          {
+            "text": "ã"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ç"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          },
+          {
+            "text": "ê"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ô"
+          },
+          {
+            "text": "ó"
+          },
+          {
+            "text": "õ"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ú"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»",
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "—",
+        "–"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "R$",
+        "£",
+        "CHF"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "pl",
+      "caseName": "polish",
+      "displayName": "Polish",
+      "isCyrillic": false,
+      "typographyBase": "pl",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ą"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ć"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "ę"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          },
+          {
+            "text": "ł"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          },
+          {
+            "text": "ń"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "ś"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ż"
+          },
+          {
+            "text": "ź"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "”"
+      ],
+      "singleQuotes": [
+        "«",
+        "»"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "zł",
+        "€",
+        "$",
+        "£",
+        "Kč"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "cs",
+      "caseName": "czech",
+      "displayName": "Czech",
+      "isCyrillic": false,
+      "typographyBase": "cs",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          },
+          {
+            "text": "ď"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "ě"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          },
+          {
+            "text": "ň"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          },
+          {
+            "text": "ř"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          },
+          {
+            "text": "ť"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ů"
+          },
+          {
+            "text": "ú"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          },
+          {
+            "text": "ý"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“",
+        "»",
+        "«"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "Kč",
+        "€",
+        "$",
+        "zł",
+        "£"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "sk",
+      "caseName": "slovak",
+      "displayName": "Slovak",
+      "isCyrillic": false,
+      "typographyBase": "sk",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          },
+          {
+            "text": "ä"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          },
+          {
+            "text": "ď"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          },
+          {
+            "text": "ľ"
+          },
+          {
+            "text": "ĺ"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          },
+          {
+            "text": "ň"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          },
+          {
+            "text": "ô"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          },
+          {
+            "text": "ŕ"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          },
+          {
+            "text": "ť"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ú"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          },
+          {
+            "text": "ý"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“",
+        "»",
+        "«"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "Kč",
+        "$",
+        "zł",
+        "Ft"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "hu",
+      "caseName": "hungarian",
+      "displayName": "Hungarian",
+      "isCyrillic": false,
+      "typographyBase": "hu",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ö"
+          },
+          {
+            "text": "ó"
+          },
+          {
+            "text": "ő"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ü"
+          },
+          {
+            "text": "ú"
+          },
+          {
+            "text": "ű"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "”"
+      ],
+      "singleQuotes": [
+        "»",
+        "«"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "Ft",
+        "€",
+        "$",
+        "Kč",
+        "zł"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "ro",
+      "caseName": "romanian",
+      "displayName": "Romanian",
+      "isCyrillic": false,
+      "typographyBase": "ro",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ă"
+          },
+          {
+            "text": "â"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "î"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "ș"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          },
+          {
+            "text": "ț"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "”"
+      ],
+      "singleQuotes": [
+        "«",
+        "»"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "lei",
+        "€",
+        "$",
+        "£",
+        "Ft"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "ru-Cyrl",
+      "caseName": "russian",
+      "displayName": "Russian (Central European)",
+      "isCyrillic": true,
+      "typographyBase": "ru-Cyrl",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ц",
+            "hint": "c"
+          },
+          {
+            "text": "ч",
+            "hint": "č"
+          },
+          {
+            "text": "х",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          },
+          {
+            "text": "ё",
+            "hint": "ë"
+          },
+          {
+            "text": "э",
+            "hint": "è"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "г",
+            "hint": "g"
+          }
+        ],
+        "i": [
+          {
+            "text": "и",
+            "hint": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "й",
+            "hint": "j"
+          },
+          {
+            "text": "ю",
+            "hint": "ju"
+          },
+          {
+            "text": "я",
+            "hint": "ja"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "š"
+          },
+          {
+            "text": "щ",
+            "hint": "šč"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "ы",
+            "hint": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "ž"
+          }
+        ],
+        "'": [
+          {
+            "text": "ь",
+            "hint": "ʹ"
+          },
+          {
+            "text": "ъ",
+            "hint": "ʺ"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "„",
+        "“"
+      ],
+      "dashes": [
+        "—",
+        "–"
+      ],
+      "currency": [
+        "₽",
+        "$",
+        "€",
+        "₸",
+        "₴"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "ru-Cyrl-x-anglo",
+      "caseName": "russianAnglo",
+      "displayName": "Russian (Anglo-American)",
+      "isCyrillic": true,
+      "typographyBase": "ru-Cyrl",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ч",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          },
+          {
+            "text": "э",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "г",
+            "hint": "g"
+          }
+        ],
+        "i": [
+          {
+            "text": "и",
+            "hint": "i"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          },
+          {
+            "text": "х",
+            "hint": "kh"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "sh"
+          },
+          {
+            "text": "щ",
+            "hint": "shch"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          },
+          {
+            "text": "ц",
+            "hint": "ts"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "ы",
+            "hint": "y"
+          },
+          {
+            "text": "й",
+            "hint": "y"
+          },
+          {
+            "text": "ё",
+            "hint": "yo"
+          },
+          {
+            "text": "ю",
+            "hint": "yu"
+          },
+          {
+            "text": "я",
+            "hint": "ya"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "zh"
+          }
+        ],
+        "'": [
+          {
+            "text": "ь",
+            "hint": "soft"
+          },
+          {
+            "text": "ъ",
+            "hint": "hard"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "„",
+        "“"
+      ],
+      "dashes": [
+        "—",
+        "–"
+      ],
+      "currency": [
+        "₽",
+        "$",
+        "€",
+        "₸",
+        "₴"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "be-Cyrl",
+      "caseName": "belarusian",
+      "displayName": "Belarusian (National Romanization · 2007 Scheme)",
+      "isCyrillic": true,
+      "typographyBase": "be-Cyrl",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ц",
+            "hint": "c"
+          },
+          {
+            "text": "ч",
+            "hint": "č"
+          },
+          {
+            "text": "х",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "э",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "h": [
+          {
+            "text": "г",
+            "hint": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "і",
+            "hint": "i"
+          },
+          {
+            "text": "е",
+            "hint": "ie"
+          },
+          {
+            "text": "ё",
+            "hint": "io"
+          },
+          {
+            "text": "ю",
+            "hint": "iu"
+          },
+          {
+            "text": "я",
+            "hint": "ia"
+          }
+        ],
+        "j": [
+          {
+            "text": "й",
+            "hint": "j"
+          },
+          {
+            "text": "е",
+            "hint": "je"
+          },
+          {
+            "text": "ё",
+            "hint": "jo"
+          },
+          {
+            "text": "ю",
+            "hint": "ju"
+          },
+          {
+            "text": "я",
+            "hint": "ja"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "š"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          },
+          {
+            "text": "ў",
+            "hint": "ŭ"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "ы",
+            "hint": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "ž"
+          }
+        ],
+        "'": [
+          {
+            "text": "ь",
+            "hint": "ʹ"
+          }
+        ],
+        "`": [
+          {
+            "text": "ʼ"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»",
+        "„",
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "—",
+        "–"
+      ],
+      "currency": [
+        "$",
+        "Br",
+        "₽",
+        "₴",
+        "zł",
+        "€"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "uk-Cyrl",
+      "caseName": "ukrainian",
+      "displayName": "Ukrainian (Central European)",
+      "isCyrillic": true,
+      "typographyBase": "uk-Cyrl",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ц",
+            "hint": "c"
+          },
+          {
+            "text": "ч",
+            "hint": "č"
+          },
+          {
+            "text": "х",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "ґ",
+            "hint": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "г",
+            "hint": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "і",
+            "hint": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "й",
+            "hint": "j"
+          },
+          {
+            "text": "є",
+            "hint": "je"
+          },
+          {
+            "text": "ї",
+            "hint": "ji"
+          },
+          {
+            "text": "ю",
+            "hint": "ju"
+          },
+          {
+            "text": "я",
+            "hint": "ja"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "š"
+          },
+          {
+            "text": "щ",
+            "hint": "šč"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "и",
+            "hint": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "ž"
+          }
+        ],
+        "'": [
+          {
+            "text": "ь",
+            "hint": "ʹ"
+          }
+        ],
+        "`": [
+          {
+            "text": "`"
+          },
+          {
+            "text": "ʼ"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "„",
+        "“"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "₴",
+        "$",
+        "€",
+        "zł",
+        "lei"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "uk-Cyrl-x-kmu55",
+      "caseName": "ukrainianOfficial",
+      "displayName": "Ukrainian (Ukrainian Romanization · 2010 Scheme)",
+      "isCyrillic": true,
+      "typographyBase": "uk-Cyrl",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ч",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "ґ",
+            "hint": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "г",
+            "hint": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "і",
+            "hint": "i"
+          },
+          {
+            "text": "ї",
+            "hint": "i"
+          },
+          {
+            "text": "й",
+            "hint": "i"
+          },
+          {
+            "text": "є",
+            "hint": "ie"
+          },
+          {
+            "text": "ю",
+            "hint": "iu"
+          },
+          {
+            "text": "я",
+            "hint": "ia"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          },
+          {
+            "text": "х",
+            "hint": "kh"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "sh"
+          },
+          {
+            "text": "щ",
+            "hint": "shch"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          },
+          {
+            "text": "ц",
+            "hint": "ts"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "и",
+            "hint": "y"
+          },
+          {
+            "text": "й",
+            "hint": "y"
+          },
+          {
+            "text": "ї",
+            "hint": "yi"
+          },
+          {
+            "text": "є",
+            "hint": "ye"
+          },
+          {
+            "text": "ю",
+            "hint": "yu"
+          },
+          {
+            "text": "я",
+            "hint": "ya"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "zh"
+          },
+          {
+            "text": "зг",
+            "hint": "zgh"
+          }
+        ],
+        "'": [
+          {
+            "text": "ь",
+            "hint": "soft"
+          },
+          {
+            "text": "ʼ",
+            "hint": "apostrophe"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "„",
+        "“"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "₴",
+        "$",
+        "€",
+        "zł",
+        "lei"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "hr",
+      "caseName": "croatian",
+      "displayName": "Croatian",
+      "isCyrillic": false,
+      "typographyBase": "hr",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ć"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          },
+          {
+            "text": "đ"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "CHF",
+        "£",
+        "KM"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "sr-Latn",
+      "caseName": "serbianLatin",
+      "displayName": "Serbian Latin",
+      "isCyrillic": false,
+      "typographyBase": "sr-Latn",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "ć"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          },
+          {
+            "text": "đ"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "”"
+      ],
+      "singleQuotes": [
+        "’"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "din.",
+        "€",
+        "$",
+        "CHF",
+        "KM"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "sr-Cyrl",
+      "caseName": "serbianCyrillic",
+      "displayName": "Serbian Cyrillic",
+      "isCyrillic": true,
+      "typographyBase": "sr-Cyrl",
+      "requiresQualifiedDisplayName": true,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ц",
+            "hint": "c"
+          },
+          {
+            "text": "ћ",
+            "hint": "ć"
+          },
+          {
+            "text": "ч",
+            "hint": "č"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          },
+          {
+            "text": "ђ",
+            "hint": "đ"
+          },
+          {
+            "text": "џ",
+            "hint": "dž"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "г",
+            "hint": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "х",
+            "hint": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "и",
+            "hint": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "ј",
+            "hint": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          },
+          {
+            "text": "љ",
+            "hint": "lj"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          },
+          {
+            "text": "њ",
+            "hint": "nj"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "š"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "ž"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "”"
+      ],
+      "singleQuotes": [
+        "’"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "дин.",
+        "€",
+        "$",
+        "CHF",
+        "KM"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "bg-Cyrl",
+      "caseName": "bulgarian",
+      "displayName": "Bulgarian",
+      "isCyrillic": true,
+      "typographyBase": "bg-Cyrl",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "а",
+            "hint": "a"
+          },
+          {
+            "text": "ъ",
+            "hint": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "б",
+            "hint": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "ч",
+            "hint": "ch"
+          }
+        ],
+        "d": [
+          {
+            "text": "д",
+            "hint": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "е",
+            "hint": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "ф",
+            "hint": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "г",
+            "hint": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "х",
+            "hint": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "и",
+            "hint": "i"
+          },
+          {
+            "text": "ѝ",
+            "hint": "i"
+          }
+        ],
+        "k": [
+          {
+            "text": "к",
+            "hint": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "л",
+            "hint": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "м",
+            "hint": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "н",
+            "hint": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "о",
+            "hint": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "п",
+            "hint": "p"
+          }
+        ],
+        "r": [
+          {
+            "text": "р",
+            "hint": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "с",
+            "hint": "s"
+          },
+          {
+            "text": "ш",
+            "hint": "sh"
+          },
+          {
+            "text": "щ",
+            "hint": "sht"
+          }
+        ],
+        "t": [
+          {
+            "text": "т",
+            "hint": "t"
+          },
+          {
+            "text": "ц",
+            "hint": "ts"
+          }
+        ],
+        "u": [
+          {
+            "text": "у",
+            "hint": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "в",
+            "hint": "v"
+          }
+        ],
+        "y": [
+          {
+            "text": "й",
+            "hint": "y"
+          },
+          {
+            "text": "ь",
+            "hint": "y"
+          },
+          {
+            "text": "ю",
+            "hint": "yu"
+          },
+          {
+            "text": "я",
+            "hint": "ya"
+          }
+        ],
+        "z": [
+          {
+            "text": "з",
+            "hint": "z"
+          },
+          {
+            "text": "ж",
+            "hint": "zh"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "£",
+        "lei"
+      ],
+      "special": [
+        "№",
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "et",
+      "caseName": "estonian",
+      "displayName": "Estonian",
+      "isCyrillic": false,
+      "typographyBase": "et",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ä"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ö"
+          },
+          {
+            "text": "õ"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ü"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "Rootsi kr",
+        "Norra kr",
+        "£"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "lv",
+      "caseName": "latvian",
+      "displayName": "Latvian",
+      "isCyrillic": false,
+      "typographyBase": "lv",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ā"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "ē"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          },
+          {
+            "text": "ģ"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "ī"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          },
+          {
+            "text": "ķ"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          },
+          {
+            "text": "ļ"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          },
+          {
+            "text": "ņ"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ū"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "£",
+        "kr",
+        "zł"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "lt",
+      "caseName": "lithuanian",
+      "displayName": "Lithuanian",
+      "isCyrillic": false,
+      "typographyBase": "lt",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ą"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "ę"
+          },
+          {
+            "text": "ė"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "į"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ų"
+          },
+          {
+            "text": "ū"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "zł",
+        "£",
+        "kr"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "da",
+      "caseName": "danish",
+      "displayName": "Danish",
+      "isCyrillic": false,
+      "typographyBase": "da",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "aa": "å",
+        "ae": "æ",
+        "oe": "ø"
+      },
+      "doubleQuotes": [
+        "“",
+        "”"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "kr.",
+        "€",
+        "$",
+        "skr.",
+        "nkr."
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "no",
+      "caseName": "norwegian",
+      "displayName": "Norwegian",
+      "isCyrillic": false,
+      "typographyBase": "no",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "aa": "å",
+        "ae": "æ",
+        "oe": "ø"
+      },
+      "doubleQuotes": [
+        "«",
+        "»"
+      ],
+      "singleQuotes": [
+        "‘",
+        "’"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "kr",
+        "€",
+        "$",
+        "skr",
+        "dkr"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "sv",
+      "caseName": "swedish",
+      "displayName": "Swedish",
+      "isCyrillic": false,
+      "typographyBase": "sv",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "aa": "å",
+        "ae": "ä",
+        "oe": "ö"
+      },
+      "doubleQuotes": [
+        "”"
+      ],
+      "singleQuotes": [
+        "’"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "kr",
+        "€",
+        "$",
+        "nkr",
+        "dkr"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "fi",
+      "caseName": "finnish",
+      "displayName": "Finnish",
+      "isCyrillic": false,
+      "typographyBase": "fi",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "ä"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ö"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "”",
+        "»"
+      ],
+      "singleQuotes": [
+        "’"
+      ],
+      "dashes": [
+        "–"
+      ],
+      "currency": [
+        "€",
+        "$",
+        "Rkr",
+        "Nkr",
+        "£"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "is",
+      "caseName": "icelandic",
+      "displayName": "Icelandic",
+      "isCyrillic": false,
+      "typographyBase": "is",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "a": [
+          {
+            "text": "a"
+          },
+          {
+            "text": "á"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          },
+          {
+            "text": "é"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          },
+          {
+            "text": "í"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          },
+          {
+            "text": "ó"
+          },
+          {
+            "text": "ö"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          },
+          {
+            "text": "ú"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          },
+          {
+            "text": "ý"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "c": [
+          {
+            "text": "c"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          }
+        ]
+      },
+      "aliases": {
+        "ae": "æ",
+        "th": "þ",
+        "dh": "ð"
+      },
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "$",
+        "kr.",
+        "€"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    },
+    {
+      "id": "sl",
+      "caseName": "slovenian",
+      "displayName": "Slovenian",
+      "isCyrillic": false,
+      "typographyBase": "sl",
+      "requiresQualifiedDisplayName": false,
+      "families": {
+        "c": [
+          {
+            "text": "c"
+          },
+          {
+            "text": "č"
+          }
+        ],
+        "s": [
+          {
+            "text": "s"
+          },
+          {
+            "text": "š"
+          }
+        ],
+        "z": [
+          {
+            "text": "z"
+          },
+          {
+            "text": "ž"
+          }
+        ],
+        "a": [
+          {
+            "text": "a"
+          }
+        ],
+        "b": [
+          {
+            "text": "b"
+          }
+        ],
+        "d": [
+          {
+            "text": "d"
+          }
+        ],
+        "e": [
+          {
+            "text": "e"
+          }
+        ],
+        "f": [
+          {
+            "text": "f"
+          }
+        ],
+        "g": [
+          {
+            "text": "g"
+          }
+        ],
+        "h": [
+          {
+            "text": "h"
+          }
+        ],
+        "i": [
+          {
+            "text": "i"
+          }
+        ],
+        "j": [
+          {
+            "text": "j"
+          }
+        ],
+        "k": [
+          {
+            "text": "k"
+          }
+        ],
+        "l": [
+          {
+            "text": "l"
+          }
+        ],
+        "m": [
+          {
+            "text": "m"
+          }
+        ],
+        "n": [
+          {
+            "text": "n"
+          }
+        ],
+        "o": [
+          {
+            "text": "o"
+          }
+        ],
+        "p": [
+          {
+            "text": "p"
+          }
+        ],
+        "q": [
+          {
+            "text": "q"
+          }
+        ],
+        "r": [
+          {
+            "text": "r"
+          }
+        ],
+        "t": [
+          {
+            "text": "t"
+          }
+        ],
+        "u": [
+          {
+            "text": "u"
+          }
+        ],
+        "v": [
+          {
+            "text": "v"
+          }
+        ],
+        "w": [
+          {
+            "text": "w"
+          }
+        ],
+        "x": [
+          {
+            "text": "x"
+          }
+        ],
+        "y": [
+          {
+            "text": "y"
+          }
+        ]
+      },
+      "aliases": {},
+      "doubleQuotes": [
+        "„",
+        "“"
+      ],
+      "singleQuotes": [
+        "‚",
+        "‘"
+      ],
+      "dashes": [
+        "–",
+        "—"
+      ],
+      "currency": [
+        "$",
+        "€",
+        "Ft",
+        "CHF",
+        "Kč"
+      ],
+      "special": [
+        "§",
+        "©",
+        "®",
+        "™"
+      ],
+      "invertedPunctuation": false
+    }
+  ]
+}

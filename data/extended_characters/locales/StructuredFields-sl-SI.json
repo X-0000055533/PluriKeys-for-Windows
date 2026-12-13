@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Puščica levo"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Puščica navzgor"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Puščica desno"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Puščica navzdol"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Dvosmerna puščica"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Puščica navzgor / Puščica navzdol"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Puščica navzgor / Puščica levo"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Puščica navzgor / Puščica desno"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Puščica navzdol / Puščica desno"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Puščica navzdol / Puščica levo"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Puščica levo · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Puščica desno · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Dvosmerna puščica · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Znak za dolar",
+      "note": "Skupni simbol ameriškega, kanadskega, avstralskega in hongkonškega dolarja, novega tajvanskega dolarja ter drugih valut."
+    },
+    "Currency/00A2": {
+      "name": "Znak za cent",
+      "note": "Skupni znak centa za ameriški, kanadski in druge dolarje; 100 centov = 1 dolar."
+    },
+    "Currency/00A3": {
+      "name": "Britanski funt",
+      "note": "Koda valute: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Znak jena in juana",
+      "note": "Skupni znak japonskega jena in kitajskega juana (renminbi v celinski Kitajski)."
+    },
+    "Currency/0E3F": {
+      "name": "tajski baht",
+      "note": "Koda valute: THB"
+    },
+    "Currency/20A6": {
+      "name": "nigerijska naira",
+      "note": "Koda valute: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Znak wona",
+      "note": "Valutni znak, pogosto uporabljan na Korejskem polotoku."
+    },
+    "Currency/20AA": {
+      "name": "izraelski šekel",
+      "note": "Koda valute: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Znak evra",
+      "note": "Simbol zakonitega plačilnega sredstva v Franciji, Nemčiji, na Nizozemskem, v Avstriji, Španiji in drugih državah celinske Evrope. Nekatere države in ozemlja zunaj EU evro prav tako enostransko uporabljajo kot zakonito plačilno sredstvo ali dejansko kot glavno valuto v obtoku."
+    },
+    "Currency/20B4": {
+      "name": "Ukrajinska grivna",
+      "note": "Koda valute: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kazahstanski tenge",
+      "note": "Koda valute: KZT"
+    },
+    "Currency/20B9": {
+      "name": "indijska rupija",
+      "note": "Koda valute: INR"
+    },
+    "Currency/20BD": {
+      "name": "Ruski rubelj",
+      "note": "Koda valute: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Pogosta kratica: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Cirilična velika črka Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Cirilična velika črka Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Cirilična velika črka ukrajinski Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Cirilična velika črka belorusko-ukrajinski I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Cirilična velika črka Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Cirilična velika črka Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Cirilična velika črka Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Cirilična velika črka Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Cirilična velika črka Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Cirilična velika črka I s krativcem",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Cirilična velika črka kratki U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Cirilična velika črka Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Cirilična velika črka A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Cirilična velika črka Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Cirilična velika črka Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Cirilična velika črka Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Cirilična velika črka De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Cirilična velika črka Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Cirilična velika črka Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Cirilična velika črka Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Cirilična velika črka I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Cirilična velika črka kratki I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Cirilična velika črka Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Cirilična velika črka El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Cirilična velika črka Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Cirilična velika črka En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Cirilična velika črka O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Cirilična velika črka Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Cirilična velika črka Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Cirilična velika črka Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Cirilična velika črka Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Cirilična velika črka U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Cirilična velika črka Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Cirilična velika črka Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Cirilična velika črka Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Cirilična velika črka Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Cirilična velika črka Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Cirilična velika črka Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Cirilična velika črka trdi znak",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Cirilična velika črka Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Cirilična velika črka mehki znak",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Cirilična velika črka E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Cirilična velika črka Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Cirilična velika črka Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Cirilična mala črka A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Cirilična mala črka Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Cirilična mala črka Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Cirilična mala črka Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Cirilična mala črka De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Cirilična mala črka Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Cirilična mala črka Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Cirilična mala črka Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Cirilična mala črka I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Cirilična mala črka kratki I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Cirilična mala črka Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Cirilična mala črka El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Cirilična mala črka Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Cirilična mala črka En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Cirilična mala črka O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Cirilična mala črka Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Cirilična mala črka Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Cirilična mala črka Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Cirilična mala črka Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Cirilična mala črka U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Cirilična mala črka Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Cirilična mala črka Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Cirilična mala črka Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Cirilična mala črka Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Cirilična mala črka Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Cirilična mala črka Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Cirilična mala črka trdi znak",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Cirilična mala črka Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Cirilična mala črka mehki znak",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Cirilična mala črka E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Cirilična mala črka Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Cirilična mala črka Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Cirilična mala črka Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Cirilična mala črka Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Cirilična mala črka ukrajinski Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Cirilična mala črka belorusko-ukrajinski I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Cirilična mala črka Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Cirilična mala črka Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Cirilična mala črka Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Cirilična mala črka Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Cirilična mala črka Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Cirilična mala črka I s krativcem",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Cirilična mala črka kratki U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Cirilična mala črka Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Cirilična velika črka Ghe z navzgor obrnjenim delom",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Cirilična mala črka Ghe z navzgor obrnjenim delom",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Ulomek 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Ulomek 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Ulomek 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Ulomek 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Ulomek 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Ulomek 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Ulomek 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Ulomek 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Ulomek 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Ulomek 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Ulomek 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Ulomek 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Ulomek 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Ulomek 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Ulomek 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Ulomek 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Ulomek 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Ulomek 7/8"
+    },
+    "Greek/0391": {
+      "name": "Grška velika črka alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Grška velika črka beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Grška velika črka gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Grška velika črka delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Grška velika črka epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Grška velika črka zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Grška velika črka eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Grška velika črka theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Grška velika črka jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Grška velika črka kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Grška velika črka lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Grška velika črka mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Grška velika črka ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Grška velika črka ksi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Grška velika črka omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Grška velika črka pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Grška velika črka ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Grška velika črka sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Grška velika črka tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Grška velika črka ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Grška velika črka fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Grška velika črka hi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Grška velika črka psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Grška velika črka omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Grška mala črka alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Grška mala črka beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Grška mala črka gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Grška mala črka delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Grška mala črka epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Grška mala črka zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Grška mala črka eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Grška mala črka theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Grška mala črka jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Grška mala črka kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Grška mala črka lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Grška mala črka mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Grška mala črka ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Grška mala črka ksi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Grška mala črka omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Grška mala črka pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Grška mala črka ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Grška mala črka sigma (končna oblika)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Grška mala črka sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Grška mala črka tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Grška mala črka ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Grška mala črka fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Grška mala črka hi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Grška mala črka psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Grška mala črka omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "skoraj odprt sprednji nezaokrožen samoglasnik",
+      "note": "[æ] · samoglasnik"
+    },
+    "IPA/00E7": {
+      "name": "nezveneč nebni pripornik",
+      "note": "[ç] · soglasnik"
+    },
+    "IPA/00F0": {
+      "name": "zveneč zobni pripornik",
+      "note": "[ð] · soglasnik"
+    },
+    "IPA/00F8": {
+      "name": "polzaprt sprednji zaokrožen samoglasnik",
+      "note": "[ø] · samoglasnik"
+    },
+    "IPA/0127": {
+      "name": "nezveneč žrelni pripornik",
+      "note": "[ħ] · soglasnik"
+    },
+    "IPA/014B": {
+      "name": "zveneč mehkonebni nosnik",
+      "note": "[ŋ] · soglasnik"
+    },
+    "IPA/0153": {
+      "name": "polodprt sprednji zaokrožen samoglasnik",
+      "note": "[œ] · samoglasnik"
+    },
+    "IPA/0250": {
+      "name": "skoraj odprt osrednji nezaokrožen samoglasnik",
+      "note": "[ɐ] · samoglasnik"
+    },
+    "IPA/0251": {
+      "name": "odprt zadnji nezaokrožen samoglasnik",
+      "note": "[ɑ] · samoglasnik"
+    },
+    "IPA/0251-0303": {
+      "name": "odprt zadnji nezaokrožen nazaliziran samoglasnik",
+      "note": "[ɑ̃] · samoglasnik"
+    },
+    "IPA/0252": {
+      "name": "odprt zadnji zaokrožen samoglasnik",
+      "note": "[ɒ] · samoglasnik"
+    },
+    "IPA/0253": {
+      "name": "zveneč dvoustnični imploziv",
+      "note": "[ɓ] · soglasnik"
+    },
+    "IPA/0254": {
+      "name": "polodprt zadnji zaokrožen samoglasnik",
+      "note": "[ɔ] · samoglasnik"
+    },
+    "IPA/0254-0303": {
+      "name": "polodprt zadnji zaokrožen nazaliziran samoglasnik",
+      "note": "[ɔ̃] · samoglasnik"
+    },
+    "IPA/0255": {
+      "name": "nezveneč dlesnično-nebni pripornik",
+      "note": "[ɕ] · soglasnik"
+    },
+    "IPA/0256": {
+      "name": "zveneč retrofleksni zapornik",
+      "note": "[ɖ] · soglasnik"
+    },
+    "IPA/0257": {
+      "name": "zveneč dlesnični imploziv",
+      "note": "[ɗ] · soglasnik"
+    },
+    "IPA/0258": {
+      "name": "polzaprt osrednji nezaokrožen samoglasnik",
+      "note": "[ɘ] · samoglasnik"
+    },
+    "IPA/0259": {
+      "name": "šva (sredinski samoglasnik srednje višine)",
+      "note": "[ə] · samoglasnik"
+    },
+    "IPA/025A": {
+      "name": "rotacizirani šva",
+      "note": "[ɚ] · samoglasnik"
+    },
+    "IPA/025B": {
+      "name": "polodprt sprednji nezaokrožen samoglasnik",
+      "note": "[ɛ] · samoglasnik"
+    },
+    "IPA/025B-0303": {
+      "name": "polodprt sprednji nezaokrožen nazaliziran samoglasnik",
+      "note": "[ɛ̃] · samoglasnik"
+    },
+    "IPA/025C": {
+      "name": "polodprt osrednji nezaokrožen samoglasnik",
+      "note": "[ɜ] · samoglasnik"
+    },
+    "IPA/025D": {
+      "name": "polodprt osrednji rotaciziran samoglasnik",
+      "note": "[ɝ] · samoglasnik"
+    },
+    "IPA/025E": {
+      "name": "polodprt osrednji zaokrožen samoglasnik",
+      "note": "[ɞ] · samoglasnik"
+    },
+    "IPA/025F": {
+      "name": "zveneč nebni zapornik",
+      "note": "[ɟ] · soglasnik"
+    },
+    "IPA/0260": {
+      "name": "zveneč mehkonebni imploziv",
+      "note": "[ɠ] · soglasnik"
+    },
+    "IPA/0261": {
+      "name": "zveneč mehkonebni zapornik",
+      "note": "[ɡ] · soglasnik"
+    },
+    "IPA/0262": {
+      "name": "zveneč uvularni zapornik",
+      "note": "[ɢ] · soglasnik"
+    },
+    "IPA/0263": {
+      "name": "zveneč mehkonebni pripornik",
+      "note": "[ɣ] · soglasnik"
+    },
+    "IPA/0264": {
+      "name": "polzaprt zadnji nezaokrožen samoglasnik",
+      "note": "[ɤ] · samoglasnik"
+    },
+    "IPA/0265": {
+      "name": "zveneč ustnično-nebni približnik",
+      "note": "[ɥ] · soglasnik"
+    },
+    "IPA/0266": {
+      "name": "zveneč grlni pripornik",
+      "note": "[ɦ] · soglasnik"
+    },
+    "IPA/0267": {
+      "name": "pripornik s sočasno zadlesnično in mehkonebno artikulacijo",
+      "note": "[ɧ] · soglasnik"
+    },
+    "IPA/0268": {
+      "name": "zaprt osrednji nezaokrožen samoglasnik",
+      "note": "[ɨ] · samoglasnik"
+    },
+    "IPA/026A": {
+      "name": "skoraj zaprt skoraj sprednji nezaokrožen samoglasnik",
+      "note": "[ɪ] · samoglasnik"
+    },
+    "IPA/026A-0308": {
+      "name": "skoraj zaprt skoraj sprednji nezaokrožen centraliziran samoglasnik",
+      "note": "[ɪ̈] · samoglasnik"
+    },
+    "IPA/026B": {
+      "name": "velariziran dlesnični stranski približnik",
+      "note": "[ɫ] · soglasnik"
+    },
+    "IPA/026C": {
+      "name": "nezveneč dlesnični stranski pripornik",
+      "note": "[ɬ] · soglasnik"
+    },
+    "IPA/026D": {
+      "name": "zveneč retrofleksni stranski približnik",
+      "note": "[ɭ] · soglasnik"
+    },
+    "IPA/026E": {
+      "name": "zveneč dlesnični stranski pripornik",
+      "note": "[ɮ] · soglasnik"
+    },
+    "IPA/026F": {
+      "name": "zaprt zadnji nezaokrožen samoglasnik",
+      "note": "[ɯ] · samoglasnik"
+    },
+    "IPA/0270": {
+      "name": "zveneč mehkonebni približnik",
+      "note": "[ɰ] · soglasnik"
+    },
+    "IPA/0271": {
+      "name": "zveneč ustnično-zobni nosnik",
+      "note": "[ɱ] · soglasnik"
+    },
+    "IPA/0272": {
+      "name": "zveneč nebni nosnik",
+      "note": "[ɲ] · soglasnik"
+    },
+    "IPA/0273": {
+      "name": "zveneč retrofleksni nosnik",
+      "note": "[ɳ] · soglasnik"
+    },
+    "IPA/0274": {
+      "name": "zveneč uvularni nosnik",
+      "note": "[ɴ] · soglasnik"
+    },
+    "IPA/0275": {
+      "name": "polzaprt osrednji zaokrožen samoglasnik",
+      "note": "[ɵ] · samoglasnik"
+    },
+    "IPA/0276": {
+      "name": "odprt sprednji zaokrožen samoglasnik",
+      "note": "[ɶ] · samoglasnik"
+    },
+    "IPA/0278": {
+      "name": "nezveneč dvoustnični pripornik",
+      "note": "[ɸ] · soglasnik"
+    },
+    "IPA/0279": {
+      "name": "zveneč dlesnični približnik",
+      "note": "[ɹ] · soglasnik"
+    },
+    "IPA/027A": {
+      "name": "zveneč dlesnični stranski enoudarni glas",
+      "note": "[ɺ] · soglasnik"
+    },
+    "IPA/027B": {
+      "name": "zveneč retrofleksni približnik",
+      "note": "[ɻ] · soglasnik"
+    },
+    "IPA/027D": {
+      "name": "zveneč retrofleksni enoudarni glas",
+      "note": "[ɽ] · soglasnik"
+    },
+    "IPA/027E": {
+      "name": "zveneč dlesnični enoudarni glas",
+      "note": "[ɾ] · soglasnik"
+    },
+    "IPA/0280": {
+      "name": "zveneč uvularni vibrant",
+      "note": "[ʀ] · soglasnik"
+    },
+    "IPA/0281": {
+      "name": "zveneč uvularni pripornik",
+      "note": "[ʁ] · soglasnik"
+    },
+    "IPA/0282": {
+      "name": "nezveneč retrofleksni pripornik",
+      "note": "[ʂ] · soglasnik"
+    },
+    "IPA/0283": {
+      "name": "nezveneč zadlesnični pripornik",
+      "note": "[ʃ] · soglasnik"
+    },
+    "IPA/0284": {
+      "name": "zveneč nebni imploziv",
+      "note": "[ʄ] · soglasnik"
+    },
+    "IPA/0288": {
+      "name": "nezveneč retrofleksni zapornik",
+      "note": "[ʈ] · soglasnik"
+    },
+    "IPA/0289": {
+      "name": "zaprt osrednji zaokrožen samoglasnik",
+      "note": "[ʉ] · samoglasnik"
+    },
+    "IPA/028A": {
+      "name": "skoraj zaprt skoraj zadnji zaokrožen samoglasnik",
+      "note": "[ʊ] · samoglasnik"
+    },
+    "IPA/028B": {
+      "name": "zveneč ustnično-zobni približnik",
+      "note": "[ʋ] · soglasnik"
+    },
+    "IPA/028C": {
+      "name": "polodprt zadnji nezaokrožen samoglasnik",
+      "note": "[ʌ] · samoglasnik"
+    },
+    "IPA/028D": {
+      "name": "nezveneč ustnično-mehkonebni pripornik",
+      "note": "[ʍ] · soglasnik"
+    },
+    "IPA/028E": {
+      "name": "zveneč nebni stranski približnik",
+      "note": "[ʎ] · soglasnik"
+    },
+    "IPA/028F": {
+      "name": "skoraj zaprt skoraj sprednji zaokrožen samoglasnik",
+      "note": "[ʏ] · samoglasnik"
+    },
+    "IPA/0290": {
+      "name": "zveneč retrofleksni pripornik",
+      "note": "[ʐ] · soglasnik"
+    },
+    "IPA/0291": {
+      "name": "zveneč dlesnično-nebni pripornik",
+      "note": "[ʑ] · soglasnik"
+    },
+    "IPA/0292": {
+      "name": "zveneč zadlesnični pripornik",
+      "note": "[ʒ] · soglasnik"
+    },
+    "IPA/0294": {
+      "name": "grlni zapornik",
+      "note": "[ʔ] · soglasnik"
+    },
+    "IPA/0295": {
+      "name": "zveneč žrelni pripornik",
+      "note": "[ʕ] · soglasnik"
+    },
+    "IPA/0299": {
+      "name": "zveneč dvoustnični vibrant",
+      "note": "[ʙ] · soglasnik"
+    },
+    "IPA/029B": {
+      "name": "zveneč uvularni imploziv",
+      "note": "[ʛ] · soglasnik"
+    },
+    "IPA/029C": {
+      "name": "nezveneč nadgrlni pripornik",
+      "note": "[ʜ] · soglasnik"
+    },
+    "IPA/029D": {
+      "name": "zveneč nebni pripornik",
+      "note": "[ʝ] · soglasnik"
+    },
+    "IPA/029F": {
+      "name": "zveneč mehkonebni stranski približnik",
+      "note": "[ʟ] · soglasnik"
+    },
+    "IPA/02A1": {
+      "name": "nadgrlni zapornik",
+      "note": "[ʡ] · soglasnik"
+    },
+    "IPA/02A2": {
+      "name": "zveneč nadgrlni pripornik",
+      "note": "[ʢ] · soglasnik"
+    },
+    "IPA/02B0": {
+      "name": "znak aspiracije",
+      "note": "[tʰ] · diakritično znamenje"
+    },
+    "IPA/02B2": {
+      "name": "znak palatalizacije",
+      "note": "[tʲ] · diakritično znamenje"
+    },
+    "IPA/02B7": {
+      "name": "znak labializacije",
+      "note": "[tʷ] · diakritično znamenje"
+    },
+    "IPA/02C8": {
+      "name": "glavni naglas",
+      "note": "[ˈa] · suprasegmentni znak"
+    },
+    "IPA/02CC": {
+      "name": "stranski naglas",
+      "note": "[ˌa] · suprasegmentni znak"
+    },
+    "IPA/03B2": {
+      "name": "zveneč dvoustnični pripornik",
+      "note": "[β] · soglasnik"
+    },
+    "IPA/03B8": {
+      "name": "nezveneč zobni pripornik",
+      "note": "[θ] · soglasnik"
+    },
+    "IPA/03C7": {
+      "name": "nezveneč uvularni pripornik",
+      "note": "[χ] · soglasnik"
+    },
+    "IPA/2C71": {
+      "name": "zveneč ustnično-zobni enoudarni glas",
+      "note": "[ⱱ] · soglasnik"
+    },
+    "IPA/A78E": {
+      "name": "nezveneč retrofleksni stranski pripornik",
+      "note": "[ꞎ] · soglasnik"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "francoščina · italijanščina · katalonščina · škotska gelščina",
+      "name": "Latinična velika črka A (gravis)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "španščina · portugalščina · češčina · irščina",
+      "name": "Latinična velika črka A (akut)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "francoščina · portugalščina · romunščina · valižanščina",
+      "name": "Latinična velika črka A (cirkumfleks)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugalščina",
+      "name": "Latinična velika črka A (tilda)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "nemščina · finščina · švedščina · estonščina",
+      "name": "Latinična velika črka A (trema)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "švedščina · norveščina · danščina",
+      "name": "Latinična velika črka A (krožec zgoraj)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "danščina · norveščina · islandščina",
+      "name": "Latinična velika črka Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "francoščina · portugalščina · katalonščina",
+      "name": "Latinična velika črka C (sedilja)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "francoščina · italijanščina · katalonščina",
+      "name": "Latinična velika črka E (gravis)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "francoščina · španščina · madžarščina · irščina",
+      "name": "Latinična velika črka E (akut)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "francoščina · portugalščina",
+      "name": "Latinična velika črka E (cirkumfleks)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "francoščina · nizozemščina",
+      "name": "Latinična velika črka E (trema)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italijanščina · škotska gelščina",
+      "name": "Latinična velika črka I (gravis)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "španščina · islandščina · irščina",
+      "name": "Latinična velika črka I (akut)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "francoščina · romunščina",
+      "name": "Latinična velika črka I (cirkumfleks)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "francoščina · nizozemščina · katalonščina",
+      "name": "Latinična velika črka I (trema)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandščina",
+      "name": "Latinična velika črka Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "španščina",
+      "name": "Latinična velika črka N (tilda)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italijanščina · katalonščina · škotska gelščina",
+      "name": "Latinična velika črka O (gravis)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "španščina · poljščina · češčina · madžarščina",
+      "name": "Latinična velika črka O (akut)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "francoščina · portugalščina",
+      "name": "Latinična velika črka O (cirkumfleks)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugalščina · estonščina",
+      "name": "Latinična velika črka O (tilda)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "nemščina · švedščina · finščina · estonščina",
+      "name": "Latinična velika črka O (trema)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "danščina · norveščina",
+      "name": "Latinična velika črka Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "francoščina · italijanščina · škotska gelščina",
+      "name": "Latinična velika črka U (gravis)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "španščina · irščina · islandščina · madžarščina",
+      "name": "Latinična velika črka U (akut)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "francoščina · valižanščina",
+      "name": "Latinična velika črka U (cirkumfleks)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "nemščina · madžarščina · španščina",
+      "name": "Latinična velika črka U (trema)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandščina · češčina · slovaščina",
+      "name": "Latinična velika črka Y (akut)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandščina",
+      "name": "Latinična velika črka Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "nemščina",
+      "name": "Črka ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "francoščina · italijanščina · katalonščina · škotska gelščina",
+      "name": "Latinična mala črka a (gravis)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "španščina · portugalščina · češčina · irščina",
+      "name": "Latinična mala črka a (akut)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "francoščina · portugalščina · romunščina · valižanščina",
+      "name": "Latinična mala črka a (cirkumfleks)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugalščina",
+      "name": "Latinična mala črka a (tilda)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "nemščina · finščina · švedščina · estonščina",
+      "name": "Latinična mala črka a (trema)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "švedščina · norveščina · danščina",
+      "name": "Latinična mala črka a (krožec zgoraj)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "danščina · norveščina · islandščina",
+      "name": "Črka æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "francoščina · portugalščina · katalonščina",
+      "name": "Latinična mala črka c (sedilja)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "francoščina · italijanščina · katalonščina",
+      "name": "Latinična mala črka e (gravis)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "francoščina · španščina · madžarščina · irščina",
+      "name": "Latinična mala črka e (akut)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "francoščina · portugalščina",
+      "name": "Latinična mala črka e (cirkumfleks)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "francoščina · nizozemščina",
+      "name": "Latinična mala črka e (trema)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italijanščina · škotska gelščina",
+      "name": "Latinična mala črka i (gravis)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "španščina · islandščina · irščina",
+      "name": "Latinična mala črka i (akut)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "francoščina · romunščina",
+      "name": "Latinična mala črka i (cirkumfleks)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "francoščina · nizozemščina · katalonščina",
+      "name": "Latinična mala črka i (trema)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandščina",
+      "name": "Črka ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "španščina",
+      "name": "Latinična mala črka n (tilda)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italijanščina · katalonščina · škotska gelščina",
+      "name": "Latinična mala črka o (gravis)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "španščina · poljščina · češčina · madžarščina",
+      "name": "Latinična mala črka o (akut)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "francoščina · portugalščina",
+      "name": "Latinična mala črka o (cirkumfleks)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugalščina · estonščina",
+      "name": "Latinična mala črka o (tilda)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "nemščina · švedščina · finščina · estonščina",
+      "name": "Latinična mala črka o (trema)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "danščina · norveščina",
+      "name": "Črka ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "francoščina · italijanščina · škotska gelščina",
+      "name": "Latinična mala črka u (gravis)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "španščina · irščina · islandščina · madžarščina",
+      "name": "Latinična mala črka u (akut)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "francoščina · valižanščina",
+      "name": "Latinična mala črka u (cirkumfleks)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "nemščina · madžarščina · španščina",
+      "name": "Latinična mala črka u (trema)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandščina · češčina · slovaščina",
+      "name": "Latinična mala črka y (akut)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandščina",
+      "name": "Črka þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "francoščina · valižanščina",
+      "name": "Latinična mala črka y (trema)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka A (makron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka a (makron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična velika črka A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična mala črka a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "poljščina · litovščina",
+      "name": "Latinična velika črka A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "poljščina · litovščina",
+      "name": "Latinična mala črka a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "poljščina · hrvaščina",
+      "name": "Latinična velika črka C (akut)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "poljščina · hrvaščina",
+      "name": "Latinična mala črka c (akut)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka C (cirkumfleks)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka c (cirkumfleks)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična velika črka C (strešica)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična mala črka c (strešica)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična velika črka D (strešica)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična mala črka d (strešica)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična velika črka Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Črka đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka E (makron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka e (makron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična velika črka E (pika zgoraj)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična mala črka e (pika zgoraj)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "poljščina · litovščina",
+      "name": "Latinična velika črka E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "poljščina · litovščina",
+      "name": "Latinična mala črka e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "češčina",
+      "name": "Latinična velika črka E (strešica)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "češčina",
+      "name": "Latinična mala črka e (strešica)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka G (cirkumfleks)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka g (cirkumfleks)"
+    },
+    "Latin/0120": {
+      "name": "Latinična velika črka G (pika zgoraj)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Latinična mala črka g (pika zgoraj)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka G (sedilja)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka g (sedilja)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka H (cirkumfleks)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka h (cirkumfleks)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka I (makron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka i (makron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična velika črka I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična mala črka i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "nizozemščina",
+      "name": "Latinična velika črka IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "nizozemščina",
+      "name": "Latinična mala črka ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka J (cirkumfleks)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka j (cirkumfleks)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka K (sedilja)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka k (sedilja)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična velika črka L (akut)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična mala črka l (akut)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka L (sedilja)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka l (sedilja)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična velika črka L (strešica)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična mala črka l (strešica)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična velika črka Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "poljščina",
+      "name": "Črka ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična velika črka N (akut)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična mala črka n (akut)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična velika črka N (sedilja)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "latvijščina",
+      "name": "Latinična mala črka n (sedilja)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična velika črka N (strešica)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična mala črka n (strešica)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "madžarščina",
+      "name": "Latinična velika črka O (dvojni akut)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "madžarščina",
+      "name": "Latinična mala črka o (dvojni akut)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "francoščina",
+      "name": "Latinična velika črka Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "francoščina",
+      "name": "Črka œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična velika črka R (akut)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovaščina",
+      "name": "Latinična mala črka r (akut)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "češčina",
+      "name": "Latinična velika črka R (strešica)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "češčina",
+      "name": "Latinična mala črka r (strešica)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična velika črka S (akut)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična mala črka s (akut)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka S (cirkumfleks)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka s (cirkumfleks)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična velika črka S (strešica)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična mala črka s (strešica)"
+    },
+    "Latin/0162": {
+      "name": "Latinična velika črka T (sedilja)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Latinična mala črka t (sedilja)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična velika črka T (strešica)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "češčina · slovaščina",
+      "name": "Latinična mala črka t (strešica)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "latvijščina · litovščina",
+      "name": "Latinična velika črka U (makron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "latvijščina · litovščina",
+      "name": "Latinična mala črka u (makron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična velika črka U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinična mala črka u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "češčina",
+      "name": "Latinična velika črka U (krožec zgoraj)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "češčina",
+      "name": "Latinična mala črka u (krožec zgoraj)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "madžarščina",
+      "name": "Latinična velika črka U (dvojni akut)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "madžarščina",
+      "name": "Latinična mala črka u (dvojni akut)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična velika črka U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "litovščina",
+      "name": "Latinična mala črka u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka W (cirkumfleks)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka w (cirkumfleks)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka Y (cirkumfleks)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka y (cirkumfleks)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "francoščina · valižanščina",
+      "name": "Latinična velika črka Y (trema)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična velika črka Z (akut)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična mala črka z (akut)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična velika črka Z (pika zgoraj)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "poljščina",
+      "name": "Latinična mala črka z (pika zgoraj)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična velika črka Z (strešica)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "češčina · slovaščina · hrvaščina · slovenščina",
+      "name": "Latinična mala črka z (strešica)"
+    },
+    "Latin/018F": {
+      "name": "Latinična velika črka Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična velika črka DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinični dvočrkovni znak z veliko začetnico Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična mala črka dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična velika črka LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinični dvočrkovni znak z veliko začetnico Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična mala črka lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična velika črka NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinični dvočrkovni znak z veliko začetnico Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "hrvaščina · srbščina",
+      "name": "Latinična mala črka nj"
+    },
+    "Latin/01E6": {
+      "name": "Latinična velika črka G (strešica)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Latinična mala črka g (strešica)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Latinična mala črka j (strešica)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latinična velika črka DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latinični dvočrkovni znak z veliko začetnico Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latinična mala črka dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična velika črka S (vejica spodaj)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična mala črka s (vejica spodaj)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična velika črka T (vejica spodaj)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "romunščina",
+      "name": "Latinična mala črka t (vejica spodaj)"
+    },
+    "Latin/0259": {
+      "name": "Črka ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latinična velika črka H (pika spodaj)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Latinična mala črka h (pika spodaj)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latinična velika črka L (pika spodaj)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Latinična mala črka l (pika spodaj)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka W (gravis)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka w (gravis)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka W (akut)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka w (akut)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka W (trema)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka w (trema)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "nemščina",
+      "name": "Latinična velika črka ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična velika črka Y (gravis)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "valižanščina",
+      "name": "Latinična mala črka y (gravis)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "logična negacija"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Znak plus-minus"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Znak za množenje"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Znak za deljenje"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "kompleksna števila"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "naravna števila"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "racionalna števila"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "realna števila"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "cela števila"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Za vsak"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "komplement množice"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Parcialni odvod"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Obstaja"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "ne obstaja"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Prazna množica"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Je element množice"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Ni element množice"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "operator produkta"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Vsota"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matematični minus"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "minus ali plus"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "operator polne pike"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Kvadratni koren"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "sorazmerno"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Neskončnost"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "logični IN"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "logični ALI"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Presek množic"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Unija množic"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integral"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "torej"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "ker"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "približno enako",
+      "note": "Glede na področje lahko označuje približno enakost, skladnost ali izomorfizem"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Približno enako"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "definirano kot"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "ocenjena enakost",
+      "note": "Glede na kontekst lahko izraža oceno ali korespondenco"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "enako po definiciji"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "enakost za preverjanje"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Ni enako"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identično z"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "ni identično z"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Manjše ali enako"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Večje ali enako"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "veliko manj kot"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "veliko več kot"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "manj ali približno enako"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "več ali približno enako"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Podmnožica"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "nadmnožica"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Podmnožica ali enako"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "nadmnožica ali enako"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "plus v krogu"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "množenje v krogu"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "pika za množenje"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "levi kotni oklepaj"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "desni kotni oklepaj"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "levi dvojni kotni oklepaj"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "desni dvojni kotni oklepaj"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Obrnjeni klicaj"
+    },
+    "PK/punct/00AB": {
+      "name": "Dvojni kotni narekovaj"
+    },
+    "PK/punct/00BB": {
+      "name": "Dvojni kotni narekovaj"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Obrnjeni vprašaj"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Pomišljaj"
+    },
+    "PK/punct/2014": {
+      "name": "Dolgi pomišljaj"
+    },
+    "PK/punct/2018": {
+      "name": "Zaključni enojni narekovaj"
+    },
+    "PK/punct/2019": {
+      "name": "Enojni narekovaj"
+    },
+    "PK/punct/201A": {
+      "name": "Začetni enojni narekovaj · Spodnji enojni narekovaj"
+    },
+    "PK/punct/201C": {
+      "name": "Narekovaj"
+    },
+    "PK/punct/201D": {
+      "name": "Dvojni narekovaj"
+    },
+    "PK/punct/201E": {
+      "name": "Narekovaj · Spodnji dvojni narekovaj"
+    },
+    "PK/punct/2026": {
+      "example": "In potem…",
+      "name": "Tri pike"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Kotna minuta"
+    },
+    "PK/punct/2039": {
+      "name": "Enojni kotni narekovaj"
+    },
+    "PK/punct/203A": {
+      "name": "Enojni kotni narekovaj"
+    },
+    "PK/spacing/00A0": {
+      "name": "Nedeljivi presledek"
+    },
+    "PK/spacing/202F": {
+      "name": "Ozek nedeljivi presledek"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kubični koren"
+    },
+    "Pinyin/00E0": {
+      "name": "samoglasnik a",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/00E1": {
+      "name": "samoglasnik a",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/00E8": {
+      "name": "samoglasnik e",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/00E9": {
+      "name": "samoglasnik e",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/00EA": {
+      "name": "samoglasnik ê",
+      "note": "Redek samostojni zapis samoglasnika [ɛ] v ie in üe (ye in yue brez začetnega soglasnika), različen od običajnega e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "samoglasnik i",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/00ED": {
+      "name": "samoglasnik i",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/00F2": {
+      "name": "samoglasnik o",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/00F3": {
+      "name": "samoglasnik o",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/00F9": {
+      "name": "samoglasnik u",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/00FA": {
+      "name": "samoglasnik u",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/00FC": {
+      "name": "samoglasnik ü",
+      "note": "ü označuje visok sprednji zaokroženi samoglasnik. Pike se izpustijo v ju, qu, xu, yu, ostanejo pa v nü in lü."
+    },
+    "Pinyin/0101": {
+      "name": "samoglasnik a",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/0109": {
+      "name": "okrajšava pinjina ĉ",
+      "note": "Redko uporabljena okrajšava za ch, dovoljena v sistemu Hanyu Pinyin za zapis izgovora kitajskih pismenk."
+    },
+    "Pinyin/0113": {
+      "name": "samoglasnik e",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/011B": {
+      "name": "samoglasnik e",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/012B": {
+      "name": "samoglasnik i",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/0144": {
+      "name": "zlogotvorni nosnik n",
+      "note": "rastoči ton (drugi ton); Redek slovarski zapis zlogotvornega nosnika n v medmetu, npr. 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "zlogotvorni nosnik n",
+      "note": "padajoče-rastoči ton (tretji ton); Redek slovarski zapis zlogotvornega nosnika n v medmetu, npr. 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "okrajšava pinjina ŋ",
+      "note": "Redko uporabljena okrajšava za ng, dovoljena v sistemu Hanyu Pinyin za zapis izgovora kitajskih pismenk."
+    },
+    "Pinyin/014D": {
+      "name": "samoglasnik o",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/015D": {
+      "name": "okrajšava pinjina ŝ",
+      "note": "Redko uporabljena okrajšava za sh, dovoljena v sistemu Hanyu Pinyin za zapis izgovora kitajskih pismenk."
+    },
+    "Pinyin/016B": {
+      "name": "samoglasnik u",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/01CE": {
+      "name": "samoglasnik a",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/01D0": {
+      "name": "samoglasnik i",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/01D2": {
+      "name": "samoglasnik o",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/01D4": {
+      "name": "samoglasnik u",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/01D6": {
+      "name": "samoglasnik ü",
+      "note": "visoki ravni ton (prvi ton)"
+    },
+    "Pinyin/01D8": {
+      "name": "samoglasnik ü",
+      "note": "rastoči ton (drugi ton)"
+    },
+    "Pinyin/01DA": {
+      "name": "samoglasnik ü",
+      "note": "padajoče-rastoči ton (tretji ton)"
+    },
+    "Pinyin/01DC": {
+      "name": "samoglasnik ü",
+      "note": "padajoči ton (četrti ton)"
+    },
+    "Pinyin/01F9": {
+      "name": "zlogotvorni nosnik n",
+      "note": "padajoči ton (četrti ton); Redek slovarski zapis zlogotvornega nosnika n v medmetu, npr. 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "zlogotvorni nosnik m",
+      "note": "rastoči ton (drugi ton); Redek slovarski zapis zlogotvornega nosnika m v medmetu, npr. 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "okrajšava pinjina ẑ",
+      "note": "Redko uporabljena okrajšava za zh, dovoljena v sistemu Hanyu Pinyin za zapis izgovora kitajskih pismenk."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Znak za paragraf"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Znak za avtorske pravice"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Znak registrirane blagovne znamke"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Znak za stopinjo"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "znak odstavka"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "bodalo"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "dvojno bodalo"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "oznaka seznama"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "znak za promil"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "znak za deset tisoč"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Kotna sekunda"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "trojni prim"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "referenčni znak"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "četverni prim"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Znak za številko"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "avtorska pravica za zvočni posnetek"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Znak blagovne znamke"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Znak za premer"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "majhen črn kvadrat"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "prazen znak seznama"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "kljukica"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "debela kljukica"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "križec"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "debel križec"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Nadpisano 2",
+      "note": "Na kvadrat"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Nadpisano 3",
+      "note": "Na kub"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Nadpisano 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Nadpisano h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Nadpisano j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Nadpisano r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Nadpisano w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Nadpisano y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Nadpisano l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Nadpisano s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Nadpisano x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Nadpisano a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Nadpisano b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Nadpisano d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Nadpisano e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Nadpisano g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Nadpisano k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Nadpisano m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Nadpisano o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Nadpisano p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Nadpisano t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Nadpisano u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Nadpisano v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Podpisano i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Podpisano r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Podpisano u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Podpisano v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Nadpisano c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Nadpisano f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Nadpisano z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Nadpisano 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Nadpisano i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Nadpisano 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Nadpisano 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Nadpisano 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Nadpisano 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Nadpisano 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Nadpisano 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Nadpisano +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Nadpisano -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Nadpisano ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Nadpisano ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Nadpisano )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Nadpisano n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Podpisano 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Podpisano 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Podpisano 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Podpisano 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Podpisano 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Podpisano 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Podpisano 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Podpisano 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Podpisano 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Podpisano 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Podpisano +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Podpisano -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Podpisano ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Podpisano ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Podpisano )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Podpisano a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Podpisano e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Podpisano o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Podpisano x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Podpisano h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Podpisano k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Podpisano l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Podpisano m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Podpisano n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Podpisano p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Podpisano s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Podpisano t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Podpisano j"
+    },
+    "literal.grave": {
+      "name": "Krativec"
+    },
+    "literal/!": {
+      "name": "Klicaj"
+    },
+    "literal/\"": {
+      "name": "Ravni dvojni narekovaji"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Znak za odstotek"
+    },
+    "literal/'": {
+      "name": "Ravni opuščaj"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Zvezdica"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Znak plus"
+    },
+    "literal/-": {
+      "name": "Vezaj-minus"
+    },
+    "literal/.": {
+      "name": "Pika"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Poševnica"
+    },
+    "literal/<": {
+      "name": "Znak manjše od"
+    },
+    "literal/=": {
+      "name": "Enačaj"
+    },
+    "literal/>": {
+      "name": "Znak večje od"
+    },
+    "literal/?": {
+      "name": "Vprašaj"
+    },
+    "literal/A": {
+      "name": "Latinična velika črka A"
+    },
+    "literal/AA": {
+      "name": "Latinična črkovna kombinacija AA"
+    },
+    "literal/AE": {
+      "name": "Latinična črkovna kombinacija AE"
+    },
+    "literal/Aa": {
+      "name": "Latinična črkovna kombinacija Aa"
+    },
+    "literal/Ae": {
+      "name": "Latinična črkovna kombinacija Ae"
+    },
+    "literal/B": {
+      "name": "Latinična velika črka B"
+    },
+    "literal/C": {
+      "name": "Latinična velika črka C"
+    },
+    "literal/D": {
+      "name": "Latinična velika črka D"
+    },
+    "literal/DH": {
+      "name": "Latinična črkovna kombinacija DH"
+    },
+    "literal/DZ": {
+      "name": "Latinična črkovna kombinacija DZ"
+    },
+    "literal/Dh": {
+      "name": "Latinična črkovna kombinacija Dh"
+    },
+    "literal/Dz": {
+      "name": "Latinična črkovna kombinacija Dz"
+    },
+    "literal/E": {
+      "name": "Latinična velika črka E"
+    },
+    "literal/F": {
+      "name": "Latinična velika črka F"
+    },
+    "literal/G": {
+      "name": "Latinična velika črka G"
+    },
+    "literal/H": {
+      "name": "Latinična velika črka H"
+    },
+    "literal/I": {
+      "name": "Latinična velika črka I"
+    },
+    "literal/IJ": {
+      "name": "Latinična črkovna kombinacija IJ"
+    },
+    "literal/Ij": {
+      "name": "Latinična črkovna kombinacija Ij"
+    },
+    "literal/J": {
+      "name": "Latinična velika črka J"
+    },
+    "literal/K": {
+      "name": "Latinična velika črka K"
+    },
+    "literal/L": {
+      "name": "Latinična velika črka L"
+    },
+    "literal/LJ": {
+      "name": "Latinična črkovna kombinacija LJ"
+    },
+    "literal/Lj": {
+      "name": "Latinična črkovna kombinacija Lj"
+    },
+    "literal/M": {
+      "name": "Latinična velika črka M"
+    },
+    "literal/N": {
+      "name": "Latinična velika črka N"
+    },
+    "literal/NJ": {
+      "name": "Latinična črkovna kombinacija NJ"
+    },
+    "literal/Nj": {
+      "name": "Latinična črkovna kombinacija Nj"
+    },
+    "literal/O": {
+      "name": "Latinična velika črka O"
+    },
+    "literal/OE": {
+      "name": "Latinična črkovna kombinacija OE"
+    },
+    "literal/Oe": {
+      "name": "Latinična črkovna kombinacija Oe"
+    },
+    "literal/P": {
+      "name": "Latinična velika črka P"
+    },
+    "literal/Q": {
+      "name": "Latinična velika črka Q"
+    },
+    "literal/R": {
+      "name": "Latinična velika črka R"
+    },
+    "literal/S": {
+      "name": "Latinična velika črka S"
+    },
+    "literal/SS": {
+      "name": "Latinična črkovna kombinacija SS"
+    },
+    "literal/Ss": {
+      "name": "Latinična črkovna kombinacija Ss"
+    },
+    "literal/T": {
+      "name": "Latinična velika črka T"
+    },
+    "literal/TH": {
+      "name": "Latinična črkovna kombinacija TH"
+    },
+    "literal/TM": {
+      "name": "Latinična črkovna kombinacija TM"
+    },
+    "literal/Th": {
+      "name": "Latinična črkovna kombinacija Th"
+    },
+    "literal/U": {
+      "name": "Latinična velika črka U"
+    },
+    "literal/UE": {
+      "name": "Latinična črkovna kombinacija UE"
+    },
+    "literal/Ue": {
+      "name": "Latinična črkovna kombinacija Ue"
+    },
+    "literal/V": {
+      "name": "Latinična velika črka V"
+    },
+    "literal/W": {
+      "name": "Latinična velika črka W"
+    },
+    "literal/X": {
+      "name": "Latinična velika črka X"
+    },
+    "literal/Y": {
+      "name": "Latinična velika črka Y"
+    },
+    "literal/Z": {
+      "name": "Latinična velika črka Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Strešica"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Podčrtaj"
+    },
+    "literal/a": {
+      "name": "Latinična mala črka a"
+    },
+    "literal/aa": {
+      "name": "Latinična črkovna kombinacija aa"
+    },
+    "literal/ae": {
+      "name": "Latinična črkovna kombinacija ae"
+    },
+    "literal/b": {
+      "name": "Latinična mala črka b"
+    },
+    "literal/c": {
+      "name": "Latinična mala črka c"
+    },
+    "literal/d": {
+      "name": "Latinična mala črka d"
+    },
+    "literal/dh": {
+      "name": "Latinična črkovna kombinacija dh"
+    },
+    "literal/dz": {
+      "name": "Latinična črkovna kombinacija dz"
+    },
+    "literal/e": {
+      "name": "Latinična mala črka e"
+    },
+    "literal/f": {
+      "name": "Latinična mala črka f"
+    },
+    "literal/g": {
+      "name": "Latinična mala črka g"
+    },
+    "literal/h": {
+      "name": "Latinična mala črka h"
+    },
+    "literal/i": {
+      "name": "Latinična mala črka i"
+    },
+    "literal/ij": {
+      "name": "Latinična črkovna kombinacija ij"
+    },
+    "literal/j": {
+      "name": "Latinična mala črka j"
+    },
+    "literal/k": {
+      "name": "Latinična mala črka k"
+    },
+    "literal/l": {
+      "name": "Latinična mala črka l"
+    },
+    "literal/lj": {
+      "name": "Latinična črkovna kombinacija lj"
+    },
+    "literal/m": {
+      "name": "Latinična mala črka m"
+    },
+    "literal/n": {
+      "name": "Latinična mala črka n"
+    },
+    "literal/nj": {
+      "name": "Latinična črkovna kombinacija nj"
+    },
+    "literal/o": {
+      "name": "Latinična mala črka o"
+    },
+    "literal/oe": {
+      "name": "Latinična črkovna kombinacija oe"
+    },
+    "literal/p": {
+      "name": "Latinična mala črka p"
+    },
+    "literal/q": {
+      "name": "Latinična mala črka q"
+    },
+    "literal/r": {
+      "name": "Latinična mala črka r"
+    },
+    "literal/s": {
+      "name": "Latinična mala črka s"
+    },
+    "literal/ss": {
+      "name": "Latinična črkovna kombinacija ss"
+    },
+    "literal/t": {
+      "name": "Latinična mala črka t"
+    },
+    "literal/th": {
+      "name": "Latinična črkovna kombinacija th"
+    },
+    "literal/tm": {
+      "name": "Latinična črkovna kombinacija tm"
+    },
+    "literal/u": {
+      "name": "Latinična mala črka u"
+    },
+    "literal/ue": {
+      "name": "Latinična črkovna kombinacija ue"
+    },
+    "literal/v": {
+      "name": "Latinična mala črka v"
+    },
+    "literal/w": {
+      "name": "Latinična mala črka w"
+    },
+    "literal/x": {
+      "name": "Latinična mala črka x"
+    },
+    "literal/y": {
+      "name": "Latinična mala črka y"
+    },
+    "literal/z": {
+      "name": "Latinična mala črka z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilda",
+      "note": "Znak ASCII U+007E; v poteh sistemov Unix ~ pogosto pomeni domačo mapo."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "sl-SI",
+  "reviewed": false,
+  "schema": 1
+}

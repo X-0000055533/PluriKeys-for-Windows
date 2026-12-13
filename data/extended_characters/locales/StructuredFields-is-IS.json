@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Ör til vinstri"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Ör upp"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Ör til hægri"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Ör niður"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Tvíátta ör"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Ör upp / Ör niður"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Ör upp / Ör til vinstri"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Ör upp / Ör til hægri"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Ör niður / Ör til hægri"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Ör niður / Ör til vinstri"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Ör til vinstri · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Ör til hægri · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Tvíátta ör · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dollaramerki",
+      "note": "Sameiginlegt tákn Bandaríkjadals, kanadadals, ástralsks dals, Hong Kong-dals, nýs Taívandals og fleiri gjaldmiðla."
+    },
+    "Currency/00A2": {
+      "name": "Centmerki",
+      "note": "Sameiginlegt sentamerki fyrir meðal annars Bandaríkja- og Kanadadal; 100 sent = 1 dalur."
+    },
+    "Currency/00A3": {
+      "name": "Sterlingspund",
+      "note": "Gjaldmiðilskóði: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Tákn jens og júans",
+      "note": "Sameiginlegt tákn japanska jensins og kínverska júansins (renminbi á meginlandi Kína)."
+    },
+    "Currency/0E3F": {
+      "name": "taílenskt bat",
+      "note": "Gjaldmiðilskóði: THB"
+    },
+    "Currency/20A6": {
+      "name": "nígerísk næra",
+      "note": "Gjaldmiðilskóði: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Won-merki",
+      "note": "Gjaldmiðilstákn sem er mikið notað á Kóreuskaga."
+    },
+    "Currency/20AA": {
+      "name": "nýr ísraelskur sikill",
+      "note": "Gjaldmiðilskóði: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Evrumerki",
+      "note": "Tákn lögeyris í Frakklandi, Þýskalandi, Hollandi, Austurríki, Spáni og fleiri ríkjum á meginlandi Evrópu. Sum ríki og landsvæði utan ESB nota evru einnig einhliða sem lögeyri eða í reynd sem helsta gjaldmiðil í umferð."
+    },
+    "Currency/20B4": {
+      "name": "Úkraínsk hrinja",
+      "note": "Gjaldmiðilskóði: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kasakst tengi",
+      "note": "Gjaldmiðilskóði: KZT"
+    },
+    "Currency/20B9": {
+      "name": "indversk rúpía",
+      "note": "Gjaldmiðilskóði: INR"
+    },
+    "Currency/20BD": {
+      "name": "Rússnesk rúbla",
+      "note": "Gjaldmiðilskóði: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Algeng skammstöfun: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kýrillískur hástafur Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kýrillískur hástafur Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kýrillískur hástafur úkraínskt Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kýrillískur hástafur hvítrússneskt-úkraínskt I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kýrillískur hástafur Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kýrillískur hástafur Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kýrillískur hástafur Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kýrillískur hástafur Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kýrillískur hástafur Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kýrillískur hástafur I með öfugum broddi",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kýrillískur hástafur stutt U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kýrillískur hástafur Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kýrillískur hástafur A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kýrillískur hástafur Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kýrillískur hástafur Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kýrillískur hástafur Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kýrillískur hástafur De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kýrillískur hástafur Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kýrillískur hástafur Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kýrillískur hástafur Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kýrillískur hástafur I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kýrillískur hástafur stutt I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kýrillískur hástafur Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kýrillískur hástafur El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kýrillískur hástafur Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kýrillískur hástafur En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kýrillískur hástafur O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kýrillískur hástafur Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kýrillískur hástafur Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kýrillískur hástafur Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kýrillískur hástafur Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kýrillískur hástafur U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kýrillískur hástafur Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kýrillískur hástafur Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kýrillískur hástafur Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kýrillískur hástafur Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kýrillískur hástafur Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kýrillískur hástafur Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kýrillískur hástafur hart tákn",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kýrillískur hástafur Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kýrillískur hástafur mýkt tákn",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kýrillískur hástafur E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kýrillískur hástafur Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kýrillískur hástafur Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kýrillískur lágstafur A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kýrillískur lágstafur Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kýrillískur lágstafur Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kýrillískur lágstafur Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kýrillískur lágstafur De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kýrillískur lágstafur Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kýrillískur lágstafur Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kýrillískur lágstafur Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kýrillískur lágstafur I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kýrillískur lágstafur stutt I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kýrillískur lágstafur Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kýrillískur lágstafur El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kýrillískur lágstafur Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kýrillískur lágstafur En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kýrillískur lágstafur O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kýrillískur lágstafur Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kýrillískur lágstafur Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kýrillískur lágstafur Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kýrillískur lágstafur Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kýrillískur lágstafur U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kýrillískur lágstafur Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kýrillískur lágstafur Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kýrillískur lágstafur Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kýrillískur lágstafur Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kýrillískur lágstafur Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kýrillískur lágstafur Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kýrillískur lágstafur hart tákn",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kýrillískur lágstafur Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kýrillískur lágstafur mýkt tákn",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kýrillískur lágstafur E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kýrillískur lágstafur Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kýrillískur lágstafur Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kýrillískur lágstafur Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kýrillískur lágstafur Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kýrillískur lágstafur úkraínskt Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kýrillískur lágstafur hvítrússneskt-úkraínskt I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kýrillískur lágstafur Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kýrillískur lágstafur Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kýrillískur lágstafur Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kýrillískur lágstafur Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kýrillískur lágstafur Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kýrillískur lágstafur I með öfugum broddi",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kýrillískur lágstafur stutt U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kýrillískur lágstafur Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kýrillískur hástafur Ghe með uppsveig",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kýrillískur lágstafur Ghe með uppsveig",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Brot 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Brot 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Brot 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Brot 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Brot 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Brot 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Brot 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Brot 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Brot 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Brot 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Brot 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Brot 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Brot 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Brot 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Brot 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Brot 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Brot 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Brot 7/8"
+    },
+    "Greek/0391": {
+      "name": "Grískur hástafur alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Grískur hástafur beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Grískur hástafur gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Grískur hástafur delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Grískur hástafur epsílon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Grískur hástafur zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Grískur hástafur eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Grískur hástafur þeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Grískur hástafur jóta",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Grískur hástafur kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Grískur hástafur lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Grískur hástafur my",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Grískur hástafur ny",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Grískur hástafur xí",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Grískur hástafur ómíkron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Grískur hástafur pí",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Grískur hástafur hró",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Grískur hástafur sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Grískur hástafur tá",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Grískur hástafur ypsílon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Grískur hástafur fí",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Grískur hástafur kí",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Grískur hástafur psí",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Grískur hástafur ómega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Grískur lágstafur alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Grískur lágstafur beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Grískur lágstafur gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Grískur lágstafur delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Grískur lágstafur epsílon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Grískur lágstafur zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Grískur lágstafur eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Grískur lágstafur þeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Grískur lágstafur jóta",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Grískur lágstafur kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Grískur lágstafur lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Grískur lágstafur my",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Grískur lágstafur ny",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Grískur lágstafur xí",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Grískur lágstafur ómíkron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Grískur lágstafur pí",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Grískur lágstafur hró",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Grískur lágstafur sigma (mynd í lok orðs)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Grískur lágstafur sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Grískur lágstafur tá",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Grískur lágstafur ypsílon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Grískur lágstafur fí",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Grískur lágstafur kí",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Grískur lágstafur psí",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Grískur lágstafur ómega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "næstum opið frammælt ókringt sérhljóð",
+      "note": "[æ] · sérhljóði"
+    },
+    "IPA/00E7": {
+      "name": "óraddað gómmælt önghljóð",
+      "note": "[ç] · samhljóði"
+    },
+    "IPA/00F0": {
+      "name": "raddað tannmælt önghljóð",
+      "note": "[ð] · samhljóði"
+    },
+    "IPA/00F8": {
+      "name": "hálflokað frammælt kringt sérhljóð",
+      "note": "[ø] · sérhljóði"
+    },
+    "IPA/0127": {
+      "name": "óraddað kokmælt önghljóð",
+      "note": "[ħ] · samhljóði"
+    },
+    "IPA/014B": {
+      "name": "raddað gómfillumælt nefhljóð",
+      "note": "[ŋ] · samhljóði"
+    },
+    "IPA/0153": {
+      "name": "hálfopið frammælt kringt sérhljóð",
+      "note": "[œ] · sérhljóði"
+    },
+    "IPA/0250": {
+      "name": "næstum opið miðlægt ókringt sérhljóð",
+      "note": "[ɐ] · sérhljóði"
+    },
+    "IPA/0251": {
+      "name": "opið afturmælt ókringt sérhljóð",
+      "note": "[ɑ] · sérhljóði"
+    },
+    "IPA/0251-0303": {
+      "name": "opið afturmælt ókringt nefjað sérhljóð",
+      "note": "[ɑ̃] · sérhljóði"
+    },
+    "IPA/0252": {
+      "name": "opið afturmælt kringt sérhljóð",
+      "note": "[ɒ] · sérhljóði"
+    },
+    "IPA/0253": {
+      "name": "raddað tvívaramælt innblásturshljóð",
+      "note": "[ɓ] · samhljóði"
+    },
+    "IPA/0254": {
+      "name": "hálfopið afturmælt kringt sérhljóð",
+      "note": "[ɔ] · sérhljóði"
+    },
+    "IPA/0254-0303": {
+      "name": "hálfopið afturmælt kringt nefjað sérhljóð",
+      "note": "[ɔ̃] · sérhljóði"
+    },
+    "IPA/0255": {
+      "name": "óraddað tannbergs-gómmælt önghljóð",
+      "note": "[ɕ] · samhljóði"
+    },
+    "IPA/0256": {
+      "name": "raddað afturbeygt lokhljóð",
+      "note": "[ɖ] · samhljóði"
+    },
+    "IPA/0257": {
+      "name": "raddað tannbergsmynt innblásturshljóð",
+      "note": "[ɗ] · samhljóði"
+    },
+    "IPA/0258": {
+      "name": "hálflokað miðlægt ókringt sérhljóð",
+      "note": "[ɘ] · sérhljóði"
+    },
+    "IPA/0259": {
+      "name": "schwa (miðlægt sérhljóð af miðopnunargráðu)",
+      "note": "[ə] · sérhljóði"
+    },
+    "IPA/025A": {
+      "name": "r-litað schwa",
+      "note": "[ɚ] · sérhljóði"
+    },
+    "IPA/025B": {
+      "name": "hálfopið frammælt ókringt sérhljóð",
+      "note": "[ɛ] · sérhljóði"
+    },
+    "IPA/025B-0303": {
+      "name": "hálfopið frammælt ókringt nefjað sérhljóð",
+      "note": "[ɛ̃] · sérhljóði"
+    },
+    "IPA/025C": {
+      "name": "hálfopið miðlægt ókringt sérhljóð",
+      "note": "[ɜ] · sérhljóði"
+    },
+    "IPA/025D": {
+      "name": "hálfopið miðlægt r-litað sérhljóð",
+      "note": "[ɝ] · sérhljóði"
+    },
+    "IPA/025E": {
+      "name": "hálfopið miðlægt kringt sérhljóð",
+      "note": "[ɞ] · sérhljóði"
+    },
+    "IPA/025F": {
+      "name": "raddað gómmælt lokhljóð",
+      "note": "[ɟ] · samhljóði"
+    },
+    "IPA/0260": {
+      "name": "raddað gómfillumælt innblásturshljóð",
+      "note": "[ɠ] · samhljóði"
+    },
+    "IPA/0261": {
+      "name": "raddað gómfillumælt lokhljóð",
+      "note": "[ɡ] · samhljóði"
+    },
+    "IPA/0262": {
+      "name": "raddað úfmælt lokhljóð",
+      "note": "[ɢ] · samhljóði"
+    },
+    "IPA/0263": {
+      "name": "raddað gómfillumælt önghljóð",
+      "note": "[ɣ] · samhljóði"
+    },
+    "IPA/0264": {
+      "name": "hálflokað afturmælt ókringt sérhljóð",
+      "note": "[ɤ] · sérhljóði"
+    },
+    "IPA/0265": {
+      "name": "raddað vara-gómmælt nálgunarhljóð",
+      "note": "[ɥ] · samhljóði"
+    },
+    "IPA/0266": {
+      "name": "raddað raddglufumælt önghljóð",
+      "note": "[ɦ] · samhljóði"
+    },
+    "IPA/0267": {
+      "name": "önghljóð með samtímis aftan-tannbergs- og gómfillumyndun",
+      "note": "[ɧ] · samhljóði"
+    },
+    "IPA/0268": {
+      "name": "lokað miðlægt ókringt sérhljóð",
+      "note": "[ɨ] · sérhljóði"
+    },
+    "IPA/026A": {
+      "name": "næstum lokað næstum frammælt ókringt sérhljóð",
+      "note": "[ɪ] · sérhljóði"
+    },
+    "IPA/026A-0308": {
+      "name": "næstum lokað næstum frammælt ókringt miðlægt sérhljóð",
+      "note": "[ɪ̈] · sérhljóði"
+    },
+    "IPA/026B": {
+      "name": "gómfillumyndað tannbergsmynt hliðar-nálgunarhljóð",
+      "note": "[ɫ] · samhljóði"
+    },
+    "IPA/026C": {
+      "name": "óraddað tannbergsmynt hliðar-önghljóð",
+      "note": "[ɬ] · samhljóði"
+    },
+    "IPA/026D": {
+      "name": "raddað afturbeygt hliðar-nálgunarhljóð",
+      "note": "[ɭ] · samhljóði"
+    },
+    "IPA/026E": {
+      "name": "raddað tannbergsmynt hliðar-önghljóð",
+      "note": "[ɮ] · samhljóði"
+    },
+    "IPA/026F": {
+      "name": "lokað afturmælt ókringt sérhljóð",
+      "note": "[ɯ] · sérhljóði"
+    },
+    "IPA/0270": {
+      "name": "raddað gómfillumælt nálgunarhljóð",
+      "note": "[ɰ] · samhljóði"
+    },
+    "IPA/0271": {
+      "name": "raddað varatannmælt nefhljóð",
+      "note": "[ɱ] · samhljóði"
+    },
+    "IPA/0272": {
+      "name": "raddað gómmælt nefhljóð",
+      "note": "[ɲ] · samhljóði"
+    },
+    "IPA/0273": {
+      "name": "raddað afturbeygt nefhljóð",
+      "note": "[ɳ] · samhljóði"
+    },
+    "IPA/0274": {
+      "name": "raddað úfmælt nefhljóð",
+      "note": "[ɴ] · samhljóði"
+    },
+    "IPA/0275": {
+      "name": "hálflokað miðlægt kringt sérhljóð",
+      "note": "[ɵ] · sérhljóði"
+    },
+    "IPA/0276": {
+      "name": "opið frammælt kringt sérhljóð",
+      "note": "[ɶ] · sérhljóði"
+    },
+    "IPA/0278": {
+      "name": "óraddað tvívaramælt önghljóð",
+      "note": "[ɸ] · samhljóði"
+    },
+    "IPA/0279": {
+      "name": "raddað tannbergsmynt nálgunarhljóð",
+      "note": "[ɹ] · samhljóði"
+    },
+    "IPA/027A": {
+      "name": "raddað tannbergsmynt hliðar-slaghljóð",
+      "note": "[ɺ] · samhljóði"
+    },
+    "IPA/027B": {
+      "name": "raddað afturbeygt nálgunarhljóð",
+      "note": "[ɻ] · samhljóði"
+    },
+    "IPA/027D": {
+      "name": "raddað afturbeygt sláhljóð",
+      "note": "[ɽ] · samhljóði"
+    },
+    "IPA/027E": {
+      "name": "raddað tannbergsmynt sláhljóð",
+      "note": "[ɾ] · samhljóði"
+    },
+    "IPA/0280": {
+      "name": "raddað úfmælt sveifluhljóð",
+      "note": "[ʀ] · samhljóði"
+    },
+    "IPA/0281": {
+      "name": "raddað úfmælt önghljóð",
+      "note": "[ʁ] · samhljóði"
+    },
+    "IPA/0282": {
+      "name": "óraddað afturbeygt önghljóð",
+      "note": "[ʂ] · samhljóði"
+    },
+    "IPA/0283": {
+      "name": "óraddað aftan við tannberg önghljóð",
+      "note": "[ʃ] · samhljóði"
+    },
+    "IPA/0284": {
+      "name": "raddað gómmælt innblásturshljóð",
+      "note": "[ʄ] · samhljóði"
+    },
+    "IPA/0288": {
+      "name": "óraddað afturbeygt lokhljóð",
+      "note": "[ʈ] · samhljóði"
+    },
+    "IPA/0289": {
+      "name": "lokað miðlægt kringt sérhljóð",
+      "note": "[ʉ] · sérhljóði"
+    },
+    "IPA/028A": {
+      "name": "næstum lokað næstum afturmælt kringt sérhljóð",
+      "note": "[ʊ] · sérhljóði"
+    },
+    "IPA/028B": {
+      "name": "raddað varatannmælt nálgunarhljóð",
+      "note": "[ʋ] · samhljóði"
+    },
+    "IPA/028C": {
+      "name": "hálfopið afturmælt ókringt sérhljóð",
+      "note": "[ʌ] · sérhljóði"
+    },
+    "IPA/028D": {
+      "name": "óraddað vara-gómfillumælt önghljóð",
+      "note": "[ʍ] · samhljóði"
+    },
+    "IPA/028E": {
+      "name": "raddað gómmælt hliðar-nálgunarhljóð",
+      "note": "[ʎ] · samhljóði"
+    },
+    "IPA/028F": {
+      "name": "næstum lokað næstum frammælt kringt sérhljóð",
+      "note": "[ʏ] · sérhljóði"
+    },
+    "IPA/0290": {
+      "name": "raddað afturbeygt önghljóð",
+      "note": "[ʐ] · samhljóði"
+    },
+    "IPA/0291": {
+      "name": "raddað tannbergs-gómmælt önghljóð",
+      "note": "[ʑ] · samhljóði"
+    },
+    "IPA/0292": {
+      "name": "raddað aftan við tannberg önghljóð",
+      "note": "[ʒ] · samhljóði"
+    },
+    "IPA/0294": {
+      "name": "raddbandalokhljóð",
+      "note": "[ʔ] · samhljóði"
+    },
+    "IPA/0295": {
+      "name": "raddað kokmælt önghljóð",
+      "note": "[ʕ] · samhljóði"
+    },
+    "IPA/0299": {
+      "name": "raddað tvívaramælt sveifluhljóð",
+      "note": "[ʙ] · samhljóði"
+    },
+    "IPA/029B": {
+      "name": "raddað úfmælt innblásturshljóð",
+      "note": "[ʛ] · samhljóði"
+    },
+    "IPA/029C": {
+      "name": "óraddað barkalokumælt önghljóð",
+      "note": "[ʜ] · samhljóði"
+    },
+    "IPA/029D": {
+      "name": "raddað gómmælt önghljóð",
+      "note": "[ʝ] · samhljóði"
+    },
+    "IPA/029F": {
+      "name": "raddað gómfillumælt hliðar-nálgunarhljóð",
+      "note": "[ʟ] · samhljóði"
+    },
+    "IPA/02A1": {
+      "name": "barkalokumælt lokhljóð",
+      "note": "[ʡ] · samhljóði"
+    },
+    "IPA/02A2": {
+      "name": "raddað barkalokumælt önghljóð",
+      "note": "[ʢ] · samhljóði"
+    },
+    "IPA/02B0": {
+      "name": "fráblástursmerki",
+      "note": "[tʰ] · hljóðritunartákn"
+    },
+    "IPA/02B2": {
+      "name": "gómmyndunarmerki",
+      "note": "[tʲ] · hljóðritunartákn"
+    },
+    "IPA/02B7": {
+      "name": "varamyndunarmerki",
+      "note": "[tʷ] · hljóðritunartákn"
+    },
+    "IPA/02C8": {
+      "name": "aðaláhersla",
+      "note": "[ˈa] · áherslumerki"
+    },
+    "IPA/02CC": {
+      "name": "aukaáhersla",
+      "note": "[ˌa] · áherslumerki"
+    },
+    "IPA/03B2": {
+      "name": "raddað tvívaramælt önghljóð",
+      "note": "[β] · samhljóði"
+    },
+    "IPA/03B8": {
+      "name": "óraddað tannmælt önghljóð",
+      "note": "[θ] · samhljóði"
+    },
+    "IPA/03C7": {
+      "name": "óraddað úfmælt önghljóð",
+      "note": "[χ] · samhljóði"
+    },
+    "IPA/2C71": {
+      "name": "raddað varatannmælt sláhljóð",
+      "note": "[ⱱ] · samhljóði"
+    },
+    "IPA/A78E": {
+      "name": "óraddað afturbeygt hliðar-önghljóð",
+      "note": "[ꞎ] · samhljóði"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "franska · ítalska · katalónska · skosk gelíska",
+      "name": "Latneskur hástafur A (grafískur hreimur)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spænska · portúgalska · tékkneska · írska",
+      "name": "Latneskur hástafur A (broddur)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "franska · portúgalska · rúmenska · velska",
+      "name": "Latneskur hástafur A (þak)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portúgalska",
+      "name": "Latneskur hástafur A (tilda)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "þýska · finnska · sænska · eistneska",
+      "name": "Latneskur hástafur A (tvípunktur)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "sænska · norska · danska",
+      "name": "Latneskur hástafur A (hringur yfir)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "danska · norska · íslenska",
+      "name": "Latneskur hástafur Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "franska · portúgalska · katalónska",
+      "name": "Latneskur hástafur C (sedilla)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "franska · ítalska · katalónska",
+      "name": "Latneskur hástafur E (grafískur hreimur)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "franska · spænska · ungverska · írska",
+      "name": "Latneskur hástafur E (broddur)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "franska · portúgalska",
+      "name": "Latneskur hástafur E (þak)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "franska · hollenska",
+      "name": "Latneskur hástafur E (tvípunktur)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "ítalska · skosk gelíska",
+      "name": "Latneskur hástafur I (grafískur hreimur)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spænska · íslenska · írska",
+      "name": "Latneskur hástafur I (broddur)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "franska · rúmenska",
+      "name": "Latneskur hástafur I (þak)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "franska · hollenska · katalónska",
+      "name": "Latneskur hástafur I (tvípunktur)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "íslenska",
+      "name": "Latneskur hástafur Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spænska",
+      "name": "Latneskur hástafur N (tilda)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "ítalska · katalónska · skosk gelíska",
+      "name": "Latneskur hástafur O (grafískur hreimur)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spænska · pólska · tékkneska · ungverska",
+      "name": "Latneskur hástafur O (broddur)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "franska · portúgalska",
+      "name": "Latneskur hástafur O (þak)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portúgalska · eistneska",
+      "name": "Latneskur hástafur O (tilda)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "þýska · sænska · finnska · eistneska",
+      "name": "Latneskur hástafur O (tvípunktur)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "danska · norska",
+      "name": "Latneskur hástafur Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "franska · ítalska · skosk gelíska",
+      "name": "Latneskur hástafur U (grafískur hreimur)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spænska · írska · íslenska · ungverska",
+      "name": "Latneskur hástafur U (broddur)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "franska · velska",
+      "name": "Latneskur hástafur U (þak)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "þýska · ungverska · spænska",
+      "name": "Latneskur hástafur U (tvípunktur)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "íslenska · tékkneska · slóvakíska",
+      "name": "Latneskur hástafur Y (broddur)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "íslenska",
+      "name": "Latneskur hástafur Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "þýska",
+      "name": "Stafur ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "franska · ítalska · katalónska · skosk gelíska",
+      "name": "Latneskur lágstafur a (grafískur hreimur)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spænska · portúgalska · tékkneska · írska",
+      "name": "Latneskur lágstafur a (broddur)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "franska · portúgalska · rúmenska · velska",
+      "name": "Latneskur lágstafur a (þak)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portúgalska",
+      "name": "Latneskur lágstafur a (tilda)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "þýska · finnska · sænska · eistneska",
+      "name": "Latneskur lágstafur a (tvípunktur)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "sænska · norska · danska",
+      "name": "Latneskur lágstafur a (hringur yfir)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "danska · norska · íslenska",
+      "name": "Stafur æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "franska · portúgalska · katalónska",
+      "name": "Latneskur lágstafur c (sedilla)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "franska · ítalska · katalónska",
+      "name": "Latneskur lágstafur e (grafískur hreimur)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "franska · spænska · ungverska · írska",
+      "name": "Latneskur lágstafur e (broddur)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "franska · portúgalska",
+      "name": "Latneskur lágstafur e (þak)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "franska · hollenska",
+      "name": "Latneskur lágstafur e (tvípunktur)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "ítalska · skosk gelíska",
+      "name": "Latneskur lágstafur i (grafískur hreimur)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spænska · íslenska · írska",
+      "name": "Latneskur lágstafur i (broddur)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "franska · rúmenska",
+      "name": "Latneskur lágstafur i (þak)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "franska · hollenska · katalónska",
+      "name": "Latneskur lágstafur i (tvípunktur)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "íslenska",
+      "name": "Stafur ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spænska",
+      "name": "Latneskur lágstafur n (tilda)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "ítalska · katalónska · skosk gelíska",
+      "name": "Latneskur lágstafur o (grafískur hreimur)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spænska · pólska · tékkneska · ungverska",
+      "name": "Latneskur lágstafur o (broddur)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "franska · portúgalska",
+      "name": "Latneskur lágstafur o (þak)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portúgalska · eistneska",
+      "name": "Latneskur lágstafur o (tilda)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "þýska · sænska · finnska · eistneska",
+      "name": "Latneskur lágstafur o (tvípunktur)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "danska · norska",
+      "name": "Stafur ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "franska · ítalska · skosk gelíska",
+      "name": "Latneskur lágstafur u (grafískur hreimur)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spænska · írska · íslenska · ungverska",
+      "name": "Latneskur lágstafur u (broddur)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "franska · velska",
+      "name": "Latneskur lágstafur u (þak)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "þýska · ungverska · spænska",
+      "name": "Latneskur lágstafur u (tvípunktur)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "íslenska · tékkneska · slóvakíska",
+      "name": "Latneskur lágstafur y (broddur)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "íslenska",
+      "name": "Stafur þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "franska · velska",
+      "name": "Latneskur lágstafur y (tvípunktur)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur A (makrón)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur a (makrón)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur hástafur A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur lágstafur a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "pólska · litháíska",
+      "name": "Latneskur hástafur A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "pólska · litháíska",
+      "name": "Latneskur lágstafur a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "pólska · króatíska",
+      "name": "Latneskur hástafur C (broddur)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "pólska · króatíska",
+      "name": "Latneskur lágstafur c (broddur)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur C (þak)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur c (þak)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur hástafur C (háček)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur lágstafur c (háček)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur hástafur D (háček)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur lágstafur d (háček)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur hástafur Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Stafur đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur E (makrón)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur e (makrón)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur hástafur E (punktur yfir)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur lágstafur e (punktur yfir)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "pólska · litháíska",
+      "name": "Latneskur hástafur E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "pólska · litháíska",
+      "name": "Latneskur lágstafur e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur hástafur E (háček)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur lágstafur e (háček)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur G (þak)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur g (þak)"
+    },
+    "Latin/0120": {
+      "name": "Latneskur hástafur G (punktur yfir)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Latneskur lágstafur g (punktur yfir)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur G (sedilla)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur g (sedilla)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur H (þak)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur h (þak)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur I (makrón)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur i (makrón)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur hástafur I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur lágstafur i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "hollenska",
+      "name": "Latneskur hástafur IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "hollenska",
+      "name": "Latneskur lágstafur ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur J (þak)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur j (þak)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur K (sedilla)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur k (sedilla)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur hástafur L (broddur)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur lágstafur l (broddur)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur L (sedilla)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur l (sedilla)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur hástafur L (háček)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur lágstafur l (háček)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur hástafur Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "pólska",
+      "name": "Stafur ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur hástafur N (broddur)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur lágstafur n (broddur)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur hástafur N (sedilla)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "lettneska",
+      "name": "Latneskur lágstafur n (sedilla)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur hástafur N (háček)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur lágstafur n (háček)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "ungverska",
+      "name": "Latneskur hástafur O (tvöfaldur broddur)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "ungverska",
+      "name": "Latneskur lágstafur o (tvöfaldur broddur)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "franska",
+      "name": "Latneskur hástafur Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "franska",
+      "name": "Stafur œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur hástafur R (broddur)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slóvakíska",
+      "name": "Latneskur lágstafur r (broddur)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur hástafur R (háček)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur lágstafur r (háček)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur hástafur S (broddur)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur lágstafur s (broddur)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur S (þak)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur s (þak)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur hástafur S (háček)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur lágstafur s (háček)"
+    },
+    "Latin/0162": {
+      "name": "Latneskur hástafur T (sedilla)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Latneskur lágstafur t (sedilla)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur hástafur T (háček)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "tékkneska · slóvakíska",
+      "name": "Latneskur lágstafur t (háček)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "lettneska · litháíska",
+      "name": "Latneskur hástafur U (makrón)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "lettneska · litháíska",
+      "name": "Latneskur lágstafur u (makrón)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur hástafur U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperantó",
+      "name": "Latneskur lágstafur u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur hástafur U (hringur yfir)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "tékkneska",
+      "name": "Latneskur lágstafur u (hringur yfir)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "ungverska",
+      "name": "Latneskur hástafur U (tvöfaldur broddur)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "ungverska",
+      "name": "Latneskur lágstafur u (tvöfaldur broddur)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur hástafur U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "litháíska",
+      "name": "Latneskur lágstafur u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur W (þak)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur w (þak)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur Y (þak)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur y (þak)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "franska · velska",
+      "name": "Latneskur hástafur Y (tvípunktur)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur hástafur Z (broddur)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur lágstafur z (broddur)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur hástafur Z (punktur yfir)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "pólska",
+      "name": "Latneskur lágstafur z (punktur yfir)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur hástafur Z (háček)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "tékkneska · slóvakíska · króatíska · slóvenska",
+      "name": "Latneskur lágstafur z (háček)"
+    },
+    "Latin/018F": {
+      "name": "Latneskur hástafur Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur hástafur DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur tvístafur með stórum upphafsstaf Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur lágstafur dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur hástafur LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur tvístafur með stórum upphafsstaf Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur lágstafur lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur hástafur NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur tvístafur með stórum upphafsstaf Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "króatíska · serbneska",
+      "name": "Latneskur lágstafur nj"
+    },
+    "Latin/01E6": {
+      "name": "Latneskur hástafur G (háček)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Latneskur lágstafur g (háček)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Latneskur lágstafur j (háček)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latneskur hástafur DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latneskur tvístafur með stórum upphafsstaf Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latneskur lágstafur dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur hástafur S (komma undir)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur lágstafur s (komma undir)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur hástafur T (komma undir)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rúmenska",
+      "name": "Latneskur lágstafur t (komma undir)"
+    },
+    "Latin/0259": {
+      "name": "Stafur ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latneskur hástafur H (punktur undir)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Latneskur lágstafur h (punktur undir)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latneskur hástafur L (punktur undir)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Latneskur lágstafur l (punktur undir)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur W (grafískur hreimur)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur w (grafískur hreimur)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur W (broddur)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur w (broddur)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur W (tvípunktur)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur w (tvípunktur)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "þýska",
+      "name": "Latneskur hástafur ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "velska",
+      "name": "Latneskur hástafur Y (grafískur hreimur)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "velska",
+      "name": "Latneskur lágstafur y (grafískur hreimur)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "rökfræðileg neitun"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Plús-mínusmerki"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Margföldunarmerki"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Deilimerki"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "tvinntölur"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "náttúrlegar tölur"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "ræðar tölur"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "rauntölur"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "heilar tölur"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Fyrir öll"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "fyllimengi"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Hlutafleiða"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Til er"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "er ekki til"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tómt mengi"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Stak í mengi"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Ekki stak í mengi"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "margfeldisvirki"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Summa"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Stærðfræðilegt mínusmerki"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "mínus eða plús"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "fylltur punktvirki"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Kvaðratrótarmerki"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "í réttu hlutfalli við"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Óendanleiki"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "rökfræðilegt OG"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "rökfræðilegt EÐA"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Sniðmengi"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Sammengi"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Heildi"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "því"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "vegna þess að"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "um það bil jafnt",
+      "note": "Getur táknað að stærðir séu um það bil jafnar eða samsvarandi, eftir samhengi"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Um það bil jafnt"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "skilgreint sem"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "áætlað jafngildi",
+      "note": "Getur táknað mat eða samsvörun, eftir samhengi"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "jafnt samkvæmt skilgreiningu"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "spurningarmerki við jafnaðarmerki"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Ekki jafnt"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "samsvarandi"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "ekki samsvarandi"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Minna en eða jafnt og"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Stærra en eða jafnt og"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "miklu minna en"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "miklu stærra en"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "minna en eða um það bil jafnt"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "stærra en eða um það bil jafnt"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Hlutmengi"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "yfirmengi"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Hlutmengi eða jafnt"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "yfirmengi eða jafnt"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "plús innan hrings"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "margföldun innan hrings"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "margföldunarpunktur"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "vinstri hornklofi"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "hægri hornklofi"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "vinstri tvöfaldur hornklofi"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "hægri tvöfaldur hornklofi"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Öfugt upphrópunarmerki"
+    },
+    "PK/punct/00AB": {
+      "name": "Tvíoddar"
+    },
+    "PK/punct/00BB": {
+      "name": "Tvíoddar"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Öfugt spurningarmerki"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Tilstrik"
+    },
+    "PK/punct/2014": {
+      "name": "Þankastrik"
+    },
+    "PK/punct/2018": {
+      "name": "Einföld tilvitnunarmerki"
+    },
+    "PK/punct/2019": {
+      "name": "Einföld gæsalöpp"
+    },
+    "PK/punct/201A": {
+      "name": "Einföld tilvitnunarmerki · Lágstæðar einfaldar gæsalappir"
+    },
+    "PK/punct/201C": {
+      "name": "Gæsalappir"
+    },
+    "PK/punct/201D": {
+      "name": "Tvöföld gæsalöpp"
+    },
+    "PK/punct/201E": {
+      "name": "Gæsalappir · Lágstæðar tvíklær gæsalappir"
+    },
+    "PK/punct/2026": {
+      "example": "Og svo…",
+      "name": "Úrfellingarpunktar"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Bogamínúta"
+    },
+    "PK/punct/2039": {
+      "name": "Einfaldir oddar"
+    },
+    "PK/punct/203A": {
+      "name": "Einfaldir oddar"
+    },
+    "PK/spacing/00A0": {
+      "name": "Bundið stafbil"
+    },
+    "PK/spacing/202F": {
+      "name": "Mjótt bundið stafbil"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Þriðja rót"
+    },
+    "Pinyin/00E0": {
+      "name": "sérhljóð a",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/00E1": {
+      "name": "sérhljóð a",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/00E8": {
+      "name": "sérhljóð e",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/00E9": {
+      "name": "sérhljóð e",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/00EA": {
+      "name": "sérhljóð ê",
+      "note": "Sjaldgæf sjálfstæð ritun sérhljóðsins [ɛ] í ie og üe (ye og yue án upphafssamhljóðs), ólík venjulegu e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "sérhljóð i",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/00ED": {
+      "name": "sérhljóð i",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/00F2": {
+      "name": "sérhljóð o",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/00F3": {
+      "name": "sérhljóð o",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/00F9": {
+      "name": "sérhljóð u",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/00FA": {
+      "name": "sérhljóð u",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/00FC": {
+      "name": "sérhljóð ü",
+      "note": "ü táknar frammælt lokað kringd sérhljóð. Punktunum er sleppt í ju, qu, xu, yu, en þeir haldast í nü og lü."
+    },
+    "Pinyin/0101": {
+      "name": "sérhljóð a",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyin-stytting ĉ",
+      "note": "Sjaldgæf stytting á ch sem Hanyu Pinyin heimilar í framburðarskráningu kínverskra tákna."
+    },
+    "Pinyin/0113": {
+      "name": "sérhljóð e",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/011B": {
+      "name": "sérhljóð e",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/012B": {
+      "name": "sérhljóð i",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/0144": {
+      "name": "atkvæðisbært nefhljóð n",
+      "note": "hækkandi tónn (annar tónn); Sjaldgæf orðabókarritun fyrir atkvæðisbært nefhljóð n í upphrópun eins og 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "atkvæðisbært nefhljóð n",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn); Sjaldgæf orðabókarritun fyrir atkvæðisbært nefhljóð n í upphrópun eins og 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyin-stytting ŋ",
+      "note": "Sjaldgæf stytting á ng sem Hanyu Pinyin heimilar í framburðarskráningu kínverskra tákna."
+    },
+    "Pinyin/014D": {
+      "name": "sérhljóð o",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyin-stytting ŝ",
+      "note": "Sjaldgæf stytting á sh sem Hanyu Pinyin heimilar í framburðarskráningu kínverskra tákna."
+    },
+    "Pinyin/016B": {
+      "name": "sérhljóð u",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/01CE": {
+      "name": "sérhljóð a",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/01D0": {
+      "name": "sérhljóð i",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/01D2": {
+      "name": "sérhljóð o",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/01D4": {
+      "name": "sérhljóð u",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/01D6": {
+      "name": "sérhljóð ü",
+      "note": "hár jafn tónn (fyrsti tónn)"
+    },
+    "Pinyin/01D8": {
+      "name": "sérhljóð ü",
+      "note": "hækkandi tónn (annar tónn)"
+    },
+    "Pinyin/01DA": {
+      "name": "sérhljóð ü",
+      "note": "lækkandi-hækkandi tónn (þriðji tónn)"
+    },
+    "Pinyin/01DC": {
+      "name": "sérhljóð ü",
+      "note": "lækkandi tónn (fjórði tónn)"
+    },
+    "Pinyin/01F9": {
+      "name": "atkvæðisbært nefhljóð n",
+      "note": "lækkandi tónn (fjórði tónn); Sjaldgæf orðabókarritun fyrir atkvæðisbært nefhljóð n í upphrópun eins og 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "atkvæðisbært nefhljóð m",
+      "note": "hækkandi tónn (annar tónn); Sjaldgæf orðabókarritun fyrir atkvæðisbært nefhljóð m í upphrópun eins og 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyin-stytting ẑ",
+      "note": "Sjaldgæf stytting á zh sem Hanyu Pinyin heimilar í framburðarskráningu kínverskra tákna."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Greinarmerki"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Höfundarréttarmerki"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Skráð vörumerki"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Gráðumerki"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "málsgreinarmerki"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "rýtingstákn"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "tvöfalt rýtingstákn"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "upptalningarpunktur"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "prómillumerki"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "merki fyrir tíu þúsundustu hluta"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Bogasekúnda"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "þrefaldur strikpunktur"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "tilvísunarmerki"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "fjórfaldur strikpunktur"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Númeramerki"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "höfundarréttur hljóðupptöku"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Vörumerki"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Þvermálstákn"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "lítill svartur ferningur"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "holur upptalningarpunktur"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "haka"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "þykk haka"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "kross"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "þykkur kross"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Háletur 2",
+      "note": "Í öðru veldi"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Háletur 3",
+      "note": "Í þriðja veldi"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Háletur 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Háletur h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Háletur j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Háletur r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Háletur w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Háletur y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Háletur l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Háletur s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Háletur x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Háletur a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Háletur b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Háletur d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Háletur e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Háletur g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Háletur k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Háletur m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Háletur o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Háletur p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Háletur t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Háletur u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Háletur v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Lágletur i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Lágletur r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Lágletur u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Lágletur v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Háletur c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Háletur f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Háletur z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Háletur 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Háletur i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Háletur 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Háletur 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Háletur 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Háletur 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Háletur 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Háletur 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Háletur +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Háletur -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Háletur ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Háletur ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Háletur )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Háletur n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Lágletur 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Lágletur 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Lágletur 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Lágletur 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Lágletur 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Lágletur 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Lágletur 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Lágletur 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Lágletur 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Lágletur 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Lágletur +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Lágletur -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Lágletur ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Lágletur ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Lágletur )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Lágletur a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Lágletur e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Lágletur o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Lágletur x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Lágletur h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Lágletur k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Lágletur l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Lágletur m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Lágletur n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Lágletur p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Lágletur s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Lágletur t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Lágletur j"
+    },
+    "literal.grave": {
+      "name": "Gravismerki"
+    },
+    "literal/!": {
+      "name": "Upphrópunarmerki"
+    },
+    "literal/\"": {
+      "name": "Beinar tvöfaldar gæsalappir"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Prósentumerki"
+    },
+    "literal/'": {
+      "name": "Beint úrfellingarmerki"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Stjarna"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Plúsmerki"
+    },
+    "literal/-": {
+      "name": "Bandstrik-mínus"
+    },
+    "literal/.": {
+      "name": "Punktur"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Skástrik"
+    },
+    "literal/<": {
+      "name": "Minna en-merki"
+    },
+    "literal/=": {
+      "name": "Jafnaðarmerki"
+    },
+    "literal/>": {
+      "name": "Stærra en-merki"
+    },
+    "literal/?": {
+      "name": "Spurningarmerki"
+    },
+    "literal/A": {
+      "name": "Latneskur hástafur A"
+    },
+    "literal/AA": {
+      "name": "Latnesk stafasamsetning AA"
+    },
+    "literal/AE": {
+      "name": "Latnesk stafasamsetning AE"
+    },
+    "literal/Aa": {
+      "name": "Latnesk stafasamsetning Aa"
+    },
+    "literal/Ae": {
+      "name": "Latnesk stafasamsetning Ae"
+    },
+    "literal/B": {
+      "name": "Latneskur hástafur B"
+    },
+    "literal/C": {
+      "name": "Latneskur hástafur C"
+    },
+    "literal/D": {
+      "name": "Latneskur hástafur D"
+    },
+    "literal/DH": {
+      "name": "Latnesk stafasamsetning DH"
+    },
+    "literal/DZ": {
+      "name": "Latnesk stafasamsetning DZ"
+    },
+    "literal/Dh": {
+      "name": "Latnesk stafasamsetning Dh"
+    },
+    "literal/Dz": {
+      "name": "Latnesk stafasamsetning Dz"
+    },
+    "literal/E": {
+      "name": "Latneskur hástafur E"
+    },
+    "literal/F": {
+      "name": "Latneskur hástafur F"
+    },
+    "literal/G": {
+      "name": "Latneskur hástafur G"
+    },
+    "literal/H": {
+      "name": "Latneskur hástafur H"
+    },
+    "literal/I": {
+      "name": "Latneskur hástafur I"
+    },
+    "literal/IJ": {
+      "name": "Latnesk stafasamsetning IJ"
+    },
+    "literal/Ij": {
+      "name": "Latnesk stafasamsetning Ij"
+    },
+    "literal/J": {
+      "name": "Latneskur hástafur J"
+    },
+    "literal/K": {
+      "name": "Latneskur hástafur K"
+    },
+    "literal/L": {
+      "name": "Latneskur hástafur L"
+    },
+    "literal/LJ": {
+      "name": "Latnesk stafasamsetning LJ"
+    },
+    "literal/Lj": {
+      "name": "Latnesk stafasamsetning Lj"
+    },
+    "literal/M": {
+      "name": "Latneskur hástafur M"
+    },
+    "literal/N": {
+      "name": "Latneskur hástafur N"
+    },
+    "literal/NJ": {
+      "name": "Latnesk stafasamsetning NJ"
+    },
+    "literal/Nj": {
+      "name": "Latnesk stafasamsetning Nj"
+    },
+    "literal/O": {
+      "name": "Latneskur hástafur O"
+    },
+    "literal/OE": {
+      "name": "Latnesk stafasamsetning OE"
+    },
+    "literal/Oe": {
+      "name": "Latnesk stafasamsetning Oe"
+    },
+    "literal/P": {
+      "name": "Latneskur hástafur P"
+    },
+    "literal/Q": {
+      "name": "Latneskur hástafur Q"
+    },
+    "literal/R": {
+      "name": "Latneskur hástafur R"
+    },
+    "literal/S": {
+      "name": "Latneskur hástafur S"
+    },
+    "literal/SS": {
+      "name": "Latnesk stafasamsetning SS"
+    },
+    "literal/Ss": {
+      "name": "Latnesk stafasamsetning Ss"
+    },
+    "literal/T": {
+      "name": "Latneskur hástafur T"
+    },
+    "literal/TH": {
+      "name": "Latnesk stafasamsetning TH"
+    },
+    "literal/TM": {
+      "name": "Latnesk stafasamsetning TM"
+    },
+    "literal/Th": {
+      "name": "Latnesk stafasamsetning Th"
+    },
+    "literal/U": {
+      "name": "Latneskur hástafur U"
+    },
+    "literal/UE": {
+      "name": "Latnesk stafasamsetning UE"
+    },
+    "literal/Ue": {
+      "name": "Latnesk stafasamsetning Ue"
+    },
+    "literal/V": {
+      "name": "Latneskur hástafur V"
+    },
+    "literal/W": {
+      "name": "Latneskur hástafur W"
+    },
+    "literal/X": {
+      "name": "Latneskur hástafur X"
+    },
+    "literal/Y": {
+      "name": "Latneskur hástafur Y"
+    },
+    "literal/Z": {
+      "name": "Latneskur hástafur Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Þakmerki"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Undirstrik"
+    },
+    "literal/a": {
+      "name": "Latneskur lágstafur a"
+    },
+    "literal/aa": {
+      "name": "Latnesk stafasamsetning aa"
+    },
+    "literal/ae": {
+      "name": "Latnesk stafasamsetning ae"
+    },
+    "literal/b": {
+      "name": "Latneskur lágstafur b"
+    },
+    "literal/c": {
+      "name": "Latneskur lágstafur c"
+    },
+    "literal/d": {
+      "name": "Latneskur lágstafur d"
+    },
+    "literal/dh": {
+      "name": "Latnesk stafasamsetning dh"
+    },
+    "literal/dz": {
+      "name": "Latnesk stafasamsetning dz"
+    },
+    "literal/e": {
+      "name": "Latneskur lágstafur e"
+    },
+    "literal/f": {
+      "name": "Latneskur lágstafur f"
+    },
+    "literal/g": {
+      "name": "Latneskur lágstafur g"
+    },
+    "literal/h": {
+      "name": "Latneskur lágstafur h"
+    },
+    "literal/i": {
+      "name": "Latneskur lágstafur i"
+    },
+    "literal/ij": {
+      "name": "Latnesk stafasamsetning ij"
+    },
+    "literal/j": {
+      "name": "Latneskur lágstafur j"
+    },
+    "literal/k": {
+      "name": "Latneskur lágstafur k"
+    },
+    "literal/l": {
+      "name": "Latneskur lágstafur l"
+    },
+    "literal/lj": {
+      "name": "Latnesk stafasamsetning lj"
+    },
+    "literal/m": {
+      "name": "Latneskur lágstafur m"
+    },
+    "literal/n": {
+      "name": "Latneskur lágstafur n"
+    },
+    "literal/nj": {
+      "name": "Latnesk stafasamsetning nj"
+    },
+    "literal/o": {
+      "name": "Latneskur lágstafur o"
+    },
+    "literal/oe": {
+      "name": "Latnesk stafasamsetning oe"
+    },
+    "literal/p": {
+      "name": "Latneskur lágstafur p"
+    },
+    "literal/q": {
+      "name": "Latneskur lágstafur q"
+    },
+    "literal/r": {
+      "name": "Latneskur lágstafur r"
+    },
+    "literal/s": {
+      "name": "Latneskur lágstafur s"
+    },
+    "literal/ss": {
+      "name": "Latnesk stafasamsetning ss"
+    },
+    "literal/t": {
+      "name": "Latneskur lágstafur t"
+    },
+    "literal/th": {
+      "name": "Latnesk stafasamsetning th"
+    },
+    "literal/tm": {
+      "name": "Latnesk stafasamsetning tm"
+    },
+    "literal/u": {
+      "name": "Latneskur lágstafur u"
+    },
+    "literal/ue": {
+      "name": "Latnesk stafasamsetning ue"
+    },
+    "literal/v": {
+      "name": "Latneskur lágstafur v"
+    },
+    "literal/w": {
+      "name": "Latneskur lágstafur w"
+    },
+    "literal/x": {
+      "name": "Latneskur lágstafur x"
+    },
+    "literal/y": {
+      "name": "Latneskur lágstafur y"
+    },
+    "literal/z": {
+      "name": "Latneskur lágstafur z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilda",
+      "note": "ASCII-táknið U+007E; í slóðum Unix-líkra kerfa táknar ~ oft heimamöppuna."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "is-IS",
+  "reviewed": false,
+  "schema": 1
+}

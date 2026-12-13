@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Nuoli vasemmalle"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Nuoli ylöspäin"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Nuoli oikealle"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Nuoli alaspäin"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Kaksisuuntainen nuoli"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Nuoli ylöspäin / Nuoli alaspäin"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Nuoli ylöspäin / Nuoli vasemmalle"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Nuoli ylöspäin / Nuoli oikealle"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Nuoli alaspäin / Nuoli oikealle"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Nuoli alaspäin / Nuoli vasemmalle"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Nuoli vasemmalle · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Nuoli oikealle · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Kaksisuuntainen nuoli · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dollarimerkki",
+      "note": "Yhteinen merkki Yhdysvaltain, Kanadan, Australian ja Hongkongin dollareille, Taiwanin uudelle dollarille sekä muille valuutoille."
+    },
+    "Currency/00A2": {
+      "name": "Senttimerkki",
+      "note": "Yhdysvaltain ja Kanadan dollarin sekä muiden valuuttojen sentin yhteinen merkki; 100 senttiä = 1 dollari."
+    },
+    "Currency/00A3": {
+      "name": "Englannin punta",
+      "note": "Valuuttakoodi: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Jenin ja juanin merkki",
+      "note": "Japanin jenin ja Manner-Kiinassa käytettävän Kiinan juanin yhteinen merkki."
+    },
+    "Currency/0E3F": {
+      "name": "Thaimaan baht",
+      "note": "Valuuttakoodi: THB"
+    },
+    "Currency/20A6": {
+      "name": "Nigerian naira",
+      "note": "Valuuttakoodi: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Wonin merkki",
+      "note": "Korean niemimaalla laajalti käytetty valuuttamerkki."
+    },
+    "Currency/20AA": {
+      "name": "Israelin uusi sekeli",
+      "note": "Valuuttakoodi: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Euromerkki",
+      "note": "Laillisena valuuttana Ranskassa, Saksassa, Alankomaissa, Itävallassa, Espanjassa ja muissa Manner-Euroopan maissa käytettävän euron merkki. Jotkin EU:n ulkopuoliset maat ja alueet käyttävät euroa yksipuolisesti laillisena maksuvälineenä tai tosiasiallisesti pääasiallisena käyttövaluuttanaan."
+    },
+    "Currency/20B4": {
+      "name": "Ukrainan hryvnia",
+      "note": "Valuuttakoodi: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kazakstanin tenge",
+      "note": "Valuuttakoodi: KZT"
+    },
+    "Currency/20B9": {
+      "name": "Intian rupia",
+      "note": "Valuuttakoodi: INR"
+    },
+    "Currency/20BD": {
+      "name": "Venäjän rupla",
+      "note": "Valuuttakoodi: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Yleinen lyhenne: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kyrillinen suuraakkonen Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kyrillinen suuraakkonen Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kyrillinen suuraakkonen ukrainalainen Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kyrillinen suuraakkonen valkovenäläis-ukrainalainen I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kyrillinen suuraakkonen Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kyrillinen suuraakkonen Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kyrillinen suuraakkonen Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kyrillinen suuraakkonen Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kyrillinen suuraakkonen Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kyrillinen suuraakkonen I, jossa gravis",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kyrillinen suuraakkonen lyhyt U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kyrillinen suuraakkonen Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kyrillinen suuraakkonen A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kyrillinen suuraakkonen Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kyrillinen suuraakkonen Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kyrillinen suuraakkonen Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kyrillinen suuraakkonen De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kyrillinen suuraakkonen Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kyrillinen suuraakkonen Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kyrillinen suuraakkonen Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kyrillinen suuraakkonen I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kyrillinen suuraakkonen lyhyt I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kyrillinen suuraakkonen Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kyrillinen suuraakkonen El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kyrillinen suuraakkonen Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kyrillinen suuraakkonen En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kyrillinen suuraakkonen O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kyrillinen suuraakkonen Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kyrillinen suuraakkonen Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kyrillinen suuraakkonen Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kyrillinen suuraakkonen Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kyrillinen suuraakkonen U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kyrillinen suuraakkonen Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kyrillinen suuraakkonen Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kyrillinen suuraakkonen Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kyrillinen suuraakkonen Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kyrillinen suuraakkonen Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kyrillinen suuraakkonen Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kyrillinen suuraakkonen kova merkki",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kyrillinen suuraakkonen Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kyrillinen suuraakkonen pehmeä merkki",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kyrillinen suuraakkonen E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kyrillinen suuraakkonen Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kyrillinen suuraakkonen Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kyrillinen pienaakkonen A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kyrillinen pienaakkonen Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kyrillinen pienaakkonen Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kyrillinen pienaakkonen Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kyrillinen pienaakkonen De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kyrillinen pienaakkonen Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kyrillinen pienaakkonen Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kyrillinen pienaakkonen Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kyrillinen pienaakkonen I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kyrillinen pienaakkonen lyhyt I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kyrillinen pienaakkonen Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kyrillinen pienaakkonen El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kyrillinen pienaakkonen Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kyrillinen pienaakkonen En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kyrillinen pienaakkonen O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kyrillinen pienaakkonen Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kyrillinen pienaakkonen Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kyrillinen pienaakkonen Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kyrillinen pienaakkonen Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kyrillinen pienaakkonen U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kyrillinen pienaakkonen Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kyrillinen pienaakkonen Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kyrillinen pienaakkonen Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kyrillinen pienaakkonen Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kyrillinen pienaakkonen Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kyrillinen pienaakkonen Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kyrillinen pienaakkonen kova merkki",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kyrillinen pienaakkonen Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kyrillinen pienaakkonen pehmeä merkki",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kyrillinen pienaakkonen E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kyrillinen pienaakkonen Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kyrillinen pienaakkonen Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kyrillinen pienaakkonen Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kyrillinen pienaakkonen Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kyrillinen pienaakkonen ukrainalainen Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kyrillinen pienaakkonen valkovenäläis-ukrainalainen I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kyrillinen pienaakkonen Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kyrillinen pienaakkonen Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kyrillinen pienaakkonen Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kyrillinen pienaakkonen Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kyrillinen pienaakkonen Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kyrillinen pienaakkonen I, jossa gravis",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kyrillinen pienaakkonen lyhyt U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kyrillinen pienaakkonen Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kyrillinen suuraakkonen Ghe ylöspäin kaartuvalla merkillä",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kyrillinen pienaakkonen Ghe ylöspäin kaartuvalla merkillä",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Murtoluku 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Murtoluku 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Murtoluku 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Murtoluku 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Murtoluku 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Murtoluku 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Murtoluku 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Murtoluku 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Murtoluku 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Murtoluku 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Murtoluku 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Murtoluku 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Murtoluku 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Murtoluku 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Murtoluku 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Murtoluku 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Murtoluku 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Murtoluku 7/8"
+    },
+    "Greek/0391": {
+      "name": "Kreikkalainen suuraakkonen alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Kreikkalainen suuraakkonen beeta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Kreikkalainen suuraakkonen gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Kreikkalainen suuraakkonen delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Kreikkalainen suuraakkonen epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Kreikkalainen suuraakkonen zeeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Kreikkalainen suuraakkonen eeta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Kreikkalainen suuraakkonen theeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Kreikkalainen suuraakkonen ioota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Kreikkalainen suuraakkonen kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Kreikkalainen suuraakkonen lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Kreikkalainen suuraakkonen myy",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Kreikkalainen suuraakkonen nyy",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Kreikkalainen suuraakkonen ksii",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Kreikkalainen suuraakkonen omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Kreikkalainen suuraakkonen pii",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Kreikkalainen suuraakkonen rhoo",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Kreikkalainen suuraakkonen sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Kreikkalainen suuraakkonen tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Kreikkalainen suuraakkonen ypsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Kreikkalainen suuraakkonen fii",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Kreikkalainen suuraakkonen khii",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Kreikkalainen suuraakkonen psii",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Kreikkalainen suuraakkonen oomega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Kreikkalainen pienaakkonen alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Kreikkalainen pienaakkonen beeta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Kreikkalainen pienaakkonen gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Kreikkalainen pienaakkonen delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Kreikkalainen pienaakkonen epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Kreikkalainen pienaakkonen zeeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Kreikkalainen pienaakkonen eeta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Kreikkalainen pienaakkonen theeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Kreikkalainen pienaakkonen ioota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Kreikkalainen pienaakkonen kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Kreikkalainen pienaakkonen lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Kreikkalainen pienaakkonen myy",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Kreikkalainen pienaakkonen nyy",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Kreikkalainen pienaakkonen ksii",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Kreikkalainen pienaakkonen omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Kreikkalainen pienaakkonen pii",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Kreikkalainen pienaakkonen rhoo",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Kreikkalainen pienaakkonen sigma (sananlopun muoto)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Kreikkalainen pienaakkonen sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Kreikkalainen pienaakkonen tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Kreikkalainen pienaakkonen ypsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Kreikkalainen pienaakkonen fii",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Kreikkalainen pienaakkonen khii",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Kreikkalainen pienaakkonen psii",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Kreikkalainen pienaakkonen oomega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "lähes väljä etinen lavea vokaali",
+      "note": "[æ] · vokaali"
+    },
+    "IPA/00E7": {
+      "name": "soinniton palataalinen frikatiivi",
+      "note": "[ç] · konsonantti"
+    },
+    "IPA/00F0": {
+      "name": "soinnillinen dentaalinen frikatiivi",
+      "note": "[ð] · konsonantti"
+    },
+    "IPA/00F8": {
+      "name": "puolisuppea etinen pyöreä vokaali",
+      "note": "[ø] · vokaali"
+    },
+    "IPA/0127": {
+      "name": "soinniton faryngaalinen frikatiivi",
+      "note": "[ħ] · konsonantti"
+    },
+    "IPA/014B": {
+      "name": "soinnillinen velaarinen nasaali",
+      "note": "[ŋ] · konsonantti"
+    },
+    "IPA/0153": {
+      "name": "puoliväljä etinen pyöreä vokaali",
+      "note": "[œ] · vokaali"
+    },
+    "IPA/0250": {
+      "name": "lähes väljä keskinen lavea vokaali",
+      "note": "[ɐ] · vokaali"
+    },
+    "IPA/0251": {
+      "name": "väljä takainen lavea vokaali",
+      "note": "[ɑ] · vokaali"
+    },
+    "IPA/0251-0303": {
+      "name": "väljä takainen lavea nasaalistunut vokaali",
+      "note": "[ɑ̃] · vokaali"
+    },
+    "IPA/0252": {
+      "name": "väljä takainen pyöreä vokaali",
+      "note": "[ɒ] · vokaali"
+    },
+    "IPA/0253": {
+      "name": "soinnillinen bilabiaalinen implosiivi",
+      "note": "[ɓ] · konsonantti"
+    },
+    "IPA/0254": {
+      "name": "puoliväljä takainen pyöreä vokaali",
+      "note": "[ɔ] · vokaali"
+    },
+    "IPA/0254-0303": {
+      "name": "puoliväljä takainen pyöreä nasaalistunut vokaali",
+      "note": "[ɔ̃] · vokaali"
+    },
+    "IPA/0255": {
+      "name": "soinniton alveolopalatalaalinen frikatiivi",
+      "note": "[ɕ] · konsonantti"
+    },
+    "IPA/0256": {
+      "name": "soinnillinen retrofleksinen klusiili",
+      "note": "[ɖ] · konsonantti"
+    },
+    "IPA/0257": {
+      "name": "soinnillinen alveolaarinen implosiivi",
+      "note": "[ɗ] · konsonantti"
+    },
+    "IPA/0258": {
+      "name": "puolisuppea keskinen lavea vokaali",
+      "note": "[ɘ] · vokaali"
+    },
+    "IPA/0259": {
+      "name": "švaa (keskinen vokaali)",
+      "note": "[ə] · vokaali"
+    },
+    "IPA/025A": {
+      "name": "r-väritteinen švaa",
+      "note": "[ɚ] · vokaali"
+    },
+    "IPA/025B": {
+      "name": "puoliväljä etinen lavea vokaali",
+      "note": "[ɛ] · vokaali"
+    },
+    "IPA/025B-0303": {
+      "name": "puoliväljä etinen lavea nasaalistunut vokaali",
+      "note": "[ɛ̃] · vokaali"
+    },
+    "IPA/025C": {
+      "name": "puoliväljä keskinen lavea vokaali",
+      "note": "[ɜ] · vokaali"
+    },
+    "IPA/025D": {
+      "name": "puoliväljä keskinen r-väritteinen vokaali",
+      "note": "[ɝ] · vokaali"
+    },
+    "IPA/025E": {
+      "name": "puoliväljä keskinen pyöreä vokaali",
+      "note": "[ɞ] · vokaali"
+    },
+    "IPA/025F": {
+      "name": "soinnillinen palataalinen klusiili",
+      "note": "[ɟ] · konsonantti"
+    },
+    "IPA/0260": {
+      "name": "soinnillinen velaarinen implosiivi",
+      "note": "[ɠ] · konsonantti"
+    },
+    "IPA/0261": {
+      "name": "soinnillinen velaarinen klusiili",
+      "note": "[ɡ] · konsonantti"
+    },
+    "IPA/0262": {
+      "name": "soinnillinen uvulaarinen klusiili",
+      "note": "[ɢ] · konsonantti"
+    },
+    "IPA/0263": {
+      "name": "soinnillinen velaarinen frikatiivi",
+      "note": "[ɣ] · konsonantti"
+    },
+    "IPA/0264": {
+      "name": "puolisuppea takainen lavea vokaali",
+      "note": "[ɤ] · vokaali"
+    },
+    "IPA/0265": {
+      "name": "soinnillinen labiopalatalaalinen approksimantti",
+      "note": "[ɥ] · konsonantti"
+    },
+    "IPA/0266": {
+      "name": "soinnillinen glottaalinen frikatiivi",
+      "note": "[ɦ] · konsonantti"
+    },
+    "IPA/0267": {
+      "name": "frikatiivi, jossa yhdistyvät postalveolaarinen ja velaarinen ääntöpaikka",
+      "note": "[ɧ] · konsonantti"
+    },
+    "IPA/0268": {
+      "name": "suppea keskinen lavea vokaali",
+      "note": "[ɨ] · vokaali"
+    },
+    "IPA/026A": {
+      "name": "lähes suppea lähes etinen lavea vokaali",
+      "note": "[ɪ] · vokaali"
+    },
+    "IPA/026A-0308": {
+      "name": "lähes suppea lähes etinen lavea sentralisoitunut vokaali",
+      "note": "[ɪ̈] · vokaali"
+    },
+    "IPA/026B": {
+      "name": "velaaristunut alveolaarinen lateraalinen approksimantti",
+      "note": "[ɫ] · konsonantti"
+    },
+    "IPA/026C": {
+      "name": "soinniton alveolaarinen lateraalinen frikatiivi",
+      "note": "[ɬ] · konsonantti"
+    },
+    "IPA/026D": {
+      "name": "soinnillinen retrofleksinen lateraalinen approksimantti",
+      "note": "[ɭ] · konsonantti"
+    },
+    "IPA/026E": {
+      "name": "soinnillinen alveolaarinen lateraalinen frikatiivi",
+      "note": "[ɮ] · konsonantti"
+    },
+    "IPA/026F": {
+      "name": "suppea takainen lavea vokaali",
+      "note": "[ɯ] · vokaali"
+    },
+    "IPA/0270": {
+      "name": "soinnillinen velaarinen approksimantti",
+      "note": "[ɰ] · konsonantti"
+    },
+    "IPA/0271": {
+      "name": "soinnillinen labiodentaalinen nasaali",
+      "note": "[ɱ] · konsonantti"
+    },
+    "IPA/0272": {
+      "name": "soinnillinen palataalinen nasaali",
+      "note": "[ɲ] · konsonantti"
+    },
+    "IPA/0273": {
+      "name": "soinnillinen retrofleksinen nasaali",
+      "note": "[ɳ] · konsonantti"
+    },
+    "IPA/0274": {
+      "name": "soinnillinen uvulaarinen nasaali",
+      "note": "[ɴ] · konsonantti"
+    },
+    "IPA/0275": {
+      "name": "puolisuppea keskinen pyöreä vokaali",
+      "note": "[ɵ] · vokaali"
+    },
+    "IPA/0276": {
+      "name": "väljä etinen pyöreä vokaali",
+      "note": "[ɶ] · vokaali"
+    },
+    "IPA/0278": {
+      "name": "soinniton bilabiaalinen frikatiivi",
+      "note": "[ɸ] · konsonantti"
+    },
+    "IPA/0279": {
+      "name": "soinnillinen alveolaarinen approksimantti",
+      "note": "[ɹ] · konsonantti"
+    },
+    "IPA/027A": {
+      "name": "soinnillinen alveolaarinen lateraalinen napautusäänne",
+      "note": "[ɺ] · konsonantti"
+    },
+    "IPA/027B": {
+      "name": "soinnillinen retrofleksinen approksimantti",
+      "note": "[ɻ] · konsonantti"
+    },
+    "IPA/027D": {
+      "name": "soinnillinen retrofleksinen napautusäänne",
+      "note": "[ɽ] · konsonantti"
+    },
+    "IPA/027E": {
+      "name": "soinnillinen alveolaarinen napautusäänne",
+      "note": "[ɾ] · konsonantti"
+    },
+    "IPA/0280": {
+      "name": "soinnillinen uvulaarinen tremulantti",
+      "note": "[ʀ] · konsonantti"
+    },
+    "IPA/0281": {
+      "name": "soinnillinen uvulaarinen frikatiivi",
+      "note": "[ʁ] · konsonantti"
+    },
+    "IPA/0282": {
+      "name": "soinniton retrofleksinen frikatiivi",
+      "note": "[ʂ] · konsonantti"
+    },
+    "IPA/0283": {
+      "name": "soinniton postalveolaarinen frikatiivi",
+      "note": "[ʃ] · konsonantti"
+    },
+    "IPA/0284": {
+      "name": "soinnillinen palataalinen implosiivi",
+      "note": "[ʄ] · konsonantti"
+    },
+    "IPA/0288": {
+      "name": "soinniton retrofleksinen klusiili",
+      "note": "[ʈ] · konsonantti"
+    },
+    "IPA/0289": {
+      "name": "suppea keskinen pyöreä vokaali",
+      "note": "[ʉ] · vokaali"
+    },
+    "IPA/028A": {
+      "name": "lähes suppea lähes takainen pyöreä vokaali",
+      "note": "[ʊ] · vokaali"
+    },
+    "IPA/028B": {
+      "name": "soinnillinen labiodentaalinen approksimantti",
+      "note": "[ʋ] · konsonantti"
+    },
+    "IPA/028C": {
+      "name": "puoliväljä takainen lavea vokaali",
+      "note": "[ʌ] · vokaali"
+    },
+    "IPA/028D": {
+      "name": "soinniton labiovelaarinen frikatiivi",
+      "note": "[ʍ] · konsonantti"
+    },
+    "IPA/028E": {
+      "name": "soinnillinen palataalinen lateraalinen approksimantti",
+      "note": "[ʎ] · konsonantti"
+    },
+    "IPA/028F": {
+      "name": "lähes suppea lähes etinen pyöreä vokaali",
+      "note": "[ʏ] · vokaali"
+    },
+    "IPA/0290": {
+      "name": "soinnillinen retrofleksinen frikatiivi",
+      "note": "[ʐ] · konsonantti"
+    },
+    "IPA/0291": {
+      "name": "soinnillinen alveolopalatalaalinen frikatiivi",
+      "note": "[ʑ] · konsonantti"
+    },
+    "IPA/0292": {
+      "name": "soinnillinen postalveolaarinen frikatiivi",
+      "note": "[ʒ] · konsonantti"
+    },
+    "IPA/0294": {
+      "name": "glottaalinen klusiili",
+      "note": "[ʔ] · konsonantti"
+    },
+    "IPA/0295": {
+      "name": "soinnillinen faryngaalinen frikatiivi",
+      "note": "[ʕ] · konsonantti"
+    },
+    "IPA/0299": {
+      "name": "soinnillinen bilabiaalinen tremulantti",
+      "note": "[ʙ] · konsonantti"
+    },
+    "IPA/029B": {
+      "name": "soinnillinen uvulaarinen implosiivi",
+      "note": "[ʛ] · konsonantti"
+    },
+    "IPA/029C": {
+      "name": "soinniton epiglottaalinen frikatiivi",
+      "note": "[ʜ] · konsonantti"
+    },
+    "IPA/029D": {
+      "name": "soinnillinen palataalinen frikatiivi",
+      "note": "[ʝ] · konsonantti"
+    },
+    "IPA/029F": {
+      "name": "soinnillinen velaarinen lateraalinen approksimantti",
+      "note": "[ʟ] · konsonantti"
+    },
+    "IPA/02A1": {
+      "name": "epiglottaalinen klusiili",
+      "note": "[ʡ] · konsonantti"
+    },
+    "IPA/02A2": {
+      "name": "soinnillinen epiglottaalinen frikatiivi",
+      "note": "[ʢ] · konsonantti"
+    },
+    "IPA/02B0": {
+      "name": "aspiraatiomerkki",
+      "note": "[tʰ] · tarkemerkki"
+    },
+    "IPA/02B2": {
+      "name": "palatalisaatiomerkki",
+      "note": "[tʲ] · tarkemerkki"
+    },
+    "IPA/02B7": {
+      "name": "labialisaatiomerkki",
+      "note": "[tʷ] · tarkemerkki"
+    },
+    "IPA/02C8": {
+      "name": "pääpaino",
+      "note": "[ˈa] · suprasegmentaalinen merkki"
+    },
+    "IPA/02CC": {
+      "name": "sivupaino",
+      "note": "[ˌa] · suprasegmentaalinen merkki"
+    },
+    "IPA/03B2": {
+      "name": "soinnillinen bilabiaalinen frikatiivi",
+      "note": "[β] · konsonantti"
+    },
+    "IPA/03B8": {
+      "name": "soinniton dentaalinen frikatiivi",
+      "note": "[θ] · konsonantti"
+    },
+    "IPA/03C7": {
+      "name": "soinniton uvulaarinen frikatiivi",
+      "note": "[χ] · konsonantti"
+    },
+    "IPA/2C71": {
+      "name": "soinnillinen labiodentaalinen napautusäänne",
+      "note": "[ⱱ] · konsonantti"
+    },
+    "IPA/A78E": {
+      "name": "soinniton retrofleksinen lateraalinen frikatiivi",
+      "note": "[ꞎ] · konsonantti"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "ranska · italia · katalaani · gaeli",
+      "name": "Latinalainen suuraakkonen A (gravis)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "espanja · portugali · tšekki · iiri",
+      "name": "Latinalainen suuraakkonen A (akuutti)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "ranska · portugali · romania · kymri",
+      "name": "Latinalainen suuraakkonen A (sirkumfleksi)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugali",
+      "name": "Latinalainen suuraakkonen A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "saksa · suomi · ruotsi · viro",
+      "name": "Latinalainen suuraakkonen A (treema)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "ruotsi · norja · tanska",
+      "name": "Latinalainen suuraakkonen A (yläpuolinen rengas)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "tanska · norja · islanti",
+      "name": "Latinalainen suuraakkonen Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "ranska · portugali · katalaani",
+      "name": "Latinalainen suuraakkonen C (sedilji)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "ranska · italia · katalaani",
+      "name": "Latinalainen suuraakkonen E (gravis)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "ranska · espanja · unkari · iiri",
+      "name": "Latinalainen suuraakkonen E (akuutti)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "ranska · portugali",
+      "name": "Latinalainen suuraakkonen E (sirkumfleksi)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "ranska · hollanti",
+      "name": "Latinalainen suuraakkonen E (treema)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italia · gaeli",
+      "name": "Latinalainen suuraakkonen I (gravis)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "espanja · islanti · iiri",
+      "name": "Latinalainen suuraakkonen I (akuutti)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "ranska · romania",
+      "name": "Latinalainen suuraakkonen I (sirkumfleksi)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "ranska · hollanti · katalaani",
+      "name": "Latinalainen suuraakkonen I (treema)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islanti",
+      "name": "Latinalainen suuraakkonen Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "espanja",
+      "name": "Latinalainen suuraakkonen N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italia · katalaani · gaeli",
+      "name": "Latinalainen suuraakkonen O (gravis)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "espanja · puola · tšekki · unkari",
+      "name": "Latinalainen suuraakkonen O (akuutti)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "ranska · portugali",
+      "name": "Latinalainen suuraakkonen O (sirkumfleksi)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugali · viro",
+      "name": "Latinalainen suuraakkonen O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "saksa · ruotsi · suomi · viro",
+      "name": "Latinalainen suuraakkonen O (treema)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "tanska · norja",
+      "name": "Latinalainen suuraakkonen Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "ranska · italia · gaeli",
+      "name": "Latinalainen suuraakkonen U (gravis)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "espanja · iiri · islanti · unkari",
+      "name": "Latinalainen suuraakkonen U (akuutti)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "ranska · kymri",
+      "name": "Latinalainen suuraakkonen U (sirkumfleksi)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "saksa · unkari · espanja",
+      "name": "Latinalainen suuraakkonen U (treema)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islanti · tšekki · slovakki",
+      "name": "Latinalainen suuraakkonen Y (akuutti)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islanti",
+      "name": "Latinalainen suuraakkonen Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "saksa",
+      "name": "Kirjain ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "ranska · italia · katalaani · gaeli",
+      "name": "Latinalainen pienaakkonen a (gravis)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "espanja · portugali · tšekki · iiri",
+      "name": "Latinalainen pienaakkonen a (akuutti)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "ranska · portugali · romania · kymri",
+      "name": "Latinalainen pienaakkonen a (sirkumfleksi)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugali",
+      "name": "Latinalainen pienaakkonen a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "saksa · suomi · ruotsi · viro",
+      "name": "Latinalainen pienaakkonen a (treema)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "ruotsi · norja · tanska",
+      "name": "Latinalainen pienaakkonen a (yläpuolinen rengas)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "tanska · norja · islanti",
+      "name": "Kirjain æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "ranska · portugali · katalaani",
+      "name": "Latinalainen pienaakkonen c (sedilji)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "ranska · italia · katalaani",
+      "name": "Latinalainen pienaakkonen e (gravis)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "ranska · espanja · unkari · iiri",
+      "name": "Latinalainen pienaakkonen e (akuutti)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "ranska · portugali",
+      "name": "Latinalainen pienaakkonen e (sirkumfleksi)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "ranska · hollanti",
+      "name": "Latinalainen pienaakkonen e (treema)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italia · gaeli",
+      "name": "Latinalainen pienaakkonen i (gravis)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "espanja · islanti · iiri",
+      "name": "Latinalainen pienaakkonen i (akuutti)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "ranska · romania",
+      "name": "Latinalainen pienaakkonen i (sirkumfleksi)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "ranska · hollanti · katalaani",
+      "name": "Latinalainen pienaakkonen i (treema)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islanti",
+      "name": "Kirjain ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "espanja",
+      "name": "Latinalainen pienaakkonen n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italia · katalaani · gaeli",
+      "name": "Latinalainen pienaakkonen o (gravis)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "espanja · puola · tšekki · unkari",
+      "name": "Latinalainen pienaakkonen o (akuutti)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "ranska · portugali",
+      "name": "Latinalainen pienaakkonen o (sirkumfleksi)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugali · viro",
+      "name": "Latinalainen pienaakkonen o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "saksa · ruotsi · suomi · viro",
+      "name": "Latinalainen pienaakkonen o (treema)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "tanska · norja",
+      "name": "Kirjain ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "ranska · italia · gaeli",
+      "name": "Latinalainen pienaakkonen u (gravis)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "espanja · iiri · islanti · unkari",
+      "name": "Latinalainen pienaakkonen u (akuutti)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "ranska · kymri",
+      "name": "Latinalainen pienaakkonen u (sirkumfleksi)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "saksa · unkari · espanja",
+      "name": "Latinalainen pienaakkonen u (treema)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islanti · tšekki · slovakki",
+      "name": "Latinalainen pienaakkonen y (akuutti)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islanti",
+      "name": "Kirjain þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "ranska · kymri",
+      "name": "Latinalainen pienaakkonen y (treema)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen A (makron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen a (makron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen suuraakkonen A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen pienaakkonen a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "puola · liettua",
+      "name": "Latinalainen suuraakkonen A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "puola · liettua",
+      "name": "Latinalainen pienaakkonen a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "puola · kroatia",
+      "name": "Latinalainen suuraakkonen C (akuutti)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "puola · kroatia",
+      "name": "Latinalainen pienaakkonen c (akuutti)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen C (sirkumfleksi)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen c (sirkumfleksi)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen suuraakkonen C (hattu)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen pienaakkonen c (hattu)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen suuraakkonen D (hattu)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen pienaakkonen d (hattu)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen suuraakkonen Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Kirjain đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen E (makron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen e (makron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen suuraakkonen E (yläpuolinen piste)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen pienaakkonen e (yläpuolinen piste)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "puola · liettua",
+      "name": "Latinalainen suuraakkonen E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "puola · liettua",
+      "name": "Latinalainen pienaakkonen e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen suuraakkonen E (hattu)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen pienaakkonen e (hattu)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen G (sirkumfleksi)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen g (sirkumfleksi)"
+    },
+    "Latin/0120": {
+      "name": "Latinalainen suuraakkonen G (yläpuolinen piste)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Latinalainen pienaakkonen g (yläpuolinen piste)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen G (sedilji)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen g (sedilji)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen H (sirkumfleksi)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen h (sirkumfleksi)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen I (makron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen i (makron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen suuraakkonen I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen pienaakkonen i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "hollanti",
+      "name": "Latinalainen suuraakkonen IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "hollanti",
+      "name": "Latinalainen pienaakkonen ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen J (sirkumfleksi)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen j (sirkumfleksi)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen K (sedilji)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen k (sedilji)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen suuraakkonen L (akuutti)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen pienaakkonen l (akuutti)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen L (sedilji)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen l (sedilji)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen suuraakkonen L (hattu)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen pienaakkonen l (hattu)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen suuraakkonen Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "puola",
+      "name": "Kirjain ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen suuraakkonen N (akuutti)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen pienaakkonen n (akuutti)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen suuraakkonen N (sedilji)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "latvia",
+      "name": "Latinalainen pienaakkonen n (sedilji)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen suuraakkonen N (hattu)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen pienaakkonen n (hattu)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "unkari",
+      "name": "Latinalainen suuraakkonen O (kaksoisakuutti)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "unkari",
+      "name": "Latinalainen pienaakkonen o (kaksoisakuutti)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "ranska",
+      "name": "Latinalainen suuraakkonen Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "ranska",
+      "name": "Kirjain œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen suuraakkonen R (akuutti)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovakki",
+      "name": "Latinalainen pienaakkonen r (akuutti)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen suuraakkonen R (hattu)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen pienaakkonen r (hattu)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen suuraakkonen S (akuutti)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen pienaakkonen s (akuutti)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen S (sirkumfleksi)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen s (sirkumfleksi)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen suuraakkonen S (hattu)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen pienaakkonen s (hattu)"
+    },
+    "Latin/0162": {
+      "name": "Latinalainen suuraakkonen T (sedilji)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Latinalainen pienaakkonen t (sedilji)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen suuraakkonen T (hattu)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "tšekki · slovakki",
+      "name": "Latinalainen pienaakkonen t (hattu)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "latvia · liettua",
+      "name": "Latinalainen suuraakkonen U (makron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "latvia · liettua",
+      "name": "Latinalainen pienaakkonen u (makron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen suuraakkonen U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Latinalainen pienaakkonen u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen suuraakkonen U (yläpuolinen rengas)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "tšekki",
+      "name": "Latinalainen pienaakkonen u (yläpuolinen rengas)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "unkari",
+      "name": "Latinalainen suuraakkonen U (kaksoisakuutti)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "unkari",
+      "name": "Latinalainen pienaakkonen u (kaksoisakuutti)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen suuraakkonen U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "liettua",
+      "name": "Latinalainen pienaakkonen u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen W (sirkumfleksi)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen w (sirkumfleksi)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen Y (sirkumfleksi)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen y (sirkumfleksi)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "ranska · kymri",
+      "name": "Latinalainen suuraakkonen Y (treema)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen suuraakkonen Z (akuutti)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen pienaakkonen z (akuutti)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen suuraakkonen Z (yläpuolinen piste)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "puola",
+      "name": "Latinalainen pienaakkonen z (yläpuolinen piste)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen suuraakkonen Z (hattu)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "tšekki · slovakki · kroatia · sloveeni",
+      "name": "Latinalainen pienaakkonen z (hattu)"
+    },
+    "Latin/018F": {
+      "name": "Latinalainen suuraakkonen Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen suuraakkonen DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen yhdyskirjain, jonka alkuosa on suuraakkonen Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen pienaakkonen dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen suuraakkonen LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen yhdyskirjain, jonka alkuosa on suuraakkonen Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen pienaakkonen lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen suuraakkonen NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen yhdyskirjain, jonka alkuosa on suuraakkonen Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "kroatia · serbia",
+      "name": "Latinalainen pienaakkonen nj"
+    },
+    "Latin/01E6": {
+      "name": "Latinalainen suuraakkonen G (hattu)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Latinalainen pienaakkonen g (hattu)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Latinalainen pienaakkonen j (hattu)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latinalainen suuraakkonen DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latinalainen yhdyskirjain, jonka alkuosa on suuraakkonen Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latinalainen pienaakkonen dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen suuraakkonen S (alapuolinen pilkku)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen pienaakkonen s (alapuolinen pilkku)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen suuraakkonen T (alapuolinen pilkku)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "romania",
+      "name": "Latinalainen pienaakkonen t (alapuolinen pilkku)"
+    },
+    "Latin/0259": {
+      "name": "Kirjain ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latinalainen suuraakkonen H (alapuolinen piste)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Latinalainen pienaakkonen h (alapuolinen piste)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latinalainen suuraakkonen L (alapuolinen piste)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Latinalainen pienaakkonen l (alapuolinen piste)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen W (gravis)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen w (gravis)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen W (akuutti)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen w (akuutti)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen W (treema)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen w (treema)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "saksa",
+      "name": "Latinalainen suuraakkonen ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen suuraakkonen Y (gravis)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "kymri",
+      "name": "Latinalainen pienaakkonen y (gravis)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "looginen negaatio"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Plus-miinusmerkki"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Kertomerkki"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Jakomerkki"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "kompleksiluvut"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "luonnolliset luvut"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "rationaaliluvut"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "reaaliluvut"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "kokonaisluvut"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Kaikille"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "joukon komplementti"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Osittaisderivaatta"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "On olemassa"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "ei ole olemassa"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tyhjä joukko"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Kuuluu joukkoon"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Ei kuulu joukkoon"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "tulo-operaattori"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Summa"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matemaattinen miinusmerkki"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "miinus tai plus"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "täytetty pisteoperaattori"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Neliöjuurimerkki"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "verrannollinen"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Ääretön"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "looginen ja"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "looginen tai"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Leikkaus"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Yhdiste"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integraali"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "siis"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "koska"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "likimäärin yhtä suuri",
+      "note": "Voi alasta riippuen merkitä likimääräistä yhtäsuuruutta, yhtenevyyttä tai isomorfiaa"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Likimain yhtä suuri kuin"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "määritellään seuraavasti"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "arvioitu yhtäsuuruus",
+      "note": "Voi ilmaista arviota tai vastaavuutta asiayhteydestä riippuen"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "määritelmän mukaan yhtä suuri"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "kyseenalainen yhtäsuuruus"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Erisuuri kuin"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identtisesti yhtä suuri"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "ei identtinen"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Pienempi tai yhtä suuri kuin"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Suurempi tai yhtä suuri kuin"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "paljon pienempi kuin"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "paljon suurempi kuin"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "pienempi tai likimain yhtä suuri"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "suurempi tai likimain yhtä suuri"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Osajoukko"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "ylijoukko"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Osajoukko tai yhtä suuri"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "ylijoukko tai yhtä suuri"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "ympyröity plus"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "ympyröity kertomerkki"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "kertomispiste"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "vasen kulmasulje"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "oikea kulmasulje"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "vasen kaksinkertainen kulmasulje"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "oikea kaksinkertainen kulmasulje"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Käänteinen huutomerkki"
+    },
+    "PK/punct/00AB": {
+      "name": "Kaksinkertaiset kulmalainausmerkit"
+    },
+    "PK/punct/00BB": {
+      "name": "Kulmalainausmerkki · Kaksinkertaiset kulmalainausmerkit"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Käänteinen kysymysmerkki"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Lyhyt ajatusviiva"
+    },
+    "PK/punct/2014": {
+      "name": "Pitkä ajatusviiva"
+    },
+    "PK/punct/2018": {
+      "name": "Yksinkertainen lainausmerkki"
+    },
+    "PK/punct/2019": {
+      "name": "Puolilainausmerkki"
+    },
+    "PK/punct/201A": {
+      "name": "Matalat yksinkertaiset lainausmerkit"
+    },
+    "PK/punct/201C": {
+      "name": "Kaksinkertainen lainausmerkki"
+    },
+    "PK/punct/201D": {
+      "name": "Lainausmerkki"
+    },
+    "PK/punct/201E": {
+      "name": "Matalat kaksinkertaiset lainausmerkit"
+    },
+    "PK/punct/2026": {
+      "example": "Ja sitten…",
+      "name": "Kolme pistettä"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Kulmaminuutti"
+    },
+    "PK/punct/2039": {
+      "name": "Yksinkertaiset kulmalainausmerkit"
+    },
+    "PK/punct/203A": {
+      "name": "Yksinkertaiset kulmalainausmerkit"
+    },
+    "PK/spacing/00A0": {
+      "name": "Sitova välilyönti"
+    },
+    "PK/spacing/202F": {
+      "name": "Kapea sitova välilyönti"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kuutiojuuri"
+    },
+    "Pinyin/00E0": {
+      "name": "vokaali a",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/00E1": {
+      "name": "vokaali a",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/00E8": {
+      "name": "vokaali e",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/00E9": {
+      "name": "vokaali e",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/00EA": {
+      "name": "vokaali ê",
+      "note": "Harvinainen itsenäinen kirjoitusasu vokaalille [ɛ] yhdistelmissä ie ja üe (ye ja yue ilman alkukonsonanttia); eri kuin tavallinen e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "vokaali i",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/00ED": {
+      "name": "vokaali i",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/00F2": {
+      "name": "vokaali o",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/00F3": {
+      "name": "vokaali o",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/00F9": {
+      "name": "vokaali u",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/00FA": {
+      "name": "vokaali u",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/00FC": {
+      "name": "vokaali ü",
+      "note": "ü merkitsee suppeaa etistä pyöreää vokaalia. Pisteet jäävät pois muodoissa ju, qu, xu, yu mutta säilyvät muodoissa nü ja lü."
+    },
+    "Pinyin/0101": {
+      "name": "vokaali a",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyinin lyhenne ĉ",
+      "note": "Harvinainen lyhenne muodolle ch; Hanyu Pinyin sallii sen kiinalaisten merkkien ääntämismerkinnässä."
+    },
+    "Pinyin/0113": {
+      "name": "vokaali e",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/011B": {
+      "name": "vokaali e",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/012B": {
+      "name": "vokaali i",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/0144": {
+      "name": "tavullinen nasaali n",
+      "note": "nouseva sävel (toinen sävel); Harvinainen sanakirjamerkintä tavulliselle nasaalille n huudahduksessa kuten 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "tavullinen nasaali n",
+      "note": "laskeva-nouseva sävel (kolmas sävel); Harvinainen sanakirjamerkintä tavulliselle nasaalille n huudahduksessa kuten 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyinin lyhenne ŋ",
+      "note": "Harvinainen lyhenne muodolle ng; Hanyu Pinyin sallii sen kiinalaisten merkkien ääntämismerkinnässä."
+    },
+    "Pinyin/014D": {
+      "name": "vokaali o",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyinin lyhenne ŝ",
+      "note": "Harvinainen lyhenne muodolle sh; Hanyu Pinyin sallii sen kiinalaisten merkkien ääntämismerkinnässä."
+    },
+    "Pinyin/016B": {
+      "name": "vokaali u",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/01CE": {
+      "name": "vokaali a",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/01D0": {
+      "name": "vokaali i",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/01D2": {
+      "name": "vokaali o",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/01D4": {
+      "name": "vokaali u",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/01D6": {
+      "name": "vokaali ü",
+      "note": "korkea tasainen sävel (ensimmäinen sävel)"
+    },
+    "Pinyin/01D8": {
+      "name": "vokaali ü",
+      "note": "nouseva sävel (toinen sävel)"
+    },
+    "Pinyin/01DA": {
+      "name": "vokaali ü",
+      "note": "laskeva-nouseva sävel (kolmas sävel)"
+    },
+    "Pinyin/01DC": {
+      "name": "vokaali ü",
+      "note": "laskeva sävel (neljäs sävel)"
+    },
+    "Pinyin/01F9": {
+      "name": "tavullinen nasaali n",
+      "note": "laskeva sävel (neljäs sävel); Harvinainen sanakirjamerkintä tavulliselle nasaalille n huudahduksessa kuten 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "tavullinen nasaali m",
+      "note": "nouseva sävel (toinen sävel); Harvinainen sanakirjamerkintä tavulliselle nasaalille m huudahduksessa kuten 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyinin lyhenne ẑ",
+      "note": "Harvinainen lyhenne muodolle zh; Hanyu Pinyin sallii sen kiinalaisten merkkien ääntämismerkinnässä."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Pykälämerkki"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Tekijänoikeusmerkki"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Rekisteröidyn tavaramerkin merkki"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Astemerkki"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "kappalemerkki"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "tikarisymboli"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "kaksoistikarisymboli"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "luettelomerkki"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "promillemerkki"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "kymmentuhannesosan merkki"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Kulmasekunti"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "kolminkertainen priimi"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "viitemerkki"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "nelinkertainen priimi"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Numeromerkki"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "äänitallenteen tekijänoikeusmerkki"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Tavaramerkkimerkki"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Halkaisijan merkki"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "pieni musta neliö"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "ontto luettelomerkki"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "valintamerkki"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "vahva valintamerkki"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "rasti"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "vahva rasti"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Yläindeksi 2",
+      "note": "Toiseen potenssiin"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Yläindeksi 3",
+      "note": "Kolmanteen potenssiin"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Yläindeksi 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Yläindeksi h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Yläindeksi j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Yläindeksi r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Yläindeksi w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Yläindeksi y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Yläindeksi l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Yläindeksi s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Yläindeksi x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Yläindeksi a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Yläindeksi b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Yläindeksi d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Yläindeksi e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Yläindeksi g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Yläindeksi k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Yläindeksi m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Yläindeksi o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Yläindeksi p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Yläindeksi t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Yläindeksi u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Yläindeksi v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Alaindeksi i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Alaindeksi r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Alaindeksi u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Alaindeksi v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Yläindeksi c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Yläindeksi f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Yläindeksi z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Yläindeksi 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Yläindeksi i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Yläindeksi 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Yläindeksi 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Yläindeksi 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Yläindeksi 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Yläindeksi 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Yläindeksi 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Yläindeksi +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Yläindeksi -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Yläindeksi ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Yläindeksi ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Yläindeksi )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Yläindeksi n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Alaindeksi 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Alaindeksi 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Alaindeksi 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Alaindeksi 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Alaindeksi 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Alaindeksi 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Alaindeksi 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Alaindeksi 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Alaindeksi 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Alaindeksi 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Alaindeksi +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Alaindeksi -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Alaindeksi ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Alaindeksi ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Alaindeksi )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Alaindeksi a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Alaindeksi e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Alaindeksi o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Alaindeksi x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Alaindeksi h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Alaindeksi k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Alaindeksi l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Alaindeksi m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Alaindeksi n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Alaindeksi p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Alaindeksi s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Alaindeksi t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Alaindeksi j"
+    },
+    "literal.grave": {
+      "name": "Gravispainomerkki"
+    },
+    "literal/!": {
+      "name": "Huutomerkki"
+    },
+    "literal/\"": {
+      "name": "Suorat kaksoislainausmerkit"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Prosenttimerkki"
+    },
+    "literal/'": {
+      "name": "Suora heittomerkki"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Tähti"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Plusmerkki"
+    },
+    "literal/-": {
+      "name": "Yhdysmerkki-miinus"
+    },
+    "literal/.": {
+      "name": "Piste"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Vinoviiva"
+    },
+    "literal/<": {
+      "name": "Pienempi kuin -merkki"
+    },
+    "literal/=": {
+      "name": "Yhtäsuuruusmerkki"
+    },
+    "literal/>": {
+      "name": "Suurempi kuin -merkki"
+    },
+    "literal/?": {
+      "name": "Kysymysmerkki"
+    },
+    "literal/A": {
+      "name": "Latinalainen suuraakkonen A"
+    },
+    "literal/AA": {
+      "name": "Latinalainen kirjainyhdistelmä AA"
+    },
+    "literal/AE": {
+      "name": "Latinalainen kirjainyhdistelmä AE"
+    },
+    "literal/Aa": {
+      "name": "Latinalainen kirjainyhdistelmä Aa"
+    },
+    "literal/Ae": {
+      "name": "Latinalainen kirjainyhdistelmä Ae"
+    },
+    "literal/B": {
+      "name": "Latinalainen suuraakkonen B"
+    },
+    "literal/C": {
+      "name": "Latinalainen suuraakkonen C"
+    },
+    "literal/D": {
+      "name": "Latinalainen suuraakkonen D"
+    },
+    "literal/DH": {
+      "name": "Latinalainen kirjainyhdistelmä DH"
+    },
+    "literal/DZ": {
+      "name": "Latinalainen kirjainyhdistelmä DZ"
+    },
+    "literal/Dh": {
+      "name": "Latinalainen kirjainyhdistelmä Dh"
+    },
+    "literal/Dz": {
+      "name": "Latinalainen kirjainyhdistelmä Dz"
+    },
+    "literal/E": {
+      "name": "Latinalainen suuraakkonen E"
+    },
+    "literal/F": {
+      "name": "Latinalainen suuraakkonen F"
+    },
+    "literal/G": {
+      "name": "Latinalainen suuraakkonen G"
+    },
+    "literal/H": {
+      "name": "Latinalainen suuraakkonen H"
+    },
+    "literal/I": {
+      "name": "Latinalainen suuraakkonen I"
+    },
+    "literal/IJ": {
+      "name": "Latinalainen kirjainyhdistelmä IJ"
+    },
+    "literal/Ij": {
+      "name": "Latinalainen kirjainyhdistelmä Ij"
+    },
+    "literal/J": {
+      "name": "Latinalainen suuraakkonen J"
+    },
+    "literal/K": {
+      "name": "Latinalainen suuraakkonen K"
+    },
+    "literal/L": {
+      "name": "Latinalainen suuraakkonen L"
+    },
+    "literal/LJ": {
+      "name": "Latinalainen kirjainyhdistelmä LJ"
+    },
+    "literal/Lj": {
+      "name": "Latinalainen kirjainyhdistelmä Lj"
+    },
+    "literal/M": {
+      "name": "Latinalainen suuraakkonen M"
+    },
+    "literal/N": {
+      "name": "Latinalainen suuraakkonen N"
+    },
+    "literal/NJ": {
+      "name": "Latinalainen kirjainyhdistelmä NJ"
+    },
+    "literal/Nj": {
+      "name": "Latinalainen kirjainyhdistelmä Nj"
+    },
+    "literal/O": {
+      "name": "Latinalainen suuraakkonen O"
+    },
+    "literal/OE": {
+      "name": "Latinalainen kirjainyhdistelmä OE"
+    },
+    "literal/Oe": {
+      "name": "Latinalainen kirjainyhdistelmä Oe"
+    },
+    "literal/P": {
+      "name": "Latinalainen suuraakkonen P"
+    },
+    "literal/Q": {
+      "name": "Latinalainen suuraakkonen Q"
+    },
+    "literal/R": {
+      "name": "Latinalainen suuraakkonen R"
+    },
+    "literal/S": {
+      "name": "Latinalainen suuraakkonen S"
+    },
+    "literal/SS": {
+      "name": "Latinalainen kirjainyhdistelmä SS"
+    },
+    "literal/Ss": {
+      "name": "Latinalainen kirjainyhdistelmä Ss"
+    },
+    "literal/T": {
+      "name": "Latinalainen suuraakkonen T"
+    },
+    "literal/TH": {
+      "name": "Latinalainen kirjainyhdistelmä TH"
+    },
+    "literal/TM": {
+      "name": "Latinalainen kirjainyhdistelmä TM"
+    },
+    "literal/Th": {
+      "name": "Latinalainen kirjainyhdistelmä Th"
+    },
+    "literal/U": {
+      "name": "Latinalainen suuraakkonen U"
+    },
+    "literal/UE": {
+      "name": "Latinalainen kirjainyhdistelmä UE"
+    },
+    "literal/Ue": {
+      "name": "Latinalainen kirjainyhdistelmä Ue"
+    },
+    "literal/V": {
+      "name": "Latinalainen suuraakkonen V"
+    },
+    "literal/W": {
+      "name": "Latinalainen suuraakkonen W"
+    },
+    "literal/X": {
+      "name": "Latinalainen suuraakkonen X"
+    },
+    "literal/Y": {
+      "name": "Latinalainen suuraakkonen Y"
+    },
+    "literal/Z": {
+      "name": "Latinalainen suuraakkonen Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Sirkumfleksi"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Alaviiva"
+    },
+    "literal/a": {
+      "name": "Latinalainen pienaakkonen a"
+    },
+    "literal/aa": {
+      "name": "Latinalainen kirjainyhdistelmä aa"
+    },
+    "literal/ae": {
+      "name": "Latinalainen kirjainyhdistelmä ae"
+    },
+    "literal/b": {
+      "name": "Latinalainen pienaakkonen b"
+    },
+    "literal/c": {
+      "name": "Latinalainen pienaakkonen c"
+    },
+    "literal/d": {
+      "name": "Latinalainen pienaakkonen d"
+    },
+    "literal/dh": {
+      "name": "Latinalainen kirjainyhdistelmä dh"
+    },
+    "literal/dz": {
+      "name": "Latinalainen kirjainyhdistelmä dz"
+    },
+    "literal/e": {
+      "name": "Latinalainen pienaakkonen e"
+    },
+    "literal/f": {
+      "name": "Latinalainen pienaakkonen f"
+    },
+    "literal/g": {
+      "name": "Latinalainen pienaakkonen g"
+    },
+    "literal/h": {
+      "name": "Latinalainen pienaakkonen h"
+    },
+    "literal/i": {
+      "name": "Latinalainen pienaakkonen i"
+    },
+    "literal/ij": {
+      "name": "Latinalainen kirjainyhdistelmä ij"
+    },
+    "literal/j": {
+      "name": "Latinalainen pienaakkonen j"
+    },
+    "literal/k": {
+      "name": "Latinalainen pienaakkonen k"
+    },
+    "literal/l": {
+      "name": "Latinalainen pienaakkonen l"
+    },
+    "literal/lj": {
+      "name": "Latinalainen kirjainyhdistelmä lj"
+    },
+    "literal/m": {
+      "name": "Latinalainen pienaakkonen m"
+    },
+    "literal/n": {
+      "name": "Latinalainen pienaakkonen n"
+    },
+    "literal/nj": {
+      "name": "Latinalainen kirjainyhdistelmä nj"
+    },
+    "literal/o": {
+      "name": "Latinalainen pienaakkonen o"
+    },
+    "literal/oe": {
+      "name": "Latinalainen kirjainyhdistelmä oe"
+    },
+    "literal/p": {
+      "name": "Latinalainen pienaakkonen p"
+    },
+    "literal/q": {
+      "name": "Latinalainen pienaakkonen q"
+    },
+    "literal/r": {
+      "name": "Latinalainen pienaakkonen r"
+    },
+    "literal/s": {
+      "name": "Latinalainen pienaakkonen s"
+    },
+    "literal/ss": {
+      "name": "Latinalainen kirjainyhdistelmä ss"
+    },
+    "literal/t": {
+      "name": "Latinalainen pienaakkonen t"
+    },
+    "literal/th": {
+      "name": "Latinalainen kirjainyhdistelmä th"
+    },
+    "literal/tm": {
+      "name": "Latinalainen kirjainyhdistelmä tm"
+    },
+    "literal/u": {
+      "name": "Latinalainen pienaakkonen u"
+    },
+    "literal/ue": {
+      "name": "Latinalainen kirjainyhdistelmä ue"
+    },
+    "literal/v": {
+      "name": "Latinalainen pienaakkonen v"
+    },
+    "literal/w": {
+      "name": "Latinalainen pienaakkonen w"
+    },
+    "literal/x": {
+      "name": "Latinalainen pienaakkonen x"
+    },
+    "literal/y": {
+      "name": "Latinalainen pienaakkonen y"
+    },
+    "literal/z": {
+      "name": "Latinalainen pienaakkonen z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "ASCII-merkki U+007E; Unix-tyyppisissä poluissa ~ tarkoittaa usein kotihakemistoa."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "fi-FI",
+  "reviewed": false,
+  "schema": 1
+}

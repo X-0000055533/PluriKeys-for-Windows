@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Pil mod venstre"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Pil opad"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Pil mod højre"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Pil nedad"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Dobbeltrettet pil"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Pil opad / Pil nedad"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Pil opad / Pil mod venstre"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Pil opad / Pil mod højre"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Pil nedad / Pil mod højre"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Pil nedad / Pil mod venstre"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Pil mod venstre · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Pil mod højre · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Dobbeltrettet pil · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dollartegn",
+      "note": "Fælles symbol for amerikanske, canadiske, australske og hongkongske dollar, nye taiwanske dollar og andre valutaer."
+    },
+    "Currency/00A2": {
+      "name": "Centtegn",
+      "note": "Fælles centtegn for bl.a. amerikanske og canadiske dollar; 100 cent = 1 dollar."
+    },
+    "Currency/00A3": {
+      "name": "Britisk pund",
+      "note": "Valutakode: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Yen-/yuantegn",
+      "note": "Fælles symbol for japanske yen og kinesiske yuan (renminbi i det kinesiske fastland)."
+    },
+    "Currency/0E3F": {
+      "name": "thailandsk baht",
+      "note": "Valutakode: THB"
+    },
+    "Currency/20A6": {
+      "name": "nigeriansk naira",
+      "note": "Valutakode: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Wontegn",
+      "note": "Valutasymbol, der er meget udbredt på Koreahalvøen."
+    },
+    "Currency/20AA": {
+      "name": "ny israelsk shekel",
+      "note": "Valutakode: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Eurotegn",
+      "note": "Symbol for den lovlige valuta i Frankrig, Tyskland, Nederlandene, Østrig, Spanien og andre lande på det europæiske fastland. Nogle lande og områder uden for EU bruger også euroen ensidigt som lovligt betalingsmiddel eller i praksis som deres vigtigste valuta i omløb."
+    },
+    "Currency/20B4": {
+      "name": "Ukrainsk grynia",
+      "note": "Valutakode: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kasakhisk tenge",
+      "note": "Valutakode: KZT"
+    },
+    "Currency/20B9": {
+      "name": "indisk rupee",
+      "note": "Valutakode: INR"
+    },
+    "Currency/20BD": {
+      "name": "Russisk rubel",
+      "note": "Valutakode: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Almindelig forkortelse: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kyrillisk stort bogstav Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kyrillisk stort bogstav Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kyrillisk stort bogstav ukrainsk Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kyrillisk stort bogstav hviderussisk-ukrainsk I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kyrillisk stort bogstav Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kyrillisk stort bogstav Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kyrillisk stort bogstav Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kyrillisk stort bogstav Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kyrillisk stort bogstav Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kyrillisk stort bogstav I med grav accent",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kyrillisk stort bogstav kort U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kyrillisk stort bogstav Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kyrillisk stort bogstav A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kyrillisk stort bogstav Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kyrillisk stort bogstav Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kyrillisk stort bogstav Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kyrillisk stort bogstav De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kyrillisk stort bogstav Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kyrillisk stort bogstav Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kyrillisk stort bogstav Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kyrillisk stort bogstav I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kyrillisk stort bogstav kort I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kyrillisk stort bogstav Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kyrillisk stort bogstav El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kyrillisk stort bogstav Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kyrillisk stort bogstav En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kyrillisk stort bogstav O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kyrillisk stort bogstav Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kyrillisk stort bogstav Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kyrillisk stort bogstav Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kyrillisk stort bogstav Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kyrillisk stort bogstav U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kyrillisk stort bogstav Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kyrillisk stort bogstav Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kyrillisk stort bogstav Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kyrillisk stort bogstav Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kyrillisk stort bogstav Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kyrillisk stort bogstav Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kyrillisk stort bogstav hårdt tegn",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kyrillisk stort bogstav Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kyrillisk stort bogstav blødt tegn",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kyrillisk stort bogstav E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kyrillisk stort bogstav Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kyrillisk stort bogstav Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kyrillisk lille bogstav A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kyrillisk lille bogstav Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kyrillisk lille bogstav Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kyrillisk lille bogstav Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kyrillisk lille bogstav De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kyrillisk lille bogstav Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kyrillisk lille bogstav Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kyrillisk lille bogstav Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kyrillisk lille bogstav I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kyrillisk lille bogstav kort I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kyrillisk lille bogstav Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kyrillisk lille bogstav El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kyrillisk lille bogstav Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kyrillisk lille bogstav En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kyrillisk lille bogstav O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kyrillisk lille bogstav Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kyrillisk lille bogstav Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kyrillisk lille bogstav Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kyrillisk lille bogstav Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kyrillisk lille bogstav U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kyrillisk lille bogstav Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kyrillisk lille bogstav Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kyrillisk lille bogstav Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kyrillisk lille bogstav Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kyrillisk lille bogstav Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kyrillisk lille bogstav Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kyrillisk lille bogstav hårdt tegn",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kyrillisk lille bogstav Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kyrillisk lille bogstav blødt tegn",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kyrillisk lille bogstav E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kyrillisk lille bogstav Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kyrillisk lille bogstav Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kyrillisk lille bogstav Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kyrillisk lille bogstav Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kyrillisk lille bogstav ukrainsk Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kyrillisk lille bogstav hviderussisk-ukrainsk I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kyrillisk lille bogstav Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kyrillisk lille bogstav Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kyrillisk lille bogstav Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kyrillisk lille bogstav Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kyrillisk lille bogstav Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kyrillisk lille bogstav I med grav accent",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kyrillisk lille bogstav kort U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kyrillisk lille bogstav Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kyrillisk stort bogstav Ghe med opadgående krog",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kyrillisk lille bogstav Ghe med opadgående krog",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Brøk 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Brøk 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Brøk 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Brøk 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Brøk 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Brøk 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Brøk 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Brøk 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Brøk 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Brøk 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Brøk 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Brøk 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Brøk 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Brøk 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Brøk 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Brøk 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Brøk 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Brøk 7/8"
+    },
+    "Greek/0391": {
+      "name": "Græsk stort bogstav alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Græsk stort bogstav beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Græsk stort bogstav gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Græsk stort bogstav delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Græsk stort bogstav epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Græsk stort bogstav zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Græsk stort bogstav eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Græsk stort bogstav theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Græsk stort bogstav iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Græsk stort bogstav kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Græsk stort bogstav lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Græsk stort bogstav my",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Græsk stort bogstav ny",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Græsk stort bogstav xi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Græsk stort bogstav omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Græsk stort bogstav pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Græsk stort bogstav rho",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Græsk stort bogstav sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Græsk stort bogstav tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Græsk stort bogstav ypsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Græsk stort bogstav fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Græsk stort bogstav chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Græsk stort bogstav psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Græsk stort bogstav omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Græsk lille bogstav alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Græsk lille bogstav beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Græsk lille bogstav gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Græsk lille bogstav delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Græsk lille bogstav epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Græsk lille bogstav zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Græsk lille bogstav eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Græsk lille bogstav theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Græsk lille bogstav iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Græsk lille bogstav kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Græsk lille bogstav lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Græsk lille bogstav my",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Græsk lille bogstav ny",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Græsk lille bogstav xi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Græsk lille bogstav omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Græsk lille bogstav pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Græsk lille bogstav rho",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Græsk lille bogstav sigma (slutform)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Græsk lille bogstav sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Græsk lille bogstav tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Græsk lille bogstav ypsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Græsk lille bogstav fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Græsk lille bogstav chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Græsk lille bogstav psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Græsk lille bogstav omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "næsten åben forreste urundet vokal",
+      "note": "[æ] · vokal"
+    },
+    "IPA/00E7": {
+      "name": "ustemt palatal frikativ",
+      "note": "[ç] · konsonant"
+    },
+    "IPA/00F0": {
+      "name": "stemt dental frikativ",
+      "note": "[ð] · konsonant"
+    },
+    "IPA/00F8": {
+      "name": "halvlukket forreste rundet vokal",
+      "note": "[ø] · vokal"
+    },
+    "IPA/0127": {
+      "name": "ustemt faryngal frikativ",
+      "note": "[ħ] · konsonant"
+    },
+    "IPA/014B": {
+      "name": "stemt velær nasal",
+      "note": "[ŋ] · konsonant"
+    },
+    "IPA/0153": {
+      "name": "halvåben forreste rundet vokal",
+      "note": "[œ] · vokal"
+    },
+    "IPA/0250": {
+      "name": "næsten åben central urundet vokal",
+      "note": "[ɐ] · vokal"
+    },
+    "IPA/0251": {
+      "name": "åben bageste urundet vokal",
+      "note": "[ɑ] · vokal"
+    },
+    "IPA/0251-0303": {
+      "name": "åben bageste urundet nasaliseret vokal",
+      "note": "[ɑ̃] · vokal"
+    },
+    "IPA/0252": {
+      "name": "åben bageste rundet vokal",
+      "note": "[ɒ] · vokal"
+    },
+    "IPA/0253": {
+      "name": "stemt bilabial implosiv",
+      "note": "[ɓ] · konsonant"
+    },
+    "IPA/0254": {
+      "name": "halvåben bageste rundet vokal",
+      "note": "[ɔ] · vokal"
+    },
+    "IPA/0254-0303": {
+      "name": "halvåben bageste rundet nasaliseret vokal",
+      "note": "[ɔ̃] · vokal"
+    },
+    "IPA/0255": {
+      "name": "ustemt alveolopalatal frikativ",
+      "note": "[ɕ] · konsonant"
+    },
+    "IPA/0256": {
+      "name": "stemt retrofleks klusil",
+      "note": "[ɖ] · konsonant"
+    },
+    "IPA/0257": {
+      "name": "stemt alveolær implosiv",
+      "note": "[ɗ] · konsonant"
+    },
+    "IPA/0258": {
+      "name": "halvlukket central urundet vokal",
+      "note": "[ɘ] · vokal"
+    },
+    "IPA/0259": {
+      "name": "schwa (central midtervokal)",
+      "note": "[ə] · vokal"
+    },
+    "IPA/025A": {
+      "name": "r-farvet schwa",
+      "note": "[ɚ] · vokal"
+    },
+    "IPA/025B": {
+      "name": "halvåben forreste urundet vokal",
+      "note": "[ɛ] · vokal"
+    },
+    "IPA/025B-0303": {
+      "name": "halvåben forreste urundet nasaliseret vokal",
+      "note": "[ɛ̃] · vokal"
+    },
+    "IPA/025C": {
+      "name": "halvåben central urundet vokal",
+      "note": "[ɜ] · vokal"
+    },
+    "IPA/025D": {
+      "name": "halvåben central r-farvet vokal",
+      "note": "[ɝ] · vokal"
+    },
+    "IPA/025E": {
+      "name": "halvåben central rundet vokal",
+      "note": "[ɞ] · vokal"
+    },
+    "IPA/025F": {
+      "name": "stemt palatal klusil",
+      "note": "[ɟ] · konsonant"
+    },
+    "IPA/0260": {
+      "name": "stemt velær implosiv",
+      "note": "[ɠ] · konsonant"
+    },
+    "IPA/0261": {
+      "name": "stemt velær klusil",
+      "note": "[ɡ] · konsonant"
+    },
+    "IPA/0262": {
+      "name": "stemt uvulær klusil",
+      "note": "[ɢ] · konsonant"
+    },
+    "IPA/0263": {
+      "name": "stemt velær frikativ",
+      "note": "[ɣ] · konsonant"
+    },
+    "IPA/0264": {
+      "name": "halvlukket bageste urundet vokal",
+      "note": "[ɤ] · vokal"
+    },
+    "IPA/0265": {
+      "name": "stemt labiopalatal approksimant",
+      "note": "[ɥ] · konsonant"
+    },
+    "IPA/0266": {
+      "name": "stemt glottal frikativ",
+      "note": "[ɦ] · konsonant"
+    },
+    "IPA/0267": {
+      "name": "frikativ med samtidig postalveolær og velær artikulation",
+      "note": "[ɧ] · konsonant"
+    },
+    "IPA/0268": {
+      "name": "lukket central urundet vokal",
+      "note": "[ɨ] · vokal"
+    },
+    "IPA/026A": {
+      "name": "næsten lukket næsten forreste urundet vokal",
+      "note": "[ɪ] · vokal"
+    },
+    "IPA/026A-0308": {
+      "name": "næsten lukket næsten forreste urundet centraliseret vokal",
+      "note": "[ɪ̈] · vokal"
+    },
+    "IPA/026B": {
+      "name": "velariseret alveolær lateral approksimant",
+      "note": "[ɫ] · konsonant"
+    },
+    "IPA/026C": {
+      "name": "ustemt alveolær lateral frikativ",
+      "note": "[ɬ] · konsonant"
+    },
+    "IPA/026D": {
+      "name": "stemt retrofleks lateral approksimant",
+      "note": "[ɭ] · konsonant"
+    },
+    "IPA/026E": {
+      "name": "stemt alveolær lateral frikativ",
+      "note": "[ɮ] · konsonant"
+    },
+    "IPA/026F": {
+      "name": "lukket bageste urundet vokal",
+      "note": "[ɯ] · vokal"
+    },
+    "IPA/0270": {
+      "name": "stemt velær approksimant",
+      "note": "[ɰ] · konsonant"
+    },
+    "IPA/0271": {
+      "name": "stemt labiodental nasal",
+      "note": "[ɱ] · konsonant"
+    },
+    "IPA/0272": {
+      "name": "stemt palatal nasal",
+      "note": "[ɲ] · konsonant"
+    },
+    "IPA/0273": {
+      "name": "stemt retrofleks nasal",
+      "note": "[ɳ] · konsonant"
+    },
+    "IPA/0274": {
+      "name": "stemt uvulær nasal",
+      "note": "[ɴ] · konsonant"
+    },
+    "IPA/0275": {
+      "name": "halvlukket central rundet vokal",
+      "note": "[ɵ] · vokal"
+    },
+    "IPA/0276": {
+      "name": "åben forreste rundet vokal",
+      "note": "[ɶ] · vokal"
+    },
+    "IPA/0278": {
+      "name": "ustemt bilabial frikativ",
+      "note": "[ɸ] · konsonant"
+    },
+    "IPA/0279": {
+      "name": "stemt alveolær approksimant",
+      "note": "[ɹ] · konsonant"
+    },
+    "IPA/027A": {
+      "name": "stemt alveolær lateral tap",
+      "note": "[ɺ] · konsonant"
+    },
+    "IPA/027B": {
+      "name": "stemt retrofleks approksimant",
+      "note": "[ɻ] · konsonant"
+    },
+    "IPA/027D": {
+      "name": "stemt retrofleks tap",
+      "note": "[ɽ] · konsonant"
+    },
+    "IPA/027E": {
+      "name": "stemt alveolær tap",
+      "note": "[ɾ] · konsonant"
+    },
+    "IPA/0280": {
+      "name": "stemt uvulær vibrant",
+      "note": "[ʀ] · konsonant"
+    },
+    "IPA/0281": {
+      "name": "stemt uvulær frikativ",
+      "note": "[ʁ] · konsonant"
+    },
+    "IPA/0282": {
+      "name": "ustemt retrofleks frikativ",
+      "note": "[ʂ] · konsonant"
+    },
+    "IPA/0283": {
+      "name": "ustemt postalveolær frikativ",
+      "note": "[ʃ] · konsonant"
+    },
+    "IPA/0284": {
+      "name": "stemt palatal implosiv",
+      "note": "[ʄ] · konsonant"
+    },
+    "IPA/0288": {
+      "name": "ustemt retrofleks klusil",
+      "note": "[ʈ] · konsonant"
+    },
+    "IPA/0289": {
+      "name": "lukket central rundet vokal",
+      "note": "[ʉ] · vokal"
+    },
+    "IPA/028A": {
+      "name": "næsten lukket næsten bageste rundet vokal",
+      "note": "[ʊ] · vokal"
+    },
+    "IPA/028B": {
+      "name": "stemt labiodental approksimant",
+      "note": "[ʋ] · konsonant"
+    },
+    "IPA/028C": {
+      "name": "halvåben bageste urundet vokal",
+      "note": "[ʌ] · vokal"
+    },
+    "IPA/028D": {
+      "name": "ustemt labiovelær frikativ",
+      "note": "[ʍ] · konsonant"
+    },
+    "IPA/028E": {
+      "name": "stemt palatal lateral approksimant",
+      "note": "[ʎ] · konsonant"
+    },
+    "IPA/028F": {
+      "name": "næsten lukket næsten forreste rundet vokal",
+      "note": "[ʏ] · vokal"
+    },
+    "IPA/0290": {
+      "name": "stemt retrofleks frikativ",
+      "note": "[ʐ] · konsonant"
+    },
+    "IPA/0291": {
+      "name": "stemt alveolopalatal frikativ",
+      "note": "[ʑ] · konsonant"
+    },
+    "IPA/0292": {
+      "name": "stemt postalveolær frikativ",
+      "note": "[ʒ] · konsonant"
+    },
+    "IPA/0294": {
+      "name": "glottal klusil",
+      "note": "[ʔ] · konsonant"
+    },
+    "IPA/0295": {
+      "name": "stemt faryngal frikativ",
+      "note": "[ʕ] · konsonant"
+    },
+    "IPA/0299": {
+      "name": "stemt bilabial vibrant",
+      "note": "[ʙ] · konsonant"
+    },
+    "IPA/029B": {
+      "name": "stemt uvulær implosiv",
+      "note": "[ʛ] · konsonant"
+    },
+    "IPA/029C": {
+      "name": "ustemt epiglottal frikativ",
+      "note": "[ʜ] · konsonant"
+    },
+    "IPA/029D": {
+      "name": "stemt palatal frikativ",
+      "note": "[ʝ] · konsonant"
+    },
+    "IPA/029F": {
+      "name": "stemt velær lateral approksimant",
+      "note": "[ʟ] · konsonant"
+    },
+    "IPA/02A1": {
+      "name": "epiglottal klusil",
+      "note": "[ʡ] · konsonant"
+    },
+    "IPA/02A2": {
+      "name": "stemt epiglottal frikativ",
+      "note": "[ʢ] · konsonant"
+    },
+    "IPA/02B0": {
+      "name": "aspirationstegn",
+      "note": "[tʰ] · diakritisk tegn"
+    },
+    "IPA/02B2": {
+      "name": "palataliseringstegn",
+      "note": "[tʲ] · diakritisk tegn"
+    },
+    "IPA/02B7": {
+      "name": "labialiseringstegn",
+      "note": "[tʷ] · diakritisk tegn"
+    },
+    "IPA/02C8": {
+      "name": "hovedtryk",
+      "note": "[ˈa] · suprasegmentalt tegn"
+    },
+    "IPA/02CC": {
+      "name": "bitryk",
+      "note": "[ˌa] · suprasegmentalt tegn"
+    },
+    "IPA/03B2": {
+      "name": "stemt bilabial frikativ",
+      "note": "[β] · konsonant"
+    },
+    "IPA/03B8": {
+      "name": "ustemt dental frikativ",
+      "note": "[θ] · konsonant"
+    },
+    "IPA/03C7": {
+      "name": "ustemt uvulær frikativ",
+      "note": "[χ] · konsonant"
+    },
+    "IPA/2C71": {
+      "name": "stemt labiodental tap",
+      "note": "[ⱱ] · konsonant"
+    },
+    "IPA/A78E": {
+      "name": "ustemt retrofleks lateral frikativ",
+      "note": "[ꞎ] · konsonant"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "fransk · italiensk · catalansk · skotsk gælisk",
+      "name": "Latinsk stort bogstav A (grav accent)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spansk · portugisisk · tjekkisk · irsk",
+      "name": "Latinsk stort bogstav A (akut accent)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "fransk · portugisisk · rumænsk · walisisk",
+      "name": "Latinsk stort bogstav A (cirkumfleks)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugisisk",
+      "name": "Latinsk stort bogstav A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "tysk · finsk · svensk · estisk",
+      "name": "Latinsk stort bogstav A (trema)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "svensk · norsk · dansk",
+      "name": "Latinsk stort bogstav A (ring over bogstavet)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "dansk · norsk · islandsk",
+      "name": "Latinsk stort bogstav Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "fransk · portugisisk · catalansk",
+      "name": "Latinsk stort bogstav C (cedille)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "fransk · italiensk · catalansk",
+      "name": "Latinsk stort bogstav E (grav accent)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "fransk · spansk · ungarsk · irsk",
+      "name": "Latinsk stort bogstav E (akut accent)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "fransk · portugisisk",
+      "name": "Latinsk stort bogstav E (cirkumfleks)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "fransk · nederlandsk",
+      "name": "Latinsk stort bogstav E (trema)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italiensk · skotsk gælisk",
+      "name": "Latinsk stort bogstav I (grav accent)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spansk · islandsk · irsk",
+      "name": "Latinsk stort bogstav I (akut accent)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "fransk · rumænsk",
+      "name": "Latinsk stort bogstav I (cirkumfleks)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "fransk · nederlandsk · catalansk",
+      "name": "Latinsk stort bogstav I (trema)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandsk",
+      "name": "Latinsk stort bogstav Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spansk",
+      "name": "Latinsk stort bogstav N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italiensk · catalansk · skotsk gælisk",
+      "name": "Latinsk stort bogstav O (grav accent)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spansk · polsk · tjekkisk · ungarsk",
+      "name": "Latinsk stort bogstav O (akut accent)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "fransk · portugisisk",
+      "name": "Latinsk stort bogstav O (cirkumfleks)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugisisk · estisk",
+      "name": "Latinsk stort bogstav O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "tysk · svensk · finsk · estisk",
+      "name": "Latinsk stort bogstav O (trema)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "dansk · norsk",
+      "name": "Latinsk stort bogstav Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "fransk · italiensk · skotsk gælisk",
+      "name": "Latinsk stort bogstav U (grav accent)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spansk · irsk · islandsk · ungarsk",
+      "name": "Latinsk stort bogstav U (akut accent)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "fransk · walisisk",
+      "name": "Latinsk stort bogstav U (cirkumfleks)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "tysk · ungarsk · spansk",
+      "name": "Latinsk stort bogstav U (trema)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandsk · tjekkisk · slovakisk",
+      "name": "Latinsk stort bogstav Y (akut accent)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandsk",
+      "name": "Latinsk stort bogstav Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "tysk",
+      "name": "Bogstav ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "fransk · italiensk · catalansk · skotsk gælisk",
+      "name": "Bogstav a (grav accent)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spansk · portugisisk · tjekkisk · irsk",
+      "name": "Bogstav a (akut accent)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "fransk · portugisisk · rumænsk · walisisk",
+      "name": "Bogstav a (cirkumfleks)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugisisk",
+      "name": "Bogstav a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "tysk · finsk · svensk · estisk",
+      "name": "Bogstav a (trema)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "svensk · norsk · dansk",
+      "name": "Bogstav a (ring over bogstavet)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "dansk · norsk · islandsk",
+      "name": "Bogstav æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "fransk · portugisisk · catalansk",
+      "name": "Bogstav c (cedille)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "fransk · italiensk · catalansk",
+      "name": "Bogstav e (grav accent)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "fransk · spansk · ungarsk · irsk",
+      "name": "Bogstav e (akut accent)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "fransk · portugisisk",
+      "name": "Bogstav e (cirkumfleks)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "fransk · nederlandsk",
+      "name": "Bogstav e (trema)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italiensk · skotsk gælisk",
+      "name": "Bogstav i (grav accent)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spansk · islandsk · irsk",
+      "name": "Bogstav i (akut accent)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "fransk · rumænsk",
+      "name": "Bogstav i (cirkumfleks)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "fransk · nederlandsk · catalansk",
+      "name": "Bogstav i (trema)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandsk",
+      "name": "Bogstav ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spansk",
+      "name": "Bogstav n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italiensk · catalansk · skotsk gælisk",
+      "name": "Bogstav o (grav accent)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spansk · polsk · tjekkisk · ungarsk",
+      "name": "Bogstav o (akut accent)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "fransk · portugisisk",
+      "name": "Bogstav o (cirkumfleks)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugisisk · estisk",
+      "name": "Bogstav o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "tysk · svensk · finsk · estisk",
+      "name": "Bogstav o (trema)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "dansk · norsk",
+      "name": "Bogstav ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "fransk · italiensk · skotsk gælisk",
+      "name": "Bogstav u (grav accent)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spansk · irsk · islandsk · ungarsk",
+      "name": "Bogstav u (akut accent)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "fransk · walisisk",
+      "name": "Bogstav u (cirkumfleks)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "tysk · ungarsk · spansk",
+      "name": "Bogstav u (trema)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandsk · tjekkisk · slovakisk",
+      "name": "Bogstav y (akut accent)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandsk",
+      "name": "Bogstav þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "fransk · walisisk",
+      "name": "Bogstav y (trema)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav A (makron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav a (makron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rumænsk",
+      "name": "Latinsk stort bogstav A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rumænsk",
+      "name": "Bogstav a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "polsk · litauisk",
+      "name": "Latinsk stort bogstav A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "polsk · litauisk",
+      "name": "Bogstav a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "polsk · kroatisk",
+      "name": "Latinsk stort bogstav C (akut accent)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "polsk · kroatisk",
+      "name": "Bogstav c (akut accent)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav C (cirkumfleks)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav c (cirkumfleks)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Latinsk stort bogstav C (háček)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Bogstav c (háček)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Latinsk stort bogstav D (háček)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Bogstav d (háček)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk stort bogstav Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Bogstav đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav E (makron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav e (makron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "litauisk",
+      "name": "Latinsk stort bogstav E (prik over)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "litauisk",
+      "name": "Bogstav e (prik over)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "polsk · litauisk",
+      "name": "Latinsk stort bogstav E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "polsk · litauisk",
+      "name": "Bogstav e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "tjekkisk",
+      "name": "Latinsk stort bogstav E (háček)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "tjekkisk",
+      "name": "Bogstav e (háček)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav G (cirkumfleks)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav g (cirkumfleks)"
+    },
+    "Latin/0120": {
+      "name": "Latinsk stort bogstav G (prik over)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Bogstav g (prik over)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav G (cedille)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav g (cedille)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav H (cirkumfleks)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav h (cirkumfleks)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav I (makron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav i (makron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "litauisk",
+      "name": "Latinsk stort bogstav I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "litauisk",
+      "name": "Bogstav i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "nederlandsk",
+      "name": "Latinsk stort bogstav IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "nederlandsk",
+      "name": "Latinsk lille bogstav ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav J (cirkumfleks)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav j (cirkumfleks)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav K (cedille)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav k (cedille)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovakisk",
+      "name": "Latinsk stort bogstav L (akut accent)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovakisk",
+      "name": "Bogstav l (akut accent)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav L (cedille)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav l (cedille)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovakisk",
+      "name": "Latinsk stort bogstav L (háček)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovakisk",
+      "name": "Bogstav l (háček)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "polsk",
+      "name": "Latinsk stort bogstav Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "polsk",
+      "name": "Bogstav ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "polsk",
+      "name": "Latinsk stort bogstav N (akut accent)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "polsk",
+      "name": "Bogstav n (akut accent)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "lettisk",
+      "name": "Latinsk stort bogstav N (cedille)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "lettisk",
+      "name": "Bogstav n (cedille)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Latinsk stort bogstav N (háček)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Bogstav n (háček)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "ungarsk",
+      "name": "Latinsk stort bogstav O (dobbelt akut accent)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "ungarsk",
+      "name": "Bogstav o (dobbelt akut accent)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "fransk",
+      "name": "Latinsk stort bogstav Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "fransk",
+      "name": "Bogstav œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovakisk",
+      "name": "Latinsk stort bogstav R (akut accent)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovakisk",
+      "name": "Bogstav r (akut accent)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "tjekkisk",
+      "name": "Latinsk stort bogstav R (háček)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "tjekkisk",
+      "name": "Bogstav r (háček)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "polsk",
+      "name": "Latinsk stort bogstav S (akut accent)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "polsk",
+      "name": "Bogstav s (akut accent)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav S (cirkumfleks)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav s (cirkumfleks)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Latinsk stort bogstav S (háček)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Bogstav s (háček)"
+    },
+    "Latin/0162": {
+      "name": "Latinsk stort bogstav T (cedille)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Bogstav t (cedille)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Latinsk stort bogstav T (háček)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "tjekkisk · slovakisk",
+      "name": "Bogstav t (háček)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "lettisk · litauisk",
+      "name": "Latinsk stort bogstav U (makron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "lettisk · litauisk",
+      "name": "Bogstav u (makron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Latinsk stort bogstav U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Bogstav u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "tjekkisk",
+      "name": "Latinsk stort bogstav U (ring over bogstavet)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "tjekkisk",
+      "name": "Bogstav u (ring over bogstavet)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "ungarsk",
+      "name": "Latinsk stort bogstav U (dobbelt akut accent)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "ungarsk",
+      "name": "Bogstav u (dobbelt akut accent)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "litauisk",
+      "name": "Latinsk stort bogstav U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "litauisk",
+      "name": "Bogstav u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav W (cirkumfleks)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav w (cirkumfleks)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav Y (cirkumfleks)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav y (cirkumfleks)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "fransk · walisisk",
+      "name": "Latinsk stort bogstav Y (trema)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "polsk",
+      "name": "Latinsk stort bogstav Z (akut accent)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "polsk",
+      "name": "Bogstav z (akut accent)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "polsk",
+      "name": "Latinsk stort bogstav Z (prik over)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "polsk",
+      "name": "Bogstav z (prik over)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Latinsk stort bogstav Z (háček)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "tjekkisk · slovakisk · kroatisk · slovensk",
+      "name": "Bogstav z (háček)"
+    },
+    "Latin/018F": {
+      "name": "Latinsk stort bogstav Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk stort bogstav DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk bogstavforbindelse med stort begyndelsesbogstav Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk lille bogstav dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk stort bogstav LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk bogstavforbindelse med stort begyndelsesbogstav Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk lille bogstav lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk stort bogstav NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk bogstavforbindelse med stort begyndelsesbogstav Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "kroatisk · serbisk",
+      "name": "Latinsk lille bogstav nj"
+    },
+    "Latin/01E6": {
+      "name": "Latinsk stort bogstav G (háček)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Bogstav g (háček)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Bogstav j (háček)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latinsk stort bogstav DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latinsk bogstavforbindelse med stort begyndelsesbogstav Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latinsk lille bogstav dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rumænsk",
+      "name": "Latinsk stort bogstav S (komma under)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rumænsk",
+      "name": "Bogstav s (komma under)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rumænsk",
+      "name": "Latinsk stort bogstav T (komma under)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rumænsk",
+      "name": "Bogstav t (komma under)"
+    },
+    "Latin/0259": {
+      "name": "Bogstav ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latinsk stort bogstav H (prik under)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Bogstav h (prik under)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latinsk stort bogstav L (prik under)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Bogstav l (prik under)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav W (grav accent)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav w (grav accent)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav W (akut accent)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav w (akut accent)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav W (trema)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav w (trema)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "tysk",
+      "name": "Latinsk stort bogstav ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "walisisk",
+      "name": "Latinsk stort bogstav Y (grav accent)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "walisisk",
+      "name": "Bogstav y (grav accent)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "logisk negation"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Plus-minus-tegn"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Gangetegn"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Divisionstegn"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "komplekse tal"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "naturlige tal"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "rationale tal"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "reelle tal"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "hele tal"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "For alle"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "mængdekomplement"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Partiel afledt"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Der findes"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "findes ikke"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tom mængde"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Element i"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Ikke element i"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "produktoperator"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Sum"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matematisk minustegn"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "minus eller plus"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "operator med udfyldt prik"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Kvadratrodstegn"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "proportional med"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Uendelig"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "logisk og"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "logisk eller"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Fællesmængde"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Foreningsmængde"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integral"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "derfor"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "fordi"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "tilnærmelsesvis lig med",
+      "note": "Kan afhængigt af fagområdet bety tilnærmet lighed, kongruens eller isomorfi"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Cirka lig med"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "defineret som"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "estimeret lighed",
+      "note": "Kan afhængigt af sammenhængen udtrykke et skøn eller en korrespondance"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "lig med per definition"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "lighed til kontrol"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Ikke lig med"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identisk med"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "ikke identisk med"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Mindre end eller lig med"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Større end eller lig med"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "meget mindre end"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "meget større end"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "mindre end eller omtrent lig med"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "større end eller omtrent lig med"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Delmængde"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "overmængde af"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Delmængde eller lig med"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "overmængde eller lig med"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "plus i cirkel"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "gange i cirkel"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "multiplikationsprik"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "venstre vinkelparentes"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "højre vinkelparentes"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "venstre dobbelt vinkelparentes"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "højre dobbelt vinkelparentes"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Omvendt udråbstegn"
+    },
+    "PK/punct/00AB": {
+      "name": "Dobbelte vinkelanførselstegn"
+    },
+    "PK/punct/00BB": {
+      "name": "Dobbelte vinkelanførselstegn"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Omvendt spørgsmålstegn"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Tankestreg"
+    },
+    "PK/punct/2014": {
+      "name": "Lang tankestreg"
+    },
+    "PK/punct/2018": {
+      "name": "Enkelt anførselstegn"
+    },
+    "PK/punct/2019": {
+      "name": "Enkelt anførselstegn"
+    },
+    "PK/punct/201A": {
+      "name": "Lavt enkelt anførselstegn"
+    },
+    "PK/punct/201C": {
+      "name": "Anførselstegn"
+    },
+    "PK/punct/201D": {
+      "name": "Anførselstegn"
+    },
+    "PK/punct/201E": {
+      "name": "Lavt dobbelt anførselstegn"
+    },
+    "PK/punct/2026": {
+      "example": "Og så…",
+      "name": "Udeladelsesprikker"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Bueminut"
+    },
+    "PK/punct/2039": {
+      "name": "Enkelte vinkelanførselstegn"
+    },
+    "PK/punct/203A": {
+      "name": "Enkelte vinkelanførselstegn"
+    },
+    "PK/spacing/00A0": {
+      "name": "Hårdt mellemrum"
+    },
+    "PK/spacing/202F": {
+      "name": "Smalt hårdt mellemrum"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kubikrod"
+    },
+    "Pinyin/00E0": {
+      "name": "vokal a",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/00E1": {
+      "name": "vokal a",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/00E8": {
+      "name": "vokal e",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/00E9": {
+      "name": "vokal e",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/00EA": {
+      "name": "vokal ê",
+      "note": "Sjælden selvstændig skrivemåde for vokalen [ɛ] i ie og üe (ye og yue uden begyndelseskonsonant); forskellig fra almindeligt e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "vokal i",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/00ED": {
+      "name": "vokal i",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/00F2": {
+      "name": "vokal o",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/00F3": {
+      "name": "vokal o",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/00F9": {
+      "name": "vokal u",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/00FA": {
+      "name": "vokal u",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/00FC": {
+      "name": "vokal ü",
+      "note": "ü betegner en høj forreste rundet vokal. Prikkerne udelades i ju, qu, xu, yu, men beholdes i nü og lü."
+    },
+    "Pinyin/0101": {
+      "name": "vokal a",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyin-forkortelse ĉ",
+      "note": "Sjælden forkortelse for ch, tilladt i Hanyu Pinyin til lydangivelse af kinesiske tegn."
+    },
+    "Pinyin/0113": {
+      "name": "vokal e",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/011B": {
+      "name": "vokal e",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/012B": {
+      "name": "vokal i",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/0144": {
+      "name": "stavelsesbærende nasal n",
+      "note": "stigende tone (anden tone); Sjælden ordbogsnotation for en stavelsesbærende nasal n i et udråbsord som 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "stavelsesbærende nasal n",
+      "note": "faldende-stigende tone (tredje tone); Sjælden ordbogsnotation for en stavelsesbærende nasal n i et udråbsord som 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyin-forkortelse ŋ",
+      "note": "Sjælden forkortelse for ng, tilladt i Hanyu Pinyin til lydangivelse af kinesiske tegn."
+    },
+    "Pinyin/014D": {
+      "name": "vokal o",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyin-forkortelse ŝ",
+      "note": "Sjælden forkortelse for sh, tilladt i Hanyu Pinyin til lydangivelse af kinesiske tegn."
+    },
+    "Pinyin/016B": {
+      "name": "vokal u",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/01CE": {
+      "name": "vokal a",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/01D0": {
+      "name": "vokal i",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/01D2": {
+      "name": "vokal o",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/01D4": {
+      "name": "vokal u",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/01D6": {
+      "name": "vokal ü",
+      "note": "høj jævn tone (første tone)"
+    },
+    "Pinyin/01D8": {
+      "name": "vokal ü",
+      "note": "stigende tone (anden tone)"
+    },
+    "Pinyin/01DA": {
+      "name": "vokal ü",
+      "note": "faldende-stigende tone (tredje tone)"
+    },
+    "Pinyin/01DC": {
+      "name": "vokal ü",
+      "note": "faldende tone (fjerde tone)"
+    },
+    "Pinyin/01F9": {
+      "name": "stavelsesbærende nasal n",
+      "note": "faldende tone (fjerde tone); Sjælden ordbogsnotation for en stavelsesbærende nasal n i et udråbsord som 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "stavelsesbærende nasal m",
+      "note": "stigende tone (anden tone); Sjælden ordbogsnotation for en stavelsesbærende nasal m i et udråbsord som 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyin-forkortelse ẑ",
+      "note": "Sjælden forkortelse for zh, tilladt i Hanyu Pinyin til lydangivelse af kinesiske tegn."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Paragraftegn"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Ophavsretssymbol"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Symbol for registreret varemærke"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Gradtegn"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "afsnitstegn"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "dolk"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "dobbelt dolk"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "punkttegn"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "promilletegn"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "tegn for titusindedele"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Buesekund"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "tredobbelt primtegn"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "henvisningstegn"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "firedobbelt primtegn"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Nummertegn"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "ophavsret til lydoptagelse"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Varemærkesymbol"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Diametertegn"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "lille sort firkant"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "hult punkttegn"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "flueben"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "kraftigt flueben"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "kryds"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "kraftigt kryds"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Hævet skrift 2",
+      "note": "I anden"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Hævet skrift 3",
+      "note": "I tredje"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Hævet skrift 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Hævet skrift h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Hævet skrift j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Hævet skrift r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Hævet skrift w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Hævet skrift y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Hævet skrift l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Hævet skrift s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Hævet skrift x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Hævet skrift a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Hævet skrift b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Hævet skrift d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Hævet skrift e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Hævet skrift g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Hævet skrift k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Hævet skrift m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Hævet skrift o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Hævet skrift p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Hævet skrift t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Hævet skrift u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Hævet skrift v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Sænket skrift i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Sænket skrift r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Sænket skrift u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Sænket skrift v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Hævet skrift c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Hævet skrift f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Hævet skrift z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Hævet skrift 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Hævet skrift i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Hævet skrift 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Hævet skrift 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Hævet skrift 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Hævet skrift 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Hævet skrift 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Hævet skrift 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Hævet skrift +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Hævet skrift -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Hævet skrift ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Hævet skrift ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Hævet skrift )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Hævet skrift n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Sænket skrift 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Sænket skrift 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Sænket skrift 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Sænket skrift 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Sænket skrift 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Sænket skrift 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Sænket skrift 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Sænket skrift 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Sænket skrift 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Sænket skrift 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Sænket skrift +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Sænket skrift -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Sænket skrift ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Sænket skrift ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Sænket skrift )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Sænket skrift a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Sænket skrift e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Sænket skrift o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Sænket skrift x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Sænket skrift h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Sænket skrift k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Sænket skrift l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Sænket skrift m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Sænket skrift n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Sænket skrift p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Sænket skrift s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Sænket skrift t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Sænket skrift j"
+    },
+    "literal.grave": {
+      "name": "Grav accent"
+    },
+    "literal/!": {
+      "name": "Udråbstegn"
+    },
+    "literal/\"": {
+      "name": "Lige dobbelte anførselstegn"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Procenttegn"
+    },
+    "literal/'": {
+      "name": "Lige apostrof"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Stjerne"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Plustegn"
+    },
+    "literal/-": {
+      "name": "Bindestreg-minus"
+    },
+    "literal/.": {
+      "name": "Punktum"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Skråstreg"
+    },
+    "literal/<": {
+      "name": "Mindre end-tegn"
+    },
+    "literal/=": {
+      "name": "Lighedstegn"
+    },
+    "literal/>": {
+      "name": "Større end-tegn"
+    },
+    "literal/?": {
+      "name": "Spørgsmålstegn"
+    },
+    "literal/A": {
+      "name": "Latinsk stort bogstav A"
+    },
+    "literal/AA": {
+      "name": "Latinsk bogstavkombination AA"
+    },
+    "literal/AE": {
+      "name": "Latinsk bogstavkombination AE"
+    },
+    "literal/Aa": {
+      "name": "Latinsk bogstavkombination Aa"
+    },
+    "literal/Ae": {
+      "name": "Latinsk bogstavkombination Ae"
+    },
+    "literal/B": {
+      "name": "Latinsk stort bogstav B"
+    },
+    "literal/C": {
+      "name": "Latinsk stort bogstav C"
+    },
+    "literal/D": {
+      "name": "Latinsk stort bogstav D"
+    },
+    "literal/DH": {
+      "name": "Latinsk bogstavkombination DH"
+    },
+    "literal/DZ": {
+      "name": "Latinsk bogstavkombination DZ"
+    },
+    "literal/Dh": {
+      "name": "Latinsk bogstavkombination Dh"
+    },
+    "literal/Dz": {
+      "name": "Latinsk bogstavkombination Dz"
+    },
+    "literal/E": {
+      "name": "Latinsk stort bogstav E"
+    },
+    "literal/F": {
+      "name": "Latinsk stort bogstav F"
+    },
+    "literal/G": {
+      "name": "Latinsk stort bogstav G"
+    },
+    "literal/H": {
+      "name": "Latinsk stort bogstav H"
+    },
+    "literal/I": {
+      "name": "Latinsk stort bogstav I"
+    },
+    "literal/IJ": {
+      "name": "Latinsk bogstavkombination IJ"
+    },
+    "literal/Ij": {
+      "name": "Latinsk bogstavkombination Ij"
+    },
+    "literal/J": {
+      "name": "Latinsk stort bogstav J"
+    },
+    "literal/K": {
+      "name": "Latinsk stort bogstav K"
+    },
+    "literal/L": {
+      "name": "Latinsk stort bogstav L"
+    },
+    "literal/LJ": {
+      "name": "Latinsk bogstavkombination LJ"
+    },
+    "literal/Lj": {
+      "name": "Latinsk bogstavkombination Lj"
+    },
+    "literal/M": {
+      "name": "Latinsk stort bogstav M"
+    },
+    "literal/N": {
+      "name": "Latinsk stort bogstav N"
+    },
+    "literal/NJ": {
+      "name": "Latinsk bogstavkombination NJ"
+    },
+    "literal/Nj": {
+      "name": "Latinsk bogstavkombination Nj"
+    },
+    "literal/O": {
+      "name": "Latinsk stort bogstav O"
+    },
+    "literal/OE": {
+      "name": "Latinsk bogstavkombination OE"
+    },
+    "literal/Oe": {
+      "name": "Latinsk bogstavkombination Oe"
+    },
+    "literal/P": {
+      "name": "Latinsk stort bogstav P"
+    },
+    "literal/Q": {
+      "name": "Latinsk stort bogstav Q"
+    },
+    "literal/R": {
+      "name": "Latinsk stort bogstav R"
+    },
+    "literal/S": {
+      "name": "Latinsk stort bogstav S"
+    },
+    "literal/SS": {
+      "name": "Latinsk bogstavkombination SS"
+    },
+    "literal/Ss": {
+      "name": "Latinsk bogstavkombination Ss"
+    },
+    "literal/T": {
+      "name": "Latinsk stort bogstav T"
+    },
+    "literal/TH": {
+      "name": "Latinsk bogstavkombination TH"
+    },
+    "literal/TM": {
+      "name": "Latinsk bogstavkombination TM"
+    },
+    "literal/Th": {
+      "name": "Latinsk bogstavkombination Th"
+    },
+    "literal/U": {
+      "name": "Latinsk stort bogstav U"
+    },
+    "literal/UE": {
+      "name": "Latinsk bogstavkombination UE"
+    },
+    "literal/Ue": {
+      "name": "Latinsk bogstavkombination Ue"
+    },
+    "literal/V": {
+      "name": "Latinsk stort bogstav V"
+    },
+    "literal/W": {
+      "name": "Latinsk stort bogstav W"
+    },
+    "literal/X": {
+      "name": "Latinsk stort bogstav X"
+    },
+    "literal/Y": {
+      "name": "Latinsk stort bogstav Y"
+    },
+    "literal/Z": {
+      "name": "Latinsk stort bogstav Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Cirkumfleks"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Understregningstegn"
+    },
+    "literal/a": {
+      "name": "Latinsk lille bogstav a"
+    },
+    "literal/aa": {
+      "name": "Latinsk bogstavkombination aa"
+    },
+    "literal/ae": {
+      "name": "Latinsk bogstavkombination ae"
+    },
+    "literal/b": {
+      "name": "Latinsk lille bogstav b"
+    },
+    "literal/c": {
+      "name": "Latinsk lille bogstav c"
+    },
+    "literal/d": {
+      "name": "Latinsk lille bogstav d"
+    },
+    "literal/dh": {
+      "name": "Latinsk bogstavkombination dh"
+    },
+    "literal/dz": {
+      "name": "Latinsk bogstavkombination dz"
+    },
+    "literal/e": {
+      "name": "Latinsk lille bogstav e"
+    },
+    "literal/f": {
+      "name": "Latinsk lille bogstav f"
+    },
+    "literal/g": {
+      "name": "Latinsk lille bogstav g"
+    },
+    "literal/h": {
+      "name": "Latinsk lille bogstav h"
+    },
+    "literal/i": {
+      "name": "Latinsk lille bogstav i"
+    },
+    "literal/ij": {
+      "name": "Latinsk bogstavkombination ij"
+    },
+    "literal/j": {
+      "name": "Latinsk lille bogstav j"
+    },
+    "literal/k": {
+      "name": "Latinsk lille bogstav k"
+    },
+    "literal/l": {
+      "name": "Latinsk lille bogstav l"
+    },
+    "literal/lj": {
+      "name": "Latinsk bogstavkombination lj"
+    },
+    "literal/m": {
+      "name": "Latinsk lille bogstav m"
+    },
+    "literal/n": {
+      "name": "Latinsk lille bogstav n"
+    },
+    "literal/nj": {
+      "name": "Latinsk bogstavkombination nj"
+    },
+    "literal/o": {
+      "name": "Latinsk lille bogstav o"
+    },
+    "literal/oe": {
+      "name": "Latinsk bogstavkombination oe"
+    },
+    "literal/p": {
+      "name": "Latinsk lille bogstav p"
+    },
+    "literal/q": {
+      "name": "Latinsk lille bogstav q"
+    },
+    "literal/r": {
+      "name": "Latinsk lille bogstav r"
+    },
+    "literal/s": {
+      "name": "Latinsk lille bogstav s"
+    },
+    "literal/ss": {
+      "name": "Latinsk bogstavkombination ss"
+    },
+    "literal/t": {
+      "name": "Latinsk lille bogstav t"
+    },
+    "literal/th": {
+      "name": "Latinsk bogstavkombination th"
+    },
+    "literal/tm": {
+      "name": "Latinsk bogstavkombination tm"
+    },
+    "literal/u": {
+      "name": "Latinsk lille bogstav u"
+    },
+    "literal/ue": {
+      "name": "Latinsk bogstavkombination ue"
+    },
+    "literal/v": {
+      "name": "Latinsk lille bogstav v"
+    },
+    "literal/w": {
+      "name": "Latinsk lille bogstav w"
+    },
+    "literal/x": {
+      "name": "Latinsk lille bogstav x"
+    },
+    "literal/y": {
+      "name": "Latinsk lille bogstav y"
+    },
+    "literal/z": {
+      "name": "Latinsk lille bogstav z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "ASCII-tegnet U+007E; i Unix-lignende stier betegner ~ ofte hjemmemappen."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "da-DK",
+  "reviewed": false,
+  "schema": 1
+}

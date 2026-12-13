@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Nool vasakule"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Nool üles"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Nool paremale"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Nool alla"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Kahesuunaline nool"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Nool üles / Nool alla"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Nool üles / Nool vasakule"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Nool üles / Nool paremale"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Nool alla / Nool paremale"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Nool alla / Nool vasakule"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Nool vasakule · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Nool paremale · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Kahesuunaline nool · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dollarimärk",
+      "note": "Ühine märk USA, Kanada, Austraalia ja Hongkongi dollarile, uuele Taiwani dollarile ning teistele valuutadele."
+    },
+    "Currency/00A2": {
+      "name": "Sendimärk",
+      "note": "USA ja Kanada dollari ning teiste valuutade sendi ühine märk; 100 senti = 1 dollar."
+    },
+    "Currency/00A3": {
+      "name": "Suurbritannia naelsterling",
+      "note": "Valuutakood: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Jeeni ja jüaani märk",
+      "note": "Jaapani jeeni ja Mandri-Hiinas kasutatava Hiina jüaani ühine märk."
+    },
+    "Currency/0E3F": {
+      "name": "Tai baat",
+      "note": "Valuutakood: THB"
+    },
+    "Currency/20A6": {
+      "name": "Nigeeria naira",
+      "note": "Valuutakood: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Voni märk",
+      "note": "Korea poolsaarel laialdaselt kasutatav valuutamärk."
+    },
+    "Currency/20AA": {
+      "name": "Iisraeli uus seekel",
+      "note": "Valuutakood: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Euromärk",
+      "note": "Prantsusmaal, Saksamaal, Madalmaades, Austrias, Hispaanias ja teistes Mandri-Euroopa riikides seadusliku valuutana kasutatava euro märk. Mõned ELi-välised riigid ja territooriumid kasutavad eurot ühepoolselt seadusliku maksevahendina või tegelikult peamise käibevaluutana."
+    },
+    "Currency/20B4": {
+      "name": "Ukraina grivna",
+      "note": "Valuutakood: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kasahstani tenge",
+      "note": "Valuutakood: KZT"
+    },
+    "Currency/20B9": {
+      "name": "India ruupia",
+      "note": "Valuutakood: INR"
+    },
+    "Currency/20BD": {
+      "name": "Venemaa rubla",
+      "note": "Valuutakood: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Levinud lühend: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kirillitsa suurtäht Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kirillitsa suurtäht Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kirillitsa suurtäht ukraina Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kirillitsa suurtäht valgevene-ukraina I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kirillitsa suurtäht Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kirillitsa suurtäht Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kirillitsa suurtäht Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kirillitsa suurtäht Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kirillitsa suurtäht Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kirillitsa suurtäht I graavisrõhuga",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kirillitsa suurtäht lühike U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kirillitsa suurtäht Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kirillitsa suurtäht A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kirillitsa suurtäht Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kirillitsa suurtäht Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kirillitsa suurtäht Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kirillitsa suurtäht De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kirillitsa suurtäht Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kirillitsa suurtäht Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kirillitsa suurtäht Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kirillitsa suurtäht I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kirillitsa suurtäht lühike I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kirillitsa suurtäht Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kirillitsa suurtäht El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kirillitsa suurtäht Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kirillitsa suurtäht En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kirillitsa suurtäht O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kirillitsa suurtäht Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kirillitsa suurtäht Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kirillitsa suurtäht Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kirillitsa suurtäht Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kirillitsa suurtäht U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kirillitsa suurtäht Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kirillitsa suurtäht Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kirillitsa suurtäht Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kirillitsa suurtäht Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kirillitsa suurtäht Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kirillitsa suurtäht Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kirillitsa suurtäht kõva märk",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kirillitsa suurtäht Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kirillitsa suurtäht pehmendusmärk",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kirillitsa suurtäht E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kirillitsa suurtäht Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kirillitsa suurtäht Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kirillitsa väiketäht A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kirillitsa väiketäht Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kirillitsa väiketäht Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kirillitsa väiketäht Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kirillitsa väiketäht De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kirillitsa väiketäht Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kirillitsa väiketäht Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kirillitsa väiketäht Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kirillitsa väiketäht I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kirillitsa väiketäht lühike I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kirillitsa väiketäht Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kirillitsa väiketäht El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kirillitsa väiketäht Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kirillitsa väiketäht En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kirillitsa väiketäht O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kirillitsa väiketäht Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kirillitsa väiketäht Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kirillitsa väiketäht Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kirillitsa väiketäht Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kirillitsa väiketäht U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kirillitsa väiketäht Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kirillitsa väiketäht Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kirillitsa väiketäht Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kirillitsa väiketäht Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kirillitsa väiketäht Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kirillitsa väiketäht Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kirillitsa väiketäht kõva märk",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kirillitsa väiketäht Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kirillitsa väiketäht pehmendusmärk",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kirillitsa väiketäht E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kirillitsa väiketäht Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kirillitsa väiketäht Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kirillitsa väiketäht Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kirillitsa väiketäht Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kirillitsa väiketäht ukraina Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kirillitsa väiketäht valgevene-ukraina I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kirillitsa väiketäht Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kirillitsa väiketäht Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kirillitsa väiketäht Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kirillitsa väiketäht Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kirillitsa väiketäht Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kirillitsa väiketäht I graavisrõhuga",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kirillitsa väiketäht lühike U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kirillitsa väiketäht Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kirillitsa suurtäht Ghe ülespööratud konksuga",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kirillitsa väiketäht Ghe ülespööratud konksuga",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Murd 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Murd 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Murd 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Murd 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Murd 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Murd 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Murd 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Murd 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Murd 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Murd 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Murd 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Murd 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Murd 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Murd 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Murd 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Murd 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Murd 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Murd 7/8"
+    },
+    "Greek/0391": {
+      "name": "Kreeka suurtäht alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Kreeka suurtäht beeta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Kreeka suurtäht gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Kreeka suurtäht delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Kreeka suurtäht epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Kreeka suurtäht dzeeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Kreeka suurtäht eeta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Kreeka suurtäht teeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Kreeka suurtäht ioota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Kreeka suurtäht kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Kreeka suurtäht lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Kreeka suurtäht müü",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Kreeka suurtäht nüü",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Kreeka suurtäht ksii",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Kreeka suurtäht omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Kreeka suurtäht pii",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Kreeka suurtäht roo",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Kreeka suurtäht sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Kreeka suurtäht tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Kreeka suurtäht üpsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Kreeka suurtäht fii",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Kreeka suurtäht hii",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Kreeka suurtäht psii",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Kreeka suurtäht oomega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Kreeka väiketäht alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Kreeka väiketäht beeta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Kreeka väiketäht gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Kreeka väiketäht delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Kreeka väiketäht epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Kreeka väiketäht dzeeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Kreeka väiketäht eeta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Kreeka väiketäht teeta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Kreeka väiketäht ioota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Kreeka väiketäht kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Kreeka väiketäht lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Kreeka väiketäht müü",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Kreeka väiketäht nüü",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Kreeka väiketäht ksii",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Kreeka väiketäht omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Kreeka väiketäht pii",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Kreeka väiketäht roo",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Kreeka väiketäht sigma (sõnalõpuvorm)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Kreeka väiketäht sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Kreeka väiketäht tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Kreeka väiketäht üpsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Kreeka väiketäht fii",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Kreeka väiketäht hii",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Kreeka väiketäht psii",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Kreeka väiketäht oomega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "peaaegu avatud eesmine ümardamata täishäälik",
+      "note": "[æ] · täishäälik"
+    },
+    "IPA/00E7": {
+      "name": "helitu palataalne hõõrdhäälik",
+      "note": "[ç] · kaashäälik"
+    },
+    "IPA/00F0": {
+      "name": "heliline hambaline hõõrdhäälik",
+      "note": "[ð] · kaashäälik"
+    },
+    "IPA/00F8": {
+      "name": "poolsuletud eesmine ümardatud täishäälik",
+      "note": "[ø] · täishäälik"
+    },
+    "IPA/0127": {
+      "name": "helitu farüngaalne hõõrdhäälik",
+      "note": "[ħ] · kaashäälik"
+    },
+    "IPA/014B": {
+      "name": "heliline velaarne ninahäälik",
+      "note": "[ŋ] · kaashäälik"
+    },
+    "IPA/0153": {
+      "name": "poolavatud eesmine ümardatud täishäälik",
+      "note": "[œ] · täishäälik"
+    },
+    "IPA/0250": {
+      "name": "peaaegu avatud keskne ümardamata täishäälik",
+      "note": "[ɐ] · täishäälik"
+    },
+    "IPA/0251": {
+      "name": "avatud tagumine ümardamata täishäälik",
+      "note": "[ɑ] · täishäälik"
+    },
+    "IPA/0251-0303": {
+      "name": "avatud tagumine ümardamata nasaliseeritud täishäälik",
+      "note": "[ɑ̃] · täishäälik"
+    },
+    "IPA/0252": {
+      "name": "avatud tagumine ümardatud täishäälik",
+      "note": "[ɒ] · täishäälik"
+    },
+    "IPA/0253": {
+      "name": "heliline kahehuuleline implosiiv",
+      "note": "[ɓ] · kaashäälik"
+    },
+    "IPA/0254": {
+      "name": "poolavatud tagumine ümardatud täishäälik",
+      "note": "[ɔ] · täishäälik"
+    },
+    "IPA/0254-0303": {
+      "name": "poolavatud tagumine ümardatud nasaliseeritud täishäälik",
+      "note": "[ɔ̃] · täishäälik"
+    },
+    "IPA/0255": {
+      "name": "helitu alveolopalatalne hõõrdhäälik",
+      "note": "[ɕ] · kaashäälik"
+    },
+    "IPA/0256": {
+      "name": "heliline retrofleksne sulghäälik",
+      "note": "[ɖ] · kaashäälik"
+    },
+    "IPA/0257": {
+      "name": "heliline alveolaarne implosiiv",
+      "note": "[ɗ] · kaashäälik"
+    },
+    "IPA/0258": {
+      "name": "poolsuletud keskne ümardamata täishäälik",
+      "note": "[ɘ] · täishäälik"
+    },
+    "IPA/0259": {
+      "name": "švaa (keskkõrge keskvokaal)",
+      "note": "[ə] · täishäälik"
+    },
+    "IPA/025A": {
+      "name": "r-värvinguga švaa",
+      "note": "[ɚ] · täishäälik"
+    },
+    "IPA/025B": {
+      "name": "poolavatud eesmine ümardamata täishäälik",
+      "note": "[ɛ] · täishäälik"
+    },
+    "IPA/025B-0303": {
+      "name": "poolavatud eesmine ümardamata nasaliseeritud täishäälik",
+      "note": "[ɛ̃] · täishäälik"
+    },
+    "IPA/025C": {
+      "name": "poolavatud keskne ümardamata täishäälik",
+      "note": "[ɜ] · täishäälik"
+    },
+    "IPA/025D": {
+      "name": "poolavatud keskne r-värvinguga täishäälik",
+      "note": "[ɝ] · täishäälik"
+    },
+    "IPA/025E": {
+      "name": "poolavatud keskne ümardatud täishäälik",
+      "note": "[ɞ] · täishäälik"
+    },
+    "IPA/025F": {
+      "name": "heliline palataalne sulghäälik",
+      "note": "[ɟ] · kaashäälik"
+    },
+    "IPA/0260": {
+      "name": "heliline velaarne implosiiv",
+      "note": "[ɠ] · kaashäälik"
+    },
+    "IPA/0261": {
+      "name": "heliline velaarne sulghäälik",
+      "note": "[ɡ] · kaashäälik"
+    },
+    "IPA/0262": {
+      "name": "heliline uvulaarne sulghäälik",
+      "note": "[ɢ] · kaashäälik"
+    },
+    "IPA/0263": {
+      "name": "heliline velaarne hõõrdhäälik",
+      "note": "[ɣ] · kaashäälik"
+    },
+    "IPA/0264": {
+      "name": "poolsuletud tagumine ümardamata täishäälik",
+      "note": "[ɤ] · täishäälik"
+    },
+    "IPA/0265": {
+      "name": "heliline labiopalataalne aproksimant",
+      "note": "[ɥ] · kaashäälik"
+    },
+    "IPA/0266": {
+      "name": "heliline glotaalne hõõrdhäälik",
+      "note": "[ɦ] · kaashäälik"
+    },
+    "IPA/0267": {
+      "name": "hõõrdhäälik samaaegse postalveolaarse ja velaarse häälduskohaga",
+      "note": "[ɧ] · kaashäälik"
+    },
+    "IPA/0268": {
+      "name": "suletud keskne ümardamata täishäälik",
+      "note": "[ɨ] · täishäälik"
+    },
+    "IPA/026A": {
+      "name": "peaaegu suletud peaaegu eesmine ümardamata täishäälik",
+      "note": "[ɪ] · täishäälik"
+    },
+    "IPA/026A-0308": {
+      "name": "peaaegu suletud peaaegu eesmine ümardamata tsentraliseeritud täishäälik",
+      "note": "[ɪ̈] · täishäälik"
+    },
+    "IPA/026B": {
+      "name": "velariseeritud alveolaarne külgmine aproksimant",
+      "note": "[ɫ] · kaashäälik"
+    },
+    "IPA/026C": {
+      "name": "helitu alveolaarne külgmine hõõrdhäälik",
+      "note": "[ɬ] · kaashäälik"
+    },
+    "IPA/026D": {
+      "name": "heliline retrofleksne külgmine aproksimant",
+      "note": "[ɭ] · kaashäälik"
+    },
+    "IPA/026E": {
+      "name": "heliline alveolaarne külgmine hõõrdhäälik",
+      "note": "[ɮ] · kaashäälik"
+    },
+    "IPA/026F": {
+      "name": "suletud tagumine ümardamata täishäälik",
+      "note": "[ɯ] · täishäälik"
+    },
+    "IPA/0270": {
+      "name": "heliline velaarne aproksimant",
+      "note": "[ɰ] · kaashäälik"
+    },
+    "IPA/0271": {
+      "name": "heliline huulhambaline ninahäälik",
+      "note": "[ɱ] · kaashäälik"
+    },
+    "IPA/0272": {
+      "name": "heliline palataalne ninahäälik",
+      "note": "[ɲ] · kaashäälik"
+    },
+    "IPA/0273": {
+      "name": "heliline retrofleksne ninahäälik",
+      "note": "[ɳ] · kaashäälik"
+    },
+    "IPA/0274": {
+      "name": "heliline uvulaarne ninahäälik",
+      "note": "[ɴ] · kaashäälik"
+    },
+    "IPA/0275": {
+      "name": "poolsuletud keskne ümardatud täishäälik",
+      "note": "[ɵ] · täishäälik"
+    },
+    "IPA/0276": {
+      "name": "avatud eesmine ümardatud täishäälik",
+      "note": "[ɶ] · täishäälik"
+    },
+    "IPA/0278": {
+      "name": "helitu kahehuuleline hõõrdhäälik",
+      "note": "[ɸ] · kaashäälik"
+    },
+    "IPA/0279": {
+      "name": "heliline alveolaarne aproksimant",
+      "note": "[ɹ] · kaashäälik"
+    },
+    "IPA/027A": {
+      "name": "heliline alveolaarne külgmine löökhäälik",
+      "note": "[ɺ] · kaashäälik"
+    },
+    "IPA/027B": {
+      "name": "heliline retrofleksne aproksimant",
+      "note": "[ɻ] · kaashäälik"
+    },
+    "IPA/027D": {
+      "name": "heliline retrofleksne ühekordne löökhäälik",
+      "note": "[ɽ] · kaashäälik"
+    },
+    "IPA/027E": {
+      "name": "heliline alveolaarne ühekordne löökhäälik",
+      "note": "[ɾ] · kaashäälik"
+    },
+    "IPA/0280": {
+      "name": "heliline uvulaarne värihäälik",
+      "note": "[ʀ] · kaashäälik"
+    },
+    "IPA/0281": {
+      "name": "heliline uvulaarne hõõrdhäälik",
+      "note": "[ʁ] · kaashäälik"
+    },
+    "IPA/0282": {
+      "name": "helitu retrofleksne hõõrdhäälik",
+      "note": "[ʂ] · kaashäälik"
+    },
+    "IPA/0283": {
+      "name": "helitu postalveolaarne hõõrdhäälik",
+      "note": "[ʃ] · kaashäälik"
+    },
+    "IPA/0284": {
+      "name": "heliline palataalne implosiiv",
+      "note": "[ʄ] · kaashäälik"
+    },
+    "IPA/0288": {
+      "name": "helitu retrofleksne sulghäälik",
+      "note": "[ʈ] · kaashäälik"
+    },
+    "IPA/0289": {
+      "name": "suletud keskne ümardatud täishäälik",
+      "note": "[ʉ] · täishäälik"
+    },
+    "IPA/028A": {
+      "name": "peaaegu suletud peaaegu tagumine ümardatud täishäälik",
+      "note": "[ʊ] · täishäälik"
+    },
+    "IPA/028B": {
+      "name": "heliline huulhambaline aproksimant",
+      "note": "[ʋ] · kaashäälik"
+    },
+    "IPA/028C": {
+      "name": "poolavatud tagumine ümardamata täishäälik",
+      "note": "[ʌ] · täishäälik"
+    },
+    "IPA/028D": {
+      "name": "helitu labiovelaarne hõõrdhäälik",
+      "note": "[ʍ] · kaashäälik"
+    },
+    "IPA/028E": {
+      "name": "heliline palataalne külgmine aproksimant",
+      "note": "[ʎ] · kaashäälik"
+    },
+    "IPA/028F": {
+      "name": "peaaegu suletud peaaegu eesmine ümardatud täishäälik",
+      "note": "[ʏ] · täishäälik"
+    },
+    "IPA/0290": {
+      "name": "heliline retrofleksne hõõrdhäälik",
+      "note": "[ʐ] · kaashäälik"
+    },
+    "IPA/0291": {
+      "name": "heliline alveolopalatalne hõõrdhäälik",
+      "note": "[ʑ] · kaashäälik"
+    },
+    "IPA/0292": {
+      "name": "heliline postalveolaarne hõõrdhäälik",
+      "note": "[ʒ] · kaashäälik"
+    },
+    "IPA/0294": {
+      "name": "glotaalne sulghäälik",
+      "note": "[ʔ] · kaashäälik"
+    },
+    "IPA/0295": {
+      "name": "heliline farüngaalne hõõrdhäälik",
+      "note": "[ʕ] · kaashäälik"
+    },
+    "IPA/0299": {
+      "name": "heliline kahehuuleline värihäälik",
+      "note": "[ʙ] · kaashäälik"
+    },
+    "IPA/029B": {
+      "name": "heliline uvulaarne implosiiv",
+      "note": "[ʛ] · kaashäälik"
+    },
+    "IPA/029C": {
+      "name": "helitu epiglotaalne hõõrdhäälik",
+      "note": "[ʜ] · kaashäälik"
+    },
+    "IPA/029D": {
+      "name": "heliline palataalne hõõrdhäälik",
+      "note": "[ʝ] · kaashäälik"
+    },
+    "IPA/029F": {
+      "name": "heliline velaarne külgmine aproksimant",
+      "note": "[ʟ] · kaashäälik"
+    },
+    "IPA/02A1": {
+      "name": "epiglotaalne sulghäälik",
+      "note": "[ʡ] · kaashäälik"
+    },
+    "IPA/02A2": {
+      "name": "heliline epiglotaalne hõõrdhäälik",
+      "note": "[ʢ] · kaashäälik"
+    },
+    "IPA/02B0": {
+      "name": "aspiratsiooni märk",
+      "note": "[tʰ] · diakriitiline märk"
+    },
+    "IPA/02B2": {
+      "name": "palatalisatsiooni märk",
+      "note": "[tʲ] · diakriitiline märk"
+    },
+    "IPA/02B7": {
+      "name": "labialisatsiooni märk",
+      "note": "[tʷ] · diakriitiline märk"
+    },
+    "IPA/02C8": {
+      "name": "pearõhk",
+      "note": "[ˈa] · suprasegmentaalne märk"
+    },
+    "IPA/02CC": {
+      "name": "kaasrõhk",
+      "note": "[ˌa] · suprasegmentaalne märk"
+    },
+    "IPA/03B2": {
+      "name": "heliline kahehuuleline hõõrdhäälik",
+      "note": "[β] · kaashäälik"
+    },
+    "IPA/03B8": {
+      "name": "helitu hambaline hõõrdhäälik",
+      "note": "[θ] · kaashäälik"
+    },
+    "IPA/03C7": {
+      "name": "helitu uvulaarne hõõrdhäälik",
+      "note": "[χ] · kaashäälik"
+    },
+    "IPA/2C71": {
+      "name": "heliline huulhambaline löökhäälik",
+      "note": "[ⱱ] · kaashäälik"
+    },
+    "IPA/A78E": {
+      "name": "helitu retrofleksne külgmine hõõrdhäälik",
+      "note": "[ꞎ] · kaashäälik"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "prantsuse · itaalia · katalaani · gaeli",
+      "name": "Ladina suurtäht A (graavis)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "hispaania · portugali · tšehhi · iiri",
+      "name": "Ladina suurtäht A (akuut)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "prantsuse · portugali · rumeenia · kõmri",
+      "name": "Ladina suurtäht A (tsirkumfleks)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugali",
+      "name": "Ladina suurtäht A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "saksa · soome · rootsi · eesti",
+      "name": "Ladina suurtäht A (treema)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "rootsi · norra · taani",
+      "name": "Ladina suurtäht A (rõngas tähe kohal)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "taani · norra · islandi",
+      "name": "Ladina suurtäht Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "prantsuse · portugali · katalaani",
+      "name": "Ladina suurtäht C (sedill)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "prantsuse · itaalia · katalaani",
+      "name": "Ladina suurtäht E (graavis)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "prantsuse · hispaania · ungari · iiri",
+      "name": "Ladina suurtäht E (akuut)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "prantsuse · portugali",
+      "name": "Ladina suurtäht E (tsirkumfleks)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "prantsuse · hollandi",
+      "name": "Ladina suurtäht E (treema)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "itaalia · gaeli",
+      "name": "Ladina suurtäht I (graavis)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "hispaania · islandi · iiri",
+      "name": "Ladina suurtäht I (akuut)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "prantsuse · rumeenia",
+      "name": "Ladina suurtäht I (tsirkumfleks)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "prantsuse · hollandi · katalaani",
+      "name": "Ladina suurtäht I (treema)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandi",
+      "name": "Ladina suurtäht Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "hispaania",
+      "name": "Ladina suurtäht N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "itaalia · katalaani · gaeli",
+      "name": "Ladina suurtäht O (graavis)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "hispaania · poola · tšehhi · ungari",
+      "name": "Ladina suurtäht O (akuut)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "prantsuse · portugali",
+      "name": "Ladina suurtäht O (tsirkumfleks)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugali · eesti",
+      "name": "Ladina suurtäht O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "saksa · rootsi · soome · eesti",
+      "name": "Ladina suurtäht O (treema)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "taani · norra",
+      "name": "Ladina suurtäht Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "prantsuse · itaalia · gaeli",
+      "name": "Ladina suurtäht U (graavis)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "hispaania · iiri · islandi · ungari",
+      "name": "Ladina suurtäht U (akuut)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "prantsuse · kõmri",
+      "name": "Ladina suurtäht U (tsirkumfleks)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "saksa · ungari · hispaania",
+      "name": "Ladina suurtäht U (treema)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandi · tšehhi · slovaki",
+      "name": "Ladina suurtäht Y (akuut)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandi",
+      "name": "Ladina suurtäht Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "saksa",
+      "name": "Täht ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "prantsuse · itaalia · katalaani · gaeli",
+      "name": "Ladina väiketäht a (graavis)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "hispaania · portugali · tšehhi · iiri",
+      "name": "Ladina väiketäht a (akuut)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "prantsuse · portugali · rumeenia · kõmri",
+      "name": "Ladina väiketäht a (tsirkumfleks)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugali",
+      "name": "Ladina väiketäht a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "saksa · soome · rootsi · eesti",
+      "name": "Ladina väiketäht a (treema)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "rootsi · norra · taani",
+      "name": "Ladina väiketäht a (rõngas tähe kohal)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "taani · norra · islandi",
+      "name": "Täht æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "prantsuse · portugali · katalaani",
+      "name": "Ladina väiketäht c (sedill)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "prantsuse · itaalia · katalaani",
+      "name": "Ladina väiketäht e (graavis)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "prantsuse · hispaania · ungari · iiri",
+      "name": "Ladina väiketäht e (akuut)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "prantsuse · portugali",
+      "name": "Ladina väiketäht e (tsirkumfleks)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "prantsuse · hollandi",
+      "name": "Ladina väiketäht e (treema)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "itaalia · gaeli",
+      "name": "Ladina väiketäht i (graavis)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "hispaania · islandi · iiri",
+      "name": "Ladina väiketäht i (akuut)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "prantsuse · rumeenia",
+      "name": "Ladina väiketäht i (tsirkumfleks)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "prantsuse · hollandi · katalaani",
+      "name": "Ladina väiketäht i (treema)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandi",
+      "name": "Täht ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "hispaania",
+      "name": "Ladina väiketäht n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "itaalia · katalaani · gaeli",
+      "name": "Ladina väiketäht o (graavis)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "hispaania · poola · tšehhi · ungari",
+      "name": "Ladina väiketäht o (akuut)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "prantsuse · portugali",
+      "name": "Ladina väiketäht o (tsirkumfleks)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugali · eesti",
+      "name": "Ladina väiketäht o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "saksa · rootsi · soome · eesti",
+      "name": "Ladina väiketäht o (treema)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "taani · norra",
+      "name": "Täht ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "prantsuse · itaalia · gaeli",
+      "name": "Ladina väiketäht u (graavis)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "hispaania · iiri · islandi · ungari",
+      "name": "Ladina väiketäht u (akuut)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "prantsuse · kõmri",
+      "name": "Ladina väiketäht u (tsirkumfleks)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "saksa · ungari · hispaania",
+      "name": "Ladina väiketäht u (treema)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandi · tšehhi · slovaki",
+      "name": "Ladina väiketäht y (akuut)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandi",
+      "name": "Täht þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "prantsuse · kõmri",
+      "name": "Ladina väiketäht y (treema)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht A (makron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht a (makron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina suurtäht A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina väiketäht a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "poola · leedu",
+      "name": "Ladina suurtäht A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "poola · leedu",
+      "name": "Ladina väiketäht a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "poola · horvaadi",
+      "name": "Ladina suurtäht C (akuut)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "poola · horvaadi",
+      "name": "Ladina väiketäht c (akuut)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht C (tsirkumfleks)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht c (tsirkumfleks)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina suurtäht C (haček)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina väiketäht c (haček)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina suurtäht D (haček)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina väiketäht d (haček)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina suurtäht Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Täht đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht E (makron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht e (makron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "leedu",
+      "name": "Ladina suurtäht E (ülapunkt)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "leedu",
+      "name": "Ladina väiketäht e (ülapunkt)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "poola · leedu",
+      "name": "Ladina suurtäht E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "poola · leedu",
+      "name": "Ladina väiketäht e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina suurtäht E (haček)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina väiketäht e (haček)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht G (tsirkumfleks)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht g (tsirkumfleks)"
+    },
+    "Latin/0120": {
+      "name": "Ladina suurtäht G (ülapunkt)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Ladina väiketäht g (ülapunkt)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht G (sedill)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht g (sedill)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht H (tsirkumfleks)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht h (tsirkumfleks)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht I (makron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht i (makron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "leedu",
+      "name": "Ladina suurtäht I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "leedu",
+      "name": "Ladina väiketäht i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "hollandi",
+      "name": "Ladina suurtäht IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "hollandi",
+      "name": "Ladina väiketäht ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht J (tsirkumfleks)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht j (tsirkumfleks)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht K (sedill)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht k (sedill)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina suurtäht L (akuut)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina väiketäht l (akuut)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht L (sedill)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht l (sedill)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina suurtäht L (haček)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina väiketäht l (haček)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "poola",
+      "name": "Ladina suurtäht Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "poola",
+      "name": "Täht ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "poola",
+      "name": "Ladina suurtäht N (akuut)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "poola",
+      "name": "Ladina väiketäht n (akuut)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "läti",
+      "name": "Ladina suurtäht N (sedill)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "läti",
+      "name": "Ladina väiketäht n (sedill)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina suurtäht N (haček)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina väiketäht n (haček)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "ungari",
+      "name": "Ladina suurtäht O (topeltakuut)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "ungari",
+      "name": "Ladina väiketäht o (topeltakuut)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "prantsuse",
+      "name": "Ladina suurtäht Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "prantsuse",
+      "name": "Täht œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina suurtäht R (akuut)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovaki",
+      "name": "Ladina väiketäht r (akuut)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina suurtäht R (haček)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina väiketäht r (haček)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "poola",
+      "name": "Ladina suurtäht S (akuut)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "poola",
+      "name": "Ladina väiketäht s (akuut)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht S (tsirkumfleks)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht s (tsirkumfleks)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina suurtäht S (haček)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina väiketäht s (haček)"
+    },
+    "Latin/0162": {
+      "name": "Ladina suurtäht T (sedill)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Ladina väiketäht t (sedill)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina suurtäht T (haček)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "tšehhi · slovaki",
+      "name": "Ladina väiketäht t (haček)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "läti · leedu",
+      "name": "Ladina suurtäht U (makron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "läti · leedu",
+      "name": "Ladina väiketäht u (makron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina suurtäht U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Ladina väiketäht u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina suurtäht U (rõngas tähe kohal)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "tšehhi",
+      "name": "Ladina väiketäht u (rõngas tähe kohal)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "ungari",
+      "name": "Ladina suurtäht U (topeltakuut)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "ungari",
+      "name": "Ladina väiketäht u (topeltakuut)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "leedu",
+      "name": "Ladina suurtäht U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "leedu",
+      "name": "Ladina väiketäht u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht W (tsirkumfleks)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht w (tsirkumfleks)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht Y (tsirkumfleks)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht y (tsirkumfleks)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "prantsuse · kõmri",
+      "name": "Ladina suurtäht Y (treema)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "poola",
+      "name": "Ladina suurtäht Z (akuut)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "poola",
+      "name": "Ladina väiketäht z (akuut)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "poola",
+      "name": "Ladina suurtäht Z (ülapunkt)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "poola",
+      "name": "Ladina väiketäht z (ülapunkt)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina suurtäht Z (haček)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "tšehhi · slovaki · horvaadi · sloveeni",
+      "name": "Ladina väiketäht z (haček)"
+    },
+    "Latin/018F": {
+      "name": "Ladina suurtäht Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina suurtäht DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina liittäht suure algustähega Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina väiketäht dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina suurtäht LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina liittäht suure algustähega Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina väiketäht lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina suurtäht NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina liittäht suure algustähega Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "horvaadi · serbia",
+      "name": "Ladina väiketäht nj"
+    },
+    "Latin/01E6": {
+      "name": "Ladina suurtäht G (haček)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Ladina väiketäht g (haček)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Ladina väiketäht j (haček)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Ladina suurtäht DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Ladina liittäht suure algustähega Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Ladina väiketäht dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina suurtäht S (alakoma)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina väiketäht s (alakoma)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina suurtäht T (alakoma)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rumeenia",
+      "name": "Ladina väiketäht t (alakoma)"
+    },
+    "Latin/0259": {
+      "name": "Täht ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Ladina suurtäht H (alapunkt)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Ladina väiketäht h (alapunkt)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Ladina suurtäht L (alapunkt)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Ladina väiketäht l (alapunkt)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht W (graavis)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht w (graavis)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht W (akuut)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht w (akuut)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht W (treema)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht w (treema)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "saksa",
+      "name": "Ladina suurtäht ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina suurtäht Y (graavis)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "kõmri",
+      "name": "Ladina väiketäht y (graavis)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "loogiline eitus"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Pluss-miinus märk"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Korrutusmärk"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Jagamismärk"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "kompleksarvud"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "naturaalarvud"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "ratsionaalarvud"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "reaalarvud"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "täisarvud"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Kõigi jaoks"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "hulga täiend"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Osatuletis"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Leidub"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "ei eksisteeri"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tühi hulk"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Kuulub hulka"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Ei kuulu hulka"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "korrutise operaator"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Summa"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matemaatiline miinusmärk"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "miinus või pluss"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "täppoperaator"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Ruutjuuremärk"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "võrdeline"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Lõpmatus"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "loogiline JA"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "loogiline VÕI"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Ühisosa"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Ühend"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integraal"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "järelikult"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "sest"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "ligikaudu võrdne",
+      "note": "Sõltuvalt valdkonnast võib tähendada ligikaudset võrdsust, kongruentsust või isomorfismi"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Ligikaudu võrdne"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "defineeritud kui"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "hinnanguline võrdsus",
+      "note": "Võib väljendada hinnangut või vastavust, olenevalt kontekstist"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "definitsiooni järgi võrdne"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "kontrollitav võrdsus"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Ei võrdu"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identselt võrdne"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "mitteidentselt võrdne"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Väiksem või võrdne"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Suurem või võrdne"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "palju väiksem kui"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "palju suurem kui"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "väiksem või ligikaudu võrdne"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "suurem või ligikaudu võrdne"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Alamhulk"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "ülemhulk"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Alamhulk või võrdne"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "ülemhulk või võrdne"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "pluss ringis"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "korrutus ringis"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "korrutustäpp"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "vasak nurksulg"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "parem nurksulg"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "vasak topeltnurksulg"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "parem topeltnurksulg"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Ümberpööratud hüüumärk"
+    },
+    "PK/punct/00AB": {
+      "name": "Kahekordsed nurkjutumärgid"
+    },
+    "PK/punct/00BB": {
+      "name": "Kahekordsed nurkjutumärgid"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Ümberpööratud küsimärk"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Enn-kriips"
+    },
+    "PK/punct/2014": {
+      "name": "Emm-kriips"
+    },
+    "PK/punct/2018": {
+      "name": "Ühekordsed jutumärgid"
+    },
+    "PK/punct/2019": {
+      "name": "Ühekordsed jutumärgid"
+    },
+    "PK/punct/201A": {
+      "name": "Madalad ühekordsed jutumärgid"
+    },
+    "PK/punct/201C": {
+      "name": "Kinnijutumärk"
+    },
+    "PK/punct/201D": {
+      "name": "Sulgevad topeltjutumärgid"
+    },
+    "PK/punct/201E": {
+      "name": "Lahtijutumärk · Madalad topeltjutumärgid"
+    },
+    "PK/punct/2026": {
+      "example": "Ja siis…",
+      "name": "Mõttepunktid"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Kaareminut"
+    },
+    "PK/punct/2039": {
+      "name": "Ühekordsed nurkjutumärgid"
+    },
+    "PK/punct/203A": {
+      "name": "Ühekordsed nurkjutumärgid"
+    },
+    "PK/spacing/00A0": {
+      "name": "Poolitamatu tühik"
+    },
+    "PK/spacing/202F": {
+      "name": "Kitsas poolitamatu tühik"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kuupjuur"
+    },
+    "Pinyin/00E0": {
+      "name": "täishäälik a",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/00E1": {
+      "name": "täishäälik a",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/00E8": {
+      "name": "täishäälik e",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/00E9": {
+      "name": "täishäälik e",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/00EA": {
+      "name": "täishäälik ê",
+      "note": "Haruldane iseseisev kirjakuju häälikule [ɛ] ühendites ie ja üe (ye, yue ilma alguskonsonandita), erineb tavalisest e-st [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "täishäälik i",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/00ED": {
+      "name": "täishäälik i",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/00F2": {
+      "name": "täishäälik o",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/00F3": {
+      "name": "täishäälik o",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/00F9": {
+      "name": "täishäälik u",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/00FA": {
+      "name": "täishäälik u",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/00FC": {
+      "name": "täishäälik ü",
+      "note": "ü tähistab eesmist kõrget ümardatud vokaali. Täpid jäetakse ära kujul ju, qu, xu, yu, kuid säilivad kujul nü, lü."
+    },
+    "Pinyin/0101": {
+      "name": "täishäälik a",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyin’i lühend ĉ",
+      "note": "Harva kasutatav lühend kujule ch, mida Hanyu Pinyin lubab hiina märkide häälduse märkimisel."
+    },
+    "Pinyin/0113": {
+      "name": "täishäälik e",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/011B": {
+      "name": "täishäälik e",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/012B": {
+      "name": "täishäälik i",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/0144": {
+      "name": "silpi moodustav nasaal n",
+      "note": "tõusev toon (teine toon); Haruldane sõnaraamatumärgend silpi moodustava nasaali n jaoks hüüdsõnas nagu 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "silpi moodustav nasaal n",
+      "note": "langev-tõusev toon (kolmas toon); Haruldane sõnaraamatumärgend silpi moodustava nasaali n jaoks hüüdsõnas nagu 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyin’i lühend ŋ",
+      "note": "Harva kasutatav lühend kujule ng, mida Hanyu Pinyin lubab hiina märkide häälduse märkimisel."
+    },
+    "Pinyin/014D": {
+      "name": "täishäälik o",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyin’i lühend ŝ",
+      "note": "Harva kasutatav lühend kujule sh, mida Hanyu Pinyin lubab hiina märkide häälduse märkimisel."
+    },
+    "Pinyin/016B": {
+      "name": "täishäälik u",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/01CE": {
+      "name": "täishäälik a",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/01D0": {
+      "name": "täishäälik i",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/01D2": {
+      "name": "täishäälik o",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/01D4": {
+      "name": "täishäälik u",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/01D6": {
+      "name": "täishäälik ü",
+      "note": "kõrge ühtlane toon (esimene toon)"
+    },
+    "Pinyin/01D8": {
+      "name": "täishäälik ü",
+      "note": "tõusev toon (teine toon)"
+    },
+    "Pinyin/01DA": {
+      "name": "täishäälik ü",
+      "note": "langev-tõusev toon (kolmas toon)"
+    },
+    "Pinyin/01DC": {
+      "name": "täishäälik ü",
+      "note": "langev toon (neljas toon)"
+    },
+    "Pinyin/01F9": {
+      "name": "silpi moodustav nasaal n",
+      "note": "langev toon (neljas toon); Haruldane sõnaraamatumärgend silpi moodustava nasaali n jaoks hüüdsõnas nagu 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "silpi moodustav nasaal m",
+      "note": "tõusev toon (teine toon); Haruldane sõnaraamatumärgend silpi moodustava nasaali m jaoks hüüdsõnas nagu 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyin’i lühend ẑ",
+      "note": "Harva kasutatav lühend kujule zh, mida Hanyu Pinyin lubab hiina märkide häälduse märkimisel."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Paragrahvimärk"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Autoriõiguse märk"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Registreeritud kaubamärgi tähis"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Kraadimärk"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "lõigumärk"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "pistoda"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "topeltpistoda"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "loenditäpp"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "promillimärk"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "kümnetuhandiku märk"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Kaaresekund"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "kolmekordne priim"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "viitemärk"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "neljakordne priim"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Numbrimärk"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "helisalvestise autoriõiguse märk"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Kaubamärgi tähis"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Läbimõõdu märk"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "väike must ruut"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "õõnes loenditäpp"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "linnuke"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "jäme linnuke"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "rist"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "jäme rist"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Ülaindeks 2",
+      "note": "Ruudus"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Ülaindeks 3",
+      "note": "Kuubis"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Ülaindeks 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Ülaindeks h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Ülaindeks j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Ülaindeks r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Ülaindeks w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Ülaindeks y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Ülaindeks l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Ülaindeks s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Ülaindeks x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Ülaindeks a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Ülaindeks b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Ülaindeks d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Ülaindeks e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Ülaindeks g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Ülaindeks k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Ülaindeks m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Ülaindeks o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Ülaindeks p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Ülaindeks t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Ülaindeks u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Ülaindeks v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Alaindeks i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Alaindeks r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Alaindeks u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Alaindeks v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Ülaindeks c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Ülaindeks f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Ülaindeks z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Ülaindeks 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Ülaindeks i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Ülaindeks 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Ülaindeks 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Ülaindeks 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Ülaindeks 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Ülaindeks 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Ülaindeks 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Ülaindeks +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Ülaindeks -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Ülaindeks ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Ülaindeks ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Ülaindeks )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Ülaindeks n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Alaindeks 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Alaindeks 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Alaindeks 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Alaindeks 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Alaindeks 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Alaindeks 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Alaindeks 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Alaindeks 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Alaindeks 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Alaindeks 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Alaindeks +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Alaindeks -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Alaindeks ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Alaindeks ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Alaindeks )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Alaindeks a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Alaindeks e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Alaindeks o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Alaindeks x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Alaindeks h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Alaindeks k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Alaindeks l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Alaindeks m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Alaindeks n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Alaindeks p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Alaindeks s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Alaindeks t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Alaindeks j"
+    },
+    "literal.grave": {
+      "name": "Graavis"
+    },
+    "literal/!": {
+      "name": "Hüüumärk"
+    },
+    "literal/\"": {
+      "name": "Sirged topeltjutumärgid"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Protsendimärk"
+    },
+    "literal/'": {
+      "name": "Sirge ülakoma"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Tärn"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Plussmärk"
+    },
+    "literal/-": {
+      "name": "Sidekriips-miinus"
+    },
+    "literal/.": {
+      "name": "Punkt"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Kaldkriips"
+    },
+    "literal/<": {
+      "name": "Väiksem kui märk"
+    },
+    "literal/=": {
+      "name": "Võrdusmärk"
+    },
+    "literal/>": {
+      "name": "Suurem kui märk"
+    },
+    "literal/?": {
+      "name": "Küsimärk"
+    },
+    "literal/A": {
+      "name": "Ladina suurtäht A"
+    },
+    "literal/AA": {
+      "name": "Ladina täheühend AA"
+    },
+    "literal/AE": {
+      "name": "Ladina täheühend AE"
+    },
+    "literal/Aa": {
+      "name": "Ladina täheühend Aa"
+    },
+    "literal/Ae": {
+      "name": "Ladina täheühend Ae"
+    },
+    "literal/B": {
+      "name": "Ladina suurtäht B"
+    },
+    "literal/C": {
+      "name": "Ladina suurtäht C"
+    },
+    "literal/D": {
+      "name": "Ladina suurtäht D"
+    },
+    "literal/DH": {
+      "name": "Ladina täheühend DH"
+    },
+    "literal/DZ": {
+      "name": "Ladina täheühend DZ"
+    },
+    "literal/Dh": {
+      "name": "Ladina täheühend Dh"
+    },
+    "literal/Dz": {
+      "name": "Ladina täheühend Dz"
+    },
+    "literal/E": {
+      "name": "Ladina suurtäht E"
+    },
+    "literal/F": {
+      "name": "Ladina suurtäht F"
+    },
+    "literal/G": {
+      "name": "Ladina suurtäht G"
+    },
+    "literal/H": {
+      "name": "Ladina suurtäht H"
+    },
+    "literal/I": {
+      "name": "Ladina suurtäht I"
+    },
+    "literal/IJ": {
+      "name": "Ladina täheühend IJ"
+    },
+    "literal/Ij": {
+      "name": "Ladina täheühend Ij"
+    },
+    "literal/J": {
+      "name": "Ladina suurtäht J"
+    },
+    "literal/K": {
+      "name": "Ladina suurtäht K"
+    },
+    "literal/L": {
+      "name": "Ladina suurtäht L"
+    },
+    "literal/LJ": {
+      "name": "Ladina täheühend LJ"
+    },
+    "literal/Lj": {
+      "name": "Ladina täheühend Lj"
+    },
+    "literal/M": {
+      "name": "Ladina suurtäht M"
+    },
+    "literal/N": {
+      "name": "Ladina suurtäht N"
+    },
+    "literal/NJ": {
+      "name": "Ladina täheühend NJ"
+    },
+    "literal/Nj": {
+      "name": "Ladina täheühend Nj"
+    },
+    "literal/O": {
+      "name": "Ladina suurtäht O"
+    },
+    "literal/OE": {
+      "name": "Ladina täheühend OE"
+    },
+    "literal/Oe": {
+      "name": "Ladina täheühend Oe"
+    },
+    "literal/P": {
+      "name": "Ladina suurtäht P"
+    },
+    "literal/Q": {
+      "name": "Ladina suurtäht Q"
+    },
+    "literal/R": {
+      "name": "Ladina suurtäht R"
+    },
+    "literal/S": {
+      "name": "Ladina suurtäht S"
+    },
+    "literal/SS": {
+      "name": "Ladina täheühend SS"
+    },
+    "literal/Ss": {
+      "name": "Ladina täheühend Ss"
+    },
+    "literal/T": {
+      "name": "Ladina suurtäht T"
+    },
+    "literal/TH": {
+      "name": "Ladina täheühend TH"
+    },
+    "literal/TM": {
+      "name": "Ladina täheühend TM"
+    },
+    "literal/Th": {
+      "name": "Ladina täheühend Th"
+    },
+    "literal/U": {
+      "name": "Ladina suurtäht U"
+    },
+    "literal/UE": {
+      "name": "Ladina täheühend UE"
+    },
+    "literal/Ue": {
+      "name": "Ladina täheühend Ue"
+    },
+    "literal/V": {
+      "name": "Ladina suurtäht V"
+    },
+    "literal/W": {
+      "name": "Ladina suurtäht W"
+    },
+    "literal/X": {
+      "name": "Ladina suurtäht X"
+    },
+    "literal/Y": {
+      "name": "Ladina suurtäht Y"
+    },
+    "literal/Z": {
+      "name": "Ladina suurtäht Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Tsirkumfleks"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Alakriips"
+    },
+    "literal/a": {
+      "name": "Ladina väiketäht a"
+    },
+    "literal/aa": {
+      "name": "Ladina täheühend aa"
+    },
+    "literal/ae": {
+      "name": "Ladina täheühend ae"
+    },
+    "literal/b": {
+      "name": "Ladina väiketäht b"
+    },
+    "literal/c": {
+      "name": "Ladina väiketäht c"
+    },
+    "literal/d": {
+      "name": "Ladina väiketäht d"
+    },
+    "literal/dh": {
+      "name": "Ladina täheühend dh"
+    },
+    "literal/dz": {
+      "name": "Ladina täheühend dz"
+    },
+    "literal/e": {
+      "name": "Ladina väiketäht e"
+    },
+    "literal/f": {
+      "name": "Ladina väiketäht f"
+    },
+    "literal/g": {
+      "name": "Ladina väiketäht g"
+    },
+    "literal/h": {
+      "name": "Ladina väiketäht h"
+    },
+    "literal/i": {
+      "name": "Ladina väiketäht i"
+    },
+    "literal/ij": {
+      "name": "Ladina täheühend ij"
+    },
+    "literal/j": {
+      "name": "Ladina väiketäht j"
+    },
+    "literal/k": {
+      "name": "Ladina väiketäht k"
+    },
+    "literal/l": {
+      "name": "Ladina väiketäht l"
+    },
+    "literal/lj": {
+      "name": "Ladina täheühend lj"
+    },
+    "literal/m": {
+      "name": "Ladina väiketäht m"
+    },
+    "literal/n": {
+      "name": "Ladina väiketäht n"
+    },
+    "literal/nj": {
+      "name": "Ladina täheühend nj"
+    },
+    "literal/o": {
+      "name": "Ladina väiketäht o"
+    },
+    "literal/oe": {
+      "name": "Ladina täheühend oe"
+    },
+    "literal/p": {
+      "name": "Ladina väiketäht p"
+    },
+    "literal/q": {
+      "name": "Ladina väiketäht q"
+    },
+    "literal/r": {
+      "name": "Ladina väiketäht r"
+    },
+    "literal/s": {
+      "name": "Ladina väiketäht s"
+    },
+    "literal/ss": {
+      "name": "Ladina täheühend ss"
+    },
+    "literal/t": {
+      "name": "Ladina väiketäht t"
+    },
+    "literal/th": {
+      "name": "Ladina täheühend th"
+    },
+    "literal/tm": {
+      "name": "Ladina täheühend tm"
+    },
+    "literal/u": {
+      "name": "Ladina väiketäht u"
+    },
+    "literal/ue": {
+      "name": "Ladina täheühend ue"
+    },
+    "literal/v": {
+      "name": "Ladina väiketäht v"
+    },
+    "literal/w": {
+      "name": "Ladina väiketäht w"
+    },
+    "literal/x": {
+      "name": "Ladina väiketäht x"
+    },
+    "literal/y": {
+      "name": "Ladina väiketäht y"
+    },
+    "literal/z": {
+      "name": "Ladina väiketäht z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "ASCII-märk U+007E; Unixilaadsetes failiteedes tähistab ~ sageli kodukataloogi."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "et-EE",
+  "reviewed": false,
+  "schema": 1
+}

@@ -1,0 +1,29 @@
+# Build & packaging outputs
+/build/
+/dist/
+/.cache/
+target/
+installer/Output/
+SHA256SUMS.txt
+
+# Compiled Windows binaries & installers
+*.exe
+*.msi
+*.dll
+*.pdb
+*.lib
+
+# Local code-signing certificates & private keys (never commit)
+*.pfx
+*.p12
+*.cer
+*.crt
+*.key
+*.snk
+
+# Misc & IDE
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

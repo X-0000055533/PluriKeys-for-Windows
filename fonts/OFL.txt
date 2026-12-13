@@ -1,0 +1,19 @@
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+
+Bundled fonts in this directory are loaded privately in-process via DirectWrite
+without modifying Windows system fonts, and are redistributed under the
+SIL Open Font License, Version 1.1 (https://scripts.sil.org/OFL):
+
+- FiraGO (Regular, SemiBold, Bold) — Copyright (c) 2018 bBox Type GmbH
+  https://github.com/bBoxType/FiraGO
+- IBM Plex Sans TC & IBM Plex Sans JP (Regular, SemiBold, Bold; CJK subsets) — Copyright (c) 2017–2025 IBM Corp.
+  https://github.com/IBM/plex
+- Frex Sans GB (Regular, SemiBold, Bold; Simplified-only CJK subset) — Copyright (c) 2025 The Frex Sans Project Authors
+  https://github.com/maoken-fonts/frex-sans
+- Google Noto Sans (Supplement subset, Math, Symbols, Symbols 2) — Copyright (c) Google LLC
+  https://github.com/notofonts
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+the Font Software, to use, study, copy, merge, embed, modify, redistribute, and
+sell modified and unmodified copies of the Font Software, subject to the
+conditions of the SIL Open Font License 1.1.

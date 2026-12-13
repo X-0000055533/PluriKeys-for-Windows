@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?include version.wxi?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="PluriKeys"
+           Manufacturer="PluriKeys Project"
+           Version="$(var.Version)"
+           UpgradeCode="f6c312ab-d704-452a-a3b6-a81e45c70d0a"
+           Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of PluriKeys is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="PluriKeysIcon.exe" SourceFile="build\plurikeys_settings.exe" />
+    <Property Id="ARPPRODUCTICON" Value="PluriKeysIcon.exe" />
+    <WixVariable Id="WixUILicenseRtf" Value="installer\mit-license.rtf" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER64" />
+
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER64" Name="PluriKeys">
+        <Component Id="TipDll64" Guid="1a2b3c4d-5e6f-4789-8abc-def012345601">
+          <File Id="PluriKeysTip64" Source="build\x64\plurikeys_tip.dll" KeyPath="yes" />
+          <Class Id="{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
+                 Context="InprocServer32"
+                 Server="PluriKeysTip64"
+                 Description="PluriKeys"
+                 ThreadingModel="apartment" />
+        </Component>
+        <Component Id="TsfRegExe" Guid="1a2b3c4d-5e6f-4789-8abc-def012345602">
+          <File Id="TsfRegFile" Source="build\tsfreg.exe" KeyPath="yes" />
+        </Component>
+        <Component Id="LicenseDoc" Guid="1a2b3c4d-5e6f-4789-8abc-def012345606">
+          <File Id="CopyingTxt" Source="LICENSE" KeyPath="yes" />
+        </Component>
+        <Component Id="SettingsExe" Guid="1a2b3c4d-5e6f-4789-8abc-def012345604">
+          <File Id="PluriKeysSettingsFile" Source="build\plurikeys_settings.exe" KeyPath="yes">
+            <Shortcut Id="PluriKeysSettingsStartMenuShortcut"
+                      Directory="ProgramMenuFolder"
+                      Name="PluriKeys Settings"
+                      Description="Configure PluriKeys Input Method"
+                      WorkingDirectory="INSTALLFOLDER64"
+                      Icon="PluriKeysIcon.exe"
+                      Advertise="yes" />
+          </File>
+        </Component>
+        <Directory Id="FONTSFOLDER64" Name="fonts">
+          <Component Id="BundledNotoFonts" Guid="1a2b3c4d-5e6f-4789-8abc-def012345605">
+            <File Id="FontFiraGORegular" Source="build\fonts\FiraGO-Regular.ttf" KeyPath="yes" />
+            <File Id="FontFiraGOSemiBold" Source="build\fonts\FiraGO-SemiBold.ttf" />
+            <File Id="FontFiraGOBold" Source="build\fonts\FiraGO-Bold.ttf" />
+            <File Id="FontIBMPlexSansTCRegular" Source="build\fonts\IBMPlexSansTC-Regular.otf" />
+            <File Id="FontIBMPlexSansTCSemiBold" Source="build\fonts\IBMPlexSansTC-SemiBold.otf" />
+            <File Id="FontIBMPlexSansTCBold" Source="build\fonts\IBMPlexSansTC-Bold.otf" />
+            <File Id="FontFrexSansGBRegular" Source="build\fonts\FrexSansGB-Regular.otf" />
+            <File Id="FontFrexSansGBSemiBold" Source="build\fonts\FrexSansGB-SemiBold.otf" />
+            <File Id="FontFrexSansGBBold" Source="build\fonts\FrexSansGB-Bold.otf" />
+            <File Id="FontIBMPlexSansJPRegular" Source="build\fonts\IBMPlexSansJP-Regular.otf" />
+            <File Id="FontIBMPlexSansJPSemiBold" Source="build\fonts\IBMPlexSansJP-SemiBold.otf" />
+            <File Id="FontIBMPlexSansJPBold" Source="build\fonts\IBMPlexSansJP-Bold.otf" />
+            <File Id="FontNotoSansSupplement" Source="build\fonts\NotoSans-Supplement.ttf" />
+            <File Id="FontNotoSansMath" Source="build\fonts\NotoSansMath-Regular.ttf" />
+            <File Id="FontNotoSansSymbols" Source="build\fonts\NotoSansSymbols-Regular.ttf" />
+            <File Id="FontNotoSansSymbols2" Source="build\fonts\NotoSansSymbols2-Regular.ttf" />
+            <File Id="FontNotoOFL" Source="build\fonts\OFL.txt" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramFilesFolder">
+      <Directory Id="INSTALLFOLDER32" Name="PluriKeys">
+        <Component Id="TipDll32" Guid="1a2b3c4d-5e6f-4789-8abc-def012345603" Bitness="always32">
+          <File Id="PluriKeysTip32" Source="build\x86\plurikeys_tip.dll" KeyPath="yes" />
+          <Class Id="{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
+                 Context="InprocServer32"
+                 Server="PluriKeysTip32"
+                 Description="PluriKeys"
+                 ThreadingModel="apartment" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <CustomAction Id="RegisterTSF"
+                  FileRef="TsfRegFile"
+                  ExeCommand='register --profile-only --dll-path "[INSTALLFOLDER64]plurikeys_tip.dll"'
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="check" />
+
+    <CustomAction Id="EnableTIP"
+                  FileRef="TsfRegFile"
+                  ExeCommand="enable"
+                  Execute="immediate"
+                  Return="ignore" />
+
+    <CustomAction Id="UnregisterTSF"
+                  FileRef="TsfRegFile"
+                  ExeCommand="unregister"
+                  Execute="deferred"
+                  Impersonate="no"
+                  Return="ignore" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RegisterTSF" After="InstallFiles" Condition='NOT (REMOVE="ALL")' />
+      <Custom Action="EnableTIP" After="InstallFinalize" Condition='NOT (REMOVE="ALL")' />
+      <Custom Action="UnregisterTSF" Before="RemoveFiles" Condition='REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+    </InstallExecuteSequence>
+
+    <Feature Id="MainFeature" Title="PluriKeys Input Method" Level="1">
+      <ComponentRef Id="TipDll64" />
+      <ComponentRef Id="TipDll32" />
+      <ComponentRef Id="TsfRegExe" />
+      <ComponentRef Id="SettingsExe" />
+      <ComponentRef Id="LicenseDoc" />
+      <ComponentRef Id="BundledNotoFonts" />
+    </Feature>
+  </Package>
+</Wix>

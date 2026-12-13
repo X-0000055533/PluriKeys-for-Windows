@@ -1,0 +1,550 @@
+{
+  "reviewedPunctuationNames": {
+    "en": {
+      "“": "opening double quotation mark",
+      "”": "closing double quotation mark",
+      "‘": "opening single quotation mark",
+      "’": "closing single quotation mark / apostrophe"
+    },
+    "de": {
+      "„": "öffnendes Anführungszeichen",
+      "“": "schließendes Anführungszeichen",
+      "»": "öffnendes Guillemet",
+      "«": "schließendes Guillemet",
+      "‚": "öffnendes einfaches Anführungszeichen",
+      "‘": "schließendes einfaches Anführungszeichen",
+      "›": "öffnendes einfaches Guillemet",
+      "‹": "schließendes einfaches Guillemet",
+      "’": "Apostroph"
+    },
+    "fr": {
+      "«": "guillemet français ouvrant",
+      "»": "guillemet français fermant",
+      "‹": "guillemet français simple ouvrant",
+      "›": "guillemet français simple fermant",
+      "’": "apostrophe"
+    },
+    "it": {
+      "«": "virgolette basse (caporali)",
+      "»": "virgolette basse (caporali)",
+      "“": "virgolette alte",
+      "”": "virgolette alte"
+    },
+    "pt": {
+      "«": "aspas angulares",
+      "»": "aspas angulares",
+      "“": "aspas curvas duplas",
+      "”": "aspas curvas duplas",
+      "‘": "aspas curvas simples",
+      "’": "aspas curvas simples"
+    },
+    "es": {
+      "«": "comillas angulares de apertura",
+      "»": "comillas angulares de cierre",
+      "“": "comillas inglesas de apertura",
+      "”": "comillas inglesas de cierre",
+      "‘": "comillas simples de apertura",
+      "’": "comillas simples de cierre"
+    },
+    "pl": {
+      "„": "cudzysłów otwierający",
+      "”": "cudzysłów zamykający",
+      "«": "cudzysłów francuski (otwierający)",
+      "»": "cudzysłów francuski (zamykający)"
+    },
+    "cs": {
+      "„": "dolní dvojité uvozovky (počáteční)",
+      "“": "horní dvojité uvozovky (koncové)"
+    },
+    "sk": {
+      "„": "úvodzovky",
+      "“": "úvodzovky",
+      "‚": "jednoduché úvodzovky",
+      "‘": "jednoduché úvodzovky"
+    },
+    "hu": {
+      "„": "nyitó macskaköröm",
+      "”": "záró macskaköröm",
+      "»": "nyitó lúdláb",
+      "«": "záró lúdláb"
+    },
+    "ru-Cyrl": {
+      "«": "открывающая кавычка-ёлочка",
+      "»": "закрывающая кавычка-ёлочка",
+      "„": "открывающая кавычка-лапка",
+      "“": "закрывающая кавычка-лапка"
+    },
+    "uk-Cyrl": {
+      "«": "лапки-ялинки",
+      "»": "лапки-ялинки"
+    },
+    "fi": {
+      "”": "lainausmerkki",
+      "»": "kulmalainausmerkki",
+      "’": "puolilainausmerkki"
+    },
+    "hr": {
+      "„": "navodnici"
+    },
+    "bg-Cyrl": {
+      "„": "отварящи кавички",
+      "“": "затварящи кавички"
+    },
+    "et": {
+      "„": "lahtijutumärk",
+      "“": "kinnijutumärk"
+    },
+    "lt": {
+      "„": "atidaromosios kabutės",
+      "“": "uždaromosios kabutės"
+    },
+    "no": {
+      "«": "anførselstegn",
+      "»": "anførselstegn",
+      "‘": "enkle anførselstegn",
+      "’": "enkle anførselstegn"
+    },
+    "is": {
+      "„": "gæsalappir",
+      "“": "gæsalappir",
+      "‚": "einföld tilvitnunarmerki",
+      "‘": "einföld tilvitnunarmerki"
+    },
+    "sl": {
+      "„": "narekovaj",
+      "“": "narekovaj"
+    },
+    "ro": {
+      "„": "ghilimele rotunde",
+      "”": "ghilimele rotunde",
+      "«": "ghilimele unghiulare",
+      "»": "ghilimele unghiulare"
+    },
+    "da": {
+      "“": "anførselstegn",
+      "”": "anførselstegn",
+      "‘": "enkelt anførselstegn",
+      "’": "enkelt anførselstegn"
+    },
+    "sv": {
+      "”": "citattecken",
+      "’": "enkelt citattecken"
+    },
+    "lv": {
+      "“": "atverošās pēdiņas",
+      "”": "aizverošās pēdiņas"
+    }
+  },
+  "newProfileQuoteProductNames": {
+    "nl": {
+      "“": "hoog dubbel aanhalingsteken (openend of sluitend)",
+      "”": "hoog dubbel sluitingsaanhalingsteken",
+      "„": "laag dubbel openingsaanhalingsteken",
+      "‘": "hoog enkel aanhalingsteken (openend of sluitend)",
+      "’": "hoog enkel sluitingsaanhalingsteken / apostrof",
+      "‚": "laag enkel openingsaanhalingsteken"
+    },
+    "be-Cyrl": {
+      "‘": "верхнія адзінарныя лапкі (адкрывальныя)",
+      "’": "верхнія адзінарныя лапкі (закрывальныя)"
+    }
+  },
+  "locallyNamedQuoteGlyphs": {
+    "sr-Cyrl": {
+      "„": "доњи наводник",
+      "”": "десни наводник",
+      "’": "полунаводник"
+    }
+  },
+  "localizedCurrencyNames": {
+    "nl": {
+      "currency.euro": "Euro",
+      "currency.pound": "Britse pond",
+      "currency.chf": "Zwitserse frank"
+    },
+    "be-Cyrl": {
+      "currency.euro": "еўра",
+      "currency.rub": "расійскі рубель",
+      "currency.uah": "украінская грыўня",
+      "currency.pln": "польскі злоты",
+      "currency.byn": "беларускі рубель"
+    },
+    "en": {
+      "currency.aud": "Australian dollar",
+      "currency.cad": "Canadian dollar",
+      "currency.euro": "euro",
+      "currency.pound": "British pound"
+    },
+    "de": {
+      "currency.chf": "Schweizer Franken",
+      "currency.czk": "Tschechische Krone",
+      "currency.euro": "Euro",
+      "currency.pound": "Britisches Pfund"
+    },
+    "fr": {
+      "currency.cad": "dollar canadien",
+      "currency.chf": "franc suisse",
+      "currency.euro": "euro",
+      "currency.pound": "livre sterling"
+    },
+    "it": {
+      "currency.chf": "franco svizzero",
+      "currency.euro": "euro",
+      "currency.pound": "sterlina britannica"
+    },
+    "es": {
+      "currency.chf": "franco suizo",
+      "currency.euro": "euro",
+      "currency.pound": "libra esterlina"
+    },
+    "pt": {
+      "currency.brl": "Real brasileiro",
+      "currency.chf": "Franco suíço",
+      "currency.euro": "Euro",
+      "currency.pound": "Libra esterlina"
+    },
+    "pl": {
+      "currency.czk": "korona czeska",
+      "currency.euro": "euro",
+      "currency.pln": "złoty polski",
+      "currency.pound": "funt szterling"
+    },
+    "cs": {
+      "currency.czk": "česká koruna",
+      "currency.euro": "euro",
+      "currency.pln": "polský zlotý",
+      "currency.pound": "britská libra"
+    },
+    "sk": {
+      "currency.czk": "česká koruna",
+      "currency.euro": "euro",
+      "currency.huf": "maďarský forint",
+      "currency.pln": "poľský zlotý"
+    },
+    "hu": {
+      "currency.czk": "cseh korona",
+      "currency.euro": "euró",
+      "currency.huf": "magyar forint",
+      "currency.pln": "lengyel zloty"
+    },
+    "ro": {
+      "currency.euro": "euro",
+      "currency.huf": "forint",
+      "currency.pound": "liră sterlină",
+      "currency.ron": "leu românesc"
+    },
+    "ru-Cyrl": {
+      "currency.euro": "евро",
+      "currency.kzt": "казахский тенге",
+      "currency.rub": "российский рубль",
+      "currency.uah": "украинская гривна"
+    },
+    "uk-Cyrl": {
+      "currency.euro": "євро",
+      "currency.pln": "польський злотий",
+      "currency.ron": "румунський лей",
+      "currency.uah": "українська гривня"
+    },
+    "hr": {
+      "currency.bam": "konvertibilna marka",
+      "currency.chf": "švicarski franak",
+      "currency.euro": "euro",
+      "currency.pound": "britanska funta"
+    },
+    "sr-Latn": {
+      "currency.bam": "bosanskohercegovačka konvertibilna marka",
+      "currency.chf": "švajcarski franak",
+      "currency.euro": "evro",
+      "currency.rsd": "srpski dinar"
+    },
+    "sr-Cyrl": {
+      "currency.bam": "босанскохерцеговачка конвертибилна марка",
+      "currency.chf": "швајцарски франак",
+      "currency.euro": "евро",
+      "currency.rsd": "српски динар"
+    },
+    "bg-Cyrl": {
+      "currency.euro": "евро",
+      "currency.pound": "британска лира",
+      "currency.ron": "румънска лея"
+    },
+    "et": {
+      "currency.euro": "euro",
+      "currency.nok": "Norra kroon",
+      "currency.pound": "Suurbritannia naelsterling",
+      "currency.sek": "Rootsi kroon"
+    },
+    "lv": {
+      "currency.euro": "eiro",
+      "currency.pln": "Polijas zlots",
+      "currency.pound": "Lielbritānijas mārciņa"
+    },
+    "lt": {
+      "currency.euro": "euras",
+      "currency.pln": "Lenkijos zlotas",
+      "currency.pound": "Didžiosios Britanijos svaras"
+    },
+    "da": {
+      "currency.dkk": "dansk krone",
+      "currency.euro": "euro",
+      "currency.nok": "norsk krone",
+      "currency.sek": "svensk krone"
+    },
+    "no": {
+      "currency.dkk": "dansk krone",
+      "currency.euro": "euro",
+      "currency.nok": "norsk krone",
+      "currency.sek": "svensk krone"
+    },
+    "sv": {
+      "currency.dkk": "dansk krona",
+      "currency.euro": "euro",
+      "currency.nok": "norsk krona",
+      "currency.sek": "svensk krona"
+    },
+    "fi": {
+      "currency.euro": "euro",
+      "currency.nok": "Norjan kruunu",
+      "currency.pound": "Englannin punta",
+      "currency.sek": "Ruotsin kruunu"
+    },
+    "is": {
+      "currency.euro": "evra",
+      "currency.isk": "íslensk króna"
+    },
+    "sl": {
+      "currency.chf": "švicarski frank",
+      "currency.czk": "češka krona",
+      "currency.euro": "evro",
+      "currency.huf": "madžarski forint"
+    }
+  },
+  "localizedDashNames": {
+    "nl": {
+      "en": "gedachtestreepje (en-dash)",
+      "em": "lang gedachtestreepje (em-dash)"
+    },
+    "be-Cyrl": {
+      "en": "кароткі працяжнік",
+      "em": "доўгі працяжнік"
+    },
+    "en": {
+      "en": "en dash",
+      "em": "em dash"
+    },
+    "de": {
+      "en": "Halbgeviertstrich",
+      "em": "Geviertstrich"
+    },
+    "fr": {
+      "en": "tiret demi-cadratin",
+      "em": "tiret cadratin"
+    },
+    "it": {
+      "en": "trattino corto",
+      "em": "trattino lungo"
+    },
+    "es": {
+      "en": "guion corto",
+      "em": "raya"
+    },
+    "pt": {
+      "en": "meia-risca",
+      "em": "travessão"
+    },
+    "pl": {
+      "en": "znak półpauzy",
+      "em": "znak pauzy"
+    },
+    "cs": {
+      "en": "krátká pomlčka",
+      "em": "dlouhá pomlčka"
+    },
+    "sk": {
+      "en": "pomlčka",
+      "em": "dlhá pomlčka"
+    },
+    "hu": {
+      "en": "félkvirt",
+      "em": "kvirtmínusz"
+    },
+    "ro": {
+      "en": "linie de pauză",
+      "em": "linie de dialog"
+    },
+    "ru-Cyrl": {
+      "en": "среднее тире",
+      "em": "длинное тире"
+    },
+    "uk-Cyrl": {
+      "en": "коротке тире",
+      "em": "довге тире"
+    },
+    "hr": {
+      "en": "crtica",
+      "em": "crta"
+    },
+    "sr-Latn": {
+      "en": "crta",
+      "em": "duga crta"
+    },
+    "sr-Cyrl": {
+      "en": "црта",
+      "em": "дуга црта"
+    },
+    "bg-Cyrl": {
+      "en": "средно тире",
+      "em": "дълго тире"
+    },
+    "et": {
+      "en": "enn-kriips",
+      "em": "emm-kriips"
+    },
+    "lv": {
+      "en": "vienotājzīme",
+      "em": "domuzīme"
+    },
+    "lt": {
+      "en": "brūkšnys",
+      "em": "ilgasis brūkšnys"
+    },
+    "da": {
+      "en": "tankestreg",
+      "em": "lang tankestreg"
+    },
+    "no": {
+      "en": "tankestrek",
+      "em": "lang tankestrek"
+    },
+    "sv": {
+      "en": "tankstreck",
+      "em": "långt tankstreck"
+    },
+    "fi": {
+      "en": "lyhyt ajatusviiva",
+      "em": "pitkä ajatusviiva"
+    },
+    "is": {
+      "en": "tilstrik",
+      "em": "þankastrik"
+    },
+    "sl": {
+      "en": "pomišljaj",
+      "em": "dolgi pomišljaj"
+    }
+  },
+  "productSpacingNames": {
+    "nl": {
+      "tilde": "tilde",
+      "standard": "standaardspatie"
+    },
+    "be-Cyrl": {
+      "tilde": "тыльда",
+      "standard": "звычайны прабел"
+    },
+    "en": {
+      "tilde": "tilde",
+      "standard": "standard space"
+    },
+    "de": {
+      "tilde": "Tilde",
+      "standard": "Standardleerzeichen"
+    },
+    "fr": {
+      "tilde": "tilde",
+      "standard": "espace standard"
+    },
+    "it": {
+      "tilde": "tilde",
+      "standard": "spazio standard"
+    },
+    "es": {
+      "tilde": "virgulilla",
+      "standard": "espacio estándar"
+    },
+    "pt": {
+      "tilde": "til",
+      "standard": "espaço padrão"
+    },
+    "pl": {
+      "tilde": "tylda",
+      "standard": "spacja standardowa"
+    },
+    "cs": {
+      "tilde": "vlnovka",
+      "standard": "standardní mezera"
+    },
+    "sk": {
+      "tilde": "vlnovka",
+      "standard": "štandardná medzera"
+    },
+    "hu": {
+      "tilde": "tilde",
+      "standard": "normál szóköz"
+    },
+    "ro": {
+      "tilde": "tildă",
+      "standard": "spațiu standard"
+    },
+    "ru-Cyrl": {
+      "tilde": "тильда",
+      "standard": "стандартный пробел"
+    },
+    "uk-Cyrl": {
+      "tilde": "тильда",
+      "standard": "стандартний пробіл"
+    },
+    "hr": {
+      "tilde": "tilda",
+      "standard": "standardni razmak"
+    },
+    "sr-Latn": {
+      "tilde": "tilda",
+      "standard": "standardni razmak"
+    },
+    "sr-Cyrl": {
+      "tilde": "тилда",
+      "standard": "стандардни размак"
+    },
+    "bg-Cyrl": {
+      "tilde": "тилда",
+      "standard": "стандартен интервал"
+    },
+    "et": {
+      "tilde": "tilde",
+      "standard": "standardne tühik"
+    },
+    "lv": {
+      "tilde": "tilde",
+      "standard": "standarta atstarpe"
+    },
+    "lt": {
+      "tilde": "tildė",
+      "standard": "standartinis tarpas"
+    },
+    "da": {
+      "tilde": "tilde",
+      "standard": "standardmellemrum"
+    },
+    "no": {
+      "tilde": "tilde",
+      "standard": "standardmellomrom"
+    },
+    "sv": {
+      "tilde": "tilde",
+      "standard": "standardmellanslag"
+    },
+    "fi": {
+      "tilde": "tilde",
+      "standard": "tavallinen välilyönti"
+    },
+    "is": {
+      "tilde": "tilda",
+      "standard": "venjulegt stafbil"
+    },
+    "sl": {
+      "tilde": "tilda",
+      "standard": "standardni presledek"
+    }
+  }
+}

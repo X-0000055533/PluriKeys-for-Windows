@@ -1,0 +1,18 @@
+[package]
+name = "tsfreg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_TextServices",
+] }
+windows-registry = "0.6.1"
+
+[build-dependencies]
+embedinator = "0.1.0"

@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Balra mutató nyíl"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Felfelé mutató nyíl"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Jobbra mutató nyíl"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Lefelé mutató nyíl"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Kétirányú nyíl"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Felfelé mutató nyíl / Lefelé mutató nyíl"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Felfelé mutató nyíl / Balra mutató nyíl"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Felfelé mutató nyíl / Jobbra mutató nyíl"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Lefelé mutató nyíl / Jobbra mutató nyíl"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Lefelé mutató nyíl / Balra mutató nyíl"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Balra mutató nyíl · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Jobbra mutató nyíl · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Kétirányú nyíl · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dollárjel",
+      "note": "Az amerikai, kanadai, ausztrál és hongkongi dollár, az új tajvani dollár és más pénznemek közös jele."
+    },
+    "Currency/00A2": {
+      "name": "Centjel",
+      "note": "Az amerikai és kanadai dollár, valamint más pénznemek centjének közös jele; 100 cent = 1 dollár."
+    },
+    "Currency/00A3": {
+      "name": "Angol font",
+      "note": "Pénznemkód: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Jen- és jüanjel",
+      "note": "A japán jen és a szárazföldi Kínában használt kínai jüan közös jele."
+    },
+    "Currency/0E3F": {
+      "name": "thai baht",
+      "note": "Pénznemkód: THB"
+    },
+    "Currency/20A6": {
+      "name": "nigériai naira",
+      "note": "Pénznemkód: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Vonjel",
+      "note": "A Koreai-félszigeten széles körben használt pénznemjel."
+    },
+    "Currency/20AA": {
+      "name": "izraeli új sékel",
+      "note": "Pénznemkód: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Eurójel",
+      "note": "Franciaországban, Németországban, Hollandiában, Ausztriában, Spanyolországban és más kontinentális európai országokban törvényes fizetőeszközként használt pénznem jele. Egyes EU-n kívüli országok és területek is egyoldalúan törvényes fizetőeszközként, vagy ténylegesen fő forgalmi pénznemként használják az eurót."
+    },
+    "Currency/20B4": {
+      "name": "Ukrán hrivnya",
+      "note": "Pénznemkód: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kazahsztáni tenge",
+      "note": "Pénznemkód: KZT"
+    },
+    "Currency/20B9": {
+      "name": "indiai rúpia",
+      "note": "Pénznemkód: INR"
+    },
+    "Currency/20BD": {
+      "name": "Orosz rubel",
+      "note": "Pénznemkód: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Gyakori rövidítés: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Cirill nagybetű Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Cirill nagybetű Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Cirill nagybetű ukrán Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Cirill nagybetű belarusz–ukrán I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Cirill nagybetű Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Cirill nagybetű Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Cirill nagybetű Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Cirill nagybetű Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Cirill nagybetű Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Cirill nagybetű I tompa ékezettel",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Cirill nagybetű rövid U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Cirill nagybetű Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Cirill nagybetű A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Cirill nagybetű Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Cirill nagybetű Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Cirill nagybetű Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Cirill nagybetű De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Cirill nagybetű Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Cirill nagybetű Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Cirill nagybetű Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Cirill nagybetű I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Cirill nagybetű rövid I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Cirill nagybetű Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Cirill nagybetű El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Cirill nagybetű Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Cirill nagybetű En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Cirill nagybetű O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Cirill nagybetű Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Cirill nagybetű Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Cirill nagybetű Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Cirill nagybetű Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Cirill nagybetű U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Cirill nagybetű Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Cirill nagybetű Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Cirill nagybetű Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Cirill nagybetű Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Cirill nagybetű Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Cirill nagybetű Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Cirill nagybetű keményjel",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Cirill nagybetű Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Cirill nagybetű lágyjel",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Cirill nagybetű E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Cirill nagybetű Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Cirill nagybetű Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Cirill kisbetű A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Cirill kisbetű Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Cirill kisbetű Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Cirill kisbetű Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Cirill kisbetű De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Cirill kisbetű Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Cirill kisbetű Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Cirill kisbetű Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Cirill kisbetű I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Cirill kisbetű rövid I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Cirill kisbetű Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Cirill kisbetű El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Cirill kisbetű Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Cirill kisbetű En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Cirill kisbetű O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Cirill kisbetű Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Cirill kisbetű Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Cirill kisbetű Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Cirill kisbetű Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Cirill kisbetű U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Cirill kisbetű Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Cirill kisbetű Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Cirill kisbetű Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Cirill kisbetű Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Cirill kisbetű Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Cirill kisbetű Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Cirill kisbetű keményjel",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Cirill kisbetű Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Cirill kisbetű lágyjel",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Cirill kisbetű E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Cirill kisbetű Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Cirill kisbetű Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Cirill kisbetű Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Cirill kisbetű Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Cirill kisbetű ukrán Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Cirill kisbetű belarusz–ukrán I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Cirill kisbetű Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Cirill kisbetű Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Cirill kisbetű Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Cirill kisbetű Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Cirill kisbetű Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Cirill kisbetű I tompa ékezettel",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Cirill kisbetű rövid U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Cirill kisbetű Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Cirill nagybetű Ghe felhajló vonással",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Cirill kisbetű Ghe felhajló vonással",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Tört 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Tört 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Tört 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Tört 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Tört 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Tört 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Tört 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Tört 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Tört 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Tört 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Tört 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Tört 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Tört 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Tört 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Tört 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Tört 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Tört 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Tört 7/8"
+    },
+    "Greek/0391": {
+      "name": "Görög nagybetű alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Görög nagybetű béta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Görög nagybetű gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Görög nagybetű delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Görög nagybetű epszilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Görög nagybetű zéta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Görög nagybetű éta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Görög nagybetű théta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Görög nagybetű ióta",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Görög nagybetű kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Görög nagybetű lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Görög nagybetű mű",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Görög nagybetű nű",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Görög nagybetű xí",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Görög nagybetű omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Görög nagybetű pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Görög nagybetű ró",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Görög nagybetű szigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Görög nagybetű tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Görög nagybetű üpszilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Görög nagybetű fí",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Görög nagybetű khí",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Görög nagybetű pszí",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Görög nagybetű ómega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Görög kisbetű alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Görög kisbetű béta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Görög kisbetű gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Görög kisbetű delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Görög kisbetű epszilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Görög kisbetű zéta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Görög kisbetű éta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Görög kisbetű théta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Görög kisbetű ióta",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Görög kisbetű kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Görög kisbetű lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Görög kisbetű mű",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Görög kisbetű nű",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Görög kisbetű xí",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Görög kisbetű omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Görög kisbetű pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Görög kisbetű ró",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Görög kisbetű szigma (szóvégi alak)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Görög kisbetű szigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Görög kisbetű tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Görög kisbetű üpszilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Görög kisbetű fí",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Görög kisbetű khí",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Görög kisbetű pszí",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Görög kisbetű ómega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "majdnem nyílt elöl képzett ajakréses magánhangzó",
+      "note": "[æ] · magánhangzó"
+    },
+    "IPA/00E7": {
+      "name": "zöngétlen szájpadlási réshang",
+      "note": "[ç] · mássalhangzó"
+    },
+    "IPA/00F0": {
+      "name": "zöngés foghang réshang",
+      "note": "[ð] · mássalhangzó"
+    },
+    "IPA/00F8": {
+      "name": "félig zárt elöl képzett ajakkerekítéses magánhangzó",
+      "note": "[ø] · magánhangzó"
+    },
+    "IPA/0127": {
+      "name": "zöngétlen garathang réshang",
+      "note": "[ħ] · mássalhangzó"
+    },
+    "IPA/014B": {
+      "name": "zöngés veláris orrhang",
+      "note": "[ŋ] · mássalhangzó"
+    },
+    "IPA/0153": {
+      "name": "félig nyílt elöl képzett ajakkerekítéses magánhangzó",
+      "note": "[œ] · magánhangzó"
+    },
+    "IPA/0250": {
+      "name": "majdnem nyílt középső ajakréses magánhangzó",
+      "note": "[ɐ] · magánhangzó"
+    },
+    "IPA/0251": {
+      "name": "nyílt hátul képzett ajakréses magánhangzó",
+      "note": "[ɑ] · magánhangzó"
+    },
+    "IPA/0251-0303": {
+      "name": "nyílt hátul képzett ajakréses nazalizált magánhangzó",
+      "note": "[ɑ̃] · magánhangzó"
+    },
+    "IPA/0252": {
+      "name": "nyílt hátul képzett ajakkerekítéses magánhangzó",
+      "note": "[ɒ] · magánhangzó"
+    },
+    "IPA/0253": {
+      "name": "zöngés bilabiális implozíva",
+      "note": "[ɓ] · mássalhangzó"
+    },
+    "IPA/0254": {
+      "name": "félig nyílt hátul képzett ajakkerekítéses magánhangzó",
+      "note": "[ɔ] · magánhangzó"
+    },
+    "IPA/0254-0303": {
+      "name": "félig nyílt hátul képzett ajakkerekítéses nazalizált magánhangzó",
+      "note": "[ɔ̃] · magánhangzó"
+    },
+    "IPA/0255": {
+      "name": "zöngétlen alveolopalatális réshang",
+      "note": "[ɕ] · mássalhangzó"
+    },
+    "IPA/0256": {
+      "name": "zöngés retroflex zárhang",
+      "note": "[ɖ] · mássalhangzó"
+    },
+    "IPA/0257": {
+      "name": "zöngés fogmedri implozív",
+      "note": "[ɗ] · mássalhangzó"
+    },
+    "IPA/0258": {
+      "name": "félig zárt középső ajakréses magánhangzó",
+      "note": "[ɘ] · magánhangzó"
+    },
+    "IPA/0259": {
+      "name": "svá (középső nyelvállású centrális magánhangzó)",
+      "note": "[ə] · magánhangzó"
+    },
+    "IPA/025A": {
+      "name": "r-színezetű svá",
+      "note": "[ɚ] · magánhangzó"
+    },
+    "IPA/025B": {
+      "name": "félig nyílt elöl képzett ajakréses magánhangzó",
+      "note": "[ɛ] · magánhangzó"
+    },
+    "IPA/025B-0303": {
+      "name": "félig nyílt elöl képzett ajakréses nazalizált magánhangzó",
+      "note": "[ɛ̃] · magánhangzó"
+    },
+    "IPA/025C": {
+      "name": "félig nyílt középső ajakréses magánhangzó",
+      "note": "[ɜ] · magánhangzó"
+    },
+    "IPA/025D": {
+      "name": "félig nyílt középső r-színezetű magánhangzó",
+      "note": "[ɝ] · magánhangzó"
+    },
+    "IPA/025E": {
+      "name": "félig nyílt középső ajakkerekítéses magánhangzó",
+      "note": "[ɞ] · magánhangzó"
+    },
+    "IPA/025F": {
+      "name": "zöngés szájpadlási zárhang",
+      "note": "[ɟ] · mássalhangzó"
+    },
+    "IPA/0260": {
+      "name": "zöngés veláris implozív",
+      "note": "[ɠ] · mássalhangzó"
+    },
+    "IPA/0261": {
+      "name": "zöngés veláris zárhang",
+      "note": "[ɡ] · mássalhangzó"
+    },
+    "IPA/0262": {
+      "name": "zöngés uvuláris zárhang",
+      "note": "[ɢ] · mássalhangzó"
+    },
+    "IPA/0263": {
+      "name": "zöngés veláris réshang",
+      "note": "[ɣ] · mássalhangzó"
+    },
+    "IPA/0264": {
+      "name": "félig zárt hátul képzett ajakréses magánhangzó",
+      "note": "[ɤ] · magánhangzó"
+    },
+    "IPA/0265": {
+      "name": "zöngés labiopalatális approximáns",
+      "note": "[ɥ] · mássalhangzó"
+    },
+    "IPA/0266": {
+      "name": "zöngés gégefői réshang",
+      "note": "[ɦ] · mássalhangzó"
+    },
+    "IPA/0267": {
+      "name": "egyidejű posztalveoláris és veláris képzésű réshang",
+      "note": "[ɧ] · mássalhangzó"
+    },
+    "IPA/0268": {
+      "name": "zárt középső ajakréses magánhangzó",
+      "note": "[ɨ] · magánhangzó"
+    },
+    "IPA/026A": {
+      "name": "majdnem zárt majdnem elöl képzett ajakréses magánhangzó",
+      "note": "[ɪ] · magánhangzó"
+    },
+    "IPA/026A-0308": {
+      "name": "majdnem zárt majdnem elöl képzett ajakréses centralizált magánhangzó",
+      "note": "[ɪ̈] · magánhangzó"
+    },
+    "IPA/026B": {
+      "name": "velarizált alveoláris oldalsó approximáns",
+      "note": "[ɫ] · mássalhangzó"
+    },
+    "IPA/026C": {
+      "name": "zöngétlen fogmedri oldalsó réshang",
+      "note": "[ɬ] · mássalhangzó"
+    },
+    "IPA/026D": {
+      "name": "zöngés retroflex oldalsó approximáns",
+      "note": "[ɭ] · mássalhangzó"
+    },
+    "IPA/026E": {
+      "name": "zöngés fogmedri oldalsó réshang",
+      "note": "[ɮ] · mássalhangzó"
+    },
+    "IPA/026F": {
+      "name": "zárt hátul képzett ajakréses magánhangzó",
+      "note": "[ɯ] · magánhangzó"
+    },
+    "IPA/0270": {
+      "name": "zöngés veláris approximáns",
+      "note": "[ɰ] · mássalhangzó"
+    },
+    "IPA/0271": {
+      "name": "zöngés ajak-foghang orrhang",
+      "note": "[ɱ] · mássalhangzó"
+    },
+    "IPA/0272": {
+      "name": "zöngés szájpadlási orrhang",
+      "note": "[ɲ] · mássalhangzó"
+    },
+    "IPA/0273": {
+      "name": "zöngés retroflex orrhang",
+      "note": "[ɳ] · mássalhangzó"
+    },
+    "IPA/0274": {
+      "name": "zöngés uvuláris orrhang",
+      "note": "[ɴ] · mássalhangzó"
+    },
+    "IPA/0275": {
+      "name": "félig zárt középső ajakkerekítéses magánhangzó",
+      "note": "[ɵ] · magánhangzó"
+    },
+    "IPA/0276": {
+      "name": "nyílt elöl képzett ajakkerekítéses magánhangzó",
+      "note": "[ɶ] · magánhangzó"
+    },
+    "IPA/0278": {
+      "name": "zöngétlen kétajakhang réshang",
+      "note": "[ɸ] · mássalhangzó"
+    },
+    "IPA/0279": {
+      "name": "zöngés fogmedri approximáns",
+      "note": "[ɹ] · mássalhangzó"
+    },
+    "IPA/027A": {
+      "name": "zöngés fogmedri oldalsó legyintőhang",
+      "note": "[ɺ] · mássalhangzó"
+    },
+    "IPA/027B": {
+      "name": "zöngés retroflex approximáns",
+      "note": "[ɻ] · mássalhangzó"
+    },
+    "IPA/027D": {
+      "name": "zöngés retroflex legyintőhang",
+      "note": "[ɽ] · mássalhangzó"
+    },
+    "IPA/027E": {
+      "name": "zöngés fogmedri legyintőhang",
+      "note": "[ɾ] · mássalhangzó"
+    },
+    "IPA/0280": {
+      "name": "zöngés uvuláris pergőhang",
+      "note": "[ʀ] · mássalhangzó"
+    },
+    "IPA/0281": {
+      "name": "zöngés uvuláris réshang",
+      "note": "[ʁ] · mássalhangzó"
+    },
+    "IPA/0282": {
+      "name": "zöngétlen retroflex réshang",
+      "note": "[ʂ] · mássalhangzó"
+    },
+    "IPA/0283": {
+      "name": "zöngétlen fogmeder mögötti réshang",
+      "note": "[ʃ] · mássalhangzó"
+    },
+    "IPA/0284": {
+      "name": "zöngés szájpadlási implozív",
+      "note": "[ʄ] · mássalhangzó"
+    },
+    "IPA/0288": {
+      "name": "zöngétlen retroflex zárhang",
+      "note": "[ʈ] · mássalhangzó"
+    },
+    "IPA/0289": {
+      "name": "zárt középső ajakkerekítéses magánhangzó",
+      "note": "[ʉ] · magánhangzó"
+    },
+    "IPA/028A": {
+      "name": "majdnem zárt majdnem hátul képzett ajakkerekítéses magánhangzó",
+      "note": "[ʊ] · magánhangzó"
+    },
+    "IPA/028B": {
+      "name": "zöngés ajak-foghang approximáns",
+      "note": "[ʋ] · mássalhangzó"
+    },
+    "IPA/028C": {
+      "name": "félig nyílt hátul képzett ajakréses magánhangzó",
+      "note": "[ʌ] · magánhangzó"
+    },
+    "IPA/028D": {
+      "name": "zöngétlen labioveláris réshang",
+      "note": "[ʍ] · mássalhangzó"
+    },
+    "IPA/028E": {
+      "name": "zöngés szájpadlási oldalsó approximáns",
+      "note": "[ʎ] · mássalhangzó"
+    },
+    "IPA/028F": {
+      "name": "majdnem zárt majdnem elöl képzett ajakkerekítéses magánhangzó",
+      "note": "[ʏ] · magánhangzó"
+    },
+    "IPA/0290": {
+      "name": "zöngés retroflex réshang",
+      "note": "[ʐ] · mássalhangzó"
+    },
+    "IPA/0291": {
+      "name": "zöngés alveolopalatális réshang",
+      "note": "[ʑ] · mássalhangzó"
+    },
+    "IPA/0292": {
+      "name": "zöngés fogmeder mögötti réshang",
+      "note": "[ʒ] · mássalhangzó"
+    },
+    "IPA/0294": {
+      "name": "gégefői zárhang",
+      "note": "[ʔ] · mássalhangzó"
+    },
+    "IPA/0295": {
+      "name": "zöngés garathang réshang",
+      "note": "[ʕ] · mássalhangzó"
+    },
+    "IPA/0299": {
+      "name": "zöngés kétajakhang pergőhang",
+      "note": "[ʙ] · mássalhangzó"
+    },
+    "IPA/029B": {
+      "name": "zöngés uvuláris implozív",
+      "note": "[ʛ] · mássalhangzó"
+    },
+    "IPA/029C": {
+      "name": "zöngétlen gégefedői réshang",
+      "note": "[ʜ] · mássalhangzó"
+    },
+    "IPA/029D": {
+      "name": "zöngés szájpadlási réshang",
+      "note": "[ʝ] · mássalhangzó"
+    },
+    "IPA/029F": {
+      "name": "zöngés veláris oldalsó approximáns",
+      "note": "[ʟ] · mássalhangzó"
+    },
+    "IPA/02A1": {
+      "name": "gégefedői zárhang",
+      "note": "[ʡ] · mássalhangzó"
+    },
+    "IPA/02A2": {
+      "name": "zöngés gégefedői réshang",
+      "note": "[ʢ] · mássalhangzó"
+    },
+    "IPA/02B0": {
+      "name": "aspiráció jele",
+      "note": "[tʰ] · mellékjel"
+    },
+    "IPA/02B2": {
+      "name": "palatalizáció jele",
+      "note": "[tʲ] · mellékjel"
+    },
+    "IPA/02B7": {
+      "name": "labializáció jele",
+      "note": "[tʷ] · mellékjel"
+    },
+    "IPA/02C8": {
+      "name": "elsődleges hangsúly",
+      "note": "[ˈa] · szupraszegmentális jel"
+    },
+    "IPA/02CC": {
+      "name": "másodlagos hangsúly",
+      "note": "[ˌa] · szupraszegmentális jel"
+    },
+    "IPA/03B2": {
+      "name": "zöngés kétajakhang réshang",
+      "note": "[β] · mássalhangzó"
+    },
+    "IPA/03B8": {
+      "name": "zöngétlen foghang réshang",
+      "note": "[θ] · mássalhangzó"
+    },
+    "IPA/03C7": {
+      "name": "zöngétlen uvuláris réshang",
+      "note": "[χ] · mássalhangzó"
+    },
+    "IPA/2C71": {
+      "name": "zöngés ajak-fog képzésű legyintőhang",
+      "note": "[ⱱ] · mássalhangzó"
+    },
+    "IPA/A78E": {
+      "name": "zöngétlen retroflex oldalsó réshang",
+      "note": "[ꞎ] · mássalhangzó"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "francia · olasz · katalán · skóciai kelta",
+      "name": "Latin nagybetű A (tompa ékezet)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spanyol · portugál · cseh · ír",
+      "name": "Latin nagybetű A (éles ékezet)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "francia · portugál · román · walesi",
+      "name": "Latin nagybetű A (kalapjel)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugál",
+      "name": "Latin nagybetű A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "német · finn · svéd · észt",
+      "name": "Latin nagybetű A (két pont)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "svéd · norvég · dán",
+      "name": "Latin nagybetű A (felső gyűrű)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "dán · norvég · izlandi",
+      "name": "Latin nagybetű Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "francia · portugál · katalán",
+      "name": "Latin nagybetű C (cedilla)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "francia · olasz · katalán",
+      "name": "Latin nagybetű E (tompa ékezet)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "francia · spanyol · magyar · ír",
+      "name": "Latin nagybetű E (éles ékezet)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "francia · portugál",
+      "name": "Latin nagybetű E (kalapjel)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "francia · holland",
+      "name": "Latin nagybetű E (két pont)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "olasz · skóciai kelta",
+      "name": "Latin nagybetű I (tompa ékezet)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spanyol · izlandi · ír",
+      "name": "Latin nagybetű I (éles ékezet)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "francia · román",
+      "name": "Latin nagybetű I (kalapjel)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "francia · holland · katalán",
+      "name": "Latin nagybetű I (két pont)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "izlandi",
+      "name": "Latin nagybetű Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spanyol",
+      "name": "Latin nagybetű N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "olasz · katalán · skóciai kelta",
+      "name": "Latin nagybetű O (tompa ékezet)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spanyol · lengyel · cseh · magyar",
+      "name": "Latin nagybetű O (éles ékezet)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "francia · portugál",
+      "name": "Latin nagybetű O (kalapjel)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugál · észt",
+      "name": "Latin nagybetű O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "német · svéd · finn · észt",
+      "name": "Latin nagybetű O (két pont)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "dán · norvég",
+      "name": "Latin nagybetű Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "francia · olasz · skóciai kelta",
+      "name": "Latin nagybetű U (tompa ékezet)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spanyol · ír · izlandi · magyar",
+      "name": "Latin nagybetű U (éles ékezet)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "francia · walesi",
+      "name": "Latin nagybetű U (kalapjel)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "német · magyar · spanyol",
+      "name": "Latin nagybetű U (két pont)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "izlandi · cseh · szlovák",
+      "name": "Latin nagybetű Y (éles ékezet)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "izlandi",
+      "name": "Latin nagybetű Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "német",
+      "name": "Betű ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "francia · olasz · katalán · skóciai kelta",
+      "name": "Latin kisbetű a (tompa ékezet)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spanyol · portugál · cseh · ír",
+      "name": "Latin kisbetű a (éles ékezet)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "francia · portugál · román · walesi",
+      "name": "Latin kisbetű a (kalapjel)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugál",
+      "name": "Latin kisbetű a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "német · finn · svéd · észt",
+      "name": "Latin kisbetű a (két pont)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "svéd · norvég · dán",
+      "name": "Latin kisbetű a (felső gyűrű)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "dán · norvég · izlandi",
+      "name": "Betű æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "francia · portugál · katalán",
+      "name": "Latin kisbetű c (cedilla)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "francia · olasz · katalán",
+      "name": "Latin kisbetű e (tompa ékezet)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "francia · spanyol · magyar · ír",
+      "name": "Latin kisbetű e (éles ékezet)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "francia · portugál",
+      "name": "Latin kisbetű e (kalapjel)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "francia · holland",
+      "name": "Latin kisbetű e (két pont)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "olasz · skóciai kelta",
+      "name": "Latin kisbetű i (tompa ékezet)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spanyol · izlandi · ír",
+      "name": "Latin kisbetű i (éles ékezet)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "francia · román",
+      "name": "Latin kisbetű i (kalapjel)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "francia · holland · katalán",
+      "name": "Latin kisbetű i (két pont)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "izlandi",
+      "name": "Betű ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spanyol",
+      "name": "Latin kisbetű n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "olasz · katalán · skóciai kelta",
+      "name": "Latin kisbetű o (tompa ékezet)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spanyol · lengyel · cseh · magyar",
+      "name": "Latin kisbetű o (éles ékezet)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "francia · portugál",
+      "name": "Latin kisbetű o (kalapjel)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugál · észt",
+      "name": "Latin kisbetű o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "német · svéd · finn · észt",
+      "name": "Latin kisbetű o (két pont)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "dán · norvég",
+      "name": "Betű ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "francia · olasz · skóciai kelta",
+      "name": "Latin kisbetű u (tompa ékezet)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spanyol · ír · izlandi · magyar",
+      "name": "Latin kisbetű u (éles ékezet)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "francia · walesi",
+      "name": "Latin kisbetű u (kalapjel)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "német · magyar · spanyol",
+      "name": "Latin kisbetű u (két pont)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "izlandi · cseh · szlovák",
+      "name": "Latin kisbetű y (éles ékezet)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "izlandi",
+      "name": "Betű þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "francia · walesi",
+      "name": "Latin kisbetű y (két pont)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű A (makron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű a (makron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "román",
+      "name": "Latin nagybetű A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "román",
+      "name": "Latin kisbetű a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "lengyel · litván",
+      "name": "Latin nagybetű A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "lengyel · litván",
+      "name": "Latin kisbetű a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "lengyel · horvát",
+      "name": "Latin nagybetű C (éles ékezet)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "lengyel · horvát",
+      "name": "Latin kisbetű c (éles ékezet)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű C (kalapjel)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű c (kalapjel)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin nagybetű C (háček)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin kisbetű c (háček)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin nagybetű D (háček)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin kisbetű d (háček)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin nagybetű Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Betű đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű E (makron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű e (makron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "litván",
+      "name": "Latin nagybetű E (felső pont)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "litván",
+      "name": "Latin kisbetű e (felső pont)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "lengyel · litván",
+      "name": "Latin nagybetű E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "lengyel · litván",
+      "name": "Latin kisbetű e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "cseh",
+      "name": "Latin nagybetű E (háček)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "cseh",
+      "name": "Latin kisbetű e (háček)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű G (kalapjel)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű g (kalapjel)"
+    },
+    "Latin/0120": {
+      "name": "Latin nagybetű G (felső pont)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Latin kisbetű g (felső pont)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű G (cedilla)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű g (cedilla)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű H (kalapjel)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű h (kalapjel)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű I (makron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű i (makron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "litván",
+      "name": "Latin nagybetű I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "litván",
+      "name": "Latin kisbetű i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "holland",
+      "name": "Latin nagybetű IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "holland",
+      "name": "Latin kisbetű ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű J (kalapjel)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű j (kalapjel)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű K (cedilla)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű k (cedilla)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "szlovák",
+      "name": "Latin nagybetű L (éles ékezet)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "szlovák",
+      "name": "Latin kisbetű l (éles ékezet)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű L (cedilla)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű l (cedilla)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "szlovák",
+      "name": "Latin nagybetű L (háček)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "szlovák",
+      "name": "Latin kisbetű l (háček)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "lengyel",
+      "name": "Latin nagybetű Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "lengyel",
+      "name": "Betű ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "lengyel",
+      "name": "Latin nagybetű N (éles ékezet)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "lengyel",
+      "name": "Latin kisbetű n (éles ékezet)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "lett",
+      "name": "Latin nagybetű N (cedilla)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "lett",
+      "name": "Latin kisbetű n (cedilla)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin nagybetű N (háček)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin kisbetű n (háček)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "magyar",
+      "name": "Latin nagybetű O (kettős ékezet)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "magyar",
+      "name": "Latin kisbetű o (kettős ékezet)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "francia",
+      "name": "Latin nagybetű Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "francia",
+      "name": "Betű œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "szlovák",
+      "name": "Latin nagybetű R (éles ékezet)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "szlovák",
+      "name": "Latin kisbetű r (éles ékezet)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "cseh",
+      "name": "Latin nagybetű R (háček)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "cseh",
+      "name": "Latin kisbetű r (háček)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "lengyel",
+      "name": "Latin nagybetű S (éles ékezet)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "lengyel",
+      "name": "Latin kisbetű s (éles ékezet)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű S (kalapjel)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű s (kalapjel)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin nagybetű S (háček)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin kisbetű s (háček)"
+    },
+    "Latin/0162": {
+      "name": "Latin nagybetű T (cedilla)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Latin kisbetű t (cedilla)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin nagybetű T (háček)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "cseh · szlovák",
+      "name": "Latin kisbetű t (háček)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "lett · litván",
+      "name": "Latin nagybetű U (makron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "lett · litván",
+      "name": "Latin kisbetű u (makron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin nagybetű U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "eszperantó",
+      "name": "Latin kisbetű u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "cseh",
+      "name": "Latin nagybetű U (felső gyűrű)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "cseh",
+      "name": "Latin kisbetű u (felső gyűrű)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "magyar",
+      "name": "Latin nagybetű U (kettős ékezet)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "magyar",
+      "name": "Latin kisbetű u (kettős ékezet)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "litván",
+      "name": "Latin nagybetű U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "litván",
+      "name": "Latin kisbetű u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű W (kalapjel)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű w (kalapjel)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű Y (kalapjel)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű y (kalapjel)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "francia · walesi",
+      "name": "Latin nagybetű Y (két pont)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "lengyel",
+      "name": "Latin nagybetű Z (éles ékezet)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "lengyel",
+      "name": "Latin kisbetű z (éles ékezet)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "lengyel",
+      "name": "Latin nagybetű Z (felső pont)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "lengyel",
+      "name": "Latin kisbetű z (felső pont)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin nagybetű Z (háček)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "cseh · szlovák · horvát · szlovén",
+      "name": "Latin kisbetű z (háček)"
+    },
+    "Latin/018F": {
+      "name": "Latin nagybetű Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin nagybetű DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin összetett betű nagy kezdőbetűvel Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin kisbetű dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin nagybetű LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin összetett betű nagy kezdőbetűvel Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin kisbetű lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin nagybetű NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin összetett betű nagy kezdőbetűvel Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "horvát · szerb",
+      "name": "Latin kisbetű nj"
+    },
+    "Latin/01E6": {
+      "name": "Latin nagybetű G (háček)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Latin kisbetű g (háček)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Latin kisbetű j (háček)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Latin nagybetű DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Latin összetett betű nagy kezdőbetűvel Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Latin kisbetű dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "román",
+      "name": "Latin nagybetű S (alsó vessző)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "román",
+      "name": "Latin kisbetű s (alsó vessző)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "román",
+      "name": "Latin nagybetű T (alsó vessző)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "román",
+      "name": "Latin kisbetű t (alsó vessző)"
+    },
+    "Latin/0259": {
+      "name": "Betű ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Latin nagybetű H (alsó pont)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Latin kisbetű h (alsó pont)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Latin nagybetű L (alsó pont)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Latin kisbetű l (alsó pont)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű W (tompa ékezet)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű w (tompa ékezet)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű W (éles ékezet)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű w (éles ékezet)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű W (két pont)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű w (két pont)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "német",
+      "name": "Latin nagybetű ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "walesi",
+      "name": "Latin nagybetű Y (tompa ékezet)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "walesi",
+      "name": "Latin kisbetű y (tompa ékezet)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "logikai tagadás"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Plusz-mínusz jel"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Szorzásjel"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Osztásjel"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "komplex számok"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "természetes számok"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "racionális számok"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "valós számok"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "egész számok"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Minden"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "halmaz komplementere"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Parciális derivált"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Létezik"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "nem létezik"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Üres halmaz"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Eleme"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Nem eleme"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "szorzatoperátor"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Összegzés"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matematikai mínuszjel"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "mínusz vagy plusz"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "teli pont operátor"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Négyzetgyökjel"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "arányos"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Végtelen"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "logikai ÉS"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "logikai VAGY"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Metszet"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Unió"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integrál"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "tehát"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "mert"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "megközelítőleg egyenlő",
+      "note": "Szakterülettől függően közelítő egyenlőséget, kongruenciát vagy izomorfizmust jelölhet"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Megközelítőleg egyenlő"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "definiálva mint"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "becsült egyenlőség",
+      "note": "Becslést vagy megfeleltetést jelezhet, a szövegkörnyezettől függően"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "definíció szerint egyenlő"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "ellenőrizendő egyenlőség"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Nem egyenlő"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "azonosan egyenlő"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "nem azonos"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Kisebb vagy egyenlő"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Nagyobb vagy egyenlő"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "sokkal kisebb mint"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "sokkal nagyobb mint"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "kisebb vagy megközelítőleg egyenlő"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "nagyobb vagy megközelítőleg egyenlő"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Részhalmaz"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "tartalmazó halmaz"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Részhalmaz vagy egyenlő"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "tartalmazó halmaz vagy egyenlő"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "bekarikázott plusz"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "bekarikázott szorzás"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "szorzópont"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "bal oldali szögletes zárójel"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "jobb oldali szögletes zárójel"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "bal oldali dupla szögzárójel"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "jobb oldali dupla szögzárójel"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Fordított felkiáltójel"
+    },
+    "PK/punct/00AB": {
+      "name": "Záró lúdláb · Kettős lúdláb"
+    },
+    "PK/punct/00BB": {
+      "name": "Nyitó lúdláb · Kettős lúdláb"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Fordított kérdőjel"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Félkvirt"
+    },
+    "PK/punct/2014": {
+      "name": "Kvirtmínusz"
+    },
+    "PK/punct/2018": {
+      "name": "Egyszeres idézőjel"
+    },
+    "PK/punct/2019": {
+      "name": "Egyszeres idézőjel"
+    },
+    "PK/punct/201A": {
+      "name": "Alsó egyszeres idézőjel"
+    },
+    "PK/punct/201C": {
+      "name": "Dupla idézőjel"
+    },
+    "PK/punct/201D": {
+      "name": "Záró macskaköröm"
+    },
+    "PK/punct/201E": {
+      "name": "Nyitó macskaköröm · Alsó dupla idézőjel"
+    },
+    "PK/punct/2026": {
+      "example": "És aztán…",
+      "name": "Három pont"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Ívperc"
+    },
+    "PK/punct/2039": {
+      "name": "Egyszeres lúdláb"
+    },
+    "PK/punct/203A": {
+      "name": "Egyszeres lúdláb"
+    },
+    "PK/spacing/00A0": {
+      "name": "Nem törhető szóköz"
+    },
+    "PK/spacing/202F": {
+      "name": "Keskeny nem törhető szóköz"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Köbgyök"
+    },
+    "Pinyin/00E0": {
+      "name": "magánhangzó a",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/00E1": {
+      "name": "magánhangzó a",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/00E8": {
+      "name": "magánhangzó e",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/00E9": {
+      "name": "magánhangzó e",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/00EA": {
+      "name": "magánhangzó ê",
+      "note": "Az ie és üe (kezdő mássalhangzó nélkül ye és yue) [ɛ] hangjának ritka önálló jelölése; eltér a szokásos e [ɤ] hangjától."
+    },
+    "Pinyin/00EC": {
+      "name": "magánhangzó i",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/00ED": {
+      "name": "magánhangzó i",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/00F2": {
+      "name": "magánhangzó o",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/00F3": {
+      "name": "magánhangzó o",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/00F9": {
+      "name": "magánhangzó u",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/00FA": {
+      "name": "magánhangzó u",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/00FC": {
+      "name": "magánhangzó ü",
+      "note": "Az ü elöl képzett, felső nyelvállású ajakkerekítéses magánhangzó. A pontok elmaradnak a ju, qu, xu, yu alakokból, de megmaradnak a nü és lü alakokban."
+    },
+    "Pinyin/0101": {
+      "name": "magánhangzó a",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyin-rövidítés ĉ",
+      "note": "A(z) ch ritka rövidítése, a Hanyu Pinyin szerint engedélyezett írásjegyek kiejtésének jelölésére."
+    },
+    "Pinyin/0113": {
+      "name": "magánhangzó e",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/011B": {
+      "name": "magánhangzó e",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/012B": {
+      "name": "magánhangzó i",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/0144": {
+      "name": "szótagalkotó nazális n",
+      "note": "emelkedő tónus (második tónus); Ritka szótári jelölés a szótagalkotó n nazálisra egy indulatszóban, például 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "szótagalkotó nazális n",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus); Ritka szótári jelölés a szótagalkotó n nazálisra egy indulatszóban, például 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyin-rövidítés ŋ",
+      "note": "A(z) ng ritka rövidítése, a Hanyu Pinyin szerint engedélyezett írásjegyek kiejtésének jelölésére."
+    },
+    "Pinyin/014D": {
+      "name": "magánhangzó o",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyin-rövidítés ŝ",
+      "note": "A(z) sh ritka rövidítése, a Hanyu Pinyin szerint engedélyezett írásjegyek kiejtésének jelölésére."
+    },
+    "Pinyin/016B": {
+      "name": "magánhangzó u",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/01CE": {
+      "name": "magánhangzó a",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/01D0": {
+      "name": "magánhangzó i",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/01D2": {
+      "name": "magánhangzó o",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/01D4": {
+      "name": "magánhangzó u",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/01D6": {
+      "name": "magánhangzó ü",
+      "note": "magas, egyenletes tónus (első tónus)"
+    },
+    "Pinyin/01D8": {
+      "name": "magánhangzó ü",
+      "note": "emelkedő tónus (második tónus)"
+    },
+    "Pinyin/01DA": {
+      "name": "magánhangzó ü",
+      "note": "ereszkedő-emelkedő tónus (harmadik tónus)"
+    },
+    "Pinyin/01DC": {
+      "name": "magánhangzó ü",
+      "note": "ereszkedő tónus (negyedik tónus)"
+    },
+    "Pinyin/01F9": {
+      "name": "szótagalkotó nazális n",
+      "note": "ereszkedő tónus (negyedik tónus); Ritka szótári jelölés a szótagalkotó n nazálisra egy indulatszóban, például 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "szótagalkotó nazális m",
+      "note": "emelkedő tónus (második tónus); Ritka szótári jelölés a szótagalkotó m nazálisra egy indulatszóban, például 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyin-rövidítés ẑ",
+      "note": "A(z) zh ritka rövidítése, a Hanyu Pinyin szerint engedélyezett írásjegyek kiejtésének jelölésére."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Paragrafusjel"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Szerzői jogi jel"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Bejegyzett védjegy jele"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Fokjel"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "bekezdésjel"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "tőrjel"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "dupla tőrjel"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "felsorolásjel"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "ezrelékjel"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "tízezrelékjel"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Ívmásodperc"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "háromszoros príma"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "hivatkozásjel"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "négyszeres príma"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Sorszámjel"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "hangfelvétel szerzői jogának jele"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Védjegyjel"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Átmérőjel"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "kis fekete négyzet"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "üres felsorolásjel"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "pipa"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "vastag pipa"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "kereszt"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "vastag kereszt"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Felső index 2",
+      "note": "Négyzeten"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Felső index 3",
+      "note": "Köbön"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Felső index 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Felső index h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Felső index j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Felső index r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Felső index w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Felső index y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Felső index l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Felső index s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Felső index x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Felső index a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Felső index b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Felső index d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Felső index e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Felső index g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Felső index k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Felső index m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Felső index o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Felső index p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Felső index t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Felső index u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Felső index v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Alsó index i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Alsó index r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Alsó index u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Alsó index v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Felső index c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Felső index f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Felső index z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Felső index 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Felső index i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Felső index 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Felső index 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Felső index 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Felső index 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Felső index 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Felső index 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Felső index +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Felső index -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Felső index ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Felső index ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Felső index )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Felső index n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Alsó index 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Alsó index 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Alsó index 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Alsó index 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Alsó index 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Alsó index 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Alsó index 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Alsó index 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Alsó index 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Alsó index 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Alsó index +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Alsó index -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Alsó index ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Alsó index ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Alsó index )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Alsó index a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Alsó index e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Alsó index o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Alsó index x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Alsó index h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Alsó index k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Alsó index l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Alsó index m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Alsó index n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Alsó index p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Alsó index s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Alsó index t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Alsó index j"
+    },
+    "literal.grave": {
+      "name": "Gravis"
+    },
+    "literal/!": {
+      "name": "Felkiáltójel"
+    },
+    "literal/\"": {
+      "name": "Egyenes dupla idézőjel"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Százalékjel"
+    },
+    "literal/'": {
+      "name": "Egyenes aposztróf"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Csillag"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Pluszjel"
+    },
+    "literal/-": {
+      "name": "Kötőjel-mínusz"
+    },
+    "literal/.": {
+      "name": "Pont"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Perjel"
+    },
+    "literal/<": {
+      "name": "Kisebb jel"
+    },
+    "literal/=": {
+      "name": "Egyenlőségjel"
+    },
+    "literal/>": {
+      "name": "Nagyobb jel"
+    },
+    "literal/?": {
+      "name": "Kérdőjel"
+    },
+    "literal/A": {
+      "name": "Latin nagybetű A"
+    },
+    "literal/AA": {
+      "name": "Latin betűkapcsolat AA"
+    },
+    "literal/AE": {
+      "name": "Latin betűkapcsolat AE"
+    },
+    "literal/Aa": {
+      "name": "Latin betűkapcsolat Aa"
+    },
+    "literal/Ae": {
+      "name": "Latin betűkapcsolat Ae"
+    },
+    "literal/B": {
+      "name": "Latin nagybetű B"
+    },
+    "literal/C": {
+      "name": "Latin nagybetű C"
+    },
+    "literal/D": {
+      "name": "Latin nagybetű D"
+    },
+    "literal/DH": {
+      "name": "Latin betűkapcsolat DH"
+    },
+    "literal/DZ": {
+      "name": "Latin betűkapcsolat DZ"
+    },
+    "literal/Dh": {
+      "name": "Latin betűkapcsolat Dh"
+    },
+    "literal/Dz": {
+      "name": "Latin betűkapcsolat Dz"
+    },
+    "literal/E": {
+      "name": "Latin nagybetű E"
+    },
+    "literal/F": {
+      "name": "Latin nagybetű F"
+    },
+    "literal/G": {
+      "name": "Latin nagybetű G"
+    },
+    "literal/H": {
+      "name": "Latin nagybetű H"
+    },
+    "literal/I": {
+      "name": "Latin nagybetű I"
+    },
+    "literal/IJ": {
+      "name": "Latin betűkapcsolat IJ"
+    },
+    "literal/Ij": {
+      "name": "Latin betűkapcsolat Ij"
+    },
+    "literal/J": {
+      "name": "Latin nagybetű J"
+    },
+    "literal/K": {
+      "name": "Latin nagybetű K"
+    },
+    "literal/L": {
+      "name": "Latin nagybetű L"
+    },
+    "literal/LJ": {
+      "name": "Latin betűkapcsolat LJ"
+    },
+    "literal/Lj": {
+      "name": "Latin betűkapcsolat Lj"
+    },
+    "literal/M": {
+      "name": "Latin nagybetű M"
+    },
+    "literal/N": {
+      "name": "Latin nagybetű N"
+    },
+    "literal/NJ": {
+      "name": "Latin betűkapcsolat NJ"
+    },
+    "literal/Nj": {
+      "name": "Latin betűkapcsolat Nj"
+    },
+    "literal/O": {
+      "name": "Latin nagybetű O"
+    },
+    "literal/OE": {
+      "name": "Latin betűkapcsolat OE"
+    },
+    "literal/Oe": {
+      "name": "Latin betűkapcsolat Oe"
+    },
+    "literal/P": {
+      "name": "Latin nagybetű P"
+    },
+    "literal/Q": {
+      "name": "Latin nagybetű Q"
+    },
+    "literal/R": {
+      "name": "Latin nagybetű R"
+    },
+    "literal/S": {
+      "name": "Latin nagybetű S"
+    },
+    "literal/SS": {
+      "name": "Latin betűkapcsolat SS"
+    },
+    "literal/Ss": {
+      "name": "Latin betűkapcsolat Ss"
+    },
+    "literal/T": {
+      "name": "Latin nagybetű T"
+    },
+    "literal/TH": {
+      "name": "Latin betűkapcsolat TH"
+    },
+    "literal/TM": {
+      "name": "Latin betűkapcsolat TM"
+    },
+    "literal/Th": {
+      "name": "Latin betűkapcsolat Th"
+    },
+    "literal/U": {
+      "name": "Latin nagybetű U"
+    },
+    "literal/UE": {
+      "name": "Latin betűkapcsolat UE"
+    },
+    "literal/Ue": {
+      "name": "Latin betűkapcsolat Ue"
+    },
+    "literal/V": {
+      "name": "Latin nagybetű V"
+    },
+    "literal/W": {
+      "name": "Latin nagybetű W"
+    },
+    "literal/X": {
+      "name": "Latin nagybetű X"
+    },
+    "literal/Y": {
+      "name": "Latin nagybetű Y"
+    },
+    "literal/Z": {
+      "name": "Latin nagybetű Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Kalapjel"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Aláhúzásjel"
+    },
+    "literal/a": {
+      "name": "Latin kisbetű a"
+    },
+    "literal/aa": {
+      "name": "Latin betűkapcsolat aa"
+    },
+    "literal/ae": {
+      "name": "Latin betűkapcsolat ae"
+    },
+    "literal/b": {
+      "name": "Latin kisbetű b"
+    },
+    "literal/c": {
+      "name": "Latin kisbetű c"
+    },
+    "literal/d": {
+      "name": "Latin kisbetű d"
+    },
+    "literal/dh": {
+      "name": "Latin betűkapcsolat dh"
+    },
+    "literal/dz": {
+      "name": "Latin betűkapcsolat dz"
+    },
+    "literal/e": {
+      "name": "Latin kisbetű e"
+    },
+    "literal/f": {
+      "name": "Latin kisbetű f"
+    },
+    "literal/g": {
+      "name": "Latin kisbetű g"
+    },
+    "literal/h": {
+      "name": "Latin kisbetű h"
+    },
+    "literal/i": {
+      "name": "Latin kisbetű i"
+    },
+    "literal/ij": {
+      "name": "Latin betűkapcsolat ij"
+    },
+    "literal/j": {
+      "name": "Latin kisbetű j"
+    },
+    "literal/k": {
+      "name": "Latin kisbetű k"
+    },
+    "literal/l": {
+      "name": "Latin kisbetű l"
+    },
+    "literal/lj": {
+      "name": "Latin betűkapcsolat lj"
+    },
+    "literal/m": {
+      "name": "Latin kisbetű m"
+    },
+    "literal/n": {
+      "name": "Latin kisbetű n"
+    },
+    "literal/nj": {
+      "name": "Latin betűkapcsolat nj"
+    },
+    "literal/o": {
+      "name": "Latin kisbetű o"
+    },
+    "literal/oe": {
+      "name": "Latin betűkapcsolat oe"
+    },
+    "literal/p": {
+      "name": "Latin kisbetű p"
+    },
+    "literal/q": {
+      "name": "Latin kisbetű q"
+    },
+    "literal/r": {
+      "name": "Latin kisbetű r"
+    },
+    "literal/s": {
+      "name": "Latin kisbetű s"
+    },
+    "literal/ss": {
+      "name": "Latin betűkapcsolat ss"
+    },
+    "literal/t": {
+      "name": "Latin kisbetű t"
+    },
+    "literal/th": {
+      "name": "Latin betűkapcsolat th"
+    },
+    "literal/tm": {
+      "name": "Latin betűkapcsolat tm"
+    },
+    "literal/u": {
+      "name": "Latin kisbetű u"
+    },
+    "literal/ue": {
+      "name": "Latin betűkapcsolat ue"
+    },
+    "literal/v": {
+      "name": "Latin kisbetű v"
+    },
+    "literal/w": {
+      "name": "Latin kisbetű w"
+    },
+    "literal/x": {
+      "name": "Latin kisbetű x"
+    },
+    "literal/y": {
+      "name": "Latin kisbetű y"
+    },
+    "literal/z": {
+      "name": "Latin kisbetű z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "ASCII U+007E karakter; Unix-szerű rendszerek elérési útjaiban a ~ gyakran a saját könyvtárat jelöli."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "hu-HU",
+  "reviewed": false,
+  "schema": 1
+}

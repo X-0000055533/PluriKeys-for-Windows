@@ -1,0 +1,172 @@
+{
+  "version": "compact-symbols-10",
+  "setOrder": [
+    "Special",
+    "Math",
+    "GreekSTEM"
+  ],
+  "math": [
+    "±",
+    "×",
+    "÷",
+    "−",
+    "≠",
+    "≈",
+    "≤",
+    "≥",
+    "²",
+    "³",
+    "√",
+    "∛",
+    "∞",
+    "°",
+    "′",
+    "″"
+  ],
+  "arrows": [
+    "←",
+    "↑",
+    "→",
+    "↓",
+    "↔"
+  ],
+  "commonSpecial": [
+    "§",
+    "©",
+    "®",
+    "™"
+  ],
+  "excludedBrackets": [
+    "「",
+    "」",
+    "『",
+    "』",
+    "〈",
+    "〉",
+    "《",
+    "》",
+    "【",
+    "】",
+    "〔",
+    "〕",
+    "〖",
+    "〗",
+    "〘",
+    "〙",
+    "〚",
+    "〛"
+  ],
+  "specialKeys": {
+    "s": [
+      "§"
+    ],
+    "c": [
+      "©"
+    ],
+    "r": [
+      "®"
+    ],
+    "n": [
+      "№"
+    ]
+  },
+  "specialMnemonics": {
+    "tm": [
+      "™"
+    ]
+  },
+  "mathKeys": {
+    "=": [
+      "≠",
+      "≈",
+      "≤",
+      "≥"
+    ],
+    "+": [
+      "±"
+    ],
+    "-": [
+      "−"
+    ],
+    "*": [
+      "×"
+    ],
+    "keypad*": [
+      "×"
+    ],
+    "/": [
+      "÷"
+    ],
+    "keypad/": [
+      "÷"
+    ],
+    "<": [
+      "≤"
+    ],
+    ">": [
+      "≥"
+    ],
+    "^": [
+      "²",
+      "³",
+      "√",
+      "∛",
+      "∞"
+    ],
+    "`": [
+      "°",
+      "′",
+      "″"
+    ]
+  },
+  "arrowKeys": {
+    "-": [
+      "←",
+      "↑",
+      "→",
+      "↓",
+      "↔"
+    ]
+  },
+  "tildeSpacing": {
+    "version": "language-spacing-1",
+    "noBreakSpace": " ",
+    "narrowNoBreakSpace": " ",
+    "standardSpace": " ",
+    "narrowSpaceProfiles": [
+      "fr",
+      "de",
+      "es"
+    ]
+  },
+  "orthographicSigns": {
+    "soft": {
+      "glyph": "ь",
+      "termKey": "candidate.term.letter.softSign",
+      "profiles": [
+        "ru-Cyrl",
+        "ru-Cyrl-x-anglo",
+        "uk-Cyrl",
+        "uk-Cyrl-x-kmu55",
+        "be-Cyrl"
+      ]
+    },
+    "hard": {
+      "glyph": "ъ",
+      "termKey": "candidate.term.letter.hardSign",
+      "profiles": [
+        "ru-Cyrl",
+        "ru-Cyrl-x-anglo"
+      ]
+    },
+    "apostrophe": {
+      "glyph": "ʼ",
+      "termKey": "candidate.term.punct.ukrainianApostrophe",
+      "profiles": [
+        "uk-Cyrl",
+        "uk-Cyrl-x-kmu55",
+        "be-Cyrl"
+      ]
+    }
+  }
+}

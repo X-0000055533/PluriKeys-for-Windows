@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Săgeată spre stânga"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Săgeată în sus"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Săgeată spre dreapta"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Săgeată în jos"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Săgeată bidirecțională"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Săgeată în sus / Săgeată în jos"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Săgeată în sus / Săgeată spre stânga"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Săgeată în sus / Săgeată spre dreapta"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Săgeată în jos / Săgeată spre dreapta"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Săgeată în jos / Săgeată spre stânga"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Săgeată spre stânga · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Săgeată spre dreapta · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Săgeată bidirecțională · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Semnul dolarului",
+      "note": "Simbol comun pentru dolarul american, canadian, australian și din Hong Kong, noul dolar taiwanez și alte monede."
+    },
+    "Currency/00A2": {
+      "name": "Semnul centului",
+      "note": "Simbolul centului folosit pentru dolarul american, canadian și alte monede; 100 de cenți = 1 dolar."
+    },
+    "Currency/00A3": {
+      "name": "Liră sterlină",
+      "note": "Codul valutei: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Semnul yenului și yuanului",
+      "note": "Simbol comun pentru yenul japonez și yuanul chinez (renminbi folosit în China continentală)."
+    },
+    "Currency/0E3F": {
+      "name": "baht thailandez",
+      "note": "Codul valutei: THB"
+    },
+    "Currency/20A6": {
+      "name": "naira nigeriană",
+      "note": "Codul valutei: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Semnul wonului",
+      "note": "Simbol monetar utilizat pe scară largă în Peninsula Coreeană."
+    },
+    "Currency/20AA": {
+      "name": "shekel israelian nou",
+      "note": "Codul valutei: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Semnul euro",
+      "note": "Simbolul monedei cu statut de mijloc legal de plată în Franța, Germania, Țările de Jos, Austria, Spania și alte țări din Europa continentală. Unele state și teritorii din afara UE folosesc unilateral euro ca mijloc legal de plată sau, în practică, drept monedă principală în circulație."
+    },
+    "Currency/20B4": {
+      "name": "Grivnă",
+      "note": "Codul valutei: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Tenge kazahă",
+      "note": "Codul valutei: KZT"
+    },
+    "Currency/20B9": {
+      "name": "rupie indiană",
+      "note": "Codul valutei: INR"
+    },
+    "Currency/20BD": {
+      "name": "Rublă rusească",
+      "note": "Codul valutei: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Abreviere uzuală: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Literă chirilică majusculă Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Literă chirilică majusculă Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Literă chirilică majusculă Ie ucrainean",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Literă chirilică majusculă I belaruso-ucrainean",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Literă chirilică majusculă Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Literă chirilică majusculă Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Literă chirilică majusculă Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Literă chirilică majusculă Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Literă chirilică majusculă Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Literă chirilică majusculă I cu accent grav",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Literă chirilică majusculă U scurt",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Literă chirilică majusculă Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Literă chirilică majusculă A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Literă chirilică majusculă Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Literă chirilică majusculă Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Literă chirilică majusculă Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Literă chirilică majusculă De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Literă chirilică majusculă Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Literă chirilică majusculă Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Literă chirilică majusculă Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Literă chirilică majusculă I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Literă chirilică majusculă I scurt",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Literă chirilică majusculă Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Literă chirilică majusculă El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Literă chirilică majusculă Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Literă chirilică majusculă En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Literă chirilică majusculă O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Literă chirilică majusculă Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Literă chirilică majusculă Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Literă chirilică majusculă Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Literă chirilică majusculă Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Literă chirilică majusculă U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Literă chirilică majusculă Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Literă chirilică majusculă Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Literă chirilică majusculă Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Literă chirilică majusculă Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Literă chirilică majusculă Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Literă chirilică majusculă Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Literă chirilică majusculă semn tare",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Literă chirilică majusculă Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Literă chirilică majusculă semn moale",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Literă chirilică majusculă E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Literă chirilică majusculă Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Literă chirilică majusculă Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Literă chirilică minusculă A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Literă chirilică minusculă Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Literă chirilică minusculă Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Literă chirilică minusculă Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Literă chirilică minusculă De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Literă chirilică minusculă Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Literă chirilică minusculă Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Literă chirilică minusculă Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Literă chirilică minusculă I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Literă chirilică minusculă I scurt",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Literă chirilică minusculă Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Literă chirilică minusculă El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Literă chirilică minusculă Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Literă chirilică minusculă En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Literă chirilică minusculă O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Literă chirilică minusculă Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Literă chirilică minusculă Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Literă chirilică minusculă Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Literă chirilică minusculă Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Literă chirilică minusculă U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Literă chirilică minusculă Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Literă chirilică minusculă Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Literă chirilică minusculă Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Literă chirilică minusculă Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Literă chirilică minusculă Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Literă chirilică minusculă Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Literă chirilică minusculă semn tare",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Literă chirilică minusculă Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Literă chirilică minusculă semn moale",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Literă chirilică minusculă E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Literă chirilică minusculă Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Literă chirilică minusculă Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Literă chirilică minusculă Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Literă chirilică minusculă Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Literă chirilică minusculă Ie ucrainean",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Literă chirilică minusculă I belaruso-ucrainean",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Literă chirilică minusculă Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Literă chirilică minusculă Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Literă chirilică minusculă Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Literă chirilică minusculă Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Literă chirilică minusculă Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Literă chirilică minusculă I cu accent grav",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Literă chirilică minusculă U scurt",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Literă chirilică minusculă Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Literă chirilică majusculă Ghe cu trăsătură întoarsă",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Literă chirilică minusculă Ghe cu trăsătură întoarsă",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Fracție 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Fracție 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Fracție 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Fracție 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Fracție 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Fracție 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Fracție 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Fracție 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Fracție 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Fracție 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Fracție 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Fracție 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Fracție 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Fracție 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Fracție 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Fracție 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Fracție 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Fracție 7/8"
+    },
+    "Greek/0391": {
+      "name": "Literă grecească majusculă alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Literă grecească majusculă beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Literă grecească majusculă gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Literă grecească majusculă delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Literă grecească majusculă epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Literă grecească majusculă zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Literă grecească majusculă eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Literă grecească majusculă teta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Literă grecească majusculă iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Literă grecească majusculă kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Literă grecească majusculă lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Literă grecească majusculă miu",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Literă grecească majusculă niu",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Literă grecească majusculă csi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Literă grecească majusculă omicron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Literă grecească majusculă pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Literă grecească majusculă ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Literă grecească majusculă sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Literă grecească majusculă tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Literă grecească majusculă ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Literă grecească majusculă fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Literă grecească majusculă hi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Literă grecească majusculă psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Literă grecească majusculă omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Literă grecească minusculă alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Literă grecească minusculă beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Literă grecească minusculă gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Literă grecească minusculă delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Literă grecească minusculă epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Literă grecească minusculă zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Literă grecească minusculă eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Literă grecească minusculă teta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Literă grecească minusculă iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Literă grecească minusculă kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Literă grecească minusculă lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Literă grecească minusculă miu",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Literă grecească minusculă niu",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Literă grecească minusculă csi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Literă grecească minusculă omicron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Literă grecească minusculă pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Literă grecească minusculă ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Literă grecească minusculă sigma (formă finală)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Literă grecească minusculă sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Literă grecească minusculă tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Literă grecească minusculă ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Literă grecească minusculă fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Literă grecească minusculă hi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Literă grecească minusculă psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Literă grecească minusculă omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "vocală aproape deschisă anterioară nerotunjită",
+      "note": "[æ] · vocală"
+    },
+    "IPA/00E7": {
+      "name": "fricativă palatală surdă",
+      "note": "[ç] · consoană"
+    },
+    "IPA/00F0": {
+      "name": "fricativă dentală sonoră",
+      "note": "[ð] · consoană"
+    },
+    "IPA/00F8": {
+      "name": "vocală semiînchisă anterioară rotunjită",
+      "note": "[ø] · vocală"
+    },
+    "IPA/0127": {
+      "name": "fricativă faringală surdă",
+      "note": "[ħ] · consoană"
+    },
+    "IPA/014B": {
+      "name": "nazală velară sonoră",
+      "note": "[ŋ] · consoană"
+    },
+    "IPA/0153": {
+      "name": "vocală semideschisă anterioară rotunjită",
+      "note": "[œ] · vocală"
+    },
+    "IPA/0250": {
+      "name": "vocală aproape deschisă centrală nerotunjită",
+      "note": "[ɐ] · vocală"
+    },
+    "IPA/0251": {
+      "name": "vocală deschisă posterioară nerotunjită",
+      "note": "[ɑ] · vocală"
+    },
+    "IPA/0251-0303": {
+      "name": "vocală deschisă posterioară nerotunjită nazalizată",
+      "note": "[ɑ̃] · vocală"
+    },
+    "IPA/0252": {
+      "name": "vocală deschisă posterioară rotunjită",
+      "note": "[ɒ] · vocală"
+    },
+    "IPA/0253": {
+      "name": "implozivă bilabială sonoră",
+      "note": "[ɓ] · consoană"
+    },
+    "IPA/0254": {
+      "name": "vocală semideschisă posterioară rotunjită",
+      "note": "[ɔ] · vocală"
+    },
+    "IPA/0254-0303": {
+      "name": "vocală semideschisă posterioară rotunjită nazalizată",
+      "note": "[ɔ̃] · vocală"
+    },
+    "IPA/0255": {
+      "name": "fricativă alveolopalatală surdă",
+      "note": "[ɕ] · consoană"
+    },
+    "IPA/0256": {
+      "name": "ocluzivă retroflectată sonoră",
+      "note": "[ɖ] · consoană"
+    },
+    "IPA/0257": {
+      "name": "implozivă alveolară sonoră",
+      "note": "[ɗ] · consoană"
+    },
+    "IPA/0258": {
+      "name": "vocală semiînchisă centrală nerotunjită",
+      "note": "[ɘ] · vocală"
+    },
+    "IPA/0259": {
+      "name": "șva (vocală centrală medie)",
+      "note": "[ə] · vocală"
+    },
+    "IPA/025A": {
+      "name": "șva rotacizată",
+      "note": "[ɚ] · vocală"
+    },
+    "IPA/025B": {
+      "name": "vocală semideschisă anterioară nerotunjită",
+      "note": "[ɛ] · vocală"
+    },
+    "IPA/025B-0303": {
+      "name": "vocală semideschisă anterioară nerotunjită nazalizată",
+      "note": "[ɛ̃] · vocală"
+    },
+    "IPA/025C": {
+      "name": "vocală semideschisă centrală nerotunjită",
+      "note": "[ɜ] · vocală"
+    },
+    "IPA/025D": {
+      "name": "vocală semideschisă centrală rotacizată",
+      "note": "[ɝ] · vocală"
+    },
+    "IPA/025E": {
+      "name": "vocală semideschisă centrală rotunjită",
+      "note": "[ɞ] · vocală"
+    },
+    "IPA/025F": {
+      "name": "ocluzivă palatală sonoră",
+      "note": "[ɟ] · consoană"
+    },
+    "IPA/0260": {
+      "name": "implozivă velară sonoră",
+      "note": "[ɠ] · consoană"
+    },
+    "IPA/0261": {
+      "name": "ocluzivă velară sonoră",
+      "note": "[ɡ] · consoană"
+    },
+    "IPA/0262": {
+      "name": "ocluzivă uvulară sonoră",
+      "note": "[ɢ] · consoană"
+    },
+    "IPA/0263": {
+      "name": "fricativă velară sonoră",
+      "note": "[ɣ] · consoană"
+    },
+    "IPA/0264": {
+      "name": "vocală semiînchisă posterioară nerotunjită",
+      "note": "[ɤ] · vocală"
+    },
+    "IPA/0265": {
+      "name": "aproximantă labiopalatală sonoră",
+      "note": "[ɥ] · consoană"
+    },
+    "IPA/0266": {
+      "name": "fricativă glotală sonoră",
+      "note": "[ɦ] · consoană"
+    },
+    "IPA/0267": {
+      "name": "fricativă cu articulare postalveolară și velară simultană",
+      "note": "[ɧ] · consoană"
+    },
+    "IPA/0268": {
+      "name": "vocală închisă centrală nerotunjită",
+      "note": "[ɨ] · vocală"
+    },
+    "IPA/026A": {
+      "name": "vocală aproape închisă aproape anterioară nerotunjită",
+      "note": "[ɪ] · vocală"
+    },
+    "IPA/026A-0308": {
+      "name": "vocală aproape închisă aproape anterioară nerotunjită centralizată",
+      "note": "[ɪ̈] · vocală"
+    },
+    "IPA/026B": {
+      "name": "aproximantă laterală alveolară velarizată",
+      "note": "[ɫ] · consoană"
+    },
+    "IPA/026C": {
+      "name": "fricativă laterală alveolară surdă",
+      "note": "[ɬ] · consoană"
+    },
+    "IPA/026D": {
+      "name": "aproximantă laterală retroflectată sonoră",
+      "note": "[ɭ] · consoană"
+    },
+    "IPA/026E": {
+      "name": "fricativă laterală alveolară sonoră",
+      "note": "[ɮ] · consoană"
+    },
+    "IPA/026F": {
+      "name": "vocală închisă posterioară nerotunjită",
+      "note": "[ɯ] · vocală"
+    },
+    "IPA/0270": {
+      "name": "aproximantă velară sonoră",
+      "note": "[ɰ] · consoană"
+    },
+    "IPA/0271": {
+      "name": "nazală labiodentală sonoră",
+      "note": "[ɱ] · consoană"
+    },
+    "IPA/0272": {
+      "name": "nazală palatală sonoră",
+      "note": "[ɲ] · consoană"
+    },
+    "IPA/0273": {
+      "name": "nazală retroflectată sonoră",
+      "note": "[ɳ] · consoană"
+    },
+    "IPA/0274": {
+      "name": "nazală uvulară sonoră",
+      "note": "[ɴ] · consoană"
+    },
+    "IPA/0275": {
+      "name": "vocală semiînchisă centrală rotunjită",
+      "note": "[ɵ] · vocală"
+    },
+    "IPA/0276": {
+      "name": "vocală deschisă anterioară rotunjită",
+      "note": "[ɶ] · vocală"
+    },
+    "IPA/0278": {
+      "name": "fricativă bilabială surdă",
+      "note": "[ɸ] · consoană"
+    },
+    "IPA/0279": {
+      "name": "aproximantă alveolară sonoră",
+      "note": "[ɹ] · consoană"
+    },
+    "IPA/027A": {
+      "name": "bătută laterală alveolară sonoră",
+      "note": "[ɺ] · consoană"
+    },
+    "IPA/027B": {
+      "name": "aproximantă retroflectată sonoră",
+      "note": "[ɻ] · consoană"
+    },
+    "IPA/027D": {
+      "name": "bătută retroflectată sonoră",
+      "note": "[ɽ] · consoană"
+    },
+    "IPA/027E": {
+      "name": "bătută alveolară sonoră",
+      "note": "[ɾ] · consoană"
+    },
+    "IPA/0280": {
+      "name": "vibrantă uvulară sonoră",
+      "note": "[ʀ] · consoană"
+    },
+    "IPA/0281": {
+      "name": "fricativă uvulară sonoră",
+      "note": "[ʁ] · consoană"
+    },
+    "IPA/0282": {
+      "name": "fricativă retroflectată surdă",
+      "note": "[ʂ] · consoană"
+    },
+    "IPA/0283": {
+      "name": "fricativă postalveolară surdă",
+      "note": "[ʃ] · consoană"
+    },
+    "IPA/0284": {
+      "name": "implozivă palatală sonoră",
+      "note": "[ʄ] · consoană"
+    },
+    "IPA/0288": {
+      "name": "ocluzivă retroflectată surdă",
+      "note": "[ʈ] · consoană"
+    },
+    "IPA/0289": {
+      "name": "vocală închisă centrală rotunjită",
+      "note": "[ʉ] · vocală"
+    },
+    "IPA/028A": {
+      "name": "vocală aproape închisă aproape posterioară rotunjită",
+      "note": "[ʊ] · vocală"
+    },
+    "IPA/028B": {
+      "name": "aproximantă labiodentală sonoră",
+      "note": "[ʋ] · consoană"
+    },
+    "IPA/028C": {
+      "name": "vocală semideschisă posterioară nerotunjită",
+      "note": "[ʌ] · vocală"
+    },
+    "IPA/028D": {
+      "name": "fricativă labiovelară surdă",
+      "note": "[ʍ] · consoană"
+    },
+    "IPA/028E": {
+      "name": "aproximantă laterală palatală sonoră",
+      "note": "[ʎ] · consoană"
+    },
+    "IPA/028F": {
+      "name": "vocală aproape închisă aproape anterioară rotunjită",
+      "note": "[ʏ] · vocală"
+    },
+    "IPA/0290": {
+      "name": "fricativă retroflectată sonoră",
+      "note": "[ʐ] · consoană"
+    },
+    "IPA/0291": {
+      "name": "fricativă alveolopalatală sonoră",
+      "note": "[ʑ] · consoană"
+    },
+    "IPA/0292": {
+      "name": "fricativă postalveolară sonoră",
+      "note": "[ʒ] · consoană"
+    },
+    "IPA/0294": {
+      "name": "ocluzivă glotală",
+      "note": "[ʔ] · consoană"
+    },
+    "IPA/0295": {
+      "name": "fricativă faringală sonoră",
+      "note": "[ʕ] · consoană"
+    },
+    "IPA/0299": {
+      "name": "vibrantă bilabială sonoră",
+      "note": "[ʙ] · consoană"
+    },
+    "IPA/029B": {
+      "name": "implozivă uvulară sonoră",
+      "note": "[ʛ] · consoană"
+    },
+    "IPA/029C": {
+      "name": "fricativă epiglotală surdă",
+      "note": "[ʜ] · consoană"
+    },
+    "IPA/029D": {
+      "name": "fricativă palatală sonoră",
+      "note": "[ʝ] · consoană"
+    },
+    "IPA/029F": {
+      "name": "aproximantă laterală velară sonoră",
+      "note": "[ʟ] · consoană"
+    },
+    "IPA/02A1": {
+      "name": "ocluzivă epiglotală",
+      "note": "[ʡ] · consoană"
+    },
+    "IPA/02A2": {
+      "name": "fricativă epiglotală sonoră",
+      "note": "[ʢ] · consoană"
+    },
+    "IPA/02B0": {
+      "name": "semn de aspirație",
+      "note": "[tʰ] · semn diacritic"
+    },
+    "IPA/02B2": {
+      "name": "semn de palatalizare",
+      "note": "[tʲ] · semn diacritic"
+    },
+    "IPA/02B7": {
+      "name": "semn de labializare",
+      "note": "[tʷ] · semn diacritic"
+    },
+    "IPA/02C8": {
+      "name": "accent primar",
+      "note": "[ˈa] · semn suprasegmental"
+    },
+    "IPA/02CC": {
+      "name": "accent secundar",
+      "note": "[ˌa] · semn suprasegmental"
+    },
+    "IPA/03B2": {
+      "name": "fricativă bilabială sonoră",
+      "note": "[β] · consoană"
+    },
+    "IPA/03B8": {
+      "name": "fricativă dentală surdă",
+      "note": "[θ] · consoană"
+    },
+    "IPA/03C7": {
+      "name": "fricativă uvulară surdă",
+      "note": "[χ] · consoană"
+    },
+    "IPA/2C71": {
+      "name": "bătută labiodentală sonoră",
+      "note": "[ⱱ] · consoană"
+    },
+    "IPA/A78E": {
+      "name": "fricativă laterală retroflectată surdă",
+      "note": "[ꞎ] · consoană"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "franceză · italiană · catalană · gaelică scoțiană",
+      "name": "Literă latină majusculă A (accent grav)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spaniolă · portugheză · cehă · irlandeză",
+      "name": "Literă latină majusculă A (accent ascuțit)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "franceză · portugheză · română · galeză",
+      "name": "Literă latină majusculă A (accent circumflex)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugheză",
+      "name": "Literă latină majusculă A (tildă)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "germană · finlandeză · suedeză · estonă",
+      "name": "Literă latină majusculă A (tremă)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "suedeză · norvegiană · daneză",
+      "name": "Literă latină majusculă A (cerc deasupra)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "daneză · norvegiană · islandeză",
+      "name": "Literă latină majusculă Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "franceză · portugheză · catalană",
+      "name": "Literă latină majusculă C (sedilă)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "franceză · italiană · catalană",
+      "name": "Literă latină majusculă E (accent grav)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "franceză · spaniolă · maghiară · irlandeză",
+      "name": "Literă latină majusculă E (accent ascuțit)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "franceză · portugheză",
+      "name": "Literă latină majusculă E (accent circumflex)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "franceză · neerlandeză",
+      "name": "Literă latină majusculă E (tremă)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italiană · gaelică scoțiană",
+      "name": "Literă latină majusculă I (accent grav)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spaniolă · islandeză · irlandeză",
+      "name": "Literă latină majusculă I (accent ascuțit)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "franceză · română",
+      "name": "Literă latină majusculă I (accent circumflex)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "franceză · neerlandeză · catalană",
+      "name": "Literă latină majusculă I (tremă)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandeză",
+      "name": "Literă latină majusculă Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spaniolă",
+      "name": "Literă latină majusculă N (tildă)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italiană · catalană · gaelică scoțiană",
+      "name": "Literă latină majusculă O (accent grav)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spaniolă · poloneză · cehă · maghiară",
+      "name": "Literă latină majusculă O (accent ascuțit)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "franceză · portugheză",
+      "name": "Literă latină majusculă O (accent circumflex)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugheză · estonă",
+      "name": "Literă latină majusculă O (tildă)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "germană · suedeză · finlandeză · estonă",
+      "name": "Literă latină majusculă O (tremă)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "daneză · norvegiană",
+      "name": "Literă latină majusculă Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "franceză · italiană · gaelică scoțiană",
+      "name": "Literă latină majusculă U (accent grav)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spaniolă · irlandeză · islandeză · maghiară",
+      "name": "Literă latină majusculă U (accent ascuțit)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "franceză · galeză",
+      "name": "Literă latină majusculă U (accent circumflex)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "germană · maghiară · spaniolă",
+      "name": "Literă latină majusculă U (tremă)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandeză · cehă · slovacă",
+      "name": "Literă latină majusculă Y (accent ascuțit)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandeză",
+      "name": "Literă latină majusculă Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "germană",
+      "name": "Literă ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "franceză · italiană · catalană · gaelică scoțiană",
+      "name": "Literă latină minusculă a (accent grav)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spaniolă · portugheză · cehă · irlandeză",
+      "name": "Literă latină minusculă a (accent ascuțit)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "franceză · portugheză · română · galeză",
+      "name": "Literă latină minusculă a (accent circumflex)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugheză",
+      "name": "Literă latină minusculă a (tildă)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "germană · finlandeză · suedeză · estonă",
+      "name": "Literă latină minusculă a (tremă)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "suedeză · norvegiană · daneză",
+      "name": "Literă latină minusculă a (cerc deasupra)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "daneză · norvegiană · islandeză",
+      "name": "Literă æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "franceză · portugheză · catalană",
+      "name": "Literă latină minusculă c (sedilă)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "franceză · italiană · catalană",
+      "name": "Literă latină minusculă e (accent grav)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "franceză · spaniolă · maghiară · irlandeză",
+      "name": "Literă latină minusculă e (accent ascuțit)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "franceză · portugheză",
+      "name": "Literă latină minusculă e (accent circumflex)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "franceză · neerlandeză",
+      "name": "Literă latină minusculă e (tremă)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italiană · gaelică scoțiană",
+      "name": "Literă latină minusculă i (accent grav)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spaniolă · islandeză · irlandeză",
+      "name": "Literă latină minusculă i (accent ascuțit)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "franceză · română",
+      "name": "Literă latină minusculă i (accent circumflex)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "franceză · neerlandeză · catalană",
+      "name": "Literă latină minusculă i (tremă)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandeză",
+      "name": "Literă ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spaniolă",
+      "name": "Literă latină minusculă n (tildă)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italiană · catalană · gaelică scoțiană",
+      "name": "Literă latină minusculă o (accent grav)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spaniolă · poloneză · cehă · maghiară",
+      "name": "Literă latină minusculă o (accent ascuțit)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "franceză · portugheză",
+      "name": "Literă latină minusculă o (accent circumflex)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugheză · estonă",
+      "name": "Literă latină minusculă o (tildă)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "germană · suedeză · finlandeză · estonă",
+      "name": "Literă latină minusculă o (tremă)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "daneză · norvegiană",
+      "name": "Literă ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "franceză · italiană · gaelică scoțiană",
+      "name": "Literă latină minusculă u (accent grav)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spaniolă · irlandeză · islandeză · maghiară",
+      "name": "Literă latină minusculă u (accent ascuțit)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "franceză · galeză",
+      "name": "Literă latină minusculă u (accent circumflex)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "germană · maghiară · spaniolă",
+      "name": "Literă latină minusculă u (tremă)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandeză · cehă · slovacă",
+      "name": "Literă latină minusculă y (accent ascuțit)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandeză",
+      "name": "Literă þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "franceză · galeză",
+      "name": "Literă latină minusculă y (tremă)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă A (macron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă a (macron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "română",
+      "name": "Literă latină majusculă A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "română",
+      "name": "Literă latină minusculă a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "poloneză · lituaniană",
+      "name": "Literă latină majusculă A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "poloneză · lituaniană",
+      "name": "Literă latină minusculă a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "poloneză · croată",
+      "name": "Literă latină majusculă C (accent ascuțit)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "poloneză · croată",
+      "name": "Literă latină minusculă c (accent ascuțit)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă C (accent circumflex)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă c (accent circumflex)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină majusculă C (caron)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină minusculă c (caron)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină majusculă D (caron)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină minusculă d (caron)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină majusculă Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă E (macron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă e (macron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină majusculă E (punct deasupra)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină minusculă e (punct deasupra)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "poloneză · lituaniană",
+      "name": "Literă latină majusculă E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "poloneză · lituaniană",
+      "name": "Literă latină minusculă e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină majusculă E (caron)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină minusculă e (caron)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă G (accent circumflex)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă g (accent circumflex)"
+    },
+    "Latin/0120": {
+      "name": "Literă latină majusculă G (punct deasupra)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Literă latină minusculă g (punct deasupra)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă G (sedilă)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă g (sedilă)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă H (accent circumflex)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă h (accent circumflex)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă I (macron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă i (macron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină majusculă I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină minusculă i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "neerlandeză",
+      "name": "Literă latină majusculă IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "neerlandeză",
+      "name": "Literă latină minusculă ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă J (accent circumflex)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă j (accent circumflex)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă K (sedilă)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă k (sedilă)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină majusculă L (accent ascuțit)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină minusculă l (accent ascuțit)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă L (sedilă)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă l (sedilă)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină majusculă L (caron)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină minusculă l (caron)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină majusculă Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "poloneză",
+      "name": "Literă ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină majusculă N (accent ascuțit)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină minusculă n (accent ascuțit)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină majusculă N (sedilă)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "letonă",
+      "name": "Literă latină minusculă n (sedilă)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină majusculă N (caron)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină minusculă n (caron)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "maghiară",
+      "name": "Literă latină majusculă O (accent ascuțit dublu)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "maghiară",
+      "name": "Literă latină minusculă o (accent ascuțit dublu)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "franceză",
+      "name": "Literă latină majusculă Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "franceză",
+      "name": "Literă œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină majusculă R (accent ascuțit)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovacă",
+      "name": "Literă latină minusculă r (accent ascuțit)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină majusculă R (caron)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină minusculă r (caron)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină majusculă S (accent ascuțit)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină minusculă s (accent ascuțit)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă S (accent circumflex)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă s (accent circumflex)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină majusculă S (caron)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină minusculă s (caron)"
+    },
+    "Latin/0162": {
+      "name": "Literă latină majusculă T (sedilă)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Literă latină minusculă t (sedilă)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină majusculă T (caron)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "cehă · slovacă",
+      "name": "Literă latină minusculă t (caron)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "letonă · lituaniană",
+      "name": "Literă latină majusculă U (macron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "letonă · lituaniană",
+      "name": "Literă latină minusculă u (macron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină majusculă U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Literă latină minusculă u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină majusculă U (cerc deasupra)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "cehă",
+      "name": "Literă latină minusculă u (cerc deasupra)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "maghiară",
+      "name": "Literă latină majusculă U (accent ascuțit dublu)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "maghiară",
+      "name": "Literă latină minusculă u (accent ascuțit dublu)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină majusculă U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "lituaniană",
+      "name": "Literă latină minusculă u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă W (accent circumflex)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă w (accent circumflex)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă Y (accent circumflex)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă y (accent circumflex)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "franceză · galeză",
+      "name": "Literă latină majusculă Y (tremă)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină majusculă Z (accent ascuțit)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină minusculă z (accent ascuțit)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină majusculă Z (punct deasupra)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "poloneză",
+      "name": "Literă latină minusculă z (punct deasupra)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină majusculă Z (caron)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "cehă · slovacă · croată · slovenă",
+      "name": "Literă latină minusculă z (caron)"
+    },
+    "Latin/018F": {
+      "name": "Literă latină majusculă Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină majusculă DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Digraf latin cu prima literă majusculă Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină minusculă dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină majusculă LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Digraf latin cu prima literă majusculă Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină minusculă lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină majusculă NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Digraf latin cu prima literă majusculă Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "croată · sârbă",
+      "name": "Literă latină minusculă nj"
+    },
+    "Latin/01E6": {
+      "name": "Literă latină majusculă G (caron)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Literă latină minusculă g (caron)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Literă latină minusculă j (caron)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Literă latină majusculă DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Digraf latin cu prima literă majusculă Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Literă latină minusculă dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "română",
+      "name": "Literă latină majusculă S (virgulă dedesubt)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "română",
+      "name": "Literă latină minusculă s (virgulă dedesubt)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "română",
+      "name": "Literă latină majusculă T (virgulă dedesubt)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "română",
+      "name": "Literă latină minusculă t (virgulă dedesubt)"
+    },
+    "Latin/0259": {
+      "name": "Literă ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Literă latină majusculă H (punct dedesubt)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Literă latină minusculă h (punct dedesubt)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Literă latină majusculă L (punct dedesubt)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Literă latină minusculă l (punct dedesubt)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă W (accent grav)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă w (accent grav)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă W (accent ascuțit)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă w (accent ascuțit)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă W (tremă)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă w (tremă)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "germană",
+      "name": "Literă latină majusculă ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină majusculă Y (accent grav)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "galeză",
+      "name": "Literă latină minusculă y (accent grav)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "negație logică"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Semn plus-minus"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Semn de înmulțire"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Semn de împărțire"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "numere complexe"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "numere naturale"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "numere raționale"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "numere reale"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "numere întregi"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Pentru orice"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "complementul mulțimii"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Derivată parțială"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Există"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "nu există"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Mulțime vidă"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Aparține mulțimii"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Nu aparține mulțimii"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "operatorul de produs"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Sumă"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Semn matematic minus"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "minus sau plus"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "operator cu punct plin"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Radical"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "proporțional cu"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Infinit"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "și logic"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "sau logic"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Intersecție"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Reuniune"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integrală"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "prin urmare"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "deoarece"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "aproximativ egal",
+      "note": "În funcție de domeniu, poate indica egalitate aproximativă, congruență sau izomorfism"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Aproximativ egal"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "definit ca"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "egalitate estimată",
+      "note": "Poate exprima o estimare sau o corespondență, în funcție de context"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "egal prin definiție"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "egalitate de verificat"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Diferit de"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identic cu"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "neidentic cu"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Mai mic sau egal"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Mai mare sau egal"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "mult mai mic decât"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "mult mai mare decât"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "mai mic sau aproximativ egal"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "mai mare sau aproximativ egal"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Submulțime"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "supramulțime"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Submulțime sau egal"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "supramulțime sau egal"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "plus încercuit"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "înmulțire încercuită"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "punct de înmulțire"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "paranteză unghiulară stângă"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "paranteză unghiulară dreaptă"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "paranteză unghiulară dublă stângă"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "paranteză unghiulară dublă dreaptă"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Semn de exclamare inversat"
+    },
+    "PK/punct/00AB": {
+      "name": "Ghilimele unghiulare · Ghilimele unghiulare duble"
+    },
+    "PK/punct/00BB": {
+      "name": "Ghilimele unghiulare · Ghilimele unghiulare duble"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Semn de întrebare inversat"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Linie de pauză"
+    },
+    "PK/punct/2014": {
+      "name": "Linie de dialog"
+    },
+    "PK/punct/2018": {
+      "name": "Ghilimele simple"
+    },
+    "PK/punct/2019": {
+      "name": "Ghilimele simple"
+    },
+    "PK/punct/201A": {
+      "name": "Ghilimele simple joase"
+    },
+    "PK/punct/201C": {
+      "name": "Ghilimele duble"
+    },
+    "PK/punct/201D": {
+      "name": "Ghilimele rotunde"
+    },
+    "PK/punct/201E": {
+      "name": "Ghilimele rotunde · Ghilimele duble joase"
+    },
+    "PK/punct/2026": {
+      "example": "Și apoi…",
+      "name": "Puncte de suspensie"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Minut de arc"
+    },
+    "PK/punct/2039": {
+      "name": "Ghilimele unghiulare simple"
+    },
+    "PK/punct/203A": {
+      "name": "Ghilimele unghiulare simple"
+    },
+    "PK/spacing/00A0": {
+      "name": "Spațiu neseparator"
+    },
+    "PK/spacing/202F": {
+      "name": "Spațiu îngust fără întrerupere"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Rădăcină cubică"
+    },
+    "Pinyin/00E0": {
+      "name": "vocală a",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/00E1": {
+      "name": "vocală a",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/00E8": {
+      "name": "vocală e",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/00E9": {
+      "name": "vocală e",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/00EA": {
+      "name": "vocală ê",
+      "note": "Scriere independentă rară pentru vocala [ɛ] din ie și üe (ye și yue fără consoană inițială), diferită de e obișnuit [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "vocală i",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/00ED": {
+      "name": "vocală i",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/00F2": {
+      "name": "vocală o",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/00F3": {
+      "name": "vocală o",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/00F9": {
+      "name": "vocală u",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/00FA": {
+      "name": "vocală u",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/00FC": {
+      "name": "vocală ü",
+      "note": "ü reprezintă o vocală anterioară închisă rotunjită. Punctele se omit în ju, qu, xu, yu, dar se păstrează în nü și lü."
+    },
+    "Pinyin/0101": {
+      "name": "vocală a",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/0109": {
+      "name": "abreviere pinyin ĉ",
+      "note": "Abreviere rară pentru ch, permisă de schema Hanyu Pinyin la notarea pronunției caracterelor chinezești."
+    },
+    "Pinyin/0113": {
+      "name": "vocală e",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/011B": {
+      "name": "vocală e",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/012B": {
+      "name": "vocală i",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/0144": {
+      "name": "nazală silabică n",
+      "note": "ton ascendent (al doilea ton); Notație rară de dicționar pentru nazala silabică n într-o interjecție precum 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "nazală silabică n",
+      "note": "ton descendent-ascendent (al treilea ton); Notație rară de dicționar pentru nazala silabică n într-o interjecție precum 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "abreviere pinyin ŋ",
+      "note": "Abreviere rară pentru ng, permisă de schema Hanyu Pinyin la notarea pronunției caracterelor chinezești."
+    },
+    "Pinyin/014D": {
+      "name": "vocală o",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/015D": {
+      "name": "abreviere pinyin ŝ",
+      "note": "Abreviere rară pentru sh, permisă de schema Hanyu Pinyin la notarea pronunției caracterelor chinezești."
+    },
+    "Pinyin/016B": {
+      "name": "vocală u",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/01CE": {
+      "name": "vocală a",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/01D0": {
+      "name": "vocală i",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/01D2": {
+      "name": "vocală o",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/01D4": {
+      "name": "vocală u",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/01D6": {
+      "name": "vocală ü",
+      "note": "ton înalt și uniform (primul ton)"
+    },
+    "Pinyin/01D8": {
+      "name": "vocală ü",
+      "note": "ton ascendent (al doilea ton)"
+    },
+    "Pinyin/01DA": {
+      "name": "vocală ü",
+      "note": "ton descendent-ascendent (al treilea ton)"
+    },
+    "Pinyin/01DC": {
+      "name": "vocală ü",
+      "note": "ton descendent (al patrulea ton)"
+    },
+    "Pinyin/01F9": {
+      "name": "nazală silabică n",
+      "note": "ton descendent (al patrulea ton); Notație rară de dicționar pentru nazala silabică n într-o interjecție precum 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "nazală silabică m",
+      "note": "ton ascendent (al doilea ton); Notație rară de dicționar pentru nazala silabică m într-o interjecție precum 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "abreviere pinyin ẑ",
+      "note": "Abreviere rară pentru zh, permisă de schema Hanyu Pinyin la notarea pronunției caracterelor chinezești."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Semnul paragrafului"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Simbolul drepturilor de autor"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Simbolul mărcii înregistrate"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Semnul gradului"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "semn de paragraf"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "pumnal"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "pumnal dublu"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "marcator de listă"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "semn de promilă"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "semn pentru zece mii"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Secundă de arc"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "prim triplu"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "semn de referință"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "prim cvadruplu"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Semnul numărului"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "drept de autor pentru înregistrare sonoră"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Simbolul mărcii comerciale"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Simbolul diametrului"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "pătrat negru mic"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "marcator de listă gol"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "bifă"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "bifă groasă"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "cruce"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "cruce groasă"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Exponent 2",
+      "note": "La pătrat"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Exponent 3",
+      "note": "La cub"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Exponent 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Exponent h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Exponent j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Exponent r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Exponent w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Exponent y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Exponent l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Exponent s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Exponent x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Exponent a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Exponent b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Exponent d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Exponent e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Exponent g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Exponent k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Exponent m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Exponent o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Exponent p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Exponent t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Exponent u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Exponent v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Indice i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Indice r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Indice u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Indice v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Exponent c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Exponent f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Exponent z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Exponent 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Exponent i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Exponent 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Exponent 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Exponent 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Exponent 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Exponent 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Exponent 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Exponent +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Exponent -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Exponent ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Exponent ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Exponent )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Exponent n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Indice 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Indice 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Indice 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Indice 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Indice 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Indice 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Indice 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Indice 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Indice 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Indice 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Indice +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Indice -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Indice ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Indice ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Indice )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Indice a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Indice e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Indice o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Indice x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Indice h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Indice k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Indice l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Indice m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Indice n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Indice p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Indice s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Indice t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Indice j"
+    },
+    "literal.grave": {
+      "name": "Accent grav"
+    },
+    "literal/!": {
+      "name": "Semnul exclamării"
+    },
+    "literal/\"": {
+      "name": "Ghilimele duble drepte"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Semnul procentului"
+    },
+    "literal/'": {
+      "name": "Apostrof drept"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Asterisc"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Semn plus"
+    },
+    "literal/-": {
+      "name": "Cratimă-minus"
+    },
+    "literal/.": {
+      "name": "Punct"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Bară oblică"
+    },
+    "literal/<": {
+      "name": "Semn mai mic decât"
+    },
+    "literal/=": {
+      "name": "Semn egal"
+    },
+    "literal/>": {
+      "name": "Semn mai mare decât"
+    },
+    "literal/?": {
+      "name": "Semnul întrebării"
+    },
+    "literal/A": {
+      "name": "Literă latină majusculă A"
+    },
+    "literal/AA": {
+      "name": "Combinație de litere latine AA"
+    },
+    "literal/AE": {
+      "name": "Combinație de litere latine AE"
+    },
+    "literal/Aa": {
+      "name": "Combinație de litere latine Aa"
+    },
+    "literal/Ae": {
+      "name": "Combinație de litere latine Ae"
+    },
+    "literal/B": {
+      "name": "Literă latină majusculă B"
+    },
+    "literal/C": {
+      "name": "Literă latină majusculă C"
+    },
+    "literal/D": {
+      "name": "Literă latină majusculă D"
+    },
+    "literal/DH": {
+      "name": "Combinație de litere latine DH"
+    },
+    "literal/DZ": {
+      "name": "Combinație de litere latine DZ"
+    },
+    "literal/Dh": {
+      "name": "Combinație de litere latine Dh"
+    },
+    "literal/Dz": {
+      "name": "Combinație de litere latine Dz"
+    },
+    "literal/E": {
+      "name": "Literă latină majusculă E"
+    },
+    "literal/F": {
+      "name": "Literă latină majusculă F"
+    },
+    "literal/G": {
+      "name": "Literă latină majusculă G"
+    },
+    "literal/H": {
+      "name": "Literă latină majusculă H"
+    },
+    "literal/I": {
+      "name": "Literă latină majusculă I"
+    },
+    "literal/IJ": {
+      "name": "Combinație de litere latine IJ"
+    },
+    "literal/Ij": {
+      "name": "Combinație de litere latine Ij"
+    },
+    "literal/J": {
+      "name": "Literă latină majusculă J"
+    },
+    "literal/K": {
+      "name": "Literă latină majusculă K"
+    },
+    "literal/L": {
+      "name": "Literă latină majusculă L"
+    },
+    "literal/LJ": {
+      "name": "Combinație de litere latine LJ"
+    },
+    "literal/Lj": {
+      "name": "Combinație de litere latine Lj"
+    },
+    "literal/M": {
+      "name": "Literă latină majusculă M"
+    },
+    "literal/N": {
+      "name": "Literă latină majusculă N"
+    },
+    "literal/NJ": {
+      "name": "Combinație de litere latine NJ"
+    },
+    "literal/Nj": {
+      "name": "Combinație de litere latine Nj"
+    },
+    "literal/O": {
+      "name": "Literă latină majusculă O"
+    },
+    "literal/OE": {
+      "name": "Combinație de litere latine OE"
+    },
+    "literal/Oe": {
+      "name": "Combinație de litere latine Oe"
+    },
+    "literal/P": {
+      "name": "Literă latină majusculă P"
+    },
+    "literal/Q": {
+      "name": "Literă latină majusculă Q"
+    },
+    "literal/R": {
+      "name": "Literă latină majusculă R"
+    },
+    "literal/S": {
+      "name": "Literă latină majusculă S"
+    },
+    "literal/SS": {
+      "name": "Combinație de litere latine SS"
+    },
+    "literal/Ss": {
+      "name": "Combinație de litere latine Ss"
+    },
+    "literal/T": {
+      "name": "Literă latină majusculă T"
+    },
+    "literal/TH": {
+      "name": "Combinație de litere latine TH"
+    },
+    "literal/TM": {
+      "name": "Combinație de litere latine TM"
+    },
+    "literal/Th": {
+      "name": "Combinație de litere latine Th"
+    },
+    "literal/U": {
+      "name": "Literă latină majusculă U"
+    },
+    "literal/UE": {
+      "name": "Combinație de litere latine UE"
+    },
+    "literal/Ue": {
+      "name": "Combinație de litere latine Ue"
+    },
+    "literal/V": {
+      "name": "Literă latină majusculă V"
+    },
+    "literal/W": {
+      "name": "Literă latină majusculă W"
+    },
+    "literal/X": {
+      "name": "Literă latină majusculă X"
+    },
+    "literal/Y": {
+      "name": "Literă latină majusculă Y"
+    },
+    "literal/Z": {
+      "name": "Literă latină majusculă Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Accent circumflex"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Linie de subliniere"
+    },
+    "literal/a": {
+      "name": "Literă latină minusculă a"
+    },
+    "literal/aa": {
+      "name": "Combinație de litere latine aa"
+    },
+    "literal/ae": {
+      "name": "Combinație de litere latine ae"
+    },
+    "literal/b": {
+      "name": "Literă latină minusculă b"
+    },
+    "literal/c": {
+      "name": "Literă latină minusculă c"
+    },
+    "literal/d": {
+      "name": "Literă latină minusculă d"
+    },
+    "literal/dh": {
+      "name": "Combinație de litere latine dh"
+    },
+    "literal/dz": {
+      "name": "Combinație de litere latine dz"
+    },
+    "literal/e": {
+      "name": "Literă latină minusculă e"
+    },
+    "literal/f": {
+      "name": "Literă latină minusculă f"
+    },
+    "literal/g": {
+      "name": "Literă latină minusculă g"
+    },
+    "literal/h": {
+      "name": "Literă latină minusculă h"
+    },
+    "literal/i": {
+      "name": "Literă latină minusculă i"
+    },
+    "literal/ij": {
+      "name": "Combinație de litere latine ij"
+    },
+    "literal/j": {
+      "name": "Literă latină minusculă j"
+    },
+    "literal/k": {
+      "name": "Literă latină minusculă k"
+    },
+    "literal/l": {
+      "name": "Literă latină minusculă l"
+    },
+    "literal/lj": {
+      "name": "Combinație de litere latine lj"
+    },
+    "literal/m": {
+      "name": "Literă latină minusculă m"
+    },
+    "literal/n": {
+      "name": "Literă latină minusculă n"
+    },
+    "literal/nj": {
+      "name": "Combinație de litere latine nj"
+    },
+    "literal/o": {
+      "name": "Literă latină minusculă o"
+    },
+    "literal/oe": {
+      "name": "Combinație de litere latine oe"
+    },
+    "literal/p": {
+      "name": "Literă latină minusculă p"
+    },
+    "literal/q": {
+      "name": "Literă latină minusculă q"
+    },
+    "literal/r": {
+      "name": "Literă latină minusculă r"
+    },
+    "literal/s": {
+      "name": "Literă latină minusculă s"
+    },
+    "literal/ss": {
+      "name": "Combinație de litere latine ss"
+    },
+    "literal/t": {
+      "name": "Literă latină minusculă t"
+    },
+    "literal/th": {
+      "name": "Combinație de litere latine th"
+    },
+    "literal/tm": {
+      "name": "Combinație de litere latine tm"
+    },
+    "literal/u": {
+      "name": "Literă latină minusculă u"
+    },
+    "literal/ue": {
+      "name": "Combinație de litere latine ue"
+    },
+    "literal/v": {
+      "name": "Literă latină minusculă v"
+    },
+    "literal/w": {
+      "name": "Literă latină minusculă w"
+    },
+    "literal/x": {
+      "name": "Literă latină minusculă x"
+    },
+    "literal/y": {
+      "name": "Literă latină minusculă y"
+    },
+    "literal/z": {
+      "name": "Literă latină minusculă z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tildă",
+      "note": "Caracter ASCII U+007E; în căile sistemelor de tip Unix, ~ desemnează adesea directorul personal."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "ro-RO",
+  "reviewed": false,
+  "schema": 1
+}

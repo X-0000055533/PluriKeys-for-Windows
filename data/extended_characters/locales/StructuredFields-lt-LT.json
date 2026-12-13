@@ -1,0 +1,3007 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Rodyklė į kairę"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Rodyklė aukštyn"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Rodyklė į dešinę"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Rodyklė žemyn"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Dvikryptė rodyklė"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Rodyklė aukštyn / Rodyklė žemyn"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Rodyklė aukštyn / Rodyklė į kairę"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Rodyklė aukštyn / Rodyklė į dešinę"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Rodyklė žemyn / Rodyklė į dešinę"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Rodyklė žemyn / Rodyklė į kairę"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Rodyklė į kairę · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Rodyklė į dešinę · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Dvikryptė rodyklė · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Dolerio ženklas",
+      "note": "Bendras JAV, Kanados, Australijos ir Honkongo dolerių, naujojo Taivano dolerio ir kitų valiutų ženklas."
+    },
+    "Currency/00A2": {
+      "name": "Cento ženklas",
+      "note": "JAV ir Kanados dolerių bei kitų valiutų cento bendras ženklas; 100 centų = 1 doleris."
+    },
+    "Currency/00A3": {
+      "name": "Didžiosios Britanijos svaras",
+      "note": "Valiutos kodas: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Jenos ir juanio ženklas",
+      "note": "Bendras Japonijos jenos ir žemyninėje Kinijoje naudojamo Kinijos juanio ženklas."
+    },
+    "Currency/0E3F": {
+      "name": "Tailando batas",
+      "note": "Valiutos kodas: THB"
+    },
+    "Currency/20A6": {
+      "name": "Nigerijos naira",
+      "note": "Valiutos kodas: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Vono ženklas",
+      "note": "Korėjos pusiasalyje plačiai naudojamas valiutos ženklas."
+    },
+    "Currency/20AA": {
+      "name": "Izraelio naujasis šekelis",
+      "note": "Valiutos kodas: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Euro ženklas",
+      "note": "Teisėtos valiutos, naudojamos Prancūzijoje, Vokietijoje, Nyderlanduose, Austrijoje, Ispanijoje ir kitose žemyninės Europos šalyse, ženklas. Kai kurios ES nepriklausančios valstybės ir teritorijos eurą taip pat vienašališkai naudoja kaip teisėtą mokėjimo priemonę arba faktiškai kaip pagrindinę apyvartoje esančią valiutą."
+    },
+    "Currency/20B4": {
+      "name": "Ukrainos grivina",
+      "note": "Valiutos kodas: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Kazachstano tengė",
+      "note": "Valiutos kodas: KZT"
+    },
+    "Currency/20B9": {
+      "name": "Indijos rupija",
+      "note": "Valiutos kodas: INR"
+    },
+    "Currency/20BD": {
+      "name": "Rusijos rublis",
+      "note": "Valiutos kodas: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Dažnai vartojama santrumpa: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Kirilicos didžioji raidė Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Kirilicos didžioji raidė Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Kirilicos didžioji raidė ukrainietiška Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Kirilicos didžioji raidė baltarusiška-ukrainietiška I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Kirilicos didžioji raidė Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Kirilicos didžioji raidė Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Kirilicos didžioji raidė Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Kirilicos didžioji raidė Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Kirilicos didžioji raidė Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Kirilicos didžioji raidė I su graviu",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Kirilicos didžioji raidė trumpoji U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Kirilicos didžioji raidė Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Kirilicos didžioji raidė A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Kirilicos didžioji raidė Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Kirilicos didžioji raidė Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Kirilicos didžioji raidė Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Kirilicos didžioji raidė De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Kirilicos didžioji raidė Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Kirilicos didžioji raidė Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Kirilicos didžioji raidė Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Kirilicos didžioji raidė I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Kirilicos didžioji raidė trumpoji I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Kirilicos didžioji raidė Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Kirilicos didžioji raidė El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Kirilicos didžioji raidė Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Kirilicos didžioji raidė En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Kirilicos didžioji raidė O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Kirilicos didžioji raidė Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Kirilicos didžioji raidė Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Kirilicos didžioji raidė Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Kirilicos didžioji raidė Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Kirilicos didžioji raidė U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Kirilicos didžioji raidė Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Kirilicos didžioji raidė Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Kirilicos didžioji raidė Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Kirilicos didžioji raidė Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Kirilicos didžioji raidė Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Kirilicos didžioji raidė Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Kirilicos didžioji raidė kietasis ženklas",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Kirilicos didžioji raidė Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Kirilicos didžioji raidė minkštumo ženklas",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Kirilicos didžioji raidė E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Kirilicos didžioji raidė Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Kirilicos didžioji raidė Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Kirilicos mažoji raidė A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Kirilicos mažoji raidė Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Kirilicos mažoji raidė Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Kirilicos mažoji raidė Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Kirilicos mažoji raidė De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Kirilicos mažoji raidė Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Kirilicos mažoji raidė Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Kirilicos mažoji raidė Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Kirilicos mažoji raidė I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Kirilicos mažoji raidė trumpoji I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Kirilicos mažoji raidė Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Kirilicos mažoji raidė El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Kirilicos mažoji raidė Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Kirilicos mažoji raidė En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Kirilicos mažoji raidė O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Kirilicos mažoji raidė Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Kirilicos mažoji raidė Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Kirilicos mažoji raidė Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Kirilicos mažoji raidė Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Kirilicos mažoji raidė U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Kirilicos mažoji raidė Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Kirilicos mažoji raidė Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Kirilicos mažoji raidė Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Kirilicos mažoji raidė Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Kirilicos mažoji raidė Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Kirilicos mažoji raidė Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Kirilicos mažoji raidė kietasis ženklas",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Kirilicos mažoji raidė Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Kirilicos mažoji raidė minkštumo ženklas",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Kirilicos mažoji raidė E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Kirilicos mažoji raidė Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Kirilicos mažoji raidė Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Kirilicos mažoji raidė Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Kirilicos mažoji raidė Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Kirilicos mažoji raidė ukrainietiška Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Kirilicos mažoji raidė baltarusiška-ukrainietiška I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Kirilicos mažoji raidė Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Kirilicos mažoji raidė Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Kirilicos mažoji raidė Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Kirilicos mažoji raidė Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Kirilicos mažoji raidė Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Kirilicos mažoji raidė I su graviu",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Kirilicos mažoji raidė trumpoji U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Kirilicos mažoji raidė Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Kirilicos didžioji raidė Ghe su viršutiniu kabliuku",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Kirilicos mažoji raidė Ghe su viršutiniu kabliuku",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Trupmena 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Trupmena 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Trupmena 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Trupmena 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Trupmena 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Trupmena 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Trupmena 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Trupmena 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Trupmena 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Trupmena 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Trupmena 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Trupmena 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Trupmena 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Trupmena 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Trupmena 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Trupmena 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Trupmena 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Trupmena 7/8"
+    },
+    "Greek/0391": {
+      "name": "Graikų didžioji raidė alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Graikų didžioji raidė beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Graikų didžioji raidė gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Graikų didžioji raidė delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Graikų didžioji raidė epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Graikų didžioji raidė zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Graikų didžioji raidė eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Graikų didžioji raidė teta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Graikų didžioji raidė jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Graikų didžioji raidė kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Graikų didžioji raidė lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Graikų didžioji raidė mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Graikų didžioji raidė ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Graikų didžioji raidė ksi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Graikų didžioji raidė omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Graikų didžioji raidė pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Graikų didžioji raidė ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Graikų didžioji raidė sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Graikų didžioji raidė tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Graikų didžioji raidė ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Graikų didžioji raidė fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Graikų didžioji raidė chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Graikų didžioji raidė psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Graikų didžioji raidė omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Graikų mažoji raidė alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Graikų mažoji raidė beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Graikų mažoji raidė gama",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Graikų mažoji raidė delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Graikų mažoji raidė epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Graikų mažoji raidė zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Graikų mažoji raidė eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Graikų mažoji raidė teta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Graikų mažoji raidė jota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Graikų mažoji raidė kapa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Graikų mažoji raidė lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Graikų mažoji raidė mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Graikų mažoji raidė ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Graikų mažoji raidė ksi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Graikų mažoji raidė omikron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Graikų mažoji raidė pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Graikų mažoji raidė ro",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Graikų mažoji raidė sigma (žodžio pabaigos forma)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Graikų mažoji raidė sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Graikų mažoji raidė tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Graikų mažoji raidė ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Graikų mažoji raidė fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Graikų mažoji raidė chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Graikų mažoji raidė psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Graikų mažoji raidė omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "beveik atvirasis priešakinis nelūpinis balsis",
+      "note": "[æ] · balsis"
+    },
+    "IPA/00E7": {
+      "name": "duslusis gomurinis pučiamasis priebalsis",
+      "note": "[ç] · priebalsis"
+    },
+    "IPA/00F0": {
+      "name": "skardusis dantinis pučiamasis priebalsis",
+      "note": "[ð] · priebalsis"
+    },
+    "IPA/00F8": {
+      "name": "pusiau uždarasis priešakinis lūpinis balsis",
+      "note": "[ø] · balsis"
+    },
+    "IPA/0127": {
+      "name": "duslusis ryklinis pučiamasis priebalsis",
+      "note": "[ħ] · priebalsis"
+    },
+    "IPA/014B": {
+      "name": "skardusis veliarinis nosinis priebalsis",
+      "note": "[ŋ] · priebalsis"
+    },
+    "IPA/0153": {
+      "name": "pusiau atvirasis priešakinis lūpinis balsis",
+      "note": "[œ] · balsis"
+    },
+    "IPA/0250": {
+      "name": "beveik atvirasis centrinis nelūpinis balsis",
+      "note": "[ɐ] · balsis"
+    },
+    "IPA/0251": {
+      "name": "atvirasis užpakalinis nelūpinis balsis",
+      "note": "[ɑ] · balsis"
+    },
+    "IPA/0251-0303": {
+      "name": "atvirasis užpakalinis nelūpinis nosinis balsis",
+      "note": "[ɑ̃] · balsis"
+    },
+    "IPA/0252": {
+      "name": "atvirasis užpakalinis lūpinis balsis",
+      "note": "[ɒ] · balsis"
+    },
+    "IPA/0253": {
+      "name": "skardusis abilūpinis implozyvus priebalsis",
+      "note": "[ɓ] · priebalsis"
+    },
+    "IPA/0254": {
+      "name": "pusiau atvirasis užpakalinis lūpinis balsis",
+      "note": "[ɔ] · balsis"
+    },
+    "IPA/0254-0303": {
+      "name": "pusiau atvirasis užpakalinis lūpinis nosinis balsis",
+      "note": "[ɔ̃] · balsis"
+    },
+    "IPA/0255": {
+      "name": "duslusis alveolinis-gomurinis pučiamasis priebalsis",
+      "note": "[ɕ] · priebalsis"
+    },
+    "IPA/0256": {
+      "name": "skardusis retrofleksinis sprogstamasis priebalsis",
+      "note": "[ɖ] · priebalsis"
+    },
+    "IPA/0257": {
+      "name": "skardusis alveolinis implozyvus priebalsis",
+      "note": "[ɗ] · priebalsis"
+    },
+    "IPA/0258": {
+      "name": "pusiau uždarasis centrinis nelūpinis balsis",
+      "note": "[ɘ] · balsis"
+    },
+    "IPA/0259": {
+      "name": "šva (vidutinio pakilimo centrinis balsis)",
+      "note": "[ə] · balsis"
+    },
+    "IPA/025A": {
+      "name": "rotizuotas šva",
+      "note": "[ɚ] · balsis"
+    },
+    "IPA/025B": {
+      "name": "pusiau atvirasis priešakinis nelūpinis balsis",
+      "note": "[ɛ] · balsis"
+    },
+    "IPA/025B-0303": {
+      "name": "pusiau atvirasis priešakinis nelūpinis nosinis balsis",
+      "note": "[ɛ̃] · balsis"
+    },
+    "IPA/025C": {
+      "name": "pusiau atvirasis centrinis nelūpinis balsis",
+      "note": "[ɜ] · balsis"
+    },
+    "IPA/025D": {
+      "name": "pusiau atvirasis centrinis rotizuotas balsis",
+      "note": "[ɝ] · balsis"
+    },
+    "IPA/025E": {
+      "name": "pusiau atvirasis centrinis lūpinis balsis",
+      "note": "[ɞ] · balsis"
+    },
+    "IPA/025F": {
+      "name": "skardusis gomurinis sprogstamasis priebalsis",
+      "note": "[ɟ] · priebalsis"
+    },
+    "IPA/0260": {
+      "name": "skardusis veliarinis implozyvus priebalsis",
+      "note": "[ɠ] · priebalsis"
+    },
+    "IPA/0261": {
+      "name": "skardusis veliarinis sprogstamasis priebalsis",
+      "note": "[ɡ] · priebalsis"
+    },
+    "IPA/0262": {
+      "name": "skardusis uvuliarinis sprogstamasis priebalsis",
+      "note": "[ɢ] · priebalsis"
+    },
+    "IPA/0263": {
+      "name": "skardusis veliarinis pučiamasis priebalsis",
+      "note": "[ɣ] · priebalsis"
+    },
+    "IPA/0264": {
+      "name": "pusiau uždarasis užpakalinis nelūpinis balsis",
+      "note": "[ɤ] · balsis"
+    },
+    "IPA/0265": {
+      "name": "skardusis lūpinis-gomurinis aproksimantas",
+      "note": "[ɥ] · priebalsis"
+    },
+    "IPA/0266": {
+      "name": "skardusis gerklinis pučiamasis priebalsis",
+      "note": "[ɦ] · priebalsis"
+    },
+    "IPA/0267": {
+      "name": "pučiamasis priebalsis su vienalaike postalveoline ir veline artikuliacija",
+      "note": "[ɧ] · priebalsis"
+    },
+    "IPA/0268": {
+      "name": "uždarasis centrinis nelūpinis balsis",
+      "note": "[ɨ] · balsis"
+    },
+    "IPA/026A": {
+      "name": "beveik uždarasis beveik priešakinis nelūpinis balsis",
+      "note": "[ɪ] · balsis"
+    },
+    "IPA/026A-0308": {
+      "name": "beveik uždarasis beveik priešakinis nelūpinis centralizuotas balsis",
+      "note": "[ɪ̈] · balsis"
+    },
+    "IPA/026B": {
+      "name": "veliarizuotas alveolinis šoninis aproksimantas",
+      "note": "[ɫ] · priebalsis"
+    },
+    "IPA/026C": {
+      "name": "duslusis alveolinis šoninis pučiamasis priebalsis",
+      "note": "[ɬ] · priebalsis"
+    },
+    "IPA/026D": {
+      "name": "skardusis retrofleksinis šoninis aproksimantas",
+      "note": "[ɭ] · priebalsis"
+    },
+    "IPA/026E": {
+      "name": "skardusis alveolinis šoninis pučiamasis priebalsis",
+      "note": "[ɮ] · priebalsis"
+    },
+    "IPA/026F": {
+      "name": "uždarasis užpakalinis nelūpinis balsis",
+      "note": "[ɯ] · balsis"
+    },
+    "IPA/0270": {
+      "name": "skardusis veliarinis aproksimantas",
+      "note": "[ɰ] · priebalsis"
+    },
+    "IPA/0271": {
+      "name": "skardusis lūpinis-dantinis nosinis priebalsis",
+      "note": "[ɱ] · priebalsis"
+    },
+    "IPA/0272": {
+      "name": "skardusis gomurinis nosinis priebalsis",
+      "note": "[ɲ] · priebalsis"
+    },
+    "IPA/0273": {
+      "name": "skardusis retrofleksinis nosinis priebalsis",
+      "note": "[ɳ] · priebalsis"
+    },
+    "IPA/0274": {
+      "name": "skardusis uvuliarinis nosinis priebalsis",
+      "note": "[ɴ] · priebalsis"
+    },
+    "IPA/0275": {
+      "name": "pusiau uždarasis centrinis lūpinis balsis",
+      "note": "[ɵ] · balsis"
+    },
+    "IPA/0276": {
+      "name": "atvirasis priešakinis lūpinis balsis",
+      "note": "[ɶ] · balsis"
+    },
+    "IPA/0278": {
+      "name": "duslusis abilūpinis pučiamasis priebalsis",
+      "note": "[ɸ] · priebalsis"
+    },
+    "IPA/0279": {
+      "name": "skardusis alveolinis aproksimantas",
+      "note": "[ɹ] · priebalsis"
+    },
+    "IPA/027A": {
+      "name": "skardusis alveolinis šoninis vienkartinio smūgio priebalsis",
+      "note": "[ɺ] · priebalsis"
+    },
+    "IPA/027B": {
+      "name": "skardusis retrofleksinis aproksimantas",
+      "note": "[ɻ] · priebalsis"
+    },
+    "IPA/027D": {
+      "name": "skardusis retrofleksinis vienkartinio smūgio priebalsis",
+      "note": "[ɽ] · priebalsis"
+    },
+    "IPA/027E": {
+      "name": "skardusis alveolinis vienkartinio smūgio priebalsis",
+      "note": "[ɾ] · priebalsis"
+    },
+    "IPA/0280": {
+      "name": "skardusis uvuliarinis virpamasis priebalsis",
+      "note": "[ʀ] · priebalsis"
+    },
+    "IPA/0281": {
+      "name": "skardusis uvuliarinis pučiamasis priebalsis",
+      "note": "[ʁ] · priebalsis"
+    },
+    "IPA/0282": {
+      "name": "duslusis retrofleksinis pučiamasis priebalsis",
+      "note": "[ʂ] · priebalsis"
+    },
+    "IPA/0283": {
+      "name": "duslusis postalveolinis pučiamasis priebalsis",
+      "note": "[ʃ] · priebalsis"
+    },
+    "IPA/0284": {
+      "name": "skardusis gomurinis implozyvus priebalsis",
+      "note": "[ʄ] · priebalsis"
+    },
+    "IPA/0288": {
+      "name": "duslusis retrofleksinis sprogstamasis priebalsis",
+      "note": "[ʈ] · priebalsis"
+    },
+    "IPA/0289": {
+      "name": "uždarasis centrinis lūpinis balsis",
+      "note": "[ʉ] · balsis"
+    },
+    "IPA/028A": {
+      "name": "beveik uždarasis beveik užpakalinis lūpinis balsis",
+      "note": "[ʊ] · balsis"
+    },
+    "IPA/028B": {
+      "name": "skardusis lūpinis-dantinis aproksimantas",
+      "note": "[ʋ] · priebalsis"
+    },
+    "IPA/028C": {
+      "name": "pusiau atvirasis užpakalinis nelūpinis balsis",
+      "note": "[ʌ] · balsis"
+    },
+    "IPA/028D": {
+      "name": "duslusis lūpinis-veliarinis pučiamasis priebalsis",
+      "note": "[ʍ] · priebalsis"
+    },
+    "IPA/028E": {
+      "name": "skardusis gomurinis šoninis aproksimantas",
+      "note": "[ʎ] · priebalsis"
+    },
+    "IPA/028F": {
+      "name": "beveik uždarasis beveik priešakinis lūpinis balsis",
+      "note": "[ʏ] · balsis"
+    },
+    "IPA/0290": {
+      "name": "skardusis retrofleksinis pučiamasis priebalsis",
+      "note": "[ʐ] · priebalsis"
+    },
+    "IPA/0291": {
+      "name": "skardusis alveolinis-gomurinis pučiamasis priebalsis",
+      "note": "[ʑ] · priebalsis"
+    },
+    "IPA/0292": {
+      "name": "skardusis postalveolinis pučiamasis priebalsis",
+      "note": "[ʒ] · priebalsis"
+    },
+    "IPA/0294": {
+      "name": "gerklinis sprogstamasis priebalsis",
+      "note": "[ʔ] · priebalsis"
+    },
+    "IPA/0295": {
+      "name": "skardusis ryklinis pučiamasis priebalsis",
+      "note": "[ʕ] · priebalsis"
+    },
+    "IPA/0299": {
+      "name": "skardusis abilūpinis virpamasis priebalsis",
+      "note": "[ʙ] · priebalsis"
+    },
+    "IPA/029B": {
+      "name": "skardusis uvuliarinis implozyvus priebalsis",
+      "note": "[ʛ] · priebalsis"
+    },
+    "IPA/029C": {
+      "name": "duslusis antgerklinis pučiamasis priebalsis",
+      "note": "[ʜ] · priebalsis"
+    },
+    "IPA/029D": {
+      "name": "skardusis gomurinis pučiamasis priebalsis",
+      "note": "[ʝ] · priebalsis"
+    },
+    "IPA/029F": {
+      "name": "skardusis veliarinis šoninis aproksimantas",
+      "note": "[ʟ] · priebalsis"
+    },
+    "IPA/02A1": {
+      "name": "antgerklinis sprogstamasis priebalsis",
+      "note": "[ʡ] · priebalsis"
+    },
+    "IPA/02A2": {
+      "name": "skardusis antgerklinis pučiamasis priebalsis",
+      "note": "[ʢ] · priebalsis"
+    },
+    "IPA/02B0": {
+      "name": "aspiracijos ženklas",
+      "note": "[tʰ] · diakritinis ženklas"
+    },
+    "IPA/02B2": {
+      "name": "palatalizacijos ženklas",
+      "note": "[tʲ] · diakritinis ženklas"
+    },
+    "IPA/02B7": {
+      "name": "labializacijos ženklas",
+      "note": "[tʷ] · diakritinis ženklas"
+    },
+    "IPA/02C8": {
+      "name": "pagrindinis kirtis",
+      "note": "[ˈa] · suprasegmentinis ženklas"
+    },
+    "IPA/02CC": {
+      "name": "antrinis kirtis",
+      "note": "[ˌa] · suprasegmentinis ženklas"
+    },
+    "IPA/03B2": {
+      "name": "skardusis abilūpinis pučiamasis priebalsis",
+      "note": "[β] · priebalsis"
+    },
+    "IPA/03B8": {
+      "name": "duslusis dantinis pučiamasis priebalsis",
+      "note": "[θ] · priebalsis"
+    },
+    "IPA/03C7": {
+      "name": "duslusis uvuliarinis pučiamasis priebalsis",
+      "note": "[χ] · priebalsis"
+    },
+    "IPA/2C71": {
+      "name": "skardusis lūpinis-dantinis vienkartinio smūgio priebalsis",
+      "note": "[ⱱ] · priebalsis"
+    },
+    "IPA/A78E": {
+      "name": "duslusis retrofleksinis šoninis pučiamasis priebalsis",
+      "note": "[ꞎ] · priebalsis"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "prancūzų · italų · katalonų · škotų (gėlų)",
+      "name": "Lotynų didžioji raidė A (kairinis kirtis)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "ispanų · portugalų · čekų · airių",
+      "name": "Lotynų didžioji raidė A (dešininis kirtis)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "prancūzų · portugalų · rumunų · valų",
+      "name": "Lotynų didžioji raidė A (cirkumfleksas)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portugalų",
+      "name": "Lotynų didžioji raidė A (tildė)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "vokiečių · suomių · švedų · estų",
+      "name": "Lotynų didžioji raidė A (diaerezė)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "švedų · norvegų · danų",
+      "name": "Lotynų didžioji raidė A (žiedelis viršuje)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "danų · norvegų · islandų",
+      "name": "Lotynų didžioji raidė Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "prancūzų · portugalų · katalonų",
+      "name": "Lotynų didžioji raidė C (sedilė)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "prancūzų · italų · katalonų",
+      "name": "Lotynų didžioji raidė E (kairinis kirtis)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "prancūzų · ispanų · vengrų · airių",
+      "name": "Lotynų didžioji raidė E (dešininis kirtis)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "prancūzų · portugalų",
+      "name": "Lotynų didžioji raidė E (cirkumfleksas)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "prancūzų · olandų",
+      "name": "Lotynų didžioji raidė E (diaerezė)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italų · škotų (gėlų)",
+      "name": "Lotynų didžioji raidė I (kairinis kirtis)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "ispanų · islandų · airių",
+      "name": "Lotynų didžioji raidė I (dešininis kirtis)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "prancūzų · rumunų",
+      "name": "Lotynų didžioji raidė I (cirkumfleksas)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "prancūzų · olandų · katalonų",
+      "name": "Lotynų didžioji raidė I (diaerezė)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandų",
+      "name": "Lotynų didžioji raidė Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "ispanų",
+      "name": "Lotynų didžioji raidė N (tildė)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italų · katalonų · škotų (gėlų)",
+      "name": "Lotynų didžioji raidė O (kairinis kirtis)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "ispanų · lenkų · čekų · vengrų",
+      "name": "Lotynų didžioji raidė O (dešininis kirtis)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "prancūzų · portugalų",
+      "name": "Lotynų didžioji raidė O (cirkumfleksas)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portugalų · estų",
+      "name": "Lotynų didžioji raidė O (tildė)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "vokiečių · švedų · suomių · estų",
+      "name": "Lotynų didžioji raidė O (diaerezė)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "danų · norvegų",
+      "name": "Lotynų didžioji raidė Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "prancūzų · italų · škotų (gėlų)",
+      "name": "Lotynų didžioji raidė U (kairinis kirtis)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "ispanų · airių · islandų · vengrų",
+      "name": "Lotynų didžioji raidė U (dešininis kirtis)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "prancūzų · valų",
+      "name": "Lotynų didžioji raidė U (cirkumfleksas)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "vokiečių · vengrų · ispanų",
+      "name": "Lotynų didžioji raidė U (diaerezė)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandų · čekų · slovakų",
+      "name": "Lotynų didžioji raidė Y (dešininis kirtis)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandų",
+      "name": "Lotynų didžioji raidė Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "vokiečių",
+      "name": "Raidė ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "prancūzų · italų · katalonų · škotų (gėlų)",
+      "name": "Lotynų mažoji raidė a (kairinis kirtis)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "ispanų · portugalų · čekų · airių",
+      "name": "Lotynų mažoji raidė a (dešininis kirtis)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "prancūzų · portugalų · rumunų · valų",
+      "name": "Lotynų mažoji raidė a (cirkumfleksas)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portugalų",
+      "name": "Lotynų mažoji raidė a (tildė)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "vokiečių · suomių · švedų · estų",
+      "name": "Lotynų mažoji raidė a (diaerezė)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "švedų · norvegų · danų",
+      "name": "Lotynų mažoji raidė a (žiedelis viršuje)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "danų · norvegų · islandų",
+      "name": "Raidė æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "prancūzų · portugalų · katalonų",
+      "name": "Lotynų mažoji raidė c (sedilė)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "prancūzų · italų · katalonų",
+      "name": "Lotynų mažoji raidė e (kairinis kirtis)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "prancūzų · ispanų · vengrų · airių",
+      "name": "Lotynų mažoji raidė e (dešininis kirtis)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "prancūzų · portugalų",
+      "name": "Lotynų mažoji raidė e (cirkumfleksas)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "prancūzų · olandų",
+      "name": "Lotynų mažoji raidė e (diaerezė)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italų · škotų (gėlų)",
+      "name": "Lotynų mažoji raidė i (kairinis kirtis)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "ispanų · islandų · airių",
+      "name": "Lotynų mažoji raidė i (dešininis kirtis)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "prancūzų · rumunų",
+      "name": "Lotynų mažoji raidė i (cirkumfleksas)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "prancūzų · olandų · katalonų",
+      "name": "Lotynų mažoji raidė i (diaerezė)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandų",
+      "name": "Raidė ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "ispanų",
+      "name": "Lotynų mažoji raidė n (tildė)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italų · katalonų · škotų (gėlų)",
+      "name": "Lotynų mažoji raidė o (kairinis kirtis)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "ispanų · lenkų · čekų · vengrų",
+      "name": "Lotynų mažoji raidė o (dešininis kirtis)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "prancūzų · portugalų",
+      "name": "Lotynų mažoji raidė o (cirkumfleksas)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portugalų · estų",
+      "name": "Lotynų mažoji raidė o (tildė)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "vokiečių · švedų · suomių · estų",
+      "name": "Lotynų mažoji raidė o (diaerezė)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "danų · norvegų",
+      "name": "Raidė ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "prancūzų · italų · škotų (gėlų)",
+      "name": "Lotynų mažoji raidė u (kairinis kirtis)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "ispanų · airių · islandų · vengrų",
+      "name": "Lotynų mažoji raidė u (dešininis kirtis)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "prancūzų · valų",
+      "name": "Lotynų mažoji raidė u (cirkumfleksas)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "vokiečių · vengrų · ispanų",
+      "name": "Lotynų mažoji raidė u (diaerezė)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandų · čekų · slovakų",
+      "name": "Lotynų mažoji raidė y (dešininis kirtis)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandų",
+      "name": "Raidė þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "prancūzų · valų",
+      "name": "Lotynų mažoji raidė y (diaerezė)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė A (makronas)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė a (makronas)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų didžioji raidė A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų mažoji raidė a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "lenkų · lietuvių",
+      "name": "Lotynų didžioji raidė A (nosinė (ogonek))"
+    },
+    "Latin/0105": {
+      "commonLanguages": "lenkų · lietuvių",
+      "name": "Lotynų mažoji raidė a (nosinė (ogonek))"
+    },
+    "Latin/0106": {
+      "commonLanguages": "lenkų · kroatų",
+      "name": "Lotynų didžioji raidė C (dešininis kirtis)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "lenkų · kroatų",
+      "name": "Lotynų mažoji raidė c (dešininis kirtis)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė C (cirkumfleksas)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė c (cirkumfleksas)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų didžioji raidė C (paukščiukas)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų mažoji raidė c (paukščiukas)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų didžioji raidė D (paukščiukas)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų mažoji raidė d (paukščiukas)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų didžioji raidė Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Raidė đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė E (makronas)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė e (makronas)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų didžioji raidė E (taškas viršuje)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų mažoji raidė e (taškas viršuje)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "lenkų · lietuvių",
+      "name": "Lotynų didžioji raidė E (nosinė (ogonek))"
+    },
+    "Latin/0119": {
+      "commonLanguages": "lenkų · lietuvių",
+      "name": "Lotynų mažoji raidė e (nosinė (ogonek))"
+    },
+    "Latin/011A": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų didžioji raidė E (paukščiukas)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų mažoji raidė e (paukščiukas)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė G (cirkumfleksas)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė g (cirkumfleksas)"
+    },
+    "Latin/0120": {
+      "name": "Lotynų didžioji raidė G (taškas viršuje)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Lotynų mažoji raidė g (taškas viršuje)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė G (sedilė)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė g (sedilė)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė H (cirkumfleksas)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė h (cirkumfleksas)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė I (makronas)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė i (makronas)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų didžioji raidė I (nosinė (ogonek))"
+    },
+    "Latin/012F": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų mažoji raidė i (nosinė (ogonek))"
+    },
+    "Latin/0132": {
+      "commonLanguages": "olandų",
+      "name": "Lotynų didžioji raidė IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "olandų",
+      "name": "Lotynų mažoji raidė ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė J (cirkumfleksas)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė j (cirkumfleksas)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė K (sedilė)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė k (sedilė)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų didžioji raidė L (dešininis kirtis)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų mažoji raidė l (dešininis kirtis)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė L (sedilė)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė l (sedilė)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų didžioji raidė L (paukščiukas)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų mažoji raidė l (paukščiukas)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų didžioji raidė Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "lenkų",
+      "name": "Raidė ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų didžioji raidė N (dešininis kirtis)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų mažoji raidė n (dešininis kirtis)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų didžioji raidė N (sedilė)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "latvių",
+      "name": "Lotynų mažoji raidė n (sedilė)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų didžioji raidė N (paukščiukas)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų mažoji raidė n (paukščiukas)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "vengrų",
+      "name": "Lotynų didžioji raidė O (dvigubas akūtas)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "vengrų",
+      "name": "Lotynų mažoji raidė o (dvigubas akūtas)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "prancūzų",
+      "name": "Lotynų didžioji raidė Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "prancūzų",
+      "name": "Raidė œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų didžioji raidė R (dešininis kirtis)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovakų",
+      "name": "Lotynų mažoji raidė r (dešininis kirtis)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų didžioji raidė R (paukščiukas)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų mažoji raidė r (paukščiukas)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų didžioji raidė S (dešininis kirtis)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų mažoji raidė s (dešininis kirtis)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė S (cirkumfleksas)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė s (cirkumfleksas)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų didžioji raidė S (paukščiukas)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų mažoji raidė s (paukščiukas)"
+    },
+    "Latin/0162": {
+      "name": "Lotynų didžioji raidė T (sedilė)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Lotynų mažoji raidė t (sedilė)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų didžioji raidė T (paukščiukas)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "čekų · slovakų",
+      "name": "Lotynų mažoji raidė t (paukščiukas)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "latvių · lietuvių",
+      "name": "Lotynų didžioji raidė U (makronas)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "latvių · lietuvių",
+      "name": "Lotynų mažoji raidė u (makronas)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų didžioji raidė U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Lotynų mažoji raidė u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų didžioji raidė U (žiedelis viršuje)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "čekų",
+      "name": "Lotynų mažoji raidė u (žiedelis viršuje)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "vengrų",
+      "name": "Lotynų didžioji raidė U (dvigubas akūtas)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "vengrų",
+      "name": "Lotynų mažoji raidė u (dvigubas akūtas)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų didžioji raidė U (nosinė (ogonek))"
+    },
+    "Latin/0173": {
+      "commonLanguages": "lietuvių",
+      "name": "Lotynų mažoji raidė u (nosinė (ogonek))"
+    },
+    "Latin/0174": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė W (cirkumfleksas)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė w (cirkumfleksas)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė Y (cirkumfleksas)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė y (cirkumfleksas)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "prancūzų · valų",
+      "name": "Lotynų didžioji raidė Y (diaerezė)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų didžioji raidė Z (dešininis kirtis)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų mažoji raidė z (dešininis kirtis)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų didžioji raidė Z (taškas viršuje)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "lenkų",
+      "name": "Lotynų mažoji raidė z (taškas viršuje)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų didžioji raidė Z (paukščiukas)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "čekų · slovakų · kroatų · slovėnų",
+      "name": "Lotynų mažoji raidė z (paukščiukas)"
+    },
+    "Latin/018F": {
+      "name": "Lotynų didžioji raidė Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų didžioji raidė DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotyniškas dviraidis su pirmąja didžiąja raide Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų mažoji raidė dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų didžioji raidė LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotyniškas dviraidis su pirmąja didžiąja raide Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų mažoji raidė lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų didžioji raidė NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotyniškas dviraidis su pirmąja didžiąja raide Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "kroatų · serbų",
+      "name": "Lotynų mažoji raidė nj"
+    },
+    "Latin/01E6": {
+      "name": "Lotynų didžioji raidė G (paukščiukas)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Lotynų mažoji raidė g (paukščiukas)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Lotynų mažoji raidė j (paukščiukas)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Lotynų didžioji raidė DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Lotyniškas dviraidis su pirmąja didžiąja raide Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Lotynų mažoji raidė dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų didžioji raidė S (kablelis apačioje)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų mažoji raidė s (kablelis apačioje)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų didžioji raidė T (kablelis apačioje)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rumunų",
+      "name": "Lotynų mažoji raidė t (kablelis apačioje)"
+    },
+    "Latin/0259": {
+      "name": "Raidė ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Lotynų didžioji raidė H (taškas apačioje)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Lotynų mažoji raidė h (taškas apačioje)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Lotynų didžioji raidė L (taškas apačioje)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Lotynų mažoji raidė l (taškas apačioje)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė W (kairinis kirtis)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė w (kairinis kirtis)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė W (dešininis kirtis)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė w (dešininis kirtis)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė W (diaerezė)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė w (diaerezė)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "vokiečių",
+      "name": "Lotynų didžioji raidė ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "valų",
+      "name": "Lotynų didžioji raidė Y (kairinis kirtis)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "valų",
+      "name": "Lotynų mažoji raidė y (kairinis kirtis)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "loginis neigimas"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Pliuso ir minuso ženklas"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Daugybos ženklas"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Dalybos ženklas"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "kompleksiniai skaičiai"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "natūralieji skaičiai"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "racionalieji skaičiai"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "realieji skaičiai"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "sveikieji skaičiai"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Visiems"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "aibės papildinys"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Dalinė išvestinė"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Egzistuoja"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "neegzistuoja"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Tuščioji aibė"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Priklauso aibei"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Nepriklauso aibei"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "sandaugos operatorius"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Suma"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Matematinis minuso ženklas"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "minusas arba pliusas"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "taško operatorius"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Kvadratinė šaknis"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "proporcinga"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Begalybė"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "loginis IR"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "loginis ARBA"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Aibių sankirta"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Aibių sąjunga"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integralas"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "todėl"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "nes"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "apytikriai lygu",
+      "note": "Priklausomai nuo srities gali reikšti apytikrę lygybę, kongruenciją arba izomorfizmą"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Apytikriai lygu"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "apibrėžiama kaip"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "įvertinta lygybė",
+      "note": "Priklausomai nuo konteksto gali žymėti įvertį arba atitiktį"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "lygu pagal apibrėžimą"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "tikrintina lygybė"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Nelygu"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "tapatu"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "netapatu"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Mažiau arba lygu"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Daugiau arba lygu"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "daug mažiau už"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "daug daugiau už"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "mažiau arba apytikriai lygu"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "daugiau arba apytikriai lygu"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Poaibis"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "viršaibis"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Poaibis arba lygu"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "viršaibis arba lygu"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "pliusas apskritime"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "daugyba apskritime"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "daugybos taškas"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "kairysis kampinis skliaustas"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "dešinysis kampinis skliaustas"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "kairysis dvigubas kampinis skliaustas"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "dešinysis dvigubas kampinis skliaustas"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Apverstas šauktukas"
+    },
+    "PK/punct/00AB": {
+      "name": "Dvigubos kampinės kabutės"
+    },
+    "PK/punct/00BB": {
+      "name": "Dvigubos kampinės kabutės"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Apverstas klaustukas"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Brūkšnys"
+    },
+    "PK/punct/2014": {
+      "name": "Ilgasis brūkšnys"
+    },
+    "PK/punct/2018": {
+      "name": "Viengubos kabutės (atidarymo arba uždarymo)"
+    },
+    "PK/punct/2019": {
+      "name": "Uždaromosios viengubos kabutės"
+    },
+    "PK/punct/201A": {
+      "name": "Atidaromosios viengubos kabutės · Žemos viengubos kabutės"
+    },
+    "PK/punct/201C": {
+      "name": "Uždaromosios kabutės"
+    },
+    "PK/punct/201D": {
+      "name": "Uždaromosios dvigubos kabutės"
+    },
+    "PK/punct/201E": {
+      "name": "Atidaromosios kabutės · Žemos dvigubos kabutės"
+    },
+    "PK/punct/2026": {
+      "example": "Ir tada…",
+      "name": "Daugtaškis"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Kampinė minutė"
+    },
+    "PK/punct/2039": {
+      "name": "Viengubos kampinės kabutės"
+    },
+    "PK/punct/203A": {
+      "name": "Viengubos kampinės kabutės"
+    },
+    "PK/spacing/00A0": {
+      "name": "Nepertraukiamas tarpas"
+    },
+    "PK/spacing/202F": {
+      "name": "Siauras nepertraukiamas tarpas"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Kubinė šaknis"
+    },
+    "Pinyin/00E0": {
+      "name": "balsis a",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/00E1": {
+      "name": "balsis a",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/00E8": {
+      "name": "balsis e",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/00E9": {
+      "name": "balsis e",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/00EA": {
+      "name": "balsis ê",
+      "note": "Reta savarankiška [ɛ] balsio rašyba ie ir üe junginiuose (ye ir yue be pradinio priebalsio); skiriasi nuo įprasto e [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "balsis i",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/00ED": {
+      "name": "balsis i",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/00F2": {
+      "name": "balsis o",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/00F3": {
+      "name": "balsis o",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/00F9": {
+      "name": "balsis u",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/00FA": {
+      "name": "balsis u",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/00FC": {
+      "name": "balsis ü",
+      "note": "ü žymi uždarą priešakinį lūpinį balsį. Taškai praleidžiami ju, qu, xu, yu, bet išlieka nü ir lü."
+    },
+    "Pinyin/0101": {
+      "name": "balsis a",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/0109": {
+      "name": "pinyin santrumpa ĉ",
+      "note": "Reta ch santrumpa, leidžiama Hanyu Pinyin schemoje kinų rašmenų tarimui žymėti."
+    },
+    "Pinyin/0113": {
+      "name": "balsis e",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/011B": {
+      "name": "balsis e",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/012B": {
+      "name": "balsis i",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/0144": {
+      "name": "skiemeninis nosinis garsas n",
+      "note": "kylantis tonas (antrasis tonas); Retas žodyno žymuo skiemeniniam nosiniam garsui n jaustuke, pvz., 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "skiemeninis nosinis garsas n",
+      "note": "krintantis–kylantis tonas (trečiasis tonas); Retas žodyno žymuo skiemeniniam nosiniam garsui n jaustuke, pvz., 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "pinyin santrumpa ŋ",
+      "note": "Reta ng santrumpa, leidžiama Hanyu Pinyin schemoje kinų rašmenų tarimui žymėti."
+    },
+    "Pinyin/014D": {
+      "name": "balsis o",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/015D": {
+      "name": "pinyin santrumpa ŝ",
+      "note": "Reta sh santrumpa, leidžiama Hanyu Pinyin schemoje kinų rašmenų tarimui žymėti."
+    },
+    "Pinyin/016B": {
+      "name": "balsis u",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/01CE": {
+      "name": "balsis a",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/01D0": {
+      "name": "balsis i",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/01D2": {
+      "name": "balsis o",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/01D4": {
+      "name": "balsis u",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/01D6": {
+      "name": "balsis ü",
+      "note": "aukštas lygus tonas (pirmasis tonas)"
+    },
+    "Pinyin/01D8": {
+      "name": "balsis ü",
+      "note": "kylantis tonas (antrasis tonas)"
+    },
+    "Pinyin/01DA": {
+      "name": "balsis ü",
+      "note": "krintantis–kylantis tonas (trečiasis tonas)"
+    },
+    "Pinyin/01DC": {
+      "name": "balsis ü",
+      "note": "krintantis tonas (ketvirtasis tonas)"
+    },
+    "Pinyin/01F9": {
+      "name": "skiemeninis nosinis garsas n",
+      "note": "krintantis tonas (ketvirtasis tonas); Retas žodyno žymuo skiemeniniam nosiniam garsui n jaustuke, pvz., 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "skiemeninis nosinis garsas m",
+      "note": "kylantis tonas (antrasis tonas); Retas žodyno žymuo skiemeniniam nosiniam garsui m jaustuke, pvz., 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "pinyin santrumpa ẑ",
+      "note": "Reta zh santrumpa, leidžiama Hanyu Pinyin schemoje kinų rašmenų tarimui žymėti."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Paragrafo ženklas"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Autorių teisių ženklas"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Registruoto prekių ženklo ženklas"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Laipsnio ženklas"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "pastraipos ženklas"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "durklo ženklas"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "dvigubas durklo ženklas"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "sąrašo taškas"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "promilės ženklas"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "ženklas dešimčiai tūkstančių"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Kampinė sekundė"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "trigubas primas"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "nuorodos ženklas"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "keturgubas primas"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Numerio ženklas"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "garso įrašo autorių teisių ženklas"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Prekių ženklo ženklas"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Skersmens ženklas"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "mažas juodas kvadratas"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "tuščias sąrašo taškas"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "varnelė"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "stora varnelė"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "kryželis"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "storas kryželis"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Viršutinis indeksas 2",
+      "note": "Kvadratu"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Viršutinis indeksas 3",
+      "note": "Kubu"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Viršutinis indeksas 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Viršutinis indeksas h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Viršutinis indeksas j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Viršutinis indeksas r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Viršutinis indeksas w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Viršutinis indeksas y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Viršutinis indeksas l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Viršutinis indeksas s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Viršutinis indeksas x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Viršutinis indeksas a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Viršutinis indeksas b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Viršutinis indeksas d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Viršutinis indeksas e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Viršutinis indeksas g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Viršutinis indeksas k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Viršutinis indeksas m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Viršutinis indeksas o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Viršutinis indeksas p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Viršutinis indeksas t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Viršutinis indeksas u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Viršutinis indeksas v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Apatinis indeksas i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Apatinis indeksas r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Apatinis indeksas u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Apatinis indeksas v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Viršutinis indeksas c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Viršutinis indeksas f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Viršutinis indeksas z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Viršutinis indeksas 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Viršutinis indeksas i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Viršutinis indeksas 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Viršutinis indeksas 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Viršutinis indeksas 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Viršutinis indeksas 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Viršutinis indeksas 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Viršutinis indeksas 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Viršutinis indeksas +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Viršutinis indeksas -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Viršutinis indeksas ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Viršutinis indeksas ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Viršutinis indeksas )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Viršutinis indeksas n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Apatinis indeksas 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Apatinis indeksas 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Apatinis indeksas 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Apatinis indeksas 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Apatinis indeksas 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Apatinis indeksas 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Apatinis indeksas 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Apatinis indeksas 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Apatinis indeksas 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Apatinis indeksas 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Apatinis indeksas +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Apatinis indeksas -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Apatinis indeksas ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Apatinis indeksas ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Apatinis indeksas )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Apatinis indeksas a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Apatinis indeksas e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Apatinis indeksas o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Apatinis indeksas x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Apatinis indeksas h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Apatinis indeksas k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Apatinis indeksas l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Apatinis indeksas m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Apatinis indeksas n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Apatinis indeksas p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Apatinis indeksas s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Apatinis indeksas t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Apatinis indeksas j"
+    },
+    "literal.grave": {
+      "name": "Gravis"
+    },
+    "literal/!": {
+      "name": "Šauktukas"
+    },
+    "literal/\"": {
+      "name": "Tiesios dvigubos kabutės"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Procento ženklas"
+    },
+    "literal/'": {
+      "name": "Tiesus apostrofas"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Žvaigždutė"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Pliuso ženklas"
+    },
+    "literal/-": {
+      "name": "Brūkšnelis-minusas"
+    },
+    "literal/.": {
+      "name": "Taškas"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Pasvirasis brūkšnys"
+    },
+    "literal/<": {
+      "name": "Mažiau negu ženklas"
+    },
+    "literal/=": {
+      "name": "Lygybės ženklas"
+    },
+    "literal/>": {
+      "name": "Daugiau negu ženklas"
+    },
+    "literal/?": {
+      "name": "Klaustukas"
+    },
+    "literal/A": {
+      "name": "Lotynų didžioji raidė A"
+    },
+    "literal/AA": {
+      "name": "Lotyniškų raidžių junginys AA"
+    },
+    "literal/AE": {
+      "name": "Lotyniškų raidžių junginys AE"
+    },
+    "literal/Aa": {
+      "name": "Lotyniškų raidžių junginys Aa"
+    },
+    "literal/Ae": {
+      "name": "Lotyniškų raidžių junginys Ae"
+    },
+    "literal/B": {
+      "name": "Lotynų didžioji raidė B"
+    },
+    "literal/C": {
+      "name": "Lotynų didžioji raidė C"
+    },
+    "literal/D": {
+      "name": "Lotynų didžioji raidė D"
+    },
+    "literal/DH": {
+      "name": "Lotyniškų raidžių junginys DH"
+    },
+    "literal/DZ": {
+      "name": "Lotyniškų raidžių junginys DZ"
+    },
+    "literal/Dh": {
+      "name": "Lotyniškų raidžių junginys Dh"
+    },
+    "literal/Dz": {
+      "name": "Lotyniškų raidžių junginys Dz"
+    },
+    "literal/E": {
+      "name": "Lotynų didžioji raidė E"
+    },
+    "literal/F": {
+      "name": "Lotynų didžioji raidė F"
+    },
+    "literal/G": {
+      "name": "Lotynų didžioji raidė G"
+    },
+    "literal/H": {
+      "name": "Lotynų didžioji raidė H"
+    },
+    "literal/I": {
+      "name": "Lotynų didžioji raidė I"
+    },
+    "literal/IJ": {
+      "name": "Lotyniškų raidžių junginys IJ"
+    },
+    "literal/Ij": {
+      "name": "Lotyniškų raidžių junginys Ij"
+    },
+    "literal/J": {
+      "name": "Lotynų didžioji raidė J"
+    },
+    "literal/K": {
+      "name": "Lotynų didžioji raidė K"
+    },
+    "literal/L": {
+      "name": "Lotynų didžioji raidė L"
+    },
+    "literal/LJ": {
+      "name": "Lotyniškų raidžių junginys LJ"
+    },
+    "literal/Lj": {
+      "name": "Lotyniškų raidžių junginys Lj"
+    },
+    "literal/M": {
+      "name": "Lotynų didžioji raidė M"
+    },
+    "literal/N": {
+      "name": "Lotynų didžioji raidė N"
+    },
+    "literal/NJ": {
+      "name": "Lotyniškų raidžių junginys NJ"
+    },
+    "literal/Nj": {
+      "name": "Lotyniškų raidžių junginys Nj"
+    },
+    "literal/O": {
+      "name": "Lotynų didžioji raidė O"
+    },
+    "literal/OE": {
+      "name": "Lotyniškų raidžių junginys OE"
+    },
+    "literal/Oe": {
+      "name": "Lotyniškų raidžių junginys Oe"
+    },
+    "literal/P": {
+      "name": "Lotynų didžioji raidė P"
+    },
+    "literal/Q": {
+      "name": "Lotynų didžioji raidė Q"
+    },
+    "literal/R": {
+      "name": "Lotynų didžioji raidė R"
+    },
+    "literal/S": {
+      "name": "Lotynų didžioji raidė S"
+    },
+    "literal/SS": {
+      "name": "Lotyniškų raidžių junginys SS"
+    },
+    "literal/Ss": {
+      "name": "Lotyniškų raidžių junginys Ss"
+    },
+    "literal/T": {
+      "name": "Lotynų didžioji raidė T"
+    },
+    "literal/TH": {
+      "name": "Lotyniškų raidžių junginys TH"
+    },
+    "literal/TM": {
+      "name": "Lotyniškų raidžių junginys TM"
+    },
+    "literal/Th": {
+      "name": "Lotyniškų raidžių junginys Th"
+    },
+    "literal/U": {
+      "name": "Lotynų didžioji raidė U"
+    },
+    "literal/UE": {
+      "name": "Lotyniškų raidžių junginys UE"
+    },
+    "literal/Ue": {
+      "name": "Lotyniškų raidžių junginys Ue"
+    },
+    "literal/V": {
+      "name": "Lotynų didžioji raidė V"
+    },
+    "literal/W": {
+      "name": "Lotynų didžioji raidė W"
+    },
+    "literal/X": {
+      "name": "Lotynų didžioji raidė X"
+    },
+    "literal/Y": {
+      "name": "Lotynų didžioji raidė Y"
+    },
+    "literal/Z": {
+      "name": "Lotynų didžioji raidė Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Cirkumfleksas"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Pabraukimo brūkšnys"
+    },
+    "literal/a": {
+      "name": "Lotynų mažoji raidė a"
+    },
+    "literal/aa": {
+      "name": "Lotyniškų raidžių junginys aa"
+    },
+    "literal/ae": {
+      "name": "Lotyniškų raidžių junginys ae"
+    },
+    "literal/b": {
+      "name": "Lotynų mažoji raidė b"
+    },
+    "literal/c": {
+      "name": "Lotynų mažoji raidė c"
+    },
+    "literal/d": {
+      "name": "Lotynų mažoji raidė d"
+    },
+    "literal/dh": {
+      "name": "Lotyniškų raidžių junginys dh"
+    },
+    "literal/dz": {
+      "name": "Lotyniškų raidžių junginys dz"
+    },
+    "literal/e": {
+      "name": "Lotynų mažoji raidė e"
+    },
+    "literal/f": {
+      "name": "Lotynų mažoji raidė f"
+    },
+    "literal/g": {
+      "name": "Lotynų mažoji raidė g"
+    },
+    "literal/h": {
+      "name": "Lotynų mažoji raidė h"
+    },
+    "literal/i": {
+      "name": "Lotynų mažoji raidė i"
+    },
+    "literal/ij": {
+      "name": "Lotyniškų raidžių junginys ij"
+    },
+    "literal/j": {
+      "name": "Lotynų mažoji raidė j"
+    },
+    "literal/k": {
+      "name": "Lotynų mažoji raidė k"
+    },
+    "literal/l": {
+      "name": "Lotynų mažoji raidė l"
+    },
+    "literal/lj": {
+      "name": "Lotyniškų raidžių junginys lj"
+    },
+    "literal/m": {
+      "name": "Lotynų mažoji raidė m"
+    },
+    "literal/n": {
+      "name": "Lotynų mažoji raidė n"
+    },
+    "literal/nj": {
+      "name": "Lotyniškų raidžių junginys nj"
+    },
+    "literal/o": {
+      "name": "Lotynų mažoji raidė o"
+    },
+    "literal/oe": {
+      "name": "Lotyniškų raidžių junginys oe"
+    },
+    "literal/p": {
+      "name": "Lotynų mažoji raidė p"
+    },
+    "literal/q": {
+      "name": "Lotynų mažoji raidė q"
+    },
+    "literal/r": {
+      "name": "Lotynų mažoji raidė r"
+    },
+    "literal/s": {
+      "name": "Lotynų mažoji raidė s"
+    },
+    "literal/ss": {
+      "name": "Lotyniškų raidžių junginys ss"
+    },
+    "literal/t": {
+      "name": "Lotynų mažoji raidė t"
+    },
+    "literal/th": {
+      "name": "Lotyniškų raidžių junginys th"
+    },
+    "literal/tm": {
+      "name": "Lotyniškų raidžių junginys tm"
+    },
+    "literal/u": {
+      "name": "Lotynų mažoji raidė u"
+    },
+    "literal/ue": {
+      "name": "Lotyniškų raidžių junginys ue"
+    },
+    "literal/v": {
+      "name": "Lotynų mažoji raidė v"
+    },
+    "literal/w": {
+      "name": "Lotynų mažoji raidė w"
+    },
+    "literal/x": {
+      "name": "Lotynų mažoji raidė x"
+    },
+    "literal/y": {
+      "name": "Lotynų mažoji raidė y"
+    },
+    "literal/z": {
+      "name": "Lotynų mažoji raidė z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tildė",
+      "note": "ASCII simbolis U+007E; „Unix“ tipo keliuose ~ dažnai žymi namų katalogą."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "lt-LT",
+  "reviewed": false,
+  "schema": 1
+}

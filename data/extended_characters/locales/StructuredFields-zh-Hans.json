@@ -1,0 +1,3128 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "左箭头",
+      "note": "指向左侧"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "上箭头",
+      "note": "指向上方"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "右箭头",
+      "note": "指向右侧"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "下箭头",
+      "note": "指向下方"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "左右双向箭头",
+      "note": "左右两个方向"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "上下双向箭头",
+      "note": "上下两个方向"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "左上箭头",
+      "note": "左上方向"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "右上箭头",
+      "note": "右上方向"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "右下箭头",
+      "note": "右下方向"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "左下箭头",
+      "note": "左下方向"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "向左双线箭头",
+      "note": "左向双线箭头，在逻辑中可表示从右向左的蕴涵关系。"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "向右双线箭头",
+      "note": "右向双线箭头，逻辑中可表示蕴涵"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "左右双线箭头",
+      "note": "左右双线箭头，逻辑中可表示等价"
+    },
+    "Currency/0024": {
+      "name": "元符号",
+      "note": "美元、加元、澳元、港元、新台币以及墨西哥比索等货币均可使用这一符号。在美国及部分国际商业交流中，未特别注明币种时通常指美元；在其他地区则可能指当地货币，须结合上下文或货币代码辨别。常见货币代码：USD/CAD/AUD/HKD/TWD/MXN"
+    },
+    "Currency/00A2": {
+      "name": "分币符号",
+      "note": "美元、加元等货币共用的分币符号，100 分币 = 1 元。"
+    },
+    "Currency/00A3": {
+      "name": "英镑",
+      "note": "英国的法定货币，1 英镑 = 100 便士。该符号亦用于埃及镑等其他以“镑”为单位的货币，具体所指币种须结合地区、上下文或货币代码辨别。常见货币代码：GBP/EGP"
+    },
+    "Currency/00A5": {
+      "name": "元符号",
+      "note": "人民币和日元均可使用这一符号。具体所指币种须结合地区、上下文或货币代码辨别。常见货币代码：CNY/JPY"
+    },
+    "Currency/0E3F": {
+      "name": "泰铢",
+      "note": "泰国的法定货币，1 泰铢 = 100 萨当。货币代码：THB"
+    },
+    "Currency/20A6": {
+      "name": "尼日利亚奈拉",
+      "note": "尼日利亚的法定货币，1 奈拉 = 100 科博。货币代码：NGN"
+    },
+    "Currency/20A9": {
+      "name": "元符号",
+      "note": "韩元和朝鲜元均可使用这一符号。在国际商业及金融语境中，未特别注明币种时通常指韩元。货币代码：KRW/KPW"
+    },
+    "Currency/20AA": {
+      "name": "以色列新谢克尔",
+      "note": "以色列的法定货币，1 新谢克尔 = 100 阿高洛。货币代码：ILS"
+    },
+    "Currency/20AC": {
+      "name": "欧元",
+      "note": "法国、德国、荷兰、西班牙、奥地利等欧盟成员国共同采用的法定货币，1 欧元 = 100 欧分。安道尔、摩纳哥、圣马力诺和梵蒂冈（罗马教廷）通过与欧盟签订货币协议使用欧元；黑山等地则在未签订相关协议的情况下，事实上使用欧元。货币代码：EUR"
+    },
+    "Currency/20B4": {
+      "name": "乌克兰格里夫纳",
+      "note": "乌克兰的法定货币，1 格里夫纳 = 100 戈比。货币代码：UAH"
+    },
+    "Currency/20B8": {
+      "name": "哈萨克斯坦坚戈",
+      "note": "哈萨克斯坦的法定货币，1 坚戈 = 100 泰因。货币代码：KZT"
+    },
+    "Currency/20B9": {
+      "name": "印度卢比",
+      "note": "印度的法定货币，1 卢比 = 100 派士。货币代码：INR"
+    },
+    "Currency/20BD": {
+      "name": "俄罗斯卢布",
+      "note": "俄罗斯的法定货币，1 卢布 = 100 戈比。货币代码：RUB"
+    },
+    "Currency/20BF": {
+      "name": "比特币",
+      "note": "一种基于去中心化点对点网络运行的加密货币，不设中央发行机构。1 比特币 = 1 亿聪。常用缩写：BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "西里尔大写字母 Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "西里尔大写字母 Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "西里尔大写字母 乌克兰语 Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "西里尔大写字母 白俄罗斯语／乌克兰语 I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "西里尔大写字母 Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "西里尔大写字母 Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "西里尔大写字母 Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "西里尔大写字母 Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "西里尔大写字母 Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "西里尔大写字母 带重音符的 I",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "西里尔大写字母 短 U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "西里尔大写字母 Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "西里尔大写字母 A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "西里尔大写字母 Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "西里尔大写字母 Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "西里尔大写字母 Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "西里尔大写字母 De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "西里尔大写字母 Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "西里尔大写字母 Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "西里尔大写字母 Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "西里尔大写字母 I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "西里尔大写字母 短 I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "西里尔大写字母 Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "西里尔大写字母 El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "西里尔大写字母 Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "西里尔大写字母 En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "西里尔大写字母 O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "西里尔大写字母 Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "西里尔大写字母 Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "西里尔大写字母 Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "西里尔大写字母 Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "西里尔大写字母 U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "西里尔大写字母 Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "西里尔大写字母 Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "西里尔大写字母 Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "西里尔大写字母 Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "西里尔大写字母 Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "西里尔大写字母 Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "西里尔大写字母 硬音符号",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "西里尔大写字母 Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "西里尔大写字母 软音符号",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "西里尔大写字母 E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "西里尔大写字母 Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "西里尔大写字母 Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "西里尔小写字母 A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "西里尔小写字母 Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "西里尔小写字母 Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "西里尔小写字母 Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "西里尔小写字母 De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "西里尔小写字母 Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "西里尔小写字母 Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "西里尔小写字母 Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "西里尔小写字母 I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "西里尔小写字母 短 I",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "西里尔小写字母 Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "西里尔小写字母 El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "西里尔小写字母 Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "西里尔小写字母 En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "西里尔小写字母 O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "西里尔小写字母 Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "西里尔小写字母 Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "西里尔小写字母 Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "西里尔小写字母 Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "西里尔小写字母 U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "西里尔小写字母 Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "西里尔小写字母 Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "西里尔小写字母 Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "西里尔小写字母 Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "西里尔小写字母 Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "西里尔小写字母 Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "西里尔小写字母 硬音符号",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "西里尔小写字母 Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "西里尔小写字母 软音符号",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "西里尔小写字母 E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "西里尔小写字母 Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "西里尔小写字母 Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "西里尔小写字母 Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "西里尔小写字母 Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "西里尔小写字母 乌克兰语 Ie",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "西里尔小写字母 白俄罗斯语／乌克兰语 I",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "西里尔小写字母 Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "西里尔小写字母 Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "西里尔小写字母 Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "西里尔小写字母 Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "西里尔小写字母 Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "西里尔小写字母 带重音符的 I",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "西里尔小写字母 短 U",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "西里尔小写字母 Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "西里尔大写字母 带上钩的 Ghe",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "西里尔小写字母 带上钩的 Ghe",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "分数 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "分数 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "分数 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "分数 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "分数 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "分数 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "分数 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "分数 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "分数 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "分数 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "分数 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "分数 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "分数 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "分数 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "分数 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "分数 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "分数 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "分数 7/8"
+    },
+    "Greek/0391": {
+      "name": "希腊大写字母 阿尔法",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "希腊大写字母 贝塔",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "希腊大写字母 伽马",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "希腊大写字母 德尔塔",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "希腊大写字母 艾普西隆",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "希腊大写字母 泽塔",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "希腊大写字母 伊塔",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "希腊大写字母 西塔",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "希腊大写字母 约塔",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "希腊大写字母 卡帕",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "希腊大写字母 拉姆达",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "希腊大写字母 缪",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "希腊大写字母 纽",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "希腊大写字母 克西",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "希腊大写字母 奥密克戎",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "希腊大写字母 派",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "希腊大写字母 柔",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "希腊大写字母 西格玛",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "希腊大写字母 陶",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "希腊大写字母 宇普西隆",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "希腊大写字母 斐",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "希腊大写字母 希",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "希腊大写字母 普西",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "希腊大写字母 欧米伽",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "希腊小写字母 阿尔法",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "希腊小写字母 贝塔",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "希腊小写字母 伽马",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "希腊小写字母 德尔塔",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "希腊小写字母 艾普西隆",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "希腊小写字母 泽塔",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "希腊小写字母 伊塔",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "希腊小写字母 西塔",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "希腊小写字母 约塔",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "希腊小写字母 卡帕",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "希腊小写字母 拉姆达",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "希腊小写字母 缪",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "希腊小写字母 纽",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "希腊小写字母 克西",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "希腊小写字母 奥密克戎",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "希腊小写字母 派",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "希腊小写字母 柔",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "希腊小写字母 西格玛（词尾形式）",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "希腊小写字母 西格玛",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "希腊小写字母 陶",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "希腊小写字母 宇普西隆",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "希腊小写字母 斐",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "希腊小写字母 希",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "希腊小写字母 普西",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "希腊小写字母 欧米伽",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "次开前不圆唇元音",
+      "note": "[æ] · 元音"
+    },
+    "IPA/00E7": {
+      "name": "清硬腭擦音",
+      "note": "[ç] · 辅音"
+    },
+    "IPA/00F0": {
+      "name": "浊齿擦音",
+      "note": "[ð] · 辅音"
+    },
+    "IPA/00F8": {
+      "name": "半闭前圆唇元音",
+      "note": "[ø] · 元音"
+    },
+    "IPA/0127": {
+      "name": "清咽擦音",
+      "note": "[ħ] · 辅音"
+    },
+    "IPA/014B": {
+      "name": "浊软腭鼻音",
+      "note": "[ŋ] · 辅音"
+    },
+    "IPA/0153": {
+      "name": "半开前圆唇元音",
+      "note": "[œ] · 元音"
+    },
+    "IPA/0250": {
+      "name": "次开央不圆唇元音",
+      "note": "[ɐ] · 元音"
+    },
+    "IPA/0251": {
+      "name": "开后不圆唇元音",
+      "note": "[ɑ] · 元音"
+    },
+    "IPA/0251-0303": {
+      "name": "鼻化开后不圆唇元音",
+      "note": "[ɑ̃] · 元音"
+    },
+    "IPA/0252": {
+      "name": "开后圆唇元音",
+      "note": "[ɒ] · 元音"
+    },
+    "IPA/0253": {
+      "name": "浊双唇内爆音",
+      "note": "[ɓ] · 辅音"
+    },
+    "IPA/0254": {
+      "name": "半开后圆唇元音",
+      "note": "[ɔ] · 元音"
+    },
+    "IPA/0254-0303": {
+      "name": "鼻化半开后圆唇元音",
+      "note": "[ɔ̃] · 元音"
+    },
+    "IPA/0255": {
+      "name": "清龈腭擦音",
+      "note": "[ɕ] · 辅音"
+    },
+    "IPA/0256": {
+      "name": "浊卷舌塞音",
+      "note": "[ɖ] · 辅音"
+    },
+    "IPA/0257": {
+      "name": "浊齿龈内爆音",
+      "note": "[ɗ] · 辅音"
+    },
+    "IPA/0258": {
+      "name": "半闭央不圆唇元音",
+      "note": "[ɘ] · 元音"
+    },
+    "IPA/0259": {
+      "name": "央元音",
+      "note": "[ə] · 元音"
+    },
+    "IPA/025A": {
+      "name": "卷舌化央元音",
+      "note": "[ɚ] · 元音"
+    },
+    "IPA/025B": {
+      "name": "半开前不圆唇元音",
+      "note": "[ɛ] · 元音"
+    },
+    "IPA/025B-0303": {
+      "name": "鼻化半开前不圆唇元音",
+      "note": "[ɛ̃] · 元音"
+    },
+    "IPA/025C": {
+      "name": "半开央不圆唇元音",
+      "note": "[ɜ] · 元音"
+    },
+    "IPA/025D": {
+      "name": "卷舌化半开央元音",
+      "note": "[ɝ] · 元音"
+    },
+    "IPA/025E": {
+      "name": "半开央圆唇元音",
+      "note": "[ɞ] · 元音"
+    },
+    "IPA/025F": {
+      "name": "浊硬腭塞音",
+      "note": "[ɟ] · 辅音"
+    },
+    "IPA/0260": {
+      "name": "浊软腭内爆音",
+      "note": "[ɠ] · 辅音"
+    },
+    "IPA/0261": {
+      "name": "浊软腭塞音",
+      "note": "[ɡ] · 辅音"
+    },
+    "IPA/0262": {
+      "name": "浊小舌塞音",
+      "note": "[ɢ] · 辅音"
+    },
+    "IPA/0263": {
+      "name": "浊软腭擦音",
+      "note": "[ɣ] · 辅音"
+    },
+    "IPA/0264": {
+      "name": "半闭后不圆唇元音",
+      "note": "[ɤ] · 元音"
+    },
+    "IPA/0265": {
+      "name": "浊唇硬腭近音",
+      "note": "[ɥ] · 辅音"
+    },
+    "IPA/0266": {
+      "name": "浊声门擦音",
+      "note": "[ɦ] · 辅音"
+    },
+    "IPA/0267": {
+      "name": "龈后与软腭同时摩擦的辅音",
+      "note": "[ɧ] · 辅音"
+    },
+    "IPA/0268": {
+      "name": "闭央不圆唇元音",
+      "note": "[ɨ] · 元音"
+    },
+    "IPA/026A": {
+      "name": "次闭次前不圆唇元音",
+      "note": "[ɪ] · 元音"
+    },
+    "IPA/026A-0308": {
+      "name": "央化次闭次前不圆唇元音",
+      "note": "[ɪ̈] · 元音"
+    },
+    "IPA/026B": {
+      "name": "软腭化齿龈边近音",
+      "note": "[ɫ] · 辅音"
+    },
+    "IPA/026C": {
+      "name": "清齿龈边擦音",
+      "note": "[ɬ] · 辅音"
+    },
+    "IPA/026D": {
+      "name": "浊卷舌边近音",
+      "note": "[ɭ] · 辅音"
+    },
+    "IPA/026E": {
+      "name": "浊齿龈边擦音",
+      "note": "[ɮ] · 辅音"
+    },
+    "IPA/026F": {
+      "name": "闭后不圆唇元音",
+      "note": "[ɯ] · 元音"
+    },
+    "IPA/0270": {
+      "name": "浊软腭近音",
+      "note": "[ɰ] · 辅音"
+    },
+    "IPA/0271": {
+      "name": "浊唇齿鼻音",
+      "note": "[ɱ] · 辅音"
+    },
+    "IPA/0272": {
+      "name": "浊硬腭鼻音",
+      "note": "[ɲ] · 辅音"
+    },
+    "IPA/0273": {
+      "name": "浊卷舌鼻音",
+      "note": "[ɳ] · 辅音"
+    },
+    "IPA/0274": {
+      "name": "浊小舌鼻音",
+      "note": "[ɴ] · 辅音"
+    },
+    "IPA/0275": {
+      "name": "半闭央圆唇元音",
+      "note": "[ɵ] · 元音"
+    },
+    "IPA/0276": {
+      "name": "开前圆唇元音",
+      "note": "[ɶ] · 元音"
+    },
+    "IPA/0278": {
+      "name": "清双唇擦音",
+      "note": "[ɸ] · 辅音"
+    },
+    "IPA/0279": {
+      "name": "浊齿龈近音",
+      "note": "[ɹ] · 辅音"
+    },
+    "IPA/027A": {
+      "name": "浊齿龈边闪音",
+      "note": "[ɺ] · 辅音"
+    },
+    "IPA/027B": {
+      "name": "浊卷舌近音",
+      "note": "[ɻ] · 辅音"
+    },
+    "IPA/027D": {
+      "name": "浊卷舌闪音",
+      "note": "[ɽ] · 辅音"
+    },
+    "IPA/027E": {
+      "name": "浊齿龈闪音",
+      "note": "[ɾ] · 辅音"
+    },
+    "IPA/0280": {
+      "name": "浊小舌颤音",
+      "note": "[ʀ] · 辅音"
+    },
+    "IPA/0281": {
+      "name": "浊小舌擦音",
+      "note": "[ʁ] · 辅音"
+    },
+    "IPA/0282": {
+      "name": "清卷舌擦音",
+      "note": "[ʂ] · 辅音"
+    },
+    "IPA/0283": {
+      "name": "清龈后擦音",
+      "note": "[ʃ] · 辅音"
+    },
+    "IPA/0284": {
+      "name": "浊硬腭内爆音",
+      "note": "[ʄ] · 辅音"
+    },
+    "IPA/0288": {
+      "name": "清卷舌塞音",
+      "note": "[ʈ] · 辅音"
+    },
+    "IPA/0289": {
+      "name": "闭央圆唇元音",
+      "note": "[ʉ] · 元音"
+    },
+    "IPA/028A": {
+      "name": "次闭次后圆唇元音",
+      "note": "[ʊ] · 元音"
+    },
+    "IPA/028B": {
+      "name": "浊唇齿近音",
+      "note": "[ʋ] · 辅音"
+    },
+    "IPA/028C": {
+      "name": "半开后不圆唇元音",
+      "note": "[ʌ] · 元音"
+    },
+    "IPA/028D": {
+      "name": "清唇软腭擦音",
+      "note": "[ʍ] · 辅音"
+    },
+    "IPA/028E": {
+      "name": "浊硬腭边近音",
+      "note": "[ʎ] · 辅音"
+    },
+    "IPA/028F": {
+      "name": "次闭次前圆唇元音",
+      "note": "[ʏ] · 元音"
+    },
+    "IPA/0290": {
+      "name": "浊卷舌擦音",
+      "note": "[ʐ] · 辅音"
+    },
+    "IPA/0291": {
+      "name": "浊龈腭擦音",
+      "note": "[ʑ] · 辅音"
+    },
+    "IPA/0292": {
+      "name": "浊龈后擦音",
+      "note": "[ʒ] · 辅音"
+    },
+    "IPA/0294": {
+      "name": "声门塞音",
+      "note": "[ʔ] · 辅音"
+    },
+    "IPA/0295": {
+      "name": "浊咽擦音",
+      "note": "[ʕ] · 辅音"
+    },
+    "IPA/0299": {
+      "name": "浊双唇颤音",
+      "note": "[ʙ] · 辅音"
+    },
+    "IPA/029B": {
+      "name": "浊小舌内爆音",
+      "note": "[ʛ] · 辅音"
+    },
+    "IPA/029C": {
+      "name": "清会厌擦音",
+      "note": "[ʜ] · 辅音"
+    },
+    "IPA/029D": {
+      "name": "浊硬腭擦音",
+      "note": "[ʝ] · 辅音"
+    },
+    "IPA/029F": {
+      "name": "浊软腭边近音",
+      "note": "[ʟ] · 辅音"
+    },
+    "IPA/02A1": {
+      "name": "会厌塞音",
+      "note": "[ʡ] · 辅音"
+    },
+    "IPA/02A2": {
+      "name": "浊会厌擦音",
+      "note": "[ʢ] · 辅音"
+    },
+    "IPA/02B0": {
+      "name": "送气标记",
+      "note": "[tʰ] · 附加符号"
+    },
+    "IPA/02B2": {
+      "name": "硬腭化标记",
+      "note": "[tʲ] · 附加符号"
+    },
+    "IPA/02B7": {
+      "name": "唇化标记",
+      "note": "[tʷ] · 附加符号"
+    },
+    "IPA/02C8": {
+      "name": "主重音符号",
+      "note": "[ˈa] · 超音段符号"
+    },
+    "IPA/02CC": {
+      "name": "次重音符号",
+      "note": "[ˌa] · 超音段符号"
+    },
+    "IPA/03B2": {
+      "name": "浊双唇擦音",
+      "note": "[β] · 辅音"
+    },
+    "IPA/03B8": {
+      "name": "清齿擦音",
+      "note": "[θ] · 辅音"
+    },
+    "IPA/03C7": {
+      "name": "清小舌擦音",
+      "note": "[χ] · 辅音"
+    },
+    "IPA/2C71": {
+      "name": "浊唇齿闪音",
+      "note": "[ⱱ] · 辅音"
+    },
+    "IPA/A78E": {
+      "name": "清卷舌边擦音",
+      "note": "[ꞎ] · 辅音"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "法语、意大利语、加泰罗尼亚语、苏格兰盖尔语",
+      "name": "拉丁大写字母 A（钝音符）"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "西班牙语、葡萄牙语、捷克语、爱尔兰语",
+      "name": "拉丁大写字母 A（锐音符）"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "法语、葡萄牙语、罗马尼亚语、威尔士语",
+      "name": "拉丁大写字母 A（扬抑符）"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "葡萄牙语",
+      "name": "拉丁大写字母 A（波浪号）"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "德语、芬兰语、瑞典语、爱沙尼亚语",
+      "name": "拉丁大写字母 A（分音符）"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "瑞典语、挪威语、丹麦语",
+      "name": "拉丁大写字母 A（上圆圈）"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "丹麦语、挪威语、冰岛语",
+      "name": "拉丁大写字母 Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "法语、葡萄牙语、加泰罗尼亚语",
+      "name": "拉丁大写字母 C（塞迪拉符）"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "法语、意大利语、加泰罗尼亚语",
+      "name": "拉丁大写字母 E（钝音符）"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "法语、西班牙语、匈牙利语、爱尔兰语",
+      "name": "拉丁大写字母 E（锐音符）"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "法语、葡萄牙语",
+      "name": "拉丁大写字母 E（扬抑符）"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "法语、荷兰语",
+      "name": "拉丁大写字母 E（分音符）"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "意大利语、苏格兰盖尔语",
+      "name": "拉丁大写字母 I（钝音符）"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "西班牙语、冰岛语、爱尔兰语",
+      "name": "拉丁大写字母 I（锐音符）"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "法语、罗马尼亚语",
+      "name": "拉丁大写字母 I（扬抑符）"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "法语、荷兰语、加泰罗尼亚语",
+      "name": "拉丁大写字母 I（分音符）"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "冰岛语",
+      "name": "拉丁大写字母 Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "西班牙语",
+      "name": "拉丁大写字母 N（波浪号）"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "意大利语、加泰罗尼亚语、苏格兰盖尔语",
+      "name": "拉丁大写字母 O（钝音符）"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "西班牙语、波兰语、捷克语、匈牙利语",
+      "name": "拉丁大写字母 O（锐音符）"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "法语、葡萄牙语",
+      "name": "拉丁大写字母 O（扬抑符）"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "葡萄牙语、爱沙尼亚语",
+      "name": "拉丁大写字母 O（波浪号）"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "德语、瑞典语、芬兰语、爱沙尼亚语",
+      "name": "拉丁大写字母 O（分音符）"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "丹麦语、挪威语",
+      "name": "拉丁大写字母 Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "法语、意大利语、苏格兰盖尔语",
+      "name": "拉丁大写字母 U（钝音符）"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "西班牙语、爱尔兰语、冰岛语、匈牙利语",
+      "name": "拉丁大写字母 U（锐音符）"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "法语、威尔士语",
+      "name": "拉丁大写字母 U（扬抑符）"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "德语、匈牙利语、西班牙语",
+      "name": "拉丁大写字母 U（分音符）"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "冰岛语、捷克语、斯洛伐克语",
+      "name": "拉丁大写字母 Y（锐音符）"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "冰岛语",
+      "name": "拉丁大写字母 Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "德语",
+      "name": "拉丁小写字母 ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "法语、意大利语、加泰罗尼亚语、苏格兰盖尔语",
+      "name": "拉丁小写字母 a（钝音符）"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "西班牙语、葡萄牙语、捷克语、爱尔兰语",
+      "name": "拉丁小写字母 a（锐音符）"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "法语、葡萄牙语、罗马尼亚语、威尔士语",
+      "name": "拉丁小写字母 a（扬抑符）"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "葡萄牙语",
+      "name": "拉丁小写字母 a（波浪号）"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "德语、芬兰语、瑞典语、爱沙尼亚语",
+      "name": "拉丁小写字母 a（分音符）"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "瑞典语、挪威语、丹麦语",
+      "name": "拉丁小写字母 a（上圆圈）"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "丹麦语、挪威语、冰岛语",
+      "name": "拉丁小写字母 AE"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "法语、葡萄牙语、加泰罗尼亚语",
+      "name": "拉丁小写字母 c（塞迪拉符）"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "法语、意大利语、加泰罗尼亚语",
+      "name": "拉丁小写字母 e（钝音符）"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "法语、西班牙语、匈牙利语、爱尔兰语",
+      "name": "拉丁小写字母 e（锐音符）"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "法语、葡萄牙语",
+      "name": "拉丁小写字母 e（扬抑符）"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "法语、荷兰语",
+      "name": "拉丁小写字母 e（分音符）"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "意大利语、苏格兰盖尔语",
+      "name": "拉丁小写字母 i（钝音符）"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "西班牙语、冰岛语、爱尔兰语",
+      "name": "拉丁小写字母 i（锐音符）"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "法语、罗马尼亚语",
+      "name": "拉丁小写字母 i（扬抑符）"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "法语、荷兰语、加泰罗尼亚语",
+      "name": "拉丁小写字母 i（分音符）"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "冰岛语",
+      "name": "拉丁小写字母 Eth"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "西班牙语",
+      "name": "拉丁小写字母 n（波浪号）"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "意大利语、加泰罗尼亚语、苏格兰盖尔语",
+      "name": "拉丁小写字母 o（钝音符）"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "西班牙语、波兰语、捷克语、匈牙利语",
+      "name": "拉丁小写字母 o（锐音符）"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "法语、葡萄牙语",
+      "name": "拉丁小写字母 o（扬抑符）"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "葡萄牙语、爱沙尼亚语",
+      "name": "拉丁小写字母 o（波浪号）"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "德语、瑞典语、芬兰语、爱沙尼亚语",
+      "name": "拉丁小写字母 o（分音符）"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "丹麦语、挪威语",
+      "name": "带贯穿线的拉丁小写字母 O"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "法语、意大利语、苏格兰盖尔语",
+      "name": "拉丁小写字母 u（钝音符）"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "西班牙语、爱尔兰语、冰岛语、匈牙利语",
+      "name": "拉丁小写字母 u（锐音符）"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "法语、威尔士语",
+      "name": "拉丁小写字母 u（扬抑符）"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "德语、匈牙利语、西班牙语",
+      "name": "拉丁小写字母 u（分音符）"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "冰岛语、捷克语、斯洛伐克语",
+      "name": "拉丁小写字母 y（锐音符）"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "冰岛语",
+      "name": "拉丁小写字母 þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "法语、威尔士语",
+      "name": "拉丁小写字母 y（分音符）"
+    },
+    "Latin/0100": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 A（长音符）"
+    },
+    "Latin/0101": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 a（长音符）"
+    },
+    "Latin/0102": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁大写字母 A（短音符）"
+    },
+    "Latin/0103": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁小写字母 a（短音符）"
+    },
+    "Latin/0104": {
+      "commonLanguages": "波兰语、立陶宛语",
+      "name": "拉丁大写字母 A（反尾形符）"
+    },
+    "Latin/0105": {
+      "commonLanguages": "波兰语、立陶宛语",
+      "name": "拉丁小写字母 a（反尾形符）"
+    },
+    "Latin/0106": {
+      "commonLanguages": "波兰语、克罗地亚语",
+      "name": "拉丁大写字母 C（锐音符）"
+    },
+    "Latin/0107": {
+      "commonLanguages": "波兰语、克罗地亚语",
+      "name": "拉丁小写字母 c（锐音符）"
+    },
+    "Latin/0108": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 C（扬抑符）"
+    },
+    "Latin/0109": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 c（扬抑符）"
+    },
+    "Latin/010C": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁大写字母 C（倒折音符）"
+    },
+    "Latin/010D": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁小写字母 c（倒折音符）"
+    },
+    "Latin/010E": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁大写字母 D（倒折音符）"
+    },
+    "Latin/010F": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁小写字母 d（倒折音符）"
+    },
+    "Latin/0110": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁大写字母 Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁小写字母 đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 E（长音符）"
+    },
+    "Latin/0113": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 e（长音符）"
+    },
+    "Latin/0116": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁大写字母 E（上加点）"
+    },
+    "Latin/0117": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁小写字母 e（上加点）"
+    },
+    "Latin/0118": {
+      "commonLanguages": "波兰语、立陶宛语",
+      "name": "拉丁大写字母 E（反尾形符）"
+    },
+    "Latin/0119": {
+      "commonLanguages": "波兰语、立陶宛语",
+      "name": "拉丁小写字母 e（反尾形符）"
+    },
+    "Latin/011A": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁大写字母 E（倒折音符）"
+    },
+    "Latin/011B": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁小写字母 e（倒折音符）"
+    },
+    "Latin/011C": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 G（扬抑符）"
+    },
+    "Latin/011D": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 g（扬抑符）"
+    },
+    "Latin/0120": {
+      "name": "拉丁大写字母 G（上加点）",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "拉丁小写字母 g（上加点）",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 G（塞迪拉符）"
+    },
+    "Latin/0123": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 g（塞迪拉符）"
+    },
+    "Latin/0124": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 H（扬抑符）"
+    },
+    "Latin/0125": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 h（扬抑符）"
+    },
+    "Latin/012A": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 I（长音符）"
+    },
+    "Latin/012B": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 i（长音符）"
+    },
+    "Latin/012E": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁大写字母 I（反尾形符）"
+    },
+    "Latin/012F": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁小写字母 i（反尾形符）"
+    },
+    "Latin/0132": {
+      "commonLanguages": "荷兰语",
+      "name": "拉丁大写字母 IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "荷兰语",
+      "name": "拉丁小写字母 ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 J（扬抑符）"
+    },
+    "Latin/0135": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 j（扬抑符）"
+    },
+    "Latin/0136": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 K（塞迪拉符）"
+    },
+    "Latin/0137": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 k（塞迪拉符）"
+    },
+    "Latin/0139": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁大写字母 L（锐音符）"
+    },
+    "Latin/013A": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁小写字母 l（锐音符）"
+    },
+    "Latin/013B": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 L（塞迪拉符）"
+    },
+    "Latin/013C": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 l（塞迪拉符）"
+    },
+    "Latin/013D": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁大写字母 L（倒折音符）"
+    },
+    "Latin/013E": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁小写字母 l（倒折音符）"
+    },
+    "Latin/0141": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁大写字母 Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁小写字母 ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁大写字母 N（锐音符）"
+    },
+    "Latin/0144": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁小写字母 n（锐音符）"
+    },
+    "Latin/0145": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁大写字母 N（塞迪拉符）"
+    },
+    "Latin/0146": {
+      "commonLanguages": "拉脱维亚语",
+      "name": "拉丁小写字母 n（塞迪拉符）"
+    },
+    "Latin/0147": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁大写字母 N（倒折音符）"
+    },
+    "Latin/0148": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁小写字母 n（倒折音符）"
+    },
+    "Latin/0150": {
+      "commonLanguages": "匈牙利语",
+      "name": "拉丁大写字母 O（双锐音符）"
+    },
+    "Latin/0151": {
+      "commonLanguages": "匈牙利语",
+      "name": "拉丁小写字母 o（双锐音符）"
+    },
+    "Latin/0152": {
+      "commonLanguages": "法语",
+      "name": "拉丁大写字母 Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "法语",
+      "name": "拉丁小写连字 OE"
+    },
+    "Latin/0154": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁大写字母 R（锐音符）"
+    },
+    "Latin/0155": {
+      "commonLanguages": "斯洛伐克语",
+      "name": "拉丁小写字母 r（锐音符）"
+    },
+    "Latin/0158": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁大写字母 R（倒折音符）"
+    },
+    "Latin/0159": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁小写字母 r（倒折音符）"
+    },
+    "Latin/015A": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁大写字母 S（锐音符）"
+    },
+    "Latin/015B": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁小写字母 s（锐音符）"
+    },
+    "Latin/015C": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 S（扬抑符）"
+    },
+    "Latin/015D": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 s（扬抑符）"
+    },
+    "Latin/0160": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁大写字母 S（倒折音符）"
+    },
+    "Latin/0161": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁小写字母 s（倒折音符）"
+    },
+    "Latin/0162": {
+      "name": "拉丁大写字母 T（塞迪拉符）",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "拉丁小写字母 t（塞迪拉符）",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁大写字母 T（倒折音符）"
+    },
+    "Latin/0165": {
+      "commonLanguages": "捷克语、斯洛伐克语",
+      "name": "拉丁小写字母 t（倒折音符）"
+    },
+    "Latin/016A": {
+      "commonLanguages": "拉脱维亚语、立陶宛语",
+      "name": "拉丁大写字母 U（长音符）"
+    },
+    "Latin/016B": {
+      "commonLanguages": "拉脱维亚语、立陶宛语",
+      "name": "拉丁小写字母 u（长音符）"
+    },
+    "Latin/016C": {
+      "commonLanguages": "世界语",
+      "name": "拉丁大写字母 U（短音符）"
+    },
+    "Latin/016D": {
+      "commonLanguages": "世界语",
+      "name": "拉丁小写字母 u（短音符）"
+    },
+    "Latin/016E": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁大写字母 U（上圆圈）"
+    },
+    "Latin/016F": {
+      "commonLanguages": "捷克语",
+      "name": "拉丁小写字母 u（上圆圈）"
+    },
+    "Latin/0170": {
+      "commonLanguages": "匈牙利语",
+      "name": "拉丁大写字母 U（双锐音符）"
+    },
+    "Latin/0171": {
+      "commonLanguages": "匈牙利语",
+      "name": "拉丁小写字母 u（双锐音符）"
+    },
+    "Latin/0172": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁大写字母 U（反尾形符）"
+    },
+    "Latin/0173": {
+      "commonLanguages": "立陶宛语",
+      "name": "拉丁小写字母 u（反尾形符）"
+    },
+    "Latin/0174": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 W（扬抑符）"
+    },
+    "Latin/0175": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 w（扬抑符）"
+    },
+    "Latin/0176": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 Y（扬抑符）"
+    },
+    "Latin/0177": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 y（扬抑符）"
+    },
+    "Latin/0178": {
+      "commonLanguages": "法语、威尔士语",
+      "name": "拉丁大写字母 Y（分音符）"
+    },
+    "Latin/0179": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁大写字母 Z（锐音符）"
+    },
+    "Latin/017A": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁小写字母 z（锐音符）"
+    },
+    "Latin/017B": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁大写字母 Z（上加点）"
+    },
+    "Latin/017C": {
+      "commonLanguages": "波兰语",
+      "name": "拉丁小写字母 z（上加点）"
+    },
+    "Latin/017D": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁大写字母 Z（倒折音符）"
+    },
+    "Latin/017E": {
+      "commonLanguages": "捷克语、斯洛伐克语、克罗地亚语、斯洛文尼亚语",
+      "name": "拉丁小写字母 z（倒折音符）"
+    },
+    "Latin/018F": {
+      "name": "拉丁大写字母 Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁大写字母 DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁标题式复合字母 Dž",
+      "note": "Ǆ（大写）、ǅ（标题式）、ǆ（小写）三种形式相互对应。"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁小写字母 dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁大写字母 LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁标题式复合字母 Lj",
+      "note": "Ǉ（大写）、ǈ（标题式）、ǉ（小写）三种形式相互对应。"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁小写字母 lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁大写字母 NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁标题式复合字母 Nj",
+      "note": "Ǌ（大写）、ǋ（标题式）、ǌ（小写）三种形式相互对应。"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "克罗地亚语、塞尔维亚语",
+      "name": "拉丁小写字母 nj"
+    },
+    "Latin/01E6": {
+      "name": "拉丁大写字母 G（倒折音符）",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "拉丁小写字母 g（倒折音符）",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "拉丁小写字母 j（倒折音符）",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "拉丁大写字母 DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "拉丁标题式复合字母 Dz",
+      "note": "Ǳ（大写）、ǲ（标题式）、ǳ（小写）三种形式相互对应。"
+    },
+    "Latin/01F3": {
+      "name": "拉丁小写字母 dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁大写字母 S（下逗号）"
+    },
+    "Latin/0219": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁小写字母 s（下逗号）"
+    },
+    "Latin/021A": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁大写字母 T（下逗号）"
+    },
+    "Latin/021B": {
+      "commonLanguages": "罗马尼亚语",
+      "name": "拉丁小写字母 t（下逗号）"
+    },
+    "Latin/0259": {
+      "name": "拉丁小写字母 Schwa（中央元音符号）",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "拉丁大写字母 H（下加点）",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "拉丁小写字母 h（下加点）",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "拉丁大写字母 L（下加点）",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "拉丁小写字母 l（下加点）",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 W（钝音符）"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 w（钝音符）"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 W（锐音符）"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 w（锐音符）"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 W（分音符）"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 w（分音符）"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "德语",
+      "name": "拉丁大写字母 ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁大写字母 Y（钝音符）"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "威尔士语",
+      "name": "拉丁小写字母 y（钝音符）"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "逻辑非",
+      "note": "命题否定"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "正负号",
+      "note": "正负两种可能值"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "乘号",
+      "note": "乘法记号"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "除号",
+      "note": "除法记号"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "复数集",
+      "note": "复数的常用集合符号"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "自然数集",
+      "note": "自然数集；是否包含0依约定"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "有理数集"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "实数集"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "整数集"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "全称量词",
+      "note": "全称量化"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "集合补集",
+      "note": "集合相对于全集的补集"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "偏微分符号",
+      "note": "偏导数记号"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "存在量词",
+      "note": "存在量化"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "不存在量词",
+      "note": "不存在量化"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "空集",
+      "note": "不含元素的集合"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "属于",
+      "note": "元素属于集合"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "不属于",
+      "note": "元素不属于集合"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "连乘符号",
+      "note": "有限或无限连乘"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "求和符号",
+      "note": "有限或无限求和"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "数学减号",
+      "note": "数学减法记号"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "负正号",
+      "note": "常与 ± 成对使用，表示与之相反的正负取值顺序。"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "圆点运算符",
+      "note": "点状数学运算符；具体运算取决于语境"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "平方根号",
+      "note": "平方根记号"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "成正比于",
+      "note": "表示成比例关系"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "无穷大",
+      "note": "无界增长或无穷概念"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "逻辑与",
+      "note": "命题的逻辑合取"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "逻辑或",
+      "note": "命题的逻辑析取。在经典逻辑中通常表示包含式的“或”，即两个命题至少有一个为真。"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "交集",
+      "note": "两集合的交集"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "并集",
+      "note": "两集合的并集"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "积分符号",
+      "note": "积分记号"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "所以（推论符号）",
+      "note": "表示结论"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "因为（理由符号）",
+      "note": "引出理由或前提"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "近似相等",
+      "note": "可表示近似相等、全等或同构等关系，视领域而定"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "约等于号",
+      "note": "近似相等"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "定义为",
+      "note": "定义记号"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "估算关系符号",
+      "note": "估算或对应关系；具体含义依语境而定"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "按定义等于",
+      "note": "按定义相等"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "待验证的等号",
+      "note": "表示两侧是否相等仍待检验，常见于数学推导或验算过程。"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "不等号",
+      "note": "不相等"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "恒等于",
+      "note": "恒等、同余等关系；依领域而定"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "不恒等于",
+      "note": "非恒等、非同余等；依领域而定"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "小于或等于号",
+      "note": "小于或等于"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "大于或等于号",
+      "note": "大于或等于"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "远小于",
+      "note": "表示一个量远小于另一个量，常见于数量级比较或近似分析。"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "远大于",
+      "note": "表示一个量远大于另一个量，常见于数量级比较或近似分析。"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "小于或近似等于"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "大于或近似等于"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "子集关系",
+      "note": "子集关系；是否排除相等取决于学科约定"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "超集关系",
+      "note": "超集关系；是否排除相等取决于学科约定"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "子集或等于",
+      "note": "允许两集合相等的包含关系"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "超集或等于",
+      "note": "允许两集合相等的包含关系"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "带圈加号",
+      "note": "在代数中可表示直和，在逻辑与计算机科学中也可表示异或，具体含义依领域而定。"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "带圈乘号",
+      "note": "在数学中常表示张量积，也可表示其他运算，具体含义依领域而定。"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "点乘运算符",
+      "note": "数学中的点状乘法记号，常表示乘法或向量点积，具体含义依语境而定。"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "左数学角括号",
+      "note": "左数学角括号，与⟩配对"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "右数学角括号",
+      "note": "右数学角括号，与⟨配对"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "左双重数学角括号",
+      "note": "左双重数学角括号，与⟫配对"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "右双重数学角括号",
+      "note": "右双重数学角括号，与⟪配对"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "倒置感叹号",
+      "note": "见于西班牙语等语言的感叹句或感叹语段开头，与 ! 配对。"
+    },
+    "PK/punct/00AB": {
+      "name": "双角引号",
+      "note": "尖角形双引号，常与 » 配对。法语等语言通常以此开启引文，德语等语言的尖角引号排版则可能采用相反方向。"
+    },
+    "PK/punct/00BB": {
+      "name": "双角引号",
+      "note": "尖角形双引号，常与 « 配对。法语等语言通常以此结束引文，德语等语言的尖角引号排版则可能采用相反方向。"
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "倒置问号",
+      "note": "见于西班牙语等语言的疑问句或疑问语段开头，与 ? 配对。"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "连接号（En Dash）",
+      "note": "常用于表示数字、日期或时间的起讫范围，也可连接相互关联的地点或事物。"
+    },
+    "PK/punct/2014": {
+      "example": "原因——尚待查明。",
+      "name": "长破折号（Em Dash）",
+      "note": "在西文中常表示语意的转折、插入或补充；在中文排版中，两个连续的一字线通常组成破折号，也可单独作为连接号。"
+    },
+    "PK/punct/2018": {
+      "name": "单引号",
+      "note": "在现代汉语排版中通常作为开引号，与 ’ 配对；在德语等语言中也可作为闭引号。"
+    },
+    "PK/punct/2019": {
+      "name": "单引号",
+      "note": "在现代汉语排版中通常作为闭引号，与 ‘ 配对；在英语中也常作省字符号。"
+    },
+    "PK/punct/201A": {
+      "name": "低位单引号",
+      "note": "低位形式的单引号，德语等语言中通常作为开引号，与 ‘ 配对。"
+    },
+    "PK/punct/201C": {
+      "name": "双引号",
+      "note": "在现代汉语排版中通常作为开引号，与 ” 配对；在德语等语言中也可作为闭引号。"
+    },
+    "PK/punct/201D": {
+      "name": "双引号",
+      "note": "在现代汉语排版中通常作为闭引号，与 “ 配对；部分北欧语言也使用这一字形标示引文两端。"
+    },
+    "PK/punct/201E": {
+      "name": "低位双引号",
+      "note": "低位形式的双引号，常见于德语、捷克语等语言的排版，通常作为开引号。"
+    },
+    "PK/punct/2026": {
+      "example": "他想了想……",
+      "name": "省略号",
+      "note": "表示语句中的内容省略、语气停顿或话语未尽。具体用法及排版形式依语言而异。"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "角分符号",
+      "note": "表示角度单位中的分，也可表示英尺或数学中的一阶导数。"
+    },
+    "PK/punct/2039": {
+      "name": "单角引号",
+      "note": "单角形式的引号，常与 › 配对。具体使用方式依语言及排版传统而异。"
+    },
+    "PK/punct/203A": {
+      "name": "单角引号",
+      "note": "单角形式的引号，常与 ‹ 配对。具体使用方式依语言及排版传统而异。"
+    },
+    "PK/spacing/00A0": {
+      "name": "不换行空格",
+      "note": "防止空格两侧的文本在此处换行，宽度通常与普通空格相近；候选预览以可见符号表示。"
+    },
+    "PK/spacing/202F": {
+      "name": "不换行空格（窄型）",
+      "note": "具有不换行特性的窄空格，常见于法语标点间距等排版情境；候选预览以可见符号表示。"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "立方根号",
+      "note": "立方根记号"
+    },
+    "Pinyin/00E0": {
+      "name": "韵母 a",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/00E1": {
+      "name": "韵母 a",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/00E8": {
+      "name": "韵母 e",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/00E9": {
+      "name": "韵母 e",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/00EA": {
+      "name": "韵母 ê",
+      "note": "《汉语拼音方案》规定，这一韵母单独书写时写作 ê，实际较少使用；其音值也见于 ie、üe（以及 ye、yue）中的 e，与普通韵母 e（如“俄”）的读音不同。"
+    },
+    "Pinyin/00EC": {
+      "name": "韵母 i",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/00ED": {
+      "name": "韵母 i",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/00F2": {
+      "name": "韵母 o",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/00F3": {
+      "name": "韵母 o",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/00F9": {
+      "name": "韵母 u",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/00FA": {
+      "name": "韵母 u",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/00FC": {
+      "name": "韵母 ü",
+      "note": "普通话／国语的前高圆唇元音。在 ju、qu、xu、yu 等拼写中省略两点，在 nü、lü 中保留。"
+    },
+    "Pinyin/0101": {
+      "name": "韵母 a",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/0109": {
+      "name": "简写 ĉ",
+      "note": "ch 的简写形式；《汉语拼音方案》允许作汉字注音，实际罕见。"
+    },
+    "Pinyin/0113": {
+      "name": "韵母 e",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/011B": {
+      "name": "韵母 e",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/012B": {
+      "name": "韵母 i",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/0144": {
+      "name": "鼻音 n",
+      "note": "阳平（第二声）；见于“嗯”等叹词的罕用辞书注音。"
+    },
+    "Pinyin/0148": {
+      "name": "鼻音 n",
+      "note": "上声（第三声）；见于“嗯”等叹词的罕用辞书注音。"
+    },
+    "Pinyin/014B": {
+      "name": "简写 ŋ",
+      "note": "ng 的简写形式；《汉语拼音方案》允许作汉字注音，实际罕见。"
+    },
+    "Pinyin/014D": {
+      "name": "韵母 o",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/015D": {
+      "name": "简写 ŝ",
+      "note": "sh 的简写形式；《汉语拼音方案》允许作汉字注音，实际罕见。"
+    },
+    "Pinyin/016B": {
+      "name": "韵母 u",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/01CE": {
+      "name": "韵母 a",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/01D0": {
+      "name": "韵母 i",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/01D2": {
+      "name": "韵母 o",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/01D4": {
+      "name": "韵母 u",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/01D6": {
+      "name": "韵母 ü",
+      "note": "阴平（第一声）"
+    },
+    "Pinyin/01D8": {
+      "name": "韵母 ü",
+      "note": "阳平（第二声）"
+    },
+    "Pinyin/01DA": {
+      "name": "韵母 ü",
+      "note": "上声（第三声）"
+    },
+    "Pinyin/01DC": {
+      "name": "韵母 ü",
+      "note": "去声（第四声）"
+    },
+    "Pinyin/01F9": {
+      "name": "鼻音 n",
+      "note": "去声（第四声）；见于“嗯”等叹词的罕用辞书注音。"
+    },
+    "Pinyin/1E3F": {
+      "name": "鼻音 m",
+      "note": "阳平（第二声）；见于“呣”等叹词的罕用辞书注音。"
+    },
+    "Pinyin/1E91": {
+      "name": "简写 ẑ",
+      "note": "zh 的简写形式；《汉语拼音方案》允许作汉字注音，实际罕见。"
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "节号",
+      "note": "章节或法条引用记号"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "版权符号",
+      "note": "版权标记"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "注册商标符号",
+      "note": "注册商标标识"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "度数符号",
+      "note": "角度等单位标记"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "段落标记",
+      "note": "在文字处理软件中常用于标示段落结束位置，也可作为段落引用记号。"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "剑号",
+      "note": "脚注等排版标记"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "双剑号",
+      "note": "常与剑号 † 配合，用于脚注或其他排版标注。"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "项目符号",
+      "note": "列表项目符号"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "千分号",
+      "note": "千分之一单位"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "万分号",
+      "note": "万分之一单位"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "双撇号",
+      "note": "亦称角秒符号，可表示角秒、英寸或数学中的二阶导数。"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "三撇号",
+      "note": "在数学中可表示三阶导数，也见于旧式度量记法。"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "参考标记",
+      "note": "注释或参考标记"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "四撇号",
+      "note": "在数学中可表示四阶导数。"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "编号符号",
+      "note": "序号标记"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "录音版权标记",
+      "note": "录音制品版权标记"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "商标符号",
+      "note": "表示相关名称或标识被作为商标使用，不代表其已注册；与 ® 的注册商标标识有所区别。"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "直径符号",
+      "note": "工程制图中的直径标注"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "黑色小方块",
+      "note": "方形列表项目符号"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "空心项目符号",
+      "note": "空心列表项目符号"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "对勾",
+      "note": "勾形标记"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "粗对勾",
+      "note": "较粗的勾形标记"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "叉号",
+      "note": "叉形标记"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "粗叉号",
+      "note": "较粗的叉形标记"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "上标 2",
+      "note": "表示平方或二次方，也见于面积单位的书写，如 m²。"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "上标 3",
+      "note": "表示立方或三次方，也见于体积单位的书写，如 m³。"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "上标 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "上标拉丁小写字母 h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "上标拉丁小写字母 j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "上标拉丁小写字母 r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "上标拉丁小写字母 w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "上标拉丁小写字母 y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "上标拉丁小写字母 l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "上标拉丁小写字母 s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "上标拉丁小写字母 x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "上标拉丁小写字母 a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "上标拉丁小写字母 b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "上标拉丁小写字母 d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "上标拉丁小写字母 e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "上标拉丁小写字母 g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "上标拉丁小写字母 k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "上标拉丁小写字母 m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "上标拉丁小写字母 o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "上标拉丁小写字母 p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "上标拉丁小写字母 t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "上标拉丁小写字母 u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "上标拉丁小写字母 v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "下标拉丁小写字母 i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "下标拉丁小写字母 r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "下标拉丁小写字母 u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "下标拉丁小写字母 v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "上标拉丁小写字母 c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "上标拉丁小写字母 f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "上标拉丁小写字母 z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "上标 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "上标拉丁小写字母 i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "上标 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "上标 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "上标 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "上标 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "上标 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "上标 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "上标 +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "上标 -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "上标 ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "上标 ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "上标 )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "上标拉丁小写字母 n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "下标 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "下标 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "下标 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "下标 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "下标 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "下标 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "下标 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "下标 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "下标 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "下标 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "下标 +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "下标 -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "下标 ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "下标 ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "下标 )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "下标拉丁小写字母 a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "下标拉丁小写字母 e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "下标拉丁小写字母 o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "下标拉丁小写字母 x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "下标拉丁小写字母 h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "下标拉丁小写字母 k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "下标拉丁小写字母 l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "下标拉丁小写字母 m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "下标拉丁小写字母 n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "下标拉丁小写字母 p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "下标拉丁小写字母 s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "下标拉丁小写字母 t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "下标拉丁小写字母 j"
+    },
+    "literal.grave": {
+      "name": "重音符（反引号）"
+    },
+    "literal/!": {
+      "name": "感叹号"
+    },
+    "literal/\"": {
+      "name": "直双引号",
+      "note": "常见于纯文本、程序代码和打字机式排版。"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "百分号",
+      "note": "百分之一单位"
+    },
+    "literal/'": {
+      "name": "直撇号",
+      "note": "常见于纯文本和程序代码，既可作直单引号，也可作撇号。"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "星号",
+      "note": "在程序代码及纯文本运算表达式中常代替乘号，也可作为通配符或其他特殊标记。"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "加号",
+      "note": "表示加法运算，也可置于数字前表示正数。"
+    },
+    "literal/-": {
+      "example": "well-known",
+      "name": "连字符兼减号",
+      "note": "常见于西文复合词、编号及程序代码，也可在纯文本中代替数学减号。"
+    },
+    "literal/.": {
+      "name": "句点"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "正斜杠",
+      "note": "常见于分数写法、除法表达式、网址及文件路径，具体作用依语境而定。"
+    },
+    "literal/<": {
+      "name": "小于号"
+    },
+    "literal/=": {
+      "name": "等号"
+    },
+    "literal/>": {
+      "name": "大于号"
+    },
+    "literal/?": {
+      "name": "问号"
+    },
+    "literal/A": {
+      "name": "拉丁大写字母 A"
+    },
+    "literal/AA": {
+      "name": "拉丁字母组合 AA"
+    },
+    "literal/AE": {
+      "name": "拉丁字母组合 AE"
+    },
+    "literal/Aa": {
+      "name": "拉丁字母组合 Aa"
+    },
+    "literal/Ae": {
+      "name": "拉丁字母组合 Ae"
+    },
+    "literal/B": {
+      "name": "拉丁大写字母 B"
+    },
+    "literal/C": {
+      "name": "拉丁大写字母 C"
+    },
+    "literal/D": {
+      "name": "拉丁大写字母 D"
+    },
+    "literal/DH": {
+      "name": "拉丁字母组合 DH"
+    },
+    "literal/DZ": {
+      "name": "拉丁字母组合 DZ"
+    },
+    "literal/Dh": {
+      "name": "拉丁字母组合 Dh"
+    },
+    "literal/Dz": {
+      "name": "拉丁字母组合 Dz"
+    },
+    "literal/E": {
+      "name": "拉丁大写字母 E"
+    },
+    "literal/F": {
+      "name": "拉丁大写字母 F"
+    },
+    "literal/G": {
+      "name": "拉丁大写字母 G"
+    },
+    "literal/H": {
+      "name": "拉丁大写字母 H"
+    },
+    "literal/I": {
+      "name": "拉丁大写字母 I"
+    },
+    "literal/IJ": {
+      "name": "拉丁字母组合 IJ"
+    },
+    "literal/Ij": {
+      "name": "拉丁字母组合 Ij"
+    },
+    "literal/J": {
+      "name": "拉丁大写字母 J"
+    },
+    "literal/K": {
+      "name": "拉丁大写字母 K"
+    },
+    "literal/L": {
+      "name": "拉丁大写字母 L"
+    },
+    "literal/LJ": {
+      "name": "拉丁字母组合 LJ"
+    },
+    "literal/Lj": {
+      "name": "拉丁字母组合 Lj"
+    },
+    "literal/M": {
+      "name": "拉丁大写字母 M"
+    },
+    "literal/N": {
+      "name": "拉丁大写字母 N"
+    },
+    "literal/NJ": {
+      "name": "拉丁字母组合 NJ"
+    },
+    "literal/Nj": {
+      "name": "拉丁字母组合 Nj"
+    },
+    "literal/O": {
+      "name": "拉丁大写字母 O"
+    },
+    "literal/OE": {
+      "name": "拉丁字母组合 OE"
+    },
+    "literal/Oe": {
+      "name": "拉丁字母组合 Oe"
+    },
+    "literal/P": {
+      "name": "拉丁大写字母 P"
+    },
+    "literal/Q": {
+      "name": "拉丁大写字母 Q"
+    },
+    "literal/R": {
+      "name": "拉丁大写字母 R"
+    },
+    "literal/S": {
+      "name": "拉丁大写字母 S"
+    },
+    "literal/SS": {
+      "name": "拉丁字母组合 SS"
+    },
+    "literal/Ss": {
+      "name": "拉丁字母组合 Ss"
+    },
+    "literal/T": {
+      "name": "拉丁大写字母 T"
+    },
+    "literal/TH": {
+      "name": "拉丁字母组合 TH"
+    },
+    "literal/TM": {
+      "name": "拉丁字母组合 TM"
+    },
+    "literal/Th": {
+      "name": "拉丁字母组合 Th"
+    },
+    "literal/U": {
+      "name": "拉丁大写字母 U"
+    },
+    "literal/UE": {
+      "name": "拉丁字母组合 UE"
+    },
+    "literal/Ue": {
+      "name": "拉丁字母组合 Ue"
+    },
+    "literal/V": {
+      "name": "拉丁大写字母 V"
+    },
+    "literal/W": {
+      "name": "拉丁大写字母 W"
+    },
+    "literal/X": {
+      "name": "拉丁大写字母 X"
+    },
+    "literal/Y": {
+      "name": "拉丁大写字母 Y"
+    },
+    "literal/Z": {
+      "name": "拉丁大写字母 Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "脱字符",
+      "note": "在纯文本中常表示乘方，在不同编程或标记语言中也有其他用途。"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "下划线",
+      "note": "连接变量名、文件名中的词语；在 LaTeX 数学公式中标记下标。与减号 − 不同。"
+    },
+    "literal/a": {
+      "name": "拉丁小写字母 a"
+    },
+    "literal/aa": {
+      "name": "拉丁字母组合 aa"
+    },
+    "literal/ae": {
+      "name": "拉丁字母组合 ae"
+    },
+    "literal/b": {
+      "name": "拉丁小写字母 b"
+    },
+    "literal/c": {
+      "name": "拉丁小写字母 c"
+    },
+    "literal/d": {
+      "name": "拉丁小写字母 d"
+    },
+    "literal/dh": {
+      "name": "拉丁字母组合 dh"
+    },
+    "literal/dz": {
+      "name": "拉丁字母组合 dz"
+    },
+    "literal/e": {
+      "name": "拉丁小写字母 e"
+    },
+    "literal/f": {
+      "name": "拉丁小写字母 f"
+    },
+    "literal/g": {
+      "name": "拉丁小写字母 g"
+    },
+    "literal/h": {
+      "name": "拉丁小写字母 h"
+    },
+    "literal/i": {
+      "name": "拉丁小写字母 i"
+    },
+    "literal/ij": {
+      "name": "拉丁字母组合 ij"
+    },
+    "literal/j": {
+      "name": "拉丁小写字母 j"
+    },
+    "literal/k": {
+      "name": "拉丁小写字母 k"
+    },
+    "literal/l": {
+      "name": "拉丁小写字母 l"
+    },
+    "literal/lj": {
+      "name": "拉丁字母组合 lj"
+    },
+    "literal/m": {
+      "name": "拉丁小写字母 m"
+    },
+    "literal/n": {
+      "name": "拉丁小写字母 n"
+    },
+    "literal/nj": {
+      "name": "拉丁字母组合 nj"
+    },
+    "literal/o": {
+      "name": "拉丁小写字母 o"
+    },
+    "literal/oe": {
+      "name": "拉丁字母组合 oe"
+    },
+    "literal/p": {
+      "name": "拉丁小写字母 p"
+    },
+    "literal/q": {
+      "name": "拉丁小写字母 q"
+    },
+    "literal/r": {
+      "name": "拉丁小写字母 r"
+    },
+    "literal/s": {
+      "name": "拉丁小写字母 s"
+    },
+    "literal/ss": {
+      "name": "拉丁字母组合 ss"
+    },
+    "literal/t": {
+      "name": "拉丁小写字母 t"
+    },
+    "literal/th": {
+      "name": "拉丁字母组合 th"
+    },
+    "literal/tm": {
+      "name": "拉丁字母组合 tm"
+    },
+    "literal/u": {
+      "name": "拉丁小写字母 u"
+    },
+    "literal/ue": {
+      "name": "拉丁字母组合 ue"
+    },
+    "literal/v": {
+      "name": "拉丁小写字母 v"
+    },
+    "literal/w": {
+      "name": "拉丁小写字母 w"
+    },
+    "literal/x": {
+      "name": "拉丁小写字母 x"
+    },
+    "literal/y": {
+      "name": "拉丁小写字母 y"
+    },
+    "literal/z": {
+      "name": "拉丁小写字母 z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "波浪号",
+      "note": "ASCII 字符（U+007E）；在类 Unix 系统路径中常表示用户主目录。"
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "zh-Hans",
+  "reviewed": true,
+  "schema": 1
+}

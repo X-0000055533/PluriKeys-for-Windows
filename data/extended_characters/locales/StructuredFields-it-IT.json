@@ -1,0 +1,3009 @@
+{
+  "candidates": {
+    "Arrows/2190": {
+      "example": "A ← B",
+      "name": "Freccia a sinistra"
+    },
+    "Arrows/2191": {
+      "example": "↑",
+      "name": "Freccia verso l’alto"
+    },
+    "Arrows/2192": {
+      "example": "A → B",
+      "name": "Freccia a destra"
+    },
+    "Arrows/2193": {
+      "example": "↓",
+      "name": "Freccia verso il basso"
+    },
+    "Arrows/2194": {
+      "example": "A ↔ B",
+      "name": "Freccia bidirezionale"
+    },
+    "Arrows/2195": {
+      "example": "↕",
+      "name": "Freccia verso l’alto / Freccia verso il basso"
+    },
+    "Arrows/2196": {
+      "example": "↖",
+      "name": "Freccia verso l’alto / Freccia a sinistra"
+    },
+    "Arrows/2197": {
+      "example": "↗",
+      "name": "Freccia verso l’alto / Freccia a destra"
+    },
+    "Arrows/2198": {
+      "example": "↘",
+      "name": "Freccia verso il basso / Freccia a destra"
+    },
+    "Arrows/2199": {
+      "example": "↙",
+      "name": "Freccia verso il basso / Freccia a sinistra"
+    },
+    "Arrows/21D0": {
+      "example": "P ⇐ Q",
+      "name": "Freccia a sinistra · ⇐"
+    },
+    "Arrows/21D2": {
+      "example": "P ⇒ Q",
+      "name": "Freccia a destra · ⇒"
+    },
+    "Arrows/21D4": {
+      "example": "P ⇔ Q",
+      "name": "Freccia bidirezionale · ⇔"
+    },
+    "Currency/0024": {
+      "name": "Simbolo del dollaro",
+      "note": "Simbolo comune al dollaro statunitense, canadese, australiano e di Hong Kong, al nuovo dollaro taiwanese e ad altre valute."
+    },
+    "Currency/00A2": {
+      "name": "Simbolo del centesimo",
+      "note": "Simbolo del centesimo usato anche per i dollari statunitense e canadese; 100 centesimi = 1 dollaro."
+    },
+    "Currency/00A3": {
+      "name": "Sterlina britannica",
+      "note": "Codice valuta: GBP"
+    },
+    "Currency/00A5": {
+      "name": "Simbolo dello yen e dello yuan",
+      "note": "Simbolo comune allo yen giapponese e allo yuan cinese (renminbi della Cina continentale)."
+    },
+    "Currency/0E3F": {
+      "name": "baht thailandese",
+      "note": "Codice valuta: THB"
+    },
+    "Currency/20A6": {
+      "name": "naira nigeriana",
+      "note": "Codice valuta: NGN"
+    },
+    "Currency/20A9": {
+      "name": "Simbolo del won",
+      "note": "Simbolo monetario ampiamente usato nella penisola coreana."
+    },
+    "Currency/20AA": {
+      "name": "nuovo siclo israeliano",
+      "note": "Codice valuta: ILS"
+    },
+    "Currency/20AC": {
+      "name": "Simbolo dell'euro",
+      "note": "Simbolo della valuta avente corso legale in Francia, Germania, Paesi Bassi, Austria, Spagna e altri paesi dell’Europa continentale. Alcuni paesi e territori fuori dall’UE utilizzano unilateralmente l’euro come moneta a corso legale oppure, di fatto, come principale valuta in circolazione."
+    },
+    "Currency/20B4": {
+      "name": "Grivnia ucraina",
+      "note": "Codice valuta: UAH"
+    },
+    "Currency/20B8": {
+      "name": "Tenge kazako",
+      "note": "Codice valuta: KZT"
+    },
+    "Currency/20B9": {
+      "name": "rupia indiana",
+      "note": "Codice valuta: INR"
+    },
+    "Currency/20BD": {
+      "name": "Rublo russo",
+      "note": "Codice valuta: RUB"
+    },
+    "Currency/20BF": {
+      "name": "Bitcoin",
+      "note": "Abbreviazione comune: BTC"
+    },
+    "Cyrillic/0401": {
+      "name": "Lettera cirillica maiuscola Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0402": {
+      "name": "Lettera cirillica maiuscola Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0404": {
+      "name": "Lettera cirillica maiuscola Ie ucraina",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0406": {
+      "name": "Lettera cirillica maiuscola I bielorussa-ucraina",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0407": {
+      "name": "Lettera cirillica maiuscola Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0408": {
+      "name": "Lettera cirillica maiuscola Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0409": {
+      "name": "Lettera cirillica maiuscola Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/040A": {
+      "name": "Lettera cirillica maiuscola Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/040B": {
+      "name": "Lettera cirillica maiuscola Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/040D": {
+      "name": "Lettera cirillica maiuscola I con accento grave",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/040E": {
+      "name": "Lettera cirillica maiuscola U breve",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/040F": {
+      "name": "Lettera cirillica maiuscola Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0410": {
+      "name": "Lettera cirillica maiuscola A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0411": {
+      "name": "Lettera cirillica maiuscola Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0412": {
+      "name": "Lettera cirillica maiuscola Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0413": {
+      "name": "Lettera cirillica maiuscola Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0414": {
+      "name": "Lettera cirillica maiuscola De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0415": {
+      "name": "Lettera cirillica maiuscola Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0416": {
+      "name": "Lettera cirillica maiuscola Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0417": {
+      "name": "Lettera cirillica maiuscola Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0418": {
+      "name": "Lettera cirillica maiuscola I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0419": {
+      "name": "Lettera cirillica maiuscola I breve",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/041A": {
+      "name": "Lettera cirillica maiuscola Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/041B": {
+      "name": "Lettera cirillica maiuscola El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/041C": {
+      "name": "Lettera cirillica maiuscola Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/041D": {
+      "name": "Lettera cirillica maiuscola En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/041E": {
+      "name": "Lettera cirillica maiuscola O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/041F": {
+      "name": "Lettera cirillica maiuscola Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0420": {
+      "name": "Lettera cirillica maiuscola Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0421": {
+      "name": "Lettera cirillica maiuscola Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0422": {
+      "name": "Lettera cirillica maiuscola Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0423": {
+      "name": "Lettera cirillica maiuscola U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0424": {
+      "name": "Lettera cirillica maiuscola Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0425": {
+      "name": "Lettera cirillica maiuscola Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0426": {
+      "name": "Lettera cirillica maiuscola Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0427": {
+      "name": "Lettera cirillica maiuscola Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0428": {
+      "name": "Lettera cirillica maiuscola Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0429": {
+      "name": "Lettera cirillica maiuscola Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/042A": {
+      "name": "Lettera cirillica maiuscola segno duro",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/042B": {
+      "name": "Lettera cirillica maiuscola Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/042C": {
+      "name": "Lettera cirillica maiuscola segno molle",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/042D": {
+      "name": "Lettera cirillica maiuscola E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/042E": {
+      "name": "Lettera cirillica maiuscola Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/042F": {
+      "name": "Lettera cirillica maiuscola Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0430": {
+      "name": "Lettera cirillica minuscola A",
+      "note": "А ↔ а"
+    },
+    "Cyrillic/0431": {
+      "name": "Lettera cirillica minuscola Be",
+      "note": "Б ↔ б"
+    },
+    "Cyrillic/0432": {
+      "name": "Lettera cirillica minuscola Ve",
+      "note": "В ↔ в"
+    },
+    "Cyrillic/0433": {
+      "name": "Lettera cirillica minuscola Ghe",
+      "note": "Г ↔ г"
+    },
+    "Cyrillic/0434": {
+      "name": "Lettera cirillica minuscola De",
+      "note": "Д ↔ д"
+    },
+    "Cyrillic/0435": {
+      "name": "Lettera cirillica minuscola Ie",
+      "note": "Е ↔ е"
+    },
+    "Cyrillic/0436": {
+      "name": "Lettera cirillica minuscola Zhe",
+      "note": "Ж ↔ ж"
+    },
+    "Cyrillic/0437": {
+      "name": "Lettera cirillica minuscola Ze",
+      "note": "З ↔ з"
+    },
+    "Cyrillic/0438": {
+      "name": "Lettera cirillica minuscola I",
+      "note": "И ↔ и"
+    },
+    "Cyrillic/0439": {
+      "name": "Lettera cirillica minuscola I breve",
+      "note": "Й ↔ й"
+    },
+    "Cyrillic/043A": {
+      "name": "Lettera cirillica minuscola Ka",
+      "note": "К ↔ к"
+    },
+    "Cyrillic/043B": {
+      "name": "Lettera cirillica minuscola El",
+      "note": "Л ↔ л"
+    },
+    "Cyrillic/043C": {
+      "name": "Lettera cirillica minuscola Em",
+      "note": "М ↔ м"
+    },
+    "Cyrillic/043D": {
+      "name": "Lettera cirillica minuscola En",
+      "note": "Н ↔ н"
+    },
+    "Cyrillic/043E": {
+      "name": "Lettera cirillica minuscola O",
+      "note": "О ↔ о"
+    },
+    "Cyrillic/043F": {
+      "name": "Lettera cirillica minuscola Pe",
+      "note": "П ↔ п"
+    },
+    "Cyrillic/0440": {
+      "name": "Lettera cirillica minuscola Er",
+      "note": "Р ↔ р"
+    },
+    "Cyrillic/0441": {
+      "name": "Lettera cirillica minuscola Es",
+      "note": "С ↔ с"
+    },
+    "Cyrillic/0442": {
+      "name": "Lettera cirillica minuscola Te",
+      "note": "Т ↔ т"
+    },
+    "Cyrillic/0443": {
+      "name": "Lettera cirillica minuscola U",
+      "note": "У ↔ у"
+    },
+    "Cyrillic/0444": {
+      "name": "Lettera cirillica minuscola Ef",
+      "note": "Ф ↔ ф"
+    },
+    "Cyrillic/0445": {
+      "name": "Lettera cirillica minuscola Ha",
+      "note": "Х ↔ х"
+    },
+    "Cyrillic/0446": {
+      "name": "Lettera cirillica minuscola Tse",
+      "note": "Ц ↔ ц"
+    },
+    "Cyrillic/0447": {
+      "name": "Lettera cirillica minuscola Che",
+      "note": "Ч ↔ ч"
+    },
+    "Cyrillic/0448": {
+      "name": "Lettera cirillica minuscola Sha",
+      "note": "Ш ↔ ш"
+    },
+    "Cyrillic/0449": {
+      "name": "Lettera cirillica minuscola Shcha",
+      "note": "Щ ↔ щ"
+    },
+    "Cyrillic/044A": {
+      "name": "Lettera cirillica minuscola segno duro",
+      "note": "Ъ ↔ ъ"
+    },
+    "Cyrillic/044B": {
+      "name": "Lettera cirillica minuscola Yeru",
+      "note": "Ы ↔ ы"
+    },
+    "Cyrillic/044C": {
+      "name": "Lettera cirillica minuscola segno molle",
+      "note": "Ь ↔ ь"
+    },
+    "Cyrillic/044D": {
+      "name": "Lettera cirillica minuscola E",
+      "note": "Э ↔ э"
+    },
+    "Cyrillic/044E": {
+      "name": "Lettera cirillica minuscola Yu",
+      "note": "Ю ↔ ю"
+    },
+    "Cyrillic/044F": {
+      "name": "Lettera cirillica minuscola Ya",
+      "note": "Я ↔ я"
+    },
+    "Cyrillic/0451": {
+      "name": "Lettera cirillica minuscola Io",
+      "note": "Ё ↔ ё"
+    },
+    "Cyrillic/0452": {
+      "name": "Lettera cirillica minuscola Dje",
+      "note": "Ђ ↔ ђ"
+    },
+    "Cyrillic/0454": {
+      "name": "Lettera cirillica minuscola Ie ucraina",
+      "note": "Є ↔ є"
+    },
+    "Cyrillic/0456": {
+      "name": "Lettera cirillica minuscola I bielorussa-ucraina",
+      "note": "І ↔ і"
+    },
+    "Cyrillic/0457": {
+      "name": "Lettera cirillica minuscola Yi",
+      "note": "Ї ↔ ї"
+    },
+    "Cyrillic/0458": {
+      "name": "Lettera cirillica minuscola Je",
+      "note": "Ј ↔ ј"
+    },
+    "Cyrillic/0459": {
+      "name": "Lettera cirillica minuscola Lje",
+      "note": "Љ ↔ љ"
+    },
+    "Cyrillic/045A": {
+      "name": "Lettera cirillica minuscola Nje",
+      "note": "Њ ↔ њ"
+    },
+    "Cyrillic/045B": {
+      "name": "Lettera cirillica minuscola Tshe",
+      "note": "Ћ ↔ ћ"
+    },
+    "Cyrillic/045D": {
+      "name": "Lettera cirillica minuscola I con accento grave",
+      "note": "Ѝ ↔ ѝ"
+    },
+    "Cyrillic/045E": {
+      "name": "Lettera cirillica minuscola U breve",
+      "note": "Ў ↔ ў"
+    },
+    "Cyrillic/045F": {
+      "name": "Lettera cirillica minuscola Dzhe",
+      "note": "Џ ↔ џ"
+    },
+    "Cyrillic/0490": {
+      "name": "Lettera cirillica maiuscola Ghe con tratto superiore",
+      "note": "Ґ ↔ ґ"
+    },
+    "Cyrillic/0491": {
+      "name": "Lettera cirillica minuscola Ghe con tratto superiore",
+      "note": "Ґ ↔ ґ"
+    },
+    "Fractions/00BC": {
+      "example": "1/4 ↔ ¼",
+      "name": "Frazione 1/4"
+    },
+    "Fractions/00BD": {
+      "example": "1/2 ↔ ½",
+      "name": "Frazione 1/2"
+    },
+    "Fractions/00BE": {
+      "example": "3/4 ↔ ¾",
+      "name": "Frazione 3/4"
+    },
+    "Fractions/2150": {
+      "example": "1/7 ↔ ⅐",
+      "name": "Frazione 1/7"
+    },
+    "Fractions/2151": {
+      "example": "1/9 ↔ ⅑",
+      "name": "Frazione 1/9"
+    },
+    "Fractions/2152": {
+      "example": "1/10 ↔ ⅒",
+      "name": "Frazione 1/10"
+    },
+    "Fractions/2153": {
+      "example": "1/3 ↔ ⅓",
+      "name": "Frazione 1/3"
+    },
+    "Fractions/2154": {
+      "example": "2/3 ↔ ⅔",
+      "name": "Frazione 2/3"
+    },
+    "Fractions/2155": {
+      "example": "1/5 ↔ ⅕",
+      "name": "Frazione 1/5"
+    },
+    "Fractions/2156": {
+      "example": "2/5 ↔ ⅖",
+      "name": "Frazione 2/5"
+    },
+    "Fractions/2157": {
+      "example": "3/5 ↔ ⅗",
+      "name": "Frazione 3/5"
+    },
+    "Fractions/2158": {
+      "example": "4/5 ↔ ⅘",
+      "name": "Frazione 4/5"
+    },
+    "Fractions/2159": {
+      "example": "1/6 ↔ ⅙",
+      "name": "Frazione 1/6"
+    },
+    "Fractions/215A": {
+      "example": "5/6 ↔ ⅚",
+      "name": "Frazione 5/6"
+    },
+    "Fractions/215B": {
+      "example": "1/8 ↔ ⅛",
+      "name": "Frazione 1/8"
+    },
+    "Fractions/215C": {
+      "example": "3/8 ↔ ⅜",
+      "name": "Frazione 3/8"
+    },
+    "Fractions/215D": {
+      "example": "5/8 ↔ ⅝",
+      "name": "Frazione 5/8"
+    },
+    "Fractions/215E": {
+      "example": "7/8 ↔ ⅞",
+      "name": "Frazione 7/8"
+    },
+    "Greek/0391": {
+      "name": "Lettera greca maiuscola alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/0392": {
+      "name": "Lettera greca maiuscola beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/0393": {
+      "name": "Lettera greca maiuscola gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/0394": {
+      "name": "Lettera greca maiuscola delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/0395": {
+      "name": "Lettera greca maiuscola epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/0396": {
+      "name": "Lettera greca maiuscola zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/0397": {
+      "name": "Lettera greca maiuscola eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/0398": {
+      "name": "Lettera greca maiuscola theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/0399": {
+      "name": "Lettera greca maiuscola iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/039A": {
+      "name": "Lettera greca maiuscola kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/039B": {
+      "name": "Lettera greca maiuscola lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/039C": {
+      "name": "Lettera greca maiuscola mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/039D": {
+      "name": "Lettera greca maiuscola ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/039E": {
+      "name": "Lettera greca maiuscola xi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/039F": {
+      "name": "Lettera greca maiuscola omicron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03A0": {
+      "name": "Lettera greca maiuscola pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03A1": {
+      "name": "Lettera greca maiuscola rho",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03A3": {
+      "name": "Lettera greca maiuscola sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03A4": {
+      "name": "Lettera greca maiuscola tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03A5": {
+      "name": "Lettera greca maiuscola ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03A6": {
+      "name": "Lettera greca maiuscola fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03A7": {
+      "name": "Lettera greca maiuscola chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03A8": {
+      "name": "Lettera greca maiuscola psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03A9": {
+      "name": "Lettera greca maiuscola omega",
+      "note": "Ω ↔ ω"
+    },
+    "Greek/03B1": {
+      "name": "Lettera greca minuscola alfa",
+      "note": "Α ↔ α"
+    },
+    "Greek/03B2": {
+      "name": "Lettera greca minuscola beta",
+      "note": "Β ↔ β"
+    },
+    "Greek/03B3": {
+      "name": "Lettera greca minuscola gamma",
+      "note": "Γ ↔ γ"
+    },
+    "Greek/03B4": {
+      "name": "Lettera greca minuscola delta",
+      "note": "Δ ↔ δ"
+    },
+    "Greek/03B5": {
+      "name": "Lettera greca minuscola epsilon",
+      "note": "Ε ↔ ε"
+    },
+    "Greek/03B6": {
+      "name": "Lettera greca minuscola zeta",
+      "note": "Ζ ↔ ζ"
+    },
+    "Greek/03B7": {
+      "name": "Lettera greca minuscola eta",
+      "note": "Η ↔ η"
+    },
+    "Greek/03B8": {
+      "name": "Lettera greca minuscola theta",
+      "note": "Θ ↔ θ"
+    },
+    "Greek/03B9": {
+      "name": "Lettera greca minuscola iota",
+      "note": "Ι ↔ ι"
+    },
+    "Greek/03BA": {
+      "name": "Lettera greca minuscola kappa",
+      "note": "Κ ↔ κ"
+    },
+    "Greek/03BB": {
+      "name": "Lettera greca minuscola lambda",
+      "note": "Λ ↔ λ"
+    },
+    "Greek/03BC": {
+      "name": "Lettera greca minuscola mi",
+      "note": "Μ ↔ μ"
+    },
+    "Greek/03BD": {
+      "name": "Lettera greca minuscola ni",
+      "note": "Ν ↔ ν"
+    },
+    "Greek/03BE": {
+      "name": "Lettera greca minuscola xi",
+      "note": "Ξ ↔ ξ"
+    },
+    "Greek/03BF": {
+      "name": "Lettera greca minuscola omicron",
+      "note": "Ο ↔ ο"
+    },
+    "Greek/03C0": {
+      "name": "Lettera greca minuscola pi",
+      "note": "Π ↔ π"
+    },
+    "Greek/03C1": {
+      "name": "Lettera greca minuscola rho",
+      "note": "Ρ ↔ ρ"
+    },
+    "Greek/03C2": {
+      "name": "Lettera greca minuscola sigma (forma finale)",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C3": {
+      "name": "Lettera greca minuscola sigma",
+      "note": "Σ ↔ σ / ς"
+    },
+    "Greek/03C4": {
+      "name": "Lettera greca minuscola tau",
+      "note": "Τ ↔ τ"
+    },
+    "Greek/03C5": {
+      "name": "Lettera greca minuscola ipsilon",
+      "note": "Υ ↔ υ"
+    },
+    "Greek/03C6": {
+      "name": "Lettera greca minuscola fi",
+      "note": "Φ ↔ φ"
+    },
+    "Greek/03C7": {
+      "name": "Lettera greca minuscola chi",
+      "note": "Χ ↔ χ"
+    },
+    "Greek/03C8": {
+      "name": "Lettera greca minuscola psi",
+      "note": "Ψ ↔ ψ"
+    },
+    "Greek/03C9": {
+      "name": "Lettera greca minuscola omega",
+      "note": "Ω ↔ ω"
+    },
+    "IPA/00E6": {
+      "name": "vocale quasi aperta anteriore non arrotondata",
+      "note": "[æ] · vocale"
+    },
+    "IPA/00E7": {
+      "name": "fricativa palatale sorda",
+      "note": "[ç] · consonante"
+    },
+    "IPA/00F0": {
+      "name": "fricativa dentale sonora",
+      "note": "[ð] · consonante"
+    },
+    "IPA/00F8": {
+      "name": "vocale semichiusa anteriore arrotondata",
+      "note": "[ø] · vocale"
+    },
+    "IPA/0127": {
+      "name": "fricativa faringale sorda",
+      "note": "[ħ] · consonante"
+    },
+    "IPA/014B": {
+      "name": "nasale velare sonora",
+      "note": "[ŋ] · consonante"
+    },
+    "IPA/0153": {
+      "name": "vocale semiaperta anteriore arrotondata",
+      "note": "[œ] · vocale"
+    },
+    "IPA/0250": {
+      "name": "vocale quasi aperta centrale non arrotondata",
+      "note": "[ɐ] · vocale"
+    },
+    "IPA/0251": {
+      "name": "vocale aperta posteriore non arrotondata",
+      "note": "[ɑ] · vocale"
+    },
+    "IPA/0251-0303": {
+      "name": "vocale aperta posteriore non arrotondata nasalizzata",
+      "note": "[ɑ̃] · vocale"
+    },
+    "IPA/0252": {
+      "name": "vocale aperta posteriore arrotondata",
+      "note": "[ɒ] · vocale"
+    },
+    "IPA/0253": {
+      "name": "implosiva bilabiale sonora",
+      "note": "[ɓ] · consonante"
+    },
+    "IPA/0254": {
+      "name": "vocale semiaperta posteriore arrotondata",
+      "note": "[ɔ] · vocale"
+    },
+    "IPA/0254-0303": {
+      "name": "vocale semiaperta posteriore arrotondata nasalizzata",
+      "note": "[ɔ̃] · vocale"
+    },
+    "IPA/0255": {
+      "name": "fricativa alveolopalatale sorda",
+      "note": "[ɕ] · consonante"
+    },
+    "IPA/0256": {
+      "name": "occlusiva retroflesse sonora",
+      "note": "[ɖ] · consonante"
+    },
+    "IPA/0257": {
+      "name": "implosiva alveolare sonora",
+      "note": "[ɗ] · consonante"
+    },
+    "IPA/0258": {
+      "name": "vocale semichiusa centrale non arrotondata",
+      "note": "[ɘ] · vocale"
+    },
+    "IPA/0259": {
+      "name": "scevà (vocale centrale media)",
+      "note": "[ə] · vocale"
+    },
+    "IPA/025A": {
+      "name": "scevà rotacizzata",
+      "note": "[ɚ] · vocale"
+    },
+    "IPA/025B": {
+      "name": "vocale semiaperta anteriore non arrotondata",
+      "note": "[ɛ] · vocale"
+    },
+    "IPA/025B-0303": {
+      "name": "vocale semiaperta anteriore non arrotondata nasalizzata",
+      "note": "[ɛ̃] · vocale"
+    },
+    "IPA/025C": {
+      "name": "vocale semiaperta centrale non arrotondata",
+      "note": "[ɜ] · vocale"
+    },
+    "IPA/025D": {
+      "name": "vocale centrale semiaperta rotacizzata",
+      "note": "[ɝ] · vocale"
+    },
+    "IPA/025E": {
+      "name": "vocale semiaperta centrale arrotondata",
+      "note": "[ɞ] · vocale"
+    },
+    "IPA/025F": {
+      "name": "occlusiva palatale sonora",
+      "note": "[ɟ] · consonante"
+    },
+    "IPA/0260": {
+      "name": "implosiva velare sonora",
+      "note": "[ɠ] · consonante"
+    },
+    "IPA/0261": {
+      "name": "occlusiva velare sonora",
+      "note": "[ɡ] · consonante"
+    },
+    "IPA/0262": {
+      "name": "occlusiva uvulare sonora",
+      "note": "[ɢ] · consonante"
+    },
+    "IPA/0263": {
+      "name": "fricativa velare sonora",
+      "note": "[ɣ] · consonante"
+    },
+    "IPA/0264": {
+      "name": "vocale semichiusa posteriore non arrotondata",
+      "note": "[ɤ] · vocale"
+    },
+    "IPA/0265": {
+      "name": "approssimante labiopalatale sonora",
+      "note": "[ɥ] · consonante"
+    },
+    "IPA/0266": {
+      "name": "fricativa glottidale sonora",
+      "note": "[ɦ] · consonante"
+    },
+    "IPA/0267": {
+      "name": "fricativa con articolazione postalveolare e velare simultanea",
+      "note": "[ɧ] · consonante"
+    },
+    "IPA/0268": {
+      "name": "vocale chiusa centrale non arrotondata",
+      "note": "[ɨ] · vocale"
+    },
+    "IPA/026A": {
+      "name": "vocale quasi chiusa quasi anteriore non arrotondata",
+      "note": "[ɪ] · vocale"
+    },
+    "IPA/026A-0308": {
+      "name": "vocale quasi chiusa quasi anteriore non arrotondata centralizzata",
+      "note": "[ɪ̈] · vocale"
+    },
+    "IPA/026B": {
+      "name": "approssimante laterale alveolare velarizzata",
+      "note": "[ɫ] · consonante"
+    },
+    "IPA/026C": {
+      "name": "fricativa laterale alveolare sorda",
+      "note": "[ɬ] · consonante"
+    },
+    "IPA/026D": {
+      "name": "approssimante laterale retroflesse sonora",
+      "note": "[ɭ] · consonante"
+    },
+    "IPA/026E": {
+      "name": "fricativa laterale alveolare sonora",
+      "note": "[ɮ] · consonante"
+    },
+    "IPA/026F": {
+      "name": "vocale chiusa posteriore non arrotondata",
+      "note": "[ɯ] · vocale"
+    },
+    "IPA/0270": {
+      "name": "approssimante velare sonora",
+      "note": "[ɰ] · consonante"
+    },
+    "IPA/0271": {
+      "name": "nasale labiodentale sonora",
+      "note": "[ɱ] · consonante"
+    },
+    "IPA/0272": {
+      "name": "nasale palatale sonora",
+      "note": "[ɲ] · consonante"
+    },
+    "IPA/0273": {
+      "name": "nasale retroflesse sonora",
+      "note": "[ɳ] · consonante"
+    },
+    "IPA/0274": {
+      "name": "nasale uvulare sonora",
+      "note": "[ɴ] · consonante"
+    },
+    "IPA/0275": {
+      "name": "vocale semichiusa centrale arrotondata",
+      "note": "[ɵ] · vocale"
+    },
+    "IPA/0276": {
+      "name": "vocale aperta anteriore arrotondata",
+      "note": "[ɶ] · vocale"
+    },
+    "IPA/0278": {
+      "name": "fricativa bilabiale sorda",
+      "note": "[ɸ] · consonante"
+    },
+    "IPA/0279": {
+      "name": "approssimante alveolare sonora",
+      "note": "[ɹ] · consonante"
+    },
+    "IPA/027A": {
+      "name": "monovibrante laterale alveolare sonora",
+      "note": "[ɺ] · consonante"
+    },
+    "IPA/027B": {
+      "name": "approssimante retroflesse sonora",
+      "note": "[ɻ] · consonante"
+    },
+    "IPA/027D": {
+      "name": "monovibrante retroflesse sonora",
+      "note": "[ɽ] · consonante"
+    },
+    "IPA/027E": {
+      "name": "monovibrante alveolare sonora",
+      "note": "[ɾ] · consonante"
+    },
+    "IPA/0280": {
+      "name": "vibrante uvulare sonora",
+      "note": "[ʀ] · consonante"
+    },
+    "IPA/0281": {
+      "name": "fricativa uvulare sonora",
+      "note": "[ʁ] · consonante"
+    },
+    "IPA/0282": {
+      "name": "fricativa retroflesse sorda",
+      "note": "[ʂ] · consonante"
+    },
+    "IPA/0283": {
+      "name": "fricativa postalveolare sorda",
+      "note": "[ʃ] · consonante"
+    },
+    "IPA/0284": {
+      "name": "implosiva palatale sonora",
+      "note": "[ʄ] · consonante"
+    },
+    "IPA/0288": {
+      "name": "occlusiva retroflesse sorda",
+      "note": "[ʈ] · consonante"
+    },
+    "IPA/0289": {
+      "name": "vocale chiusa centrale arrotondata",
+      "note": "[ʉ] · vocale"
+    },
+    "IPA/028A": {
+      "name": "vocale quasi chiusa quasi posteriore arrotondata",
+      "note": "[ʊ] · vocale"
+    },
+    "IPA/028B": {
+      "name": "approssimante labiodentale sonora",
+      "note": "[ʋ] · consonante"
+    },
+    "IPA/028C": {
+      "name": "vocale semiaperta posteriore non arrotondata",
+      "note": "[ʌ] · vocale"
+    },
+    "IPA/028D": {
+      "name": "fricativa labiovelare sorda",
+      "note": "[ʍ] · consonante"
+    },
+    "IPA/028E": {
+      "name": "approssimante laterale palatale sonora",
+      "note": "[ʎ] · consonante"
+    },
+    "IPA/028F": {
+      "name": "vocale quasi chiusa quasi anteriore arrotondata",
+      "note": "[ʏ] · vocale"
+    },
+    "IPA/0290": {
+      "name": "fricativa retroflesse sonora",
+      "note": "[ʐ] · consonante"
+    },
+    "IPA/0291": {
+      "name": "fricativa alveolopalatale sonora",
+      "note": "[ʑ] · consonante"
+    },
+    "IPA/0292": {
+      "name": "fricativa postalveolare sonora",
+      "note": "[ʒ] · consonante"
+    },
+    "IPA/0294": {
+      "name": "occlusiva glottidale",
+      "note": "[ʔ] · consonante"
+    },
+    "IPA/0295": {
+      "name": "fricativa faringale sonora",
+      "note": "[ʕ] · consonante"
+    },
+    "IPA/0299": {
+      "name": "vibrante bilabiale sonora",
+      "note": "[ʙ] · consonante"
+    },
+    "IPA/029B": {
+      "name": "implosiva uvulare sonora",
+      "note": "[ʛ] · consonante"
+    },
+    "IPA/029C": {
+      "name": "fricativa epiglottidale sorda",
+      "note": "[ʜ] · consonante"
+    },
+    "IPA/029D": {
+      "name": "fricativa palatale sonora",
+      "note": "[ʝ] · consonante"
+    },
+    "IPA/029F": {
+      "name": "approssimante laterale velare sonora",
+      "note": "[ʟ] · consonante"
+    },
+    "IPA/02A1": {
+      "name": "occlusiva epiglottidale",
+      "note": "[ʡ] · consonante"
+    },
+    "IPA/02A2": {
+      "name": "fricativa epiglottidale sonora",
+      "note": "[ʢ] · consonante"
+    },
+    "IPA/02B0": {
+      "name": "segno di aspirazione",
+      "note": "[tʰ] · segno diacritico"
+    },
+    "IPA/02B2": {
+      "name": "segno di palatalizzazione",
+      "note": "[tʲ] · segno diacritico"
+    },
+    "IPA/02B7": {
+      "name": "segno di labializzazione",
+      "note": "[tʷ] · segno diacritico"
+    },
+    "IPA/02C8": {
+      "name": "accento primario",
+      "note": "[ˈa] · segno soprasegmentale"
+    },
+    "IPA/02CC": {
+      "name": "accento secondario",
+      "note": "[ˌa] · segno soprasegmentale"
+    },
+    "IPA/03B2": {
+      "name": "fricativa bilabiale sonora",
+      "note": "[β] · consonante"
+    },
+    "IPA/03B8": {
+      "name": "fricativa dentale sorda",
+      "note": "[θ] · consonante"
+    },
+    "IPA/03C7": {
+      "name": "fricativa uvulare sorda",
+      "note": "[χ] · consonante"
+    },
+    "IPA/2C71": {
+      "name": "monovibrante labiodentale sonora",
+      "note": "[ⱱ] · consonante"
+    },
+    "IPA/A78E": {
+      "name": "fricativa laterale retroflesse sorda",
+      "note": "[ꞎ] · consonante"
+    },
+    "Latin/00C0": {
+      "commonLanguages": "francese · italiano · catalano · gaelico scozzese",
+      "name": "Lettera latina maiuscola A (accento grave)"
+    },
+    "Latin/00C1": {
+      "commonLanguages": "spagnolo · portoghese · ceco · irlandese",
+      "name": "Lettera latina maiuscola A (accento acuto)"
+    },
+    "Latin/00C2": {
+      "commonLanguages": "francese · portoghese · rumeno · gallese",
+      "name": "Lettera latina maiuscola A (accento circonflesso)"
+    },
+    "Latin/00C3": {
+      "commonLanguages": "portoghese",
+      "name": "Lettera latina maiuscola A (tilde)"
+    },
+    "Latin/00C4": {
+      "commonLanguages": "tedesco · finlandese · svedese · estone",
+      "name": "Lettera latina maiuscola A (dieresi)"
+    },
+    "Latin/00C5": {
+      "commonLanguages": "svedese · norvegese · danese",
+      "name": "Lettera latina maiuscola A (cerchietto sopra)"
+    },
+    "Latin/00C6": {
+      "commonLanguages": "danese · norvegese · islandese",
+      "name": "Lettera latina maiuscola Æ"
+    },
+    "Latin/00C7": {
+      "commonLanguages": "francese · portoghese · catalano",
+      "name": "Lettera latina maiuscola C (cediglia)"
+    },
+    "Latin/00C8": {
+      "commonLanguages": "francese · italiano · catalano",
+      "name": "Lettera latina maiuscola E (accento grave)"
+    },
+    "Latin/00C9": {
+      "commonLanguages": "francese · spagnolo · ungherese · irlandese",
+      "name": "Lettera latina maiuscola E (accento acuto)"
+    },
+    "Latin/00CA": {
+      "commonLanguages": "francese · portoghese",
+      "name": "Lettera latina maiuscola E (accento circonflesso)"
+    },
+    "Latin/00CB": {
+      "commonLanguages": "francese · olandese",
+      "name": "Lettera latina maiuscola E (dieresi)"
+    },
+    "Latin/00CC": {
+      "commonLanguages": "italiano · gaelico scozzese",
+      "name": "Lettera latina maiuscola I (accento grave)"
+    },
+    "Latin/00CD": {
+      "commonLanguages": "spagnolo · islandese · irlandese",
+      "name": "Lettera latina maiuscola I (accento acuto)"
+    },
+    "Latin/00CE": {
+      "commonLanguages": "francese · rumeno",
+      "name": "Lettera latina maiuscola I (accento circonflesso)"
+    },
+    "Latin/00CF": {
+      "commonLanguages": "francese · olandese · catalano",
+      "name": "Lettera latina maiuscola I (dieresi)"
+    },
+    "Latin/00D0": {
+      "commonLanguages": "islandese",
+      "name": "Lettera latina maiuscola Ð"
+    },
+    "Latin/00D1": {
+      "commonLanguages": "spagnolo",
+      "name": "Lettera latina maiuscola N (tilde)"
+    },
+    "Latin/00D2": {
+      "commonLanguages": "italiano · catalano · gaelico scozzese",
+      "name": "Lettera latina maiuscola O (accento grave)"
+    },
+    "Latin/00D3": {
+      "commonLanguages": "spagnolo · polacco · ceco · ungherese",
+      "name": "Lettera latina maiuscola O (accento acuto)"
+    },
+    "Latin/00D4": {
+      "commonLanguages": "francese · portoghese",
+      "name": "Lettera latina maiuscola O (accento circonflesso)"
+    },
+    "Latin/00D5": {
+      "commonLanguages": "portoghese · estone",
+      "name": "Lettera latina maiuscola O (tilde)"
+    },
+    "Latin/00D6": {
+      "commonLanguages": "tedesco · svedese · finlandese · estone",
+      "name": "Lettera latina maiuscola O (dieresi)"
+    },
+    "Latin/00D8": {
+      "commonLanguages": "danese · norvegese",
+      "name": "Lettera latina maiuscola Ø"
+    },
+    "Latin/00D9": {
+      "commonLanguages": "francese · italiano · gaelico scozzese",
+      "name": "Lettera latina maiuscola U (accento grave)"
+    },
+    "Latin/00DA": {
+      "commonLanguages": "spagnolo · irlandese · islandese · ungherese",
+      "name": "Lettera latina maiuscola U (accento acuto)"
+    },
+    "Latin/00DB": {
+      "commonLanguages": "francese · gallese",
+      "name": "Lettera latina maiuscola U (accento circonflesso)"
+    },
+    "Latin/00DC": {
+      "commonLanguages": "tedesco · ungherese · spagnolo",
+      "name": "Lettera latina maiuscola U (dieresi)"
+    },
+    "Latin/00DD": {
+      "commonLanguages": "islandese · ceco · slovacco",
+      "name": "Lettera latina maiuscola Y (accento acuto)"
+    },
+    "Latin/00DE": {
+      "commonLanguages": "islandese",
+      "name": "Lettera latina maiuscola Þ"
+    },
+    "Latin/00DF": {
+      "commonLanguages": "tedesco",
+      "name": "Lettera ß"
+    },
+    "Latin/00E0": {
+      "commonLanguages": "francese · italiano · catalano · gaelico scozzese",
+      "name": "Lettera latina minuscola a (accento grave)"
+    },
+    "Latin/00E1": {
+      "commonLanguages": "spagnolo · portoghese · ceco · irlandese",
+      "name": "Lettera latina minuscola a (accento acuto)"
+    },
+    "Latin/00E2": {
+      "commonLanguages": "francese · portoghese · rumeno · gallese",
+      "name": "Lettera latina minuscola a (accento circonflesso)"
+    },
+    "Latin/00E3": {
+      "commonLanguages": "portoghese",
+      "name": "Lettera latina minuscola a (tilde)"
+    },
+    "Latin/00E4": {
+      "commonLanguages": "tedesco · finlandese · svedese · estone",
+      "name": "Lettera latina minuscola a (dieresi)"
+    },
+    "Latin/00E5": {
+      "commonLanguages": "svedese · norvegese · danese",
+      "name": "Lettera latina minuscola a (cerchietto sopra)"
+    },
+    "Latin/00E6": {
+      "commonLanguages": "danese · norvegese · islandese",
+      "name": "Lettera æ"
+    },
+    "Latin/00E7": {
+      "commonLanguages": "francese · portoghese · catalano",
+      "name": "Lettera latina minuscola c (cediglia)"
+    },
+    "Latin/00E8": {
+      "commonLanguages": "francese · italiano · catalano",
+      "name": "Lettera latina minuscola e (accento grave)"
+    },
+    "Latin/00E9": {
+      "commonLanguages": "francese · spagnolo · ungherese · irlandese",
+      "name": "Lettera latina minuscola e (accento acuto)"
+    },
+    "Latin/00EA": {
+      "commonLanguages": "francese · portoghese",
+      "name": "Lettera latina minuscola e (accento circonflesso)"
+    },
+    "Latin/00EB": {
+      "commonLanguages": "francese · olandese",
+      "name": "Lettera latina minuscola e (dieresi)"
+    },
+    "Latin/00EC": {
+      "commonLanguages": "italiano · gaelico scozzese",
+      "name": "Lettera latina minuscola i (accento grave)"
+    },
+    "Latin/00ED": {
+      "commonLanguages": "spagnolo · islandese · irlandese",
+      "name": "Lettera latina minuscola i (accento acuto)"
+    },
+    "Latin/00EE": {
+      "commonLanguages": "francese · rumeno",
+      "name": "Lettera latina minuscola i (accento circonflesso)"
+    },
+    "Latin/00EF": {
+      "commonLanguages": "francese · olandese · catalano",
+      "name": "Lettera latina minuscola i (dieresi)"
+    },
+    "Latin/00F0": {
+      "commonLanguages": "islandese",
+      "name": "Lettera ð"
+    },
+    "Latin/00F1": {
+      "commonLanguages": "spagnolo",
+      "name": "Lettera latina minuscola n (tilde)"
+    },
+    "Latin/00F2": {
+      "commonLanguages": "italiano · catalano · gaelico scozzese",
+      "name": "Lettera latina minuscola o (accento grave)"
+    },
+    "Latin/00F3": {
+      "commonLanguages": "spagnolo · polacco · ceco · ungherese",
+      "name": "Lettera latina minuscola o (accento acuto)"
+    },
+    "Latin/00F4": {
+      "commonLanguages": "francese · portoghese",
+      "name": "Lettera latina minuscola o (accento circonflesso)"
+    },
+    "Latin/00F5": {
+      "commonLanguages": "portoghese · estone",
+      "name": "Lettera latina minuscola o (tilde)"
+    },
+    "Latin/00F6": {
+      "commonLanguages": "tedesco · svedese · finlandese · estone",
+      "name": "Lettera latina minuscola o (dieresi)"
+    },
+    "Latin/00F8": {
+      "commonLanguages": "danese · norvegese",
+      "name": "Lettera ø"
+    },
+    "Latin/00F9": {
+      "commonLanguages": "francese · italiano · gaelico scozzese",
+      "name": "Lettera latina minuscola u (accento grave)"
+    },
+    "Latin/00FA": {
+      "commonLanguages": "spagnolo · irlandese · islandese · ungherese",
+      "name": "Lettera latina minuscola u (accento acuto)"
+    },
+    "Latin/00FB": {
+      "commonLanguages": "francese · gallese",
+      "name": "Lettera latina minuscola u (accento circonflesso)"
+    },
+    "Latin/00FC": {
+      "commonLanguages": "tedesco · ungherese · spagnolo",
+      "name": "Lettera latina minuscola u (dieresi)"
+    },
+    "Latin/00FD": {
+      "commonLanguages": "islandese · ceco · slovacco",
+      "name": "Lettera latina minuscola y (accento acuto)"
+    },
+    "Latin/00FE": {
+      "commonLanguages": "islandese",
+      "name": "Lettera þ"
+    },
+    "Latin/00FF": {
+      "commonLanguages": "francese · gallese",
+      "name": "Lettera latina minuscola y (dieresi)"
+    },
+    "Latin/0100": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola A (macron)"
+    },
+    "Latin/0101": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola a (macron)"
+    },
+    "Latin/0102": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina maiuscola A (breve)"
+    },
+    "Latin/0103": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina minuscola a (breve)"
+    },
+    "Latin/0104": {
+      "commonLanguages": "polacco · lituano",
+      "name": "Lettera latina maiuscola A (ogonek)"
+    },
+    "Latin/0105": {
+      "commonLanguages": "polacco · lituano",
+      "name": "Lettera latina minuscola a (ogonek)"
+    },
+    "Latin/0106": {
+      "commonLanguages": "polacco · croato",
+      "name": "Lettera latina maiuscola C (accento acuto)"
+    },
+    "Latin/0107": {
+      "commonLanguages": "polacco · croato",
+      "name": "Lettera latina minuscola c (accento acuto)"
+    },
+    "Latin/0108": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola C (accento circonflesso)"
+    },
+    "Latin/0109": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola c (accento circonflesso)"
+    },
+    "Latin/010C": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina maiuscola C (caron)"
+    },
+    "Latin/010D": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina minuscola c (caron)"
+    },
+    "Latin/010E": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina maiuscola D (caron)"
+    },
+    "Latin/010F": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina minuscola d (caron)"
+    },
+    "Latin/0110": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina maiuscola Đ"
+    },
+    "Latin/0111": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera đ"
+    },
+    "Latin/0112": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola E (macron)"
+    },
+    "Latin/0113": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola e (macron)"
+    },
+    "Latin/0116": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina maiuscola E (punto sopra)"
+    },
+    "Latin/0117": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina minuscola e (punto sopra)"
+    },
+    "Latin/0118": {
+      "commonLanguages": "polacco · lituano",
+      "name": "Lettera latina maiuscola E (ogonek)"
+    },
+    "Latin/0119": {
+      "commonLanguages": "polacco · lituano",
+      "name": "Lettera latina minuscola e (ogonek)"
+    },
+    "Latin/011A": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina maiuscola E (caron)"
+    },
+    "Latin/011B": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina minuscola e (caron)"
+    },
+    "Latin/011C": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola G (accento circonflesso)"
+    },
+    "Latin/011D": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola g (accento circonflesso)"
+    },
+    "Latin/0120": {
+      "name": "Lettera latina maiuscola G (punto sopra)",
+      "note": "G + ◌̇ → Ġ"
+    },
+    "Latin/0121": {
+      "name": "Lettera latina minuscola g (punto sopra)",
+      "note": "g + ◌̇ → ġ"
+    },
+    "Latin/0122": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola G (cediglia)"
+    },
+    "Latin/0123": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola g (cediglia)"
+    },
+    "Latin/0124": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola H (accento circonflesso)"
+    },
+    "Latin/0125": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola h (accento circonflesso)"
+    },
+    "Latin/012A": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola I (macron)"
+    },
+    "Latin/012B": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola i (macron)"
+    },
+    "Latin/012E": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina maiuscola I (ogonek)"
+    },
+    "Latin/012F": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina minuscola i (ogonek)"
+    },
+    "Latin/0132": {
+      "commonLanguages": "olandese",
+      "name": "Lettera latina maiuscola IJ"
+    },
+    "Latin/0133": {
+      "commonLanguages": "olandese",
+      "name": "Lettera latina minuscola ij"
+    },
+    "Latin/0134": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola J (accento circonflesso)"
+    },
+    "Latin/0135": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola j (accento circonflesso)"
+    },
+    "Latin/0136": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola K (cediglia)"
+    },
+    "Latin/0137": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola k (cediglia)"
+    },
+    "Latin/0139": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina maiuscola L (accento acuto)"
+    },
+    "Latin/013A": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina minuscola l (accento acuto)"
+    },
+    "Latin/013B": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola L (cediglia)"
+    },
+    "Latin/013C": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola l (cediglia)"
+    },
+    "Latin/013D": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina maiuscola L (caron)"
+    },
+    "Latin/013E": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina minuscola l (caron)"
+    },
+    "Latin/0141": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina maiuscola Ł"
+    },
+    "Latin/0142": {
+      "commonLanguages": "polacco",
+      "name": "Lettera ł"
+    },
+    "Latin/0143": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina maiuscola N (accento acuto)"
+    },
+    "Latin/0144": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina minuscola n (accento acuto)"
+    },
+    "Latin/0145": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina maiuscola N (cediglia)"
+    },
+    "Latin/0146": {
+      "commonLanguages": "lettone",
+      "name": "Lettera latina minuscola n (cediglia)"
+    },
+    "Latin/0147": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina maiuscola N (caron)"
+    },
+    "Latin/0148": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina minuscola n (caron)"
+    },
+    "Latin/0150": {
+      "commonLanguages": "ungherese",
+      "name": "Lettera latina maiuscola O (doppio accento acuto)"
+    },
+    "Latin/0151": {
+      "commonLanguages": "ungherese",
+      "name": "Lettera latina minuscola o (doppio accento acuto)"
+    },
+    "Latin/0152": {
+      "commonLanguages": "francese",
+      "name": "Lettera latina maiuscola Œ"
+    },
+    "Latin/0153": {
+      "commonLanguages": "francese",
+      "name": "Lettera œ"
+    },
+    "Latin/0154": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina maiuscola R (accento acuto)"
+    },
+    "Latin/0155": {
+      "commonLanguages": "slovacco",
+      "name": "Lettera latina minuscola r (accento acuto)"
+    },
+    "Latin/0158": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina maiuscola R (caron)"
+    },
+    "Latin/0159": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina minuscola r (caron)"
+    },
+    "Latin/015A": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina maiuscola S (accento acuto)"
+    },
+    "Latin/015B": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina minuscola s (accento acuto)"
+    },
+    "Latin/015C": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola S (accento circonflesso)"
+    },
+    "Latin/015D": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola s (accento circonflesso)"
+    },
+    "Latin/0160": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina maiuscola S (caron)"
+    },
+    "Latin/0161": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina minuscola s (caron)"
+    },
+    "Latin/0162": {
+      "name": "Lettera latina maiuscola T (cediglia)",
+      "note": "T + ◌̧ → Ţ"
+    },
+    "Latin/0163": {
+      "name": "Lettera latina minuscola t (cediglia)",
+      "note": "t + ◌̧ → ţ"
+    },
+    "Latin/0164": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina maiuscola T (caron)"
+    },
+    "Latin/0165": {
+      "commonLanguages": "ceco · slovacco",
+      "name": "Lettera latina minuscola t (caron)"
+    },
+    "Latin/016A": {
+      "commonLanguages": "lettone · lituano",
+      "name": "Lettera latina maiuscola U (macron)"
+    },
+    "Latin/016B": {
+      "commonLanguages": "lettone · lituano",
+      "name": "Lettera latina minuscola u (macron)"
+    },
+    "Latin/016C": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina maiuscola U (breve)"
+    },
+    "Latin/016D": {
+      "commonLanguages": "esperanto",
+      "name": "Lettera latina minuscola u (breve)"
+    },
+    "Latin/016E": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina maiuscola U (cerchietto sopra)"
+    },
+    "Latin/016F": {
+      "commonLanguages": "ceco",
+      "name": "Lettera latina minuscola u (cerchietto sopra)"
+    },
+    "Latin/0170": {
+      "commonLanguages": "ungherese",
+      "name": "Lettera latina maiuscola U (doppio accento acuto)"
+    },
+    "Latin/0171": {
+      "commonLanguages": "ungherese",
+      "name": "Lettera latina minuscola u (doppio accento acuto)"
+    },
+    "Latin/0172": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina maiuscola U (ogonek)"
+    },
+    "Latin/0173": {
+      "commonLanguages": "lituano",
+      "name": "Lettera latina minuscola u (ogonek)"
+    },
+    "Latin/0174": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola W (accento circonflesso)"
+    },
+    "Latin/0175": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola w (accento circonflesso)"
+    },
+    "Latin/0176": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola Y (accento circonflesso)"
+    },
+    "Latin/0177": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola y (accento circonflesso)"
+    },
+    "Latin/0178": {
+      "commonLanguages": "francese · gallese",
+      "name": "Lettera latina maiuscola Y (dieresi)"
+    },
+    "Latin/0179": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina maiuscola Z (accento acuto)"
+    },
+    "Latin/017A": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina minuscola z (accento acuto)"
+    },
+    "Latin/017B": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina maiuscola Z (punto sopra)"
+    },
+    "Latin/017C": {
+      "commonLanguages": "polacco",
+      "name": "Lettera latina minuscola z (punto sopra)"
+    },
+    "Latin/017D": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina maiuscola Z (caron)"
+    },
+    "Latin/017E": {
+      "commonLanguages": "ceco · slovacco · croato · sloveno",
+      "name": "Lettera latina minuscola z (caron)"
+    },
+    "Latin/018F": {
+      "name": "Lettera latina maiuscola Ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/01C4": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina maiuscola DŽ"
+    },
+    "Latin/01C5": {
+      "commonLanguages": "croato · serbo",
+      "name": "Digramma latino con iniziale maiuscola Dž"
+    },
+    "Latin/01C6": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina minuscola dž"
+    },
+    "Latin/01C7": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina maiuscola LJ"
+    },
+    "Latin/01C8": {
+      "commonLanguages": "croato · serbo",
+      "name": "Digramma latino con iniziale maiuscola Lj"
+    },
+    "Latin/01C9": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina minuscola lj"
+    },
+    "Latin/01CA": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina maiuscola NJ"
+    },
+    "Latin/01CB": {
+      "commonLanguages": "croato · serbo",
+      "name": "Digramma latino con iniziale maiuscola Nj"
+    },
+    "Latin/01CC": {
+      "commonLanguages": "croato · serbo",
+      "name": "Lettera latina minuscola nj"
+    },
+    "Latin/01E6": {
+      "name": "Lettera latina maiuscola G (caron)",
+      "note": "G + ◌̌ → Ǧ"
+    },
+    "Latin/01E7": {
+      "name": "Lettera latina minuscola g (caron)",
+      "note": "g + ◌̌ → ǧ"
+    },
+    "Latin/01F0": {
+      "name": "Lettera latina minuscola j (caron)",
+      "note": "j + ◌̌ → ǰ"
+    },
+    "Latin/01F1": {
+      "name": "Lettera latina maiuscola DZ",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F2": {
+      "name": "Digramma latino con iniziale maiuscola Dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/01F3": {
+      "name": "Lettera latina minuscola dz",
+      "note": "Ǳ ↔ ǲ ↔ ǳ"
+    },
+    "Latin/0218": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina maiuscola S (virgola sotto)"
+    },
+    "Latin/0219": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina minuscola s (virgola sotto)"
+    },
+    "Latin/021A": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina maiuscola T (virgola sotto)"
+    },
+    "Latin/021B": {
+      "commonLanguages": "rumeno",
+      "name": "Lettera latina minuscola t (virgola sotto)"
+    },
+    "Latin/0259": {
+      "name": "Lettera ə",
+      "note": "Ə ↔ ə"
+    },
+    "Latin/1E24": {
+      "name": "Lettera latina maiuscola H (punto sotto)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E25": {
+      "name": "Lettera latina minuscola h (punto sotto)",
+      "note": "Ḥ ↔ ḥ"
+    },
+    "Latin/1E36": {
+      "name": "Lettera latina maiuscola L (punto sotto)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E37": {
+      "name": "Lettera latina minuscola l (punto sotto)",
+      "note": "Ḷ ↔ ḷ"
+    },
+    "Latin/1E80": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola W (accento grave)"
+    },
+    "Latin/1E81": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola w (accento grave)"
+    },
+    "Latin/1E82": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola W (accento acuto)"
+    },
+    "Latin/1E83": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola w (accento acuto)"
+    },
+    "Latin/1E84": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola W (dieresi)"
+    },
+    "Latin/1E85": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola w (dieresi)"
+    },
+    "Latin/1E9E": {
+      "commonLanguages": "tedesco",
+      "name": "Lettera latina maiuscola ẞ"
+    },
+    "Latin/1EF2": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina maiuscola Y (accento grave)"
+    },
+    "Latin/1EF3": {
+      "commonLanguages": "gallese",
+      "name": "Lettera latina minuscola y (accento grave)"
+    },
+    "Math/00AC": {
+      "example": "¬P",
+      "name": "negazione logica"
+    },
+    "Math/00B1": {
+      "example": "a ± b",
+      "name": "Segno più o meno"
+    },
+    "Math/00D7": {
+      "example": "a × b",
+      "name": "Segno di moltiplicazione"
+    },
+    "Math/00F7": {
+      "example": "a ÷ b",
+      "name": "Segno di divisione"
+    },
+    "Math/2102": {
+      "example": "z ∈ ℂ",
+      "name": "numeri complessi"
+    },
+    "Math/2115": {
+      "example": "n ∈ ℕ",
+      "name": "numeri naturali"
+    },
+    "Math/211A": {
+      "example": "q ∈ ℚ",
+      "name": "numeri razionali"
+    },
+    "Math/211D": {
+      "example": "x ∈ ℝ",
+      "name": "numeri reali"
+    },
+    "Math/2124": {
+      "example": "n ∈ ℤ",
+      "name": "numeri interi"
+    },
+    "Math/2200": {
+      "example": "∀x ∈ A : P(x)",
+      "name": "Per ogni"
+    },
+    "Math/2201": {
+      "example": "∁A = U ∖ A",
+      "name": "complemento di insieme"
+    },
+    "Math/2202": {
+      "example": "∂f/∂x",
+      "name": "Derivata parziale"
+    },
+    "Math/2203": {
+      "example": "∃x ∈ A : P(x)",
+      "name": "Esiste"
+    },
+    "Math/2204": {
+      "example": "∄x ∈ A : P(x)",
+      "name": "non esiste"
+    },
+    "Math/2205": {
+      "example": "A = ∅",
+      "name": "Insieme vuoto"
+    },
+    "Math/2208": {
+      "example": "x ∈ A",
+      "name": "Appartiene a"
+    },
+    "Math/2209": {
+      "example": "x ∉ A",
+      "name": "Non appartiene a"
+    },
+    "Math/220F": {
+      "example": "∏(i=1…n) aᵢ",
+      "name": "operatore di prodotto"
+    },
+    "Math/2211": {
+      "example": "∑(i=1…n) aᵢ",
+      "name": "Sommatoria"
+    },
+    "Math/2212": {
+      "example": "a − b",
+      "name": "Segno meno matematico"
+    },
+    "Math/2213": {
+      "example": "a ∓ b",
+      "name": "meno o più"
+    },
+    "Math/2219": {
+      "example": "a ∙ b",
+      "name": "operatore punto pieno"
+    },
+    "Math/221A": {
+      "example": "√x",
+      "name": "Radice quadrata"
+    },
+    "Math/221D": {
+      "example": "y ∝ x",
+      "name": "proporzionale a"
+    },
+    "Math/221E": {
+      "example": "x → ∞",
+      "name": "Infinito"
+    },
+    "Math/2227": {
+      "example": "P ∧ Q",
+      "name": "e logico"
+    },
+    "Math/2228": {
+      "example": "P ∨ Q",
+      "name": "o logico"
+    },
+    "Math/2229": {
+      "example": "A ∩ B",
+      "name": "Intersezione"
+    },
+    "Math/222A": {
+      "example": "A ∪ B",
+      "name": "Unione"
+    },
+    "Math/222B": {
+      "example": "∫ f(x) dx",
+      "name": "Integrale"
+    },
+    "Math/2234": {
+      "example": "P, P⇒Q ∴ Q",
+      "name": "quindi"
+    },
+    "Math/2235": {
+      "example": "∵ P",
+      "name": "poiché"
+    },
+    "Math/2245": {
+      "example": "A ≅ B",
+      "name": "circa uguale",
+      "note": "A seconda dell’ambito può indicare uguaglianza approssimata, congruenza o isomorfismo"
+    },
+    "Math/2248": {
+      "example": "x ≈ y",
+      "name": "Circa uguale"
+    },
+    "Math/2254": {
+      "example": "a ≔ b",
+      "name": "definito come"
+    },
+    "Math/2259": {
+      "example": "a ≙ b",
+      "name": "uguaglianza stimata",
+      "note": "Può esprimere una stima o una corrispondenza, a seconda del contesto"
+    },
+    "Math/225D": {
+      "example": "a ≝ b",
+      "name": "uguale per definizione"
+    },
+    "Math/225F": {
+      "example": "a ≟ b",
+      "name": "uguaglianza da verificare"
+    },
+    "Math/2260": {
+      "example": "x ≠ y",
+      "name": "Diverso da"
+    },
+    "Math/2261": {
+      "example": "f(x) ≡ 0",
+      "name": "identico a"
+    },
+    "Math/2262": {
+      "example": "a ≢ b",
+      "name": "non identico a"
+    },
+    "Math/2264": {
+      "example": "a ≤ b",
+      "name": "Minore o uguale"
+    },
+    "Math/2265": {
+      "example": "a ≥ b",
+      "name": "Maggiore o uguale"
+    },
+    "Math/226A": {
+      "example": "a ≪ b",
+      "name": "molto minore di"
+    },
+    "Math/226B": {
+      "example": "a ≫ b",
+      "name": "molto maggiore di"
+    },
+    "Math/2272": {
+      "example": "a ≲ b",
+      "name": "minore o approssimativamente uguale"
+    },
+    "Math/2273": {
+      "example": "a ≳ b",
+      "name": "maggiore o approssimativamente uguale"
+    },
+    "Math/2282": {
+      "example": "A ⊂ B",
+      "name": "Sottoinsieme"
+    },
+    "Math/2283": {
+      "example": "A ⊃ B",
+      "name": "sovrainsieme di"
+    },
+    "Math/2286": {
+      "example": "A ⊆ B",
+      "name": "Sottoinsieme o uguale"
+    },
+    "Math/2287": {
+      "example": "A ⊇ B",
+      "name": "sovrainsieme o uguale"
+    },
+    "Math/2295": {
+      "example": "A ⊕ B",
+      "name": "più cerchiato"
+    },
+    "Math/2297": {
+      "example": "A ⊗ B",
+      "name": "per cerchiato"
+    },
+    "Math/22C5": {
+      "example": "a ⋅ b",
+      "name": "punto di moltiplicazione"
+    },
+    "Math/27E8": {
+      "example": "⟨a,b⟩",
+      "name": "parentesi angolare sinistra"
+    },
+    "Math/27E9": {
+      "example": "⟨a,b⟩",
+      "name": "parentesi angolare destra"
+    },
+    "Math/27EA": {
+      "example": "⟪x⟫",
+      "name": "doppia parentesi angolare sinistra"
+    },
+    "Math/27EB": {
+      "example": "⟪x⟫",
+      "name": "doppia parentesi angolare destra"
+    },
+    "PK/punct/00A1": {
+      "example": "¡Qué sorpresa!",
+      "name": "Punto esclamativo rovesciato"
+    },
+    "PK/punct/00AB": {
+      "name": "Virgolette basse (caporali) · Virgolette angolari doppie",
+      "note": "Virgoletta angolare doppia usata comunemente per aprire una citazione, in coppia con »."
+    },
+    "PK/punct/00BB": {
+      "name": "Virgolette basse (caporali) · Virgolette angolari doppie",
+      "note": "Virgoletta angolare doppia usata comunemente per chiudere una citazione, in coppia con «."
+    },
+    "PK/punct/00BF": {
+      "example": "¿Cómo estás?",
+      "name": "Punto interrogativo rovesciato"
+    },
+    "PK/punct/2013": {
+      "example": "2010–2020",
+      "name": "Lineetta"
+    },
+    "PK/punct/2014": {
+      "name": "Trattino lungo"
+    },
+    "PK/punct/2018": {
+      "name": "Virgolette singole di apertura"
+    },
+    "PK/punct/2019": {
+      "name": "Apostrofo"
+    },
+    "PK/punct/201A": {
+      "name": "Virgolette singole basse"
+    },
+    "PK/punct/201C": {
+      "name": "Virgolette alte"
+    },
+    "PK/punct/201D": {
+      "name": "Virgolette alte"
+    },
+    "PK/punct/201E": {
+      "name": "Virgolette doppie basse"
+    },
+    "PK/punct/2026": {
+      "example": "E poi…",
+      "name": "Puntini di sospensione"
+    },
+    "PK/punct/2032": {
+      "example": "12°30′",
+      "name": "Minuto d'arco"
+    },
+    "PK/punct/2039": {
+      "name": "Virgolette angolari singole"
+    },
+    "PK/punct/203A": {
+      "name": "Virgolette angolari singole"
+    },
+    "PK/spacing/00A0": {
+      "name": "Spazio unificatore"
+    },
+    "PK/spacing/202F": {
+      "name": "Spazio unificatore stretto"
+    },
+    "PK/supplement/cuberoot": {
+      "example": "∛x",
+      "name": "Radice cubica"
+    },
+    "Pinyin/00E0": {
+      "name": "vocale a",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/00E1": {
+      "name": "vocale a",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/00E8": {
+      "name": "vocale e",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/00E9": {
+      "name": "vocale e",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/00EA": {
+      "name": "vocale ê",
+      "note": "Grafia autonoma rara della vocale [ɛ] in ie e üe (ye e yue senza consonante iniziale), distinta dalla e ordinaria [ɤ]."
+    },
+    "Pinyin/00EC": {
+      "name": "vocale i",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/00ED": {
+      "name": "vocale i",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/00F2": {
+      "name": "vocale o",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/00F3": {
+      "name": "vocale o",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/00F9": {
+      "name": "vocale u",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/00FA": {
+      "name": "vocale u",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/00FC": {
+      "name": "vocale ü",
+      "note": "ü indica una vocale anteriore chiusa arrotondata. I puntini si omettono in ju, qu, xu, yu e si conservano in nü e lü."
+    },
+    "Pinyin/0101": {
+      "name": "vocale a",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/0109": {
+      "name": "abbreviazione pinyin ĉ",
+      "note": "Abbreviazione rara di ch, ammessa dallo schema Hanyu Pinyin per annotare i caratteri cinesi."
+    },
+    "Pinyin/0113": {
+      "name": "vocale e",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/011B": {
+      "name": "vocale e",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/012B": {
+      "name": "vocale i",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/0144": {
+      "name": "nasale sillabica n",
+      "note": "tono ascendente (secondo tono); Notazione rara della nasale sillabica n in una interiezione come 嗯."
+    },
+    "Pinyin/0148": {
+      "name": "nasale sillabica n",
+      "note": "tono discendente-ascendente (terzo tono); Notazione rara della nasale sillabica n in una interiezione come 嗯."
+    },
+    "Pinyin/014B": {
+      "name": "abbreviazione pinyin ŋ",
+      "note": "Abbreviazione rara di ng, ammessa dallo schema Hanyu Pinyin per annotare i caratteri cinesi."
+    },
+    "Pinyin/014D": {
+      "name": "vocale o",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/015D": {
+      "name": "abbreviazione pinyin ŝ",
+      "note": "Abbreviazione rara di sh, ammessa dallo schema Hanyu Pinyin per annotare i caratteri cinesi."
+    },
+    "Pinyin/016B": {
+      "name": "vocale u",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/01CE": {
+      "name": "vocale a",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/01D0": {
+      "name": "vocale i",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/01D2": {
+      "name": "vocale o",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/01D4": {
+      "name": "vocale u",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/01D6": {
+      "name": "vocale ü",
+      "note": "tono alto e piano (primo tono)"
+    },
+    "Pinyin/01D8": {
+      "name": "vocale ü",
+      "note": "tono ascendente (secondo tono)"
+    },
+    "Pinyin/01DA": {
+      "name": "vocale ü",
+      "note": "tono discendente-ascendente (terzo tono)"
+    },
+    "Pinyin/01DC": {
+      "name": "vocale ü",
+      "note": "tono discendente (quarto tono)"
+    },
+    "Pinyin/01F9": {
+      "name": "nasale sillabica n",
+      "note": "tono discendente (quarto tono); Notazione rara della nasale sillabica n in una interiezione come 嗯."
+    },
+    "Pinyin/1E3F": {
+      "name": "nasale sillabica m",
+      "note": "tono ascendente (secondo tono); Notazione rara della nasale sillabica m in una interiezione come 呣."
+    },
+    "Pinyin/1E91": {
+      "name": "abbreviazione pinyin ẑ",
+      "note": "Abbreviazione rara di zh, ammessa dallo schema Hanyu Pinyin per annotare i caratteri cinesi."
+    },
+    "Special/00A7": {
+      "example": "§ 12",
+      "name": "Segno di paragrafo"
+    },
+    "Special/00A9": {
+      "example": "© 2026",
+      "name": "Simbolo di copyright"
+    },
+    "Special/00AE": {
+      "example": "ABC®",
+      "name": "Marchio registrato"
+    },
+    "Special/00B0": {
+      "example": "90°",
+      "name": "Simbolo di grado"
+    },
+    "Special/00B6": {
+      "example": "¶ 12",
+      "name": "segno di paragrafo"
+    },
+    "Special/2020": {
+      "example": "A†",
+      "name": "obelisco"
+    },
+    "Special/2021": {
+      "example": "A‡",
+      "name": "doppio obelisco"
+    },
+    "Special/2022": {
+      "example": "• A",
+      "name": "punto elenco"
+    },
+    "Special/2030": {
+      "example": "1‰ = 0.001",
+      "name": "simbolo per mille"
+    },
+    "Special/2031": {
+      "example": "1‱ = 0.0001",
+      "name": "simbolo per diecimila"
+    },
+    "Special/2033": {
+      "example": "12″",
+      "name": "Secondo d'arco"
+    },
+    "Special/2034": {
+      "example": "f‴(x)",
+      "name": "triplo primo"
+    },
+    "Special/203B": {
+      "example": "※ 1",
+      "name": "segno di riferimento"
+    },
+    "Special/2057": {
+      "example": "f⁗(x)",
+      "name": "quadruplo primo"
+    },
+    "Special/2116": {
+      "example": "№ 12",
+      "name": "Simbolo del numero"
+    },
+    "Special/2117": {
+      "example": "℗ 2026",
+      "name": "diritto d’autore di registrazione sonora"
+    },
+    "Special/2122": {
+      "example": "ABC™",
+      "name": "Simbolo di marchio"
+    },
+    "Special/2300": {
+      "example": "⌀ 12 mm",
+      "name": "Simbolo del diametro"
+    },
+    "Special/25AA": {
+      "example": "▪ A",
+      "name": "quadratino nero"
+    },
+    "Special/25E6": {
+      "example": "◦ A",
+      "name": "punto elenco vuoto"
+    },
+    "Special/2713": {
+      "example": "✓",
+      "name": "segno di spunta"
+    },
+    "Special/2714": {
+      "example": "✔",
+      "name": "segno di spunta marcato"
+    },
+    "Special/2717": {
+      "example": "✗",
+      "name": "segno di croce"
+    },
+    "Special/2718": {
+      "example": "✘",
+      "name": "segno di croce marcato"
+    },
+    "SuperSub/00B2": {
+      "example": "2 ↔ ²",
+      "name": "Apice 2",
+      "note": "Al quadrato"
+    },
+    "SuperSub/00B3": {
+      "example": "3 ↔ ³",
+      "name": "Apice 3",
+      "note": "Al cubo"
+    },
+    "SuperSub/00B9": {
+      "example": "1 ↔ ¹",
+      "name": "Apice 1"
+    },
+    "SuperSub/02B0": {
+      "example": "h ↔ ʰ",
+      "name": "Apice h"
+    },
+    "SuperSub/02B2": {
+      "example": "j ↔ ʲ",
+      "name": "Apice j"
+    },
+    "SuperSub/02B3": {
+      "example": "r ↔ ʳ",
+      "name": "Apice r"
+    },
+    "SuperSub/02B7": {
+      "example": "w ↔ ʷ",
+      "name": "Apice w"
+    },
+    "SuperSub/02B8": {
+      "example": "y ↔ ʸ",
+      "name": "Apice y"
+    },
+    "SuperSub/02E1": {
+      "example": "l ↔ ˡ",
+      "name": "Apice l"
+    },
+    "SuperSub/02E2": {
+      "example": "s ↔ ˢ",
+      "name": "Apice s"
+    },
+    "SuperSub/02E3": {
+      "example": "x ↔ ˣ",
+      "name": "Apice x"
+    },
+    "SuperSub/1D43": {
+      "example": "a ↔ ᵃ",
+      "name": "Apice a"
+    },
+    "SuperSub/1D47": {
+      "example": "b ↔ ᵇ",
+      "name": "Apice b"
+    },
+    "SuperSub/1D48": {
+      "example": "d ↔ ᵈ",
+      "name": "Apice d"
+    },
+    "SuperSub/1D49": {
+      "example": "e ↔ ᵉ",
+      "name": "Apice e"
+    },
+    "SuperSub/1D4D": {
+      "example": "g ↔ ᵍ",
+      "name": "Apice g"
+    },
+    "SuperSub/1D4F": {
+      "example": "k ↔ ᵏ",
+      "name": "Apice k"
+    },
+    "SuperSub/1D50": {
+      "example": "m ↔ ᵐ",
+      "name": "Apice m"
+    },
+    "SuperSub/1D52": {
+      "example": "o ↔ ᵒ",
+      "name": "Apice o"
+    },
+    "SuperSub/1D56": {
+      "example": "p ↔ ᵖ",
+      "name": "Apice p"
+    },
+    "SuperSub/1D57": {
+      "example": "t ↔ ᵗ",
+      "name": "Apice t"
+    },
+    "SuperSub/1D58": {
+      "example": "u ↔ ᵘ",
+      "name": "Apice u"
+    },
+    "SuperSub/1D5B": {
+      "example": "v ↔ ᵛ",
+      "name": "Apice v"
+    },
+    "SuperSub/1D62": {
+      "example": "i ↔ ᵢ",
+      "name": "Pedice i"
+    },
+    "SuperSub/1D63": {
+      "example": "r ↔ ᵣ",
+      "name": "Pedice r"
+    },
+    "SuperSub/1D64": {
+      "example": "u ↔ ᵤ",
+      "name": "Pedice u"
+    },
+    "SuperSub/1D65": {
+      "example": "v ↔ ᵥ",
+      "name": "Pedice v"
+    },
+    "SuperSub/1D9C": {
+      "example": "c ↔ ᶜ",
+      "name": "Apice c"
+    },
+    "SuperSub/1DA0": {
+      "example": "f ↔ ᶠ",
+      "name": "Apice f"
+    },
+    "SuperSub/1DBB": {
+      "example": "z ↔ ᶻ",
+      "name": "Apice z"
+    },
+    "SuperSub/2070": {
+      "example": "0 ↔ ⁰",
+      "name": "Apice 0"
+    },
+    "SuperSub/2071": {
+      "example": "i ↔ ⁱ",
+      "name": "Apice i"
+    },
+    "SuperSub/2074": {
+      "example": "4 ↔ ⁴",
+      "name": "Apice 4"
+    },
+    "SuperSub/2075": {
+      "example": "5 ↔ ⁵",
+      "name": "Apice 5"
+    },
+    "SuperSub/2076": {
+      "example": "6 ↔ ⁶",
+      "name": "Apice 6"
+    },
+    "SuperSub/2077": {
+      "example": "7 ↔ ⁷",
+      "name": "Apice 7"
+    },
+    "SuperSub/2078": {
+      "example": "8 ↔ ⁸",
+      "name": "Apice 8"
+    },
+    "SuperSub/2079": {
+      "example": "9 ↔ ⁹",
+      "name": "Apice 9"
+    },
+    "SuperSub/207A": {
+      "example": "+ ↔ ⁺",
+      "name": "Apice +"
+    },
+    "SuperSub/207B": {
+      "example": "− ↔ ⁻",
+      "name": "Apice -"
+    },
+    "SuperSub/207C": {
+      "example": "= ↔ ⁼",
+      "name": "Apice ="
+    },
+    "SuperSub/207D": {
+      "example": "( ↔ ⁽",
+      "name": "Apice ("
+    },
+    "SuperSub/207E": {
+      "example": ") ↔ ⁾",
+      "name": "Apice )"
+    },
+    "SuperSub/207F": {
+      "example": "n ↔ ⁿ",
+      "name": "Apice n"
+    },
+    "SuperSub/2080": {
+      "example": "0 ↔ ₀",
+      "name": "Pedice 0"
+    },
+    "SuperSub/2081": {
+      "example": "1 ↔ ₁",
+      "name": "Pedice 1"
+    },
+    "SuperSub/2082": {
+      "example": "2 ↔ ₂",
+      "name": "Pedice 2"
+    },
+    "SuperSub/2083": {
+      "example": "3 ↔ ₃",
+      "name": "Pedice 3"
+    },
+    "SuperSub/2084": {
+      "example": "4 ↔ ₄",
+      "name": "Pedice 4"
+    },
+    "SuperSub/2085": {
+      "example": "5 ↔ ₅",
+      "name": "Pedice 5"
+    },
+    "SuperSub/2086": {
+      "example": "6 ↔ ₆",
+      "name": "Pedice 6"
+    },
+    "SuperSub/2087": {
+      "example": "7 ↔ ₇",
+      "name": "Pedice 7"
+    },
+    "SuperSub/2088": {
+      "example": "8 ↔ ₈",
+      "name": "Pedice 8"
+    },
+    "SuperSub/2089": {
+      "example": "9 ↔ ₉",
+      "name": "Pedice 9"
+    },
+    "SuperSub/208A": {
+      "example": "+ ↔ ₊",
+      "name": "Pedice +"
+    },
+    "SuperSub/208B": {
+      "example": "− ↔ ₋",
+      "name": "Pedice -"
+    },
+    "SuperSub/208C": {
+      "example": "= ↔ ₌",
+      "name": "Pedice ="
+    },
+    "SuperSub/208D": {
+      "example": "( ↔ ₍",
+      "name": "Pedice ("
+    },
+    "SuperSub/208E": {
+      "example": ") ↔ ₎",
+      "name": "Pedice )"
+    },
+    "SuperSub/2090": {
+      "example": "a ↔ ₐ",
+      "name": "Pedice a"
+    },
+    "SuperSub/2091": {
+      "example": "e ↔ ₑ",
+      "name": "Pedice e"
+    },
+    "SuperSub/2092": {
+      "example": "o ↔ ₒ",
+      "name": "Pedice o"
+    },
+    "SuperSub/2093": {
+      "example": "x ↔ ₓ",
+      "name": "Pedice x"
+    },
+    "SuperSub/2095": {
+      "example": "h ↔ ₕ",
+      "name": "Pedice h"
+    },
+    "SuperSub/2096": {
+      "example": "k ↔ ₖ",
+      "name": "Pedice k"
+    },
+    "SuperSub/2097": {
+      "example": "l ↔ ₗ",
+      "name": "Pedice l"
+    },
+    "SuperSub/2098": {
+      "example": "m ↔ ₘ",
+      "name": "Pedice m"
+    },
+    "SuperSub/2099": {
+      "example": "n ↔ ₙ",
+      "name": "Pedice n"
+    },
+    "SuperSub/209A": {
+      "example": "p ↔ ₚ",
+      "name": "Pedice p"
+    },
+    "SuperSub/209B": {
+      "example": "s ↔ ₛ",
+      "name": "Pedice s"
+    },
+    "SuperSub/209C": {
+      "example": "t ↔ ₜ",
+      "name": "Pedice t"
+    },
+    "SuperSub/2C7C": {
+      "example": "j ↔ ⱼ",
+      "name": "Pedice j"
+    },
+    "literal.grave": {
+      "name": "Accento grave"
+    },
+    "literal/!": {
+      "name": "Punto esclamativo"
+    },
+    "literal/\"": {
+      "name": "Virgolette doppie dritte"
+    },
+    "literal/%": {
+      "example": "1% = 0.01",
+      "name": "Simbolo di percentuale"
+    },
+    "literal/'": {
+      "name": "Apostrofo diritto"
+    },
+    "literal/*": {
+      "example": "a * b",
+      "name": "Asterisco"
+    },
+    "literal/+": {
+      "example": "a + b",
+      "name": "Segno più"
+    },
+    "literal/-": {
+      "name": "Trattino-meno"
+    },
+    "literal/.": {
+      "name": "Punto"
+    },
+    "literal//": {
+      "example": "a/b",
+      "name": "Barra obliqua"
+    },
+    "literal/<": {
+      "name": "Segno minore di"
+    },
+    "literal/=": {
+      "name": "Segno uguale"
+    },
+    "literal/>": {
+      "name": "Segno maggiore di"
+    },
+    "literal/?": {
+      "name": "Punto interrogativo"
+    },
+    "literal/A": {
+      "name": "Lettera latina maiuscola A"
+    },
+    "literal/AA": {
+      "name": "Combinazione di lettere latine AA"
+    },
+    "literal/AE": {
+      "name": "Combinazione di lettere latine AE"
+    },
+    "literal/Aa": {
+      "name": "Combinazione di lettere latine Aa"
+    },
+    "literal/Ae": {
+      "name": "Combinazione di lettere latine Ae"
+    },
+    "literal/B": {
+      "name": "Lettera latina maiuscola B"
+    },
+    "literal/C": {
+      "name": "Lettera latina maiuscola C"
+    },
+    "literal/D": {
+      "name": "Lettera latina maiuscola D"
+    },
+    "literal/DH": {
+      "name": "Combinazione di lettere latine DH"
+    },
+    "literal/DZ": {
+      "name": "Combinazione di lettere latine DZ"
+    },
+    "literal/Dh": {
+      "name": "Combinazione di lettere latine Dh"
+    },
+    "literal/Dz": {
+      "name": "Combinazione di lettere latine Dz"
+    },
+    "literal/E": {
+      "name": "Lettera latina maiuscola E"
+    },
+    "literal/F": {
+      "name": "Lettera latina maiuscola F"
+    },
+    "literal/G": {
+      "name": "Lettera latina maiuscola G"
+    },
+    "literal/H": {
+      "name": "Lettera latina maiuscola H"
+    },
+    "literal/I": {
+      "name": "Lettera latina maiuscola I"
+    },
+    "literal/IJ": {
+      "name": "Combinazione di lettere latine IJ"
+    },
+    "literal/Ij": {
+      "name": "Combinazione di lettere latine Ij"
+    },
+    "literal/J": {
+      "name": "Lettera latina maiuscola J"
+    },
+    "literal/K": {
+      "name": "Lettera latina maiuscola K"
+    },
+    "literal/L": {
+      "name": "Lettera latina maiuscola L"
+    },
+    "literal/LJ": {
+      "name": "Combinazione di lettere latine LJ"
+    },
+    "literal/Lj": {
+      "name": "Combinazione di lettere latine Lj"
+    },
+    "literal/M": {
+      "name": "Lettera latina maiuscola M"
+    },
+    "literal/N": {
+      "name": "Lettera latina maiuscola N"
+    },
+    "literal/NJ": {
+      "name": "Combinazione di lettere latine NJ"
+    },
+    "literal/Nj": {
+      "name": "Combinazione di lettere latine Nj"
+    },
+    "literal/O": {
+      "name": "Lettera latina maiuscola O"
+    },
+    "literal/OE": {
+      "name": "Combinazione di lettere latine OE"
+    },
+    "literal/Oe": {
+      "name": "Combinazione di lettere latine Oe"
+    },
+    "literal/P": {
+      "name": "Lettera latina maiuscola P"
+    },
+    "literal/Q": {
+      "name": "Lettera latina maiuscola Q"
+    },
+    "literal/R": {
+      "name": "Lettera latina maiuscola R"
+    },
+    "literal/S": {
+      "name": "Lettera latina maiuscola S"
+    },
+    "literal/SS": {
+      "name": "Combinazione di lettere latine SS"
+    },
+    "literal/Ss": {
+      "name": "Combinazione di lettere latine Ss"
+    },
+    "literal/T": {
+      "name": "Lettera latina maiuscola T"
+    },
+    "literal/TH": {
+      "name": "Combinazione di lettere latine TH"
+    },
+    "literal/TM": {
+      "name": "Combinazione di lettere latine TM"
+    },
+    "literal/Th": {
+      "name": "Combinazione di lettere latine Th"
+    },
+    "literal/U": {
+      "name": "Lettera latina maiuscola U"
+    },
+    "literal/UE": {
+      "name": "Combinazione di lettere latine UE"
+    },
+    "literal/Ue": {
+      "name": "Combinazione di lettere latine Ue"
+    },
+    "literal/V": {
+      "name": "Lettera latina maiuscola V"
+    },
+    "literal/W": {
+      "name": "Lettera latina maiuscola W"
+    },
+    "literal/X": {
+      "name": "Lettera latina maiuscola X"
+    },
+    "literal/Y": {
+      "name": "Lettera latina maiuscola Y"
+    },
+    "literal/Z": {
+      "name": "Lettera latina maiuscola Z"
+    },
+    "literal/^": {
+      "example": "x^2",
+      "name": "Accento circonflesso"
+    },
+    "literal/_": {
+      "example": "x_1 → x₁",
+      "name": "Trattino basso"
+    },
+    "literal/a": {
+      "name": "Lettera latina minuscola a"
+    },
+    "literal/aa": {
+      "name": "Combinazione di lettere latine aa"
+    },
+    "literal/ae": {
+      "name": "Combinazione di lettere latine ae"
+    },
+    "literal/b": {
+      "name": "Lettera latina minuscola b"
+    },
+    "literal/c": {
+      "name": "Lettera latina minuscola c"
+    },
+    "literal/d": {
+      "name": "Lettera latina minuscola d"
+    },
+    "literal/dh": {
+      "name": "Combinazione di lettere latine dh"
+    },
+    "literal/dz": {
+      "name": "Combinazione di lettere latine dz"
+    },
+    "literal/e": {
+      "name": "Lettera latina minuscola e"
+    },
+    "literal/f": {
+      "name": "Lettera latina minuscola f"
+    },
+    "literal/g": {
+      "name": "Lettera latina minuscola g"
+    },
+    "literal/h": {
+      "name": "Lettera latina minuscola h"
+    },
+    "literal/i": {
+      "name": "Lettera latina minuscola i"
+    },
+    "literal/ij": {
+      "name": "Combinazione di lettere latine ij"
+    },
+    "literal/j": {
+      "name": "Lettera latina minuscola j"
+    },
+    "literal/k": {
+      "name": "Lettera latina minuscola k"
+    },
+    "literal/l": {
+      "name": "Lettera latina minuscola l"
+    },
+    "literal/lj": {
+      "name": "Combinazione di lettere latine lj"
+    },
+    "literal/m": {
+      "name": "Lettera latina minuscola m"
+    },
+    "literal/n": {
+      "name": "Lettera latina minuscola n"
+    },
+    "literal/nj": {
+      "name": "Combinazione di lettere latine nj"
+    },
+    "literal/o": {
+      "name": "Lettera latina minuscola o"
+    },
+    "literal/oe": {
+      "name": "Combinazione di lettere latine oe"
+    },
+    "literal/p": {
+      "name": "Lettera latina minuscola p"
+    },
+    "literal/q": {
+      "name": "Lettera latina minuscola q"
+    },
+    "literal/r": {
+      "name": "Lettera latina minuscola r"
+    },
+    "literal/s": {
+      "name": "Lettera latina minuscola s"
+    },
+    "literal/ss": {
+      "name": "Combinazione di lettere latine ss"
+    },
+    "literal/t": {
+      "name": "Lettera latina minuscola t"
+    },
+    "literal/th": {
+      "name": "Combinazione di lettere latine th"
+    },
+    "literal/tm": {
+      "name": "Combinazione di lettere latine tm"
+    },
+    "literal/u": {
+      "name": "Lettera latina minuscola u"
+    },
+    "literal/ue": {
+      "name": "Combinazione di lettere latine ue"
+    },
+    "literal/v": {
+      "name": "Lettera latina minuscola v"
+    },
+    "literal/w": {
+      "name": "Lettera latina minuscola w"
+    },
+    "literal/x": {
+      "name": "Lettera latina minuscola x"
+    },
+    "literal/y": {
+      "name": "Lettera latina minuscola y"
+    },
+    "literal/z": {
+      "name": "Lettera latina minuscola z"
+    },
+    "literal/~": {
+      "example": "~/Documents",
+      "name": "Tilde",
+      "note": "Carattere ASCII U+007E; nei percorsi dei sistemi Unix, ~ indica spesso la cartella personale."
+    }
+  },
+  "configurationId": "extendedCharacters",
+  "locale": "it-IT",
+  "reviewed": false,
+  "schema": 1
+}

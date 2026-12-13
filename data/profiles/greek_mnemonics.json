@@ -1,0 +1,3140 @@
+{
+  "canonicalLower": [
+    {
+      "command": "alpha",
+      "glyph": "α"
+    },
+    {
+      "command": "beta",
+      "glyph": "β"
+    },
+    {
+      "command": "gamma",
+      "glyph": "γ"
+    },
+    {
+      "command": "delta",
+      "glyph": "δ"
+    },
+    {
+      "command": "epsilon",
+      "glyph": "ε"
+    },
+    {
+      "command": "zeta",
+      "glyph": "ζ"
+    },
+    {
+      "command": "eta",
+      "glyph": "η"
+    },
+    {
+      "command": "theta",
+      "glyph": "θ"
+    },
+    {
+      "command": "iota",
+      "glyph": "ι"
+    },
+    {
+      "command": "kappa",
+      "glyph": "κ"
+    },
+    {
+      "command": "lambda",
+      "glyph": "λ"
+    },
+    {
+      "command": "mu",
+      "glyph": "μ"
+    },
+    {
+      "command": "nu",
+      "glyph": "ν"
+    },
+    {
+      "command": "xi",
+      "glyph": "ξ"
+    },
+    {
+      "command": "omicron",
+      "glyph": "ο"
+    },
+    {
+      "command": "pi",
+      "glyph": "π"
+    },
+    {
+      "command": "rho",
+      "glyph": "ρ"
+    },
+    {
+      "command": "sigma",
+      "glyph": "σ"
+    },
+    {
+      "command": "tau",
+      "glyph": "τ"
+    },
+    {
+      "command": "upsilon",
+      "glyph": "υ"
+    },
+    {
+      "command": "phi",
+      "glyph": "φ"
+    },
+    {
+      "command": "chi",
+      "glyph": "χ"
+    },
+    {
+      "command": "psi",
+      "glyph": "ψ"
+    },
+    {
+      "command": "omega",
+      "glyph": "ω"
+    }
+  ],
+  "canonicalUpper": [
+    {
+      "command": "Alpha",
+      "glyph": "Α"
+    },
+    {
+      "command": "Beta",
+      "glyph": "Β"
+    },
+    {
+      "command": "Gamma",
+      "glyph": "Γ"
+    },
+    {
+      "command": "Delta",
+      "glyph": "Δ"
+    },
+    {
+      "command": "Epsilon",
+      "glyph": "Ε"
+    },
+    {
+      "command": "Zeta",
+      "glyph": "Ζ"
+    },
+    {
+      "command": "Eta",
+      "glyph": "Η"
+    },
+    {
+      "command": "Theta",
+      "glyph": "Θ"
+    },
+    {
+      "command": "Iota",
+      "glyph": "Ι"
+    },
+    {
+      "command": "Kappa",
+      "glyph": "Κ"
+    },
+    {
+      "command": "Lambda",
+      "glyph": "Λ"
+    },
+    {
+      "command": "Mu",
+      "glyph": "Μ"
+    },
+    {
+      "command": "Nu",
+      "glyph": "Ν"
+    },
+    {
+      "command": "Xi",
+      "glyph": "Ξ"
+    },
+    {
+      "command": "Omicron",
+      "glyph": "Ο"
+    },
+    {
+      "command": "Pi",
+      "glyph": "Π"
+    },
+    {
+      "command": "Rho",
+      "glyph": "Ρ"
+    },
+    {
+      "command": "Sigma",
+      "glyph": "Σ"
+    },
+    {
+      "command": "Tau",
+      "glyph": "Τ"
+    },
+    {
+      "command": "Upsilon",
+      "glyph": "Υ"
+    },
+    {
+      "command": "Phi",
+      "glyph": "Φ"
+    },
+    {
+      "command": "Chi",
+      "glyph": "Χ"
+    },
+    {
+      "command": "Psi",
+      "glyph": "Ψ"
+    },
+    {
+      "command": "Omega",
+      "glyph": "Ω"
+    }
+  ],
+  "nativeByProfile": {
+    "en": [
+      {
+        "localName": "alpha",
+        "command": "alpha"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mu",
+        "command": "mu"
+      },
+      {
+        "localName": "nu",
+        "command": "nu"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "upsilon",
+        "command": "upsilon"
+      },
+      {
+        "localName": "phi",
+        "command": "phi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "de": [
+      {
+        "localName": "Alpha",
+        "command": "alpha"
+      },
+      {
+        "localName": "Beta",
+        "command": "beta"
+      },
+      {
+        "localName": "Gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "Delta",
+        "command": "delta"
+      },
+      {
+        "localName": "Epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "Zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "Eta",
+        "command": "eta"
+      },
+      {
+        "localName": "Theta",
+        "command": "theta"
+      },
+      {
+        "localName": "Iota",
+        "command": "iota"
+      },
+      {
+        "localName": "Kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "Lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "My",
+        "command": "my"
+      },
+      {
+        "localName": "Ny",
+        "command": "ny"
+      },
+      {
+        "localName": "Xi",
+        "command": "xi"
+      },
+      {
+        "localName": "Omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "Pi",
+        "command": "pi"
+      },
+      {
+        "localName": "Rho",
+        "command": "rho"
+      },
+      {
+        "localName": "Sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "Tau",
+        "command": "tau"
+      },
+      {
+        "localName": "Ypsilon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "Phi",
+        "command": "phi"
+      },
+      {
+        "localName": "Chi",
+        "command": "chi"
+      },
+      {
+        "localName": "Psi",
+        "command": "psi"
+      },
+      {
+        "localName": "Omega",
+        "command": "omega"
+      }
+    ],
+    "fr": [
+      {
+        "localName": "alpha",
+        "command": "alpha"
+      },
+      {
+        "localName": "bêta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zêta",
+        "command": "zeta"
+      },
+      {
+        "localName": "êta",
+        "command": "eta"
+      },
+      {
+        "localName": "thêta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mu",
+        "command": "mu"
+      },
+      {
+        "localName": "nu",
+        "command": "nu"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rhô",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "upsilon",
+        "command": "upsilon"
+      },
+      {
+        "localName": "phi",
+        "command": "phi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "oméga",
+        "command": "omega"
+      }
+    ],
+    "it": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "es": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "épsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "dseta",
+        "command": "dseta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "ómicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ípsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "ji",
+        "command": "ji"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "pt": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "épsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "teta",
+        "command": "teta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "capa",
+        "command": "capa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "csi",
+        "command": "csi"
+      },
+      {
+        "localName": "ómicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ró",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ípsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "qui",
+        "command": "qui"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "ómega",
+        "command": "omega"
+      }
+    ],
+    "pl": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "dzeta",
+        "command": "dzeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsylon",
+        "command": "ipsylon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "cs": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "béta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsílon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zéta",
+        "command": "zeta"
+      },
+      {
+        "localName": "éta",
+        "command": "eta"
+      },
+      {
+        "localName": "théta",
+        "command": "theta"
+      },
+      {
+        "localName": "ióta",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mý",
+        "command": "my"
+      },
+      {
+        "localName": "ný",
+        "command": "ny"
+      },
+      {
+        "localName": "xí",
+        "command": "xi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pí",
+        "command": "pi"
+      },
+      {
+        "localName": "rhó",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsílon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fí",
+        "command": "fi"
+      },
+      {
+        "localName": "chí",
+        "command": "chi"
+      },
+      {
+        "localName": "psí",
+        "command": "psi"
+      },
+      {
+        "localName": "ómega",
+        "command": "omega"
+      }
+    ],
+    "sk": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "dzéta",
+        "command": "dzeta"
+      },
+      {
+        "localName": "éta",
+        "command": "eta"
+      },
+      {
+        "localName": "théta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mí",
+        "command": "mi"
+      },
+      {
+        "localName": "ný",
+        "command": "ny"
+      },
+      {
+        "localName": "ksí",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pí",
+        "command": "pi"
+      },
+      {
+        "localName": "ró",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsilón",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fí",
+        "command": "fi"
+      },
+      {
+        "localName": "chí",
+        "command": "chi"
+      },
+      {
+        "localName": "psí",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "hu": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "béta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epszilon",
+        "command": "epszilon"
+      },
+      {
+        "localName": "zéta",
+        "command": "zeta"
+      },
+      {
+        "localName": "éta",
+        "command": "eta"
+      },
+      {
+        "localName": "théta",
+        "command": "theta"
+      },
+      {
+        "localName": "ióta",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mű",
+        "command": "mu"
+      },
+      {
+        "localName": "nű",
+        "command": "nu"
+      },
+      {
+        "localName": "xí",
+        "command": "xi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ró",
+        "command": "ro"
+      },
+      {
+        "localName": "szigma",
+        "command": "szigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "üpszilon",
+        "command": "upszilon"
+      },
+      {
+        "localName": "fí",
+        "command": "fi"
+      },
+      {
+        "localName": "khí",
+        "command": "khi"
+      },
+      {
+        "localName": "pszí",
+        "command": "pszi"
+      },
+      {
+        "localName": "ómega",
+        "command": "omega"
+      }
+    ],
+    "ro": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "teta",
+        "command": "teta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "miu",
+        "command": "miu"
+      },
+      {
+        "localName": "niu",
+        "command": "niu"
+      },
+      {
+        "localName": "csi",
+        "command": "csi"
+      },
+      {
+        "localName": "omicron",
+        "command": "omicron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "hi",
+        "command": "hi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "ru-Cyrl": [
+      {
+        "localName": "альфа",
+        "command": "al'fa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гамма",
+        "command": "gamma"
+      },
+      {
+        "localName": "дельта",
+        "command": "del'ta"
+      },
+      {
+        "localName": "эпсилон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзета",
+        "command": "dzeta"
+      },
+      {
+        "localName": "эта",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "йота",
+        "command": "jota"
+      },
+      {
+        "localName": "каппа",
+        "command": "kappa"
+      },
+      {
+        "localName": "лямбда",
+        "command": "ljambda"
+      },
+      {
+        "localName": "мю",
+        "command": "mju"
+      },
+      {
+        "localName": "ню",
+        "command": "nju"
+      },
+      {
+        "localName": "кси",
+        "command": "ksi"
+      },
+      {
+        "localName": "омикрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пи",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сигма",
+        "command": "sigma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "ипсилон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фи",
+        "command": "fi"
+      },
+      {
+        "localName": "хи",
+        "command": "chi"
+      },
+      {
+        "localName": "пси",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omega"
+      }
+    ],
+    "ru-Cyrl-x-anglo": [
+      {
+        "localName": "альфа",
+        "command": "al'fa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гамма",
+        "command": "gamma"
+      },
+      {
+        "localName": "дельта",
+        "command": "del'ta"
+      },
+      {
+        "localName": "эпсилон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзета",
+        "command": "dzeta"
+      },
+      {
+        "localName": "эта",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "йота",
+        "command": "yota"
+      },
+      {
+        "localName": "каппа",
+        "command": "kappa"
+      },
+      {
+        "localName": "лямбда",
+        "command": "lyambda"
+      },
+      {
+        "localName": "мю",
+        "command": "myu"
+      },
+      {
+        "localName": "ню",
+        "command": "nyu"
+      },
+      {
+        "localName": "кси",
+        "command": "ksi"
+      },
+      {
+        "localName": "омикрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пи",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сигма",
+        "command": "sigma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "ипсилон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фи",
+        "command": "fi"
+      },
+      {
+        "localName": "хи",
+        "command": "khi"
+      },
+      {
+        "localName": "пси",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omega"
+      }
+    ],
+    "uk-Cyrl": [
+      {
+        "localName": "альфа",
+        "command": "al'fa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гама",
+        "command": "hama"
+      },
+      {
+        "localName": "дельта",
+        "command": "del'ta"
+      },
+      {
+        "localName": "епсілон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзета",
+        "command": "dzeta"
+      },
+      {
+        "localName": "ета",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "іота",
+        "command": "iota"
+      },
+      {
+        "localName": "капа",
+        "command": "kapa"
+      },
+      {
+        "localName": "ламбда",
+        "command": "lambda"
+      },
+      {
+        "localName": "мю",
+        "command": "mju"
+      },
+      {
+        "localName": "ню",
+        "command": "nju"
+      },
+      {
+        "localName": "ксі",
+        "command": "ksi"
+      },
+      {
+        "localName": "омікрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пі",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сігма",
+        "command": "sihma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "іпсілон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фі",
+        "command": "fi"
+      },
+      {
+        "localName": "хі",
+        "command": "chi"
+      },
+      {
+        "localName": "псі",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omeha"
+      }
+    ],
+    "uk-Cyrl-x-kmu55": [
+      {
+        "localName": "альфа",
+        "command": "al'fa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гама",
+        "command": "hama"
+      },
+      {
+        "localName": "дельта",
+        "command": "del'ta"
+      },
+      {
+        "localName": "епсілон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзета",
+        "command": "dzeta"
+      },
+      {
+        "localName": "ета",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "іота",
+        "command": "iota"
+      },
+      {
+        "localName": "капа",
+        "command": "kapa"
+      },
+      {
+        "localName": "ламбда",
+        "command": "lambda"
+      },
+      {
+        "localName": "мю",
+        "command": "miu"
+      },
+      {
+        "localName": "ню",
+        "command": "niu"
+      },
+      {
+        "localName": "ксі",
+        "command": "ksi"
+      },
+      {
+        "localName": "омікрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пі",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сігма",
+        "command": "sihma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "іпсілон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фі",
+        "command": "fi"
+      },
+      {
+        "localName": "хі",
+        "command": "khi"
+      },
+      {
+        "localName": "псі",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omeha"
+      }
+    ],
+    "hr": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "teta",
+        "command": "teta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "hi",
+        "command": "hi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "sr-Latn": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "teta",
+        "command": "teta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "hi",
+        "command": "hi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "sr-Cyrl": [
+      {
+        "localName": "алфа",
+        "command": "alfa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гама",
+        "command": "gama"
+      },
+      {
+        "localName": "делта",
+        "command": "delta"
+      },
+      {
+        "localName": "епсилон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "зета",
+        "command": "zeta"
+      },
+      {
+        "localName": "ета",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "јота",
+        "command": "jota"
+      },
+      {
+        "localName": "капа",
+        "command": "kapa"
+      },
+      {
+        "localName": "ламбда",
+        "command": "lambda"
+      },
+      {
+        "localName": "ми",
+        "command": "mi"
+      },
+      {
+        "localName": "ни",
+        "command": "ni"
+      },
+      {
+        "localName": "кси",
+        "command": "ksi"
+      },
+      {
+        "localName": "омикрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пи",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сигма",
+        "command": "sigma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "ипсилон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фи",
+        "command": "fi"
+      },
+      {
+        "localName": "хи",
+        "command": "hi"
+      },
+      {
+        "localName": "пси",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omega"
+      }
+    ],
+    "bg-Cyrl": [
+      {
+        "localName": "алфа",
+        "command": "alfa"
+      },
+      {
+        "localName": "бета",
+        "command": "beta"
+      },
+      {
+        "localName": "гама",
+        "command": "gama"
+      },
+      {
+        "localName": "делта",
+        "command": "delta"
+      },
+      {
+        "localName": "епсилон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзета",
+        "command": "dzeta"
+      },
+      {
+        "localName": "ета",
+        "command": "eta"
+      },
+      {
+        "localName": "тета",
+        "command": "teta"
+      },
+      {
+        "localName": "йота",
+        "command": "yota"
+      },
+      {
+        "localName": "капа",
+        "command": "kapa"
+      },
+      {
+        "localName": "ламбда",
+        "command": "lambda"
+      },
+      {
+        "localName": "мю",
+        "command": "myu"
+      },
+      {
+        "localName": "ню",
+        "command": "nyu"
+      },
+      {
+        "localName": "кси",
+        "command": "ksi"
+      },
+      {
+        "localName": "омикрон",
+        "command": "omikron"
+      },
+      {
+        "localName": "пи",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сигма",
+        "command": "sigma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "ипсилон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фи",
+        "command": "fi"
+      },
+      {
+        "localName": "хи",
+        "command": "hi"
+      },
+      {
+        "localName": "пси",
+        "command": "psi"
+      },
+      {
+        "localName": "омега",
+        "command": "omega"
+      }
+    ],
+    "et": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beeta",
+        "command": "beeta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "dzeeta",
+        "command": "dzeeta"
+      },
+      {
+        "localName": "eeta",
+        "command": "eeta"
+      },
+      {
+        "localName": "teeta",
+        "command": "teeta"
+      },
+      {
+        "localName": "ioota",
+        "command": "ioota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "müü",
+        "command": "muu"
+      },
+      {
+        "localName": "nüü",
+        "command": "nuu"
+      },
+      {
+        "localName": "ksii",
+        "command": "ksii"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pii",
+        "command": "pii"
+      },
+      {
+        "localName": "roo",
+        "command": "roo"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "üpsilon",
+        "command": "upsilon"
+      },
+      {
+        "localName": "fii",
+        "command": "fii"
+      },
+      {
+        "localName": "hii",
+        "command": "hii"
+      },
+      {
+        "localName": "psii",
+        "command": "psii"
+      },
+      {
+        "localName": "oomega",
+        "command": "oomega"
+      }
+    ],
+    "lv": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "bēta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilons",
+        "command": "epsilons"
+      },
+      {
+        "localName": "zēta",
+        "command": "zeta"
+      },
+      {
+        "localName": "ēta",
+        "command": "eta"
+      },
+      {
+        "localName": "tēta",
+        "command": "teta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mī",
+        "command": "mi"
+      },
+      {
+        "localName": "nī",
+        "command": "ni"
+      },
+      {
+        "localName": "ksī",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikrons",
+        "command": "omikrons"
+      },
+      {
+        "localName": "pī",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilons",
+        "command": "ipsilons"
+      },
+      {
+        "localName": "fī",
+        "command": "fi"
+      },
+      {
+        "localName": "hī",
+        "command": "hi"
+      },
+      {
+        "localName": "psī",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "lt": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "teta",
+        "command": "teta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kapa",
+        "command": "kapa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "da": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "my",
+        "command": "my"
+      },
+      {
+        "localName": "ny",
+        "command": "ny"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsilon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "no": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "my",
+        "command": "my"
+      },
+      {
+        "localName": "ny",
+        "command": "ny"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsilon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "khi",
+        "command": "khi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "sv": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "my",
+        "command": "my"
+      },
+      {
+        "localName": "ny",
+        "command": "ny"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsilon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "fi": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beeta",
+        "command": "beeta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeeta",
+        "command": "zeeta"
+      },
+      {
+        "localName": "eeta",
+        "command": "eeta"
+      },
+      {
+        "localName": "theeta",
+        "command": "theeta"
+      },
+      {
+        "localName": "ioota",
+        "command": "ioota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "myy",
+        "command": "myy"
+      },
+      {
+        "localName": "nyy",
+        "command": "nyy"
+      },
+      {
+        "localName": "ksii",
+        "command": "ksii"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pii",
+        "command": "pii"
+      },
+      {
+        "localName": "rhoo",
+        "command": "rhoo"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ypsilon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fii",
+        "command": "fii"
+      },
+      {
+        "localName": "khii",
+        "command": "khii"
+      },
+      {
+        "localName": "psii",
+        "command": "psii"
+      },
+      {
+        "localName": "oomega",
+        "command": "oomega"
+      }
+    ],
+    "is": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsílon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "þeta",
+        "command": "teta"
+      },
+      {
+        "localName": "jóta",
+        "command": "jota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "my",
+        "command": "my"
+      },
+      {
+        "localName": "ny",
+        "command": "ny"
+      },
+      {
+        "localName": "xí",
+        "command": "xi"
+      },
+      {
+        "localName": "ómíkron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pí",
+        "command": "pi"
+      },
+      {
+        "localName": "hró",
+        "command": "hro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tá",
+        "command": "ta"
+      },
+      {
+        "localName": "ypsílon",
+        "command": "ypsilon"
+      },
+      {
+        "localName": "fí",
+        "command": "fi"
+      },
+      {
+        "localName": "kí",
+        "command": "ki"
+      },
+      {
+        "localName": "psí",
+        "command": "psi"
+      },
+      {
+        "localName": "ómega",
+        "command": "omega"
+      }
+    ],
+    "sl": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "beta",
+        "command": "beta"
+      },
+      {
+        "localName": "gama",
+        "command": "gama"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "zeta",
+        "command": "zeta"
+      },
+      {
+        "localName": "eta",
+        "command": "eta"
+      },
+      {
+        "localName": "theta",
+        "command": "theta"
+      },
+      {
+        "localName": "jota",
+        "command": "jota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mi",
+        "command": "mi"
+      },
+      {
+        "localName": "ni",
+        "command": "ni"
+      },
+      {
+        "localName": "ksi",
+        "command": "ksi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "ro",
+        "command": "ro"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "ipsilon",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "hi",
+        "command": "hi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "nl": [
+      {
+        "localName": "alfa",
+        "command": "alfa"
+      },
+      {
+        "localName": "bèta",
+        "command": "beta"
+      },
+      {
+        "localName": "gamma",
+        "command": "gamma"
+      },
+      {
+        "localName": "delta",
+        "command": "delta"
+      },
+      {
+        "localName": "epsilon",
+        "command": "epsilon"
+      },
+      {
+        "localName": "dzèta",
+        "command": "dzeta"
+      },
+      {
+        "localName": "èta",
+        "command": "eta"
+      },
+      {
+        "localName": "thèta",
+        "command": "theta"
+      },
+      {
+        "localName": "iota",
+        "command": "iota"
+      },
+      {
+        "localName": "kappa",
+        "command": "kappa"
+      },
+      {
+        "localName": "lambda",
+        "command": "lambda"
+      },
+      {
+        "localName": "mu",
+        "command": "mu"
+      },
+      {
+        "localName": "nu",
+        "command": "nu"
+      },
+      {
+        "localName": "xi",
+        "command": "xi"
+      },
+      {
+        "localName": "omikron",
+        "command": "omikron"
+      },
+      {
+        "localName": "pi",
+        "command": "pi"
+      },
+      {
+        "localName": "rho",
+        "command": "rho"
+      },
+      {
+        "localName": "sigma",
+        "command": "sigma"
+      },
+      {
+        "localName": "tau",
+        "command": "tau"
+      },
+      {
+        "localName": "upsilon",
+        "command": "upsilon"
+      },
+      {
+        "localName": "fi",
+        "command": "fi"
+      },
+      {
+        "localName": "chi",
+        "command": "chi"
+      },
+      {
+        "localName": "psi",
+        "command": "psi"
+      },
+      {
+        "localName": "omega",
+        "command": "omega"
+      }
+    ],
+    "be-Cyrl": [
+      {
+        "localName": "альфа",
+        "command": "al'fa"
+      },
+      {
+        "localName": "бэта",
+        "command": "beta"
+      },
+      {
+        "localName": "гама",
+        "command": "hama"
+      },
+      {
+        "localName": "дэльта",
+        "command": "del'ta"
+      },
+      {
+        "localName": "эпсілон",
+        "command": "epsilon"
+      },
+      {
+        "localName": "дзэта",
+        "command": "dzeta"
+      },
+      {
+        "localName": "эта",
+        "command": "eta"
+      },
+      {
+        "localName": "тэта",
+        "command": "teta"
+      },
+      {
+        "localName": "ёта",
+        "command": "jota"
+      },
+      {
+        "localName": "капа",
+        "command": "kapa"
+      },
+      {
+        "localName": "лямбда",
+        "command": "liambda"
+      },
+      {
+        "localName": "мю",
+        "command": "miu"
+      },
+      {
+        "localName": "ню",
+        "command": "niu"
+      },
+      {
+        "localName": "ксі",
+        "command": "ksi"
+      },
+      {
+        "localName": "амікрон",
+        "command": "amikron"
+      },
+      {
+        "localName": "пі",
+        "command": "pi"
+      },
+      {
+        "localName": "ро",
+        "command": "ro"
+      },
+      {
+        "localName": "сігма",
+        "command": "sihma"
+      },
+      {
+        "localName": "тау",
+        "command": "tau"
+      },
+      {
+        "localName": "іпсілон",
+        "command": "ipsilon"
+      },
+      {
+        "localName": "фі",
+        "command": "fi"
+      },
+      {
+        "localName": "хі",
+        "command": "chi"
+      },
+      {
+        "localName": "псі",
+        "command": "psi"
+      },
+      {
+        "localName": "амега",
+        "command": "ameha"
+      }
+    ]
+  }
+}
