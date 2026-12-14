@@ -55,7 +55,7 @@ Type standard Unicode scientific symbols in any Windows application (Word, brows
 
 Switch to **Extended Characters** whenever you need rare Latin letters, historical forms, superscripts/subscripts, arrows, or technical symbols:
 
-- **5-Column Metadata Table**: Displays `Character · Name · Common languages · Notes · Examples`, localized across all 35 regional locales.
+- **5-Column Metadata Table**: Displays `Character · Name · Common languages · Notes · Examples`, localized across all 36 display locales.
 - **Titlecase Digraph Classification**: Accurately separates titlecase digraphs from uppercase forms (`Dz` → `ǅ/ǲ` vs `DZ` → `Ǆ/Ǳ`).
 - **Two-Pane `` ` `` Cascade Browser**: Press backtick (`` ` ``) to open a category-and-item two-pane cascade view browsing all 776 characters by chapter.
 - **30fps Overflow Marquee**: Long annotations or examples on the selected row smoothly scroll within their clipped cell bounds.
@@ -67,7 +67,7 @@ The standalone Light-mode `plurikeys_settings.exe` (Direct2D / DirectWrite / Dir
 1. **Languages**: Enable/disable writing profiles, reorder the `Ctrl + Shift` cycle list, and click or double-click to activate immediately.
 2. **Symbols & STEM**: Manage the optional Special Symbols toggle (`§`, `№`, copyright/trademark signs, and five directional arrows), Math and Greek toggles, English/Native mnemonic style, plus `Ctrl + Shift` quick-tap, on-screen HUD, and custom shortcut recorders with `Win+Space` and European `AltGr` conflict guards.
 3. **Input Guide**: 4-segment interactive reference (`Languages`, `Greek`, `Math`, `Special`) with live search, `Common`/`All` and case filters, 7 Cyrillic transliteration history essays with official legislation references, and paginated Extended Characters browsing.
-4. **Display & About**: `Follow System` plus all **35 regional locales** (`zh-Hans` and 34 European/American regional locales, updating both UI strings and candidate annotations immediately), along with bilingual acknowledgements, open-source/font licenses, and a built-in Diagnostics sheet.
+4. **Display & About**: `Follow System` plus all **36 display locales** (`zh-Hans`, `zh-Hant`, and 34 European/American regional locales, updating both UI strings and candidate annotations immediately), along with bilingual acknowledgements, open-source/font licenses, and a built-in Diagnostics sheet.
 
 - **Live Config Hot-Reload**: Changes saved in Settings Center take effect on the very next keystroke without restarting apps or signing out.
 - **Dynamic HiDPI Taskbar Language Badge**: Crisp per-monitor DPI badge showing the active language code, plus a quick Reload Config menu entry.
@@ -91,11 +91,15 @@ PluriKeys bundles a trimmed, metric-normalized SIL OFL 1.1 font stack loaded pri
 ### Download Installer (Recommended)
 
 1. Open the **[Releases](../../releases)** page and download the latest `PluriKeys-Windows-Setup.exe` (optionally verify it against the attached `SHA256SUMS.txt`).
-2. Run the 35-language installer wizard (registers both x64 and x86 COM servers and configures AppContainer permissions for modern Windows 11 apps).
+2. Run the 36-language installer wizard (registers both x64 and x86 COM servers and configures AppContainer permissions for modern Windows 11 apps).
 3. Switch to **PluriKeys** from the Windows language bar / taskbar, or launch **PluriKeys Settings** from the Start Menu.
 
 > **Note on Windows SmartScreen**  
 > Because PluriKeys is an independently maintained, free open-source project without a commercial code-signing certificate yet, Windows SmartScreen may show an *"Unknown publisher"* warning on first run. If you downloaded the installer directly from this repository's official Releases page (verifiable via public GitHub Actions logs and `SHA256SUMS.txt`), click **More info → Run anyway** to proceed. Free open-source code signing is planned once the project builds public release history.
+
+> **Why PluriKeys Uses Conditional CJK / `0x0804` IME Registration**  
+> **PluriKeys is dedicated to European multilingual typing, Cyrillic transliteration, and STEM symbol entry — it does not provide Chinese (Pinyin/Wubi), Japanese, or Korean input.**  
+> The installer uses a conditional registration strategy: on **CJK Windows environments** (Chinese, Japanese, or Korean), PluriKeys registers directly under your local CJK language slot (e.g., `zh-TW`, `ja-JP`, `ko-KR`) without adding a stray language group; on **non-CJK environments** (such as `en-US` or European locales), it falls back to the Chinese (Simplified, `0x0804`) IME slot as an intentional preventive compatibility measure so desktop apps and legacy hosts reliably activate the full TSF composition and candidate-window pipeline. Advanced users can override this from an elevated prompt via `tsfreg.exe register --langid en-US`.
 
 ### Privacy & Architecture Guarantees
 

@@ -4,9 +4,10 @@
 //! PluriKeys Windows TSF registration utility.
 //!
 //! Registers/unregisters the PluriKeys COM InprocServer32 entries (x64 + optional
-//! x86 WOW6432Node), TSF language profile (auto-matched to the host user's active
-//! Windows language so non-Chinese systems never gain a stray `zh-CN` keyboard
-//! entry and Office spellcheck stays aligned, or pinned via `--langid`), TSF
+//! x86 WOW6432Node), TSF language profile (mounts under the host's local CJK
+//! LANGID on Chinese/Japanese/Korean systems and falls back to `0x0804` on
+//! non-CJK systems as a preventive IME compatibility slot, or pinned via
+//! `--langid`), TSF
 //! capabilities (including `SECUREMODE` for sandboxed hosts such as Adobe Acrobat
 //! Protected Mode and `DISPLAYATTRIBUTEPROVIDER` for preedit underlines),
 //! AppContainer / Restricted read-execute ACLs on both x64 and x86 DLLs and
@@ -49,7 +50,9 @@ const CLSID_STR: &str = "{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}";
 const PROFILE_STR: &str = "{7E4B9A23-5F8C-4DA2-AB3E-209C6D4F8B02}";
 
 const FALLBACK_LANG_EN_US: u16 = 0x0409;
-const LEGACY_LANG_ZH_CN: u16 = 0x0804;
+/// Preventive compatibility fallback for non-CJK Windows environments:
+/// East Asian (CJK) LANGIDs reliably activate full TSF composition pipelines.
+const FALLBACK_COMPAT_LANG_ZH_CN: u16 = 0x0804;
 
 const TIP_CATEGORIES: &[GUID] = &[
     GUID_TFCAT_TIP_KEYBOARD,
@@ -215,6 +218,11 @@ fn is_usable_lang_id(lang: u16) -> bool {
     lang != 0 && lang != 0x0C00 && lang != 0x1000 && (lang & 0x03FF) != 0
 }
 
+fn is_cjk_lang_id(lang: u16) -> bool {
+    // Primary LANGID: 0x04 = Chinese, 0x11 = Japanese, 0x12 = Korean.
+    is_usable_lang_id(lang) && matches!(lang & 0x03FF, 0x0004 | 0x0011 | 0x0012)
+}
+
 /// Parses a Windows `LANGID` from hex (`0x0409`), decimal (`1033`), or common BCP-47 tags.
 fn parse_lang_id(raw: &str) -> Result<u16, String> {
     let s = raw.trim();
@@ -294,35 +302,32 @@ fn parse_lang_id(raw: &str) -> Result<u16, String> {
     Ok(parsed)
 }
 
-/// Pure selection rule for the host TSF `LANGID`:
-/// 1. If the user's Windows UI language is already present in their installed keyboard
-///    layouts (`hkl_langs`), prefer it (zero new taskbar language groups added, matches UI).
-/// 2. Otherwise prefer the foreground/current keyboard layout (`active_hkl_lang`) or first
-///    installed keyboard layout (`hkl_langs[0]`) so installation never adds an unwanted
-///    extra language entry to the Windows taskbar.
-/// 3. Fall back to `user_ui_lang`, `system_ui_lang`, and finally `0x0409` (`en-US`).
+/// Conditional CJK-first selection rule for the host TSF `LANGID`:
+/// 1. If the host environment is CJK (user UI language, active keyboard layout,
+///    installed keyboard layouts, or system UI language is Chinese/Japanese/Korean),
+///    mount directly under that local CJK `LANGID` (avoiding stray `zh-CN` entries on
+///    `zh-TW`, `zh-HK`, `ja-JP`, or `ko-KR` systems while keeping full CJK IME support).
+/// 2. Otherwise (non-CJK environment such as `en-US` or European locales), fall back
+///    to `0x0804` (`zh-CN`) as a preventive TSF IME compatibility slot.
 fn choose_preferred_lang_id(
     user_ui_lang: u16,
     system_ui_lang: u16,
     active_hkl_lang: u16,
     hkl_langs: &[u16],
 ) -> u16 {
-    if is_usable_lang_id(user_ui_lang) && hkl_langs.contains(&user_ui_lang) {
+    if is_cjk_lang_id(user_ui_lang) {
         return user_ui_lang;
     }
-    if is_usable_lang_id(active_hkl_lang) {
+    if is_cjk_lang_id(active_hkl_lang) {
         return active_hkl_lang;
     }
-    if let Some(&first) = hkl_langs.iter().find(|&&id| is_usable_lang_id(id)) {
-        return first;
+    if let Some(&cjk) = hkl_langs.iter().find(|&&id| is_cjk_lang_id(id)) {
+        return cjk;
     }
-    if is_usable_lang_id(user_ui_lang) {
-        return user_ui_lang;
-    }
-    if is_usable_lang_id(system_ui_lang) {
+    if is_cjk_lang_id(system_ui_lang) {
         return system_ui_lang;
     }
-    FALLBACK_LANG_EN_US
+    FALLBACK_COMPAT_LANG_ZH_CN
 }
 
 fn detect_host_lang_id() -> u16 {
@@ -600,22 +605,30 @@ fn cmd_register(
         .cast()
         .map_err(|e| format!("QueryInterface(ITfInputProcessorProfileMgr) failed: {e}"))?;
 
-    // Clean up any superseded profile LANGID (including v1.0.0 hardcoded 0x0804 when moving to host LANGID).
-    for stale in [previous_lang, Some(LEGACY_LANG_ZH_CN)]
-        .into_iter()
-        .flatten()
+    // Clean up any superseded profile LANGID from earlier versions.
+    let mut stale_langs = Vec::new();
+    for candidate in [
+        previous_lang,
+        Some(FALLBACK_COMPAT_LANG_ZH_CN),
+        Some(FALLBACK_LANG_EN_US),
+    ]
+    .into_iter()
+    .flatten()
     {
-        if stale != lang_id {
-            let _ = cmd_toggle_tip(false, stale);
-            let _ = unsafe {
-                profile_mgr.UnregisterProfile(
-                    &CLSID_PLURIKEYS_TIP,
-                    stale,
-                    &PROFILE_GUID_PLURIKEYS,
-                    0,
-                )
-            };
+        if candidate != lang_id && !stale_langs.contains(&candidate) {
+            stale_langs.push(candidate);
         }
+    }
+    for stale in stale_langs {
+        let _ = cmd_toggle_tip(false, stale);
+        let _ = unsafe {
+            profile_mgr.UnregisterProfile(
+                &CLSID_PLURIKEYS_TIP,
+                stale,
+                &PROFILE_GUID_PLURIKEYS,
+                0,
+            )
+        };
     }
 
     let desc_w: Vec<u16> = DISPLAY_NAME.encode_utf16().collect();
@@ -673,7 +686,7 @@ fn cmd_unregister(remove_com: bool, explicit_lang: Option<u16>) -> Result<(), St
         explicit_lang,
         read_stored_lang_id(),
         Some(detect_host_lang_id()),
-        Some(LEGACY_LANG_ZH_CN),
+        Some(FALLBACK_COMPAT_LANG_ZH_CN),
         Some(FALLBACK_LANG_EN_US),
     ]
     .into_iter()
@@ -823,26 +836,35 @@ mod tests {
     }
 
     #[test]
-    fn choose_preferred_lang_id_avoids_polluting_non_chinese_systems() {
-        // Simplified Chinese Windows with zh-CN keyboard installed -> keeps 0x0804.
+    fn choose_preferred_lang_id_uses_local_cjk_or_preventive_zh_cn_fallback() {
+        // Simplified Chinese Windows -> 0x0804.
         assert_eq!(
             choose_preferred_lang_id(0x0804, 0x0804, 0x0804, &[0x0804]),
             0x0804
         );
-        // US English Windows with en-US keyboard -> mounts under 0x0409 instead of adding zh-CN.
+        // Traditional Chinese Windows (zh-TW) even while active HKL is en-US -> stays 0x0404.
         assert_eq!(
-            choose_preferred_lang_id(0x0409, 0x0409, 0x0409, &[0x0409]),
-            0x0409
-        );
-        // Traditional Chinese Windows (zh-TW) -> mounts under 0x0404 instead of adding zh-CN.
-        assert_eq!(
-            choose_preferred_lang_id(0x0404, 0x0404, 0x0404, &[0x0404]),
+            choose_preferred_lang_id(0x0404, 0x0404, 0x0409, &[0x0409, 0x0404]),
             0x0404
         );
-        // German UI language but user only has French & English keyboard groups -> uses active HKL (no extra group).
+        // Japanese Windows (ja-JP) -> mounts under 0x0411.
+        assert_eq!(
+            choose_preferred_lang_id(0x0411, 0x0411, 0x0411, &[0x0411]),
+            0x0411
+        );
+        // English UI Windows with Korean keyboard installed -> mounts under 0x0412.
+        assert_eq!(
+            choose_preferred_lang_id(0x0409, 0x0409, 0x0409, &[0x0409, 0x0412]),
+            0x0412
+        );
+        // Pure non-CJK Windows (en-US / de-DE) -> preventive 0x0804 compatibility fallback.
+        assert_eq!(
+            choose_preferred_lang_id(0x0409, 0x0409, 0x0409, &[0x0409]),
+            0x0804
+        );
         assert_eq!(
             choose_preferred_lang_id(0x0407, 0x0407, 0x040C, &[0x040C, 0x0409]),
-            0x040C
+            0x0804
         );
     }
 

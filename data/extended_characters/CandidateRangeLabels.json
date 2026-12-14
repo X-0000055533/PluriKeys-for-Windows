@@ -1,5 +1,6 @@
 {
   "zh-Hans": "共 {total} 项 · 显示第 {start}–{end} 项",
+  "zh-Hant": "共 {total} 項 · 顯示第 {start}–{end} 項",
   "en-US": "{total} items · showing {start}–{end}",
   "en-GB": "{total} items · showing {start}–{end}",
   "fr-FR": "{total} éléments · affichage de {start} à {end}",

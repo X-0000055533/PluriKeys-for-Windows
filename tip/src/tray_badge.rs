@@ -5,9 +5,9 @@
 //!
 //! Renders a crisp transparent-background 32-bit premultiplied-alpha BGRA icon
 //! for the Windows TSF taskbar input-mode button (`GUID_LBI_INPUTMODE`):
-//! - Simplified Chinese UI locales display a single bold CJK character
-//!   (`英`, `法`, `德`, `俄`, `乌`, `塞`, `综`, ...), mirroring Windows' native
-//!   IME indicator density.
+//! - Chinese UI locales (`zh-Hans` and `zh-Hant`) display a single bold CJK
+//!   character (`英`, `法`, `德`, `俄`, `乌`/`烏`, `综`/`綜`, ...), using
+//!   Simplified/Traditional forms and matching Windows' native CJK UI font.
 //! - All other 34 display locales display a bold 2-letter ISO code
 //!   (`EN`, `FR`, `DE`, `RU`, `UK`, `SR`, `EX`, ...).
 //! - Multi-variant languages are color-coded with light/dark taskbar-tuned
@@ -156,62 +156,92 @@ impl BadgeTone {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum BadgeScript {
+    Latin,
+    SimplifiedChinese,
+    TraditionalChinese,
+}
+
+impl BadgeScript {
+    pub(crate) const fn is_cjk(self) -> bool {
+        !matches!(self, Self::Latin)
+    }
+
+    pub(crate) const fn gdi_face_nul(self) -> &'static str {
+        match self {
+            Self::Latin => "Segoe UI\0",
+            Self::SimplifiedChinese => "Microsoft YaHei UI\0",
+            Self::TraditionalChinese => "Microsoft JhengHei UI\0",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct BadgeSpec {
     pub(crate) label: &'static str,
     pub(crate) tone: BadgeTone,
-    pub(crate) is_cjk: bool,
+    pub(crate) script: BadgeScript,
 }
 
 /// Resolves the taskbar badge text and color tone for the active profile and display locale.
 pub(crate) fn badge_spec(profile_id: &str, display_locale: &str) -> BadgeSpec {
-    let is_zh = display_locale.to_ascii_lowercase().starts_with("zh");
-    let (zh, latin, tone) = match profile_id {
-        "en" => ("英", "EN", BadgeTone::Neutral),
-        "de" => ("德", "DE", BadgeTone::Neutral),
-        "fr" => ("法", "FR", BadgeTone::Neutral),
-        "nl" => ("荷", "NL", BadgeTone::Neutral),
-        "it" => ("意", "IT", BadgeTone::Neutral),
-        "es" => ("西", "ES", BadgeTone::Neutral),
-        "pt" => ("葡", "PT", BadgeTone::Neutral),
-        "pl" => ("波", "PL", BadgeTone::Neutral),
-        "cs" => ("捷", "CS", BadgeTone::Neutral),
-        "sk" => ("斯", "SK", BadgeTone::Neutral),
-        "sl" => ("文", "SL", BadgeTone::Neutral),
-        "hu" => ("匈", "HU", BadgeTone::Neutral),
-        "ro" => ("罗", "RO", BadgeTone::Neutral),
-        "hr" => ("克", "HR", BadgeTone::Neutral),
-        "et" => ("爱", "ET", BadgeTone::Neutral),
-        "lv" => ("拉", "LV", BadgeTone::Neutral),
-        "lt" => ("立", "LT", BadgeTone::Neutral),
-        "da" => ("丹", "DA", BadgeTone::Neutral),
-        "no" => ("挪", "NO", BadgeTone::Neutral),
-        "sv" => ("瑞", "SV", BadgeTone::Neutral),
-        "fi" => ("芬", "FI", BadgeTone::Neutral),
-        "is" => ("冰", "IS", BadgeTone::Neutral),
-        "be-Cyrl" => ("白", "BE", BadgeTone::Neutral),
-        "bg-Cyrl" => ("保", "BG", BadgeTone::Neutral),
-        "ru-Cyrl" => ("俄", "RU", BadgeTone::Blue),
-        "ru-Cyrl-x-anglo" => ("俄", "RU", BadgeTone::Red),
-        "uk-Cyrl" => ("乌", "UK", BadgeTone::Blue),
-        "uk-Cyrl-x-kmu55" => ("乌", "UK", BadgeTone::Amber),
-        "sr-Latn" => ("塞", "SR", BadgeTone::Neutral),
-        "sr-Cyrl" => ("塞", "SR", BadgeTone::Blue),
-        id if id == EXTENDED_CHARACTERS_ID => ("综", "EX", BadgeTone::Purple),
-        _ => ("多", "PK", BadgeTone::Neutral),
-    };
-
-    if is_zh {
-        BadgeSpec {
-            label: zh,
-            tone,
-            is_cjk: true,
+    let norm = display_locale.replace('_', "-").to_ascii_lowercase();
+    let script = if norm.starts_with("zh") {
+        let parts: Vec<&str> = norm.split('-').collect();
+        if parts.iter().any(|&p| matches!(p, "hant" | "tw" | "hk" | "mo")) {
+            BadgeScript::TraditionalChinese
+        } else {
+            BadgeScript::SimplifiedChinese
         }
     } else {
-        BadgeSpec {
-            label: latin,
-            tone,
-            is_cjk: false,
-        }
+        BadgeScript::Latin
+    };
+
+    let (zh_hans, zh_hant, latin, tone) = match profile_id {
+        "en" => ("英", "英", "EN", BadgeTone::Neutral),
+        "de" => ("德", "德", "DE", BadgeTone::Neutral),
+        "fr" => ("法", "法", "FR", BadgeTone::Neutral),
+        "nl" => ("荷", "荷", "NL", BadgeTone::Neutral),
+        "it" => ("意", "意", "IT", BadgeTone::Neutral),
+        "es" => ("西", "西", "ES", BadgeTone::Neutral),
+        "pt" => ("葡", "葡", "PT", BadgeTone::Neutral),
+        "pl" => ("波", "波", "PL", BadgeTone::Neutral),
+        "cs" => ("捷", "捷", "CS", BadgeTone::Neutral),
+        "sk" => ("斯", "斯", "SK", BadgeTone::Neutral),
+        "sl" => ("文", "文", "SL", BadgeTone::Neutral),
+        "hu" => ("匈", "匈", "HU", BadgeTone::Neutral),
+        "ro" => ("罗", "羅", "RO", BadgeTone::Neutral),
+        "hr" => ("克", "克", "HR", BadgeTone::Neutral),
+        "et" => ("爱", "愛", "ET", BadgeTone::Neutral),
+        "lv" => ("拉", "拉", "LV", BadgeTone::Neutral),
+        "lt" => ("立", "立", "LT", BadgeTone::Neutral),
+        "da" => ("丹", "丹", "DA", BadgeTone::Neutral),
+        "no" => ("挪", "挪", "NO", BadgeTone::Neutral),
+        "sv" => ("瑞", "瑞", "SV", BadgeTone::Neutral),
+        "fi" => ("芬", "芬", "FI", BadgeTone::Neutral),
+        "is" => ("冰", "冰", "IS", BadgeTone::Neutral),
+        "be-Cyrl" => ("白", "白", "BE", BadgeTone::Neutral),
+        "bg-Cyrl" => ("保", "保", "BG", BadgeTone::Neutral),
+        "ru-Cyrl" => ("俄", "俄", "RU", BadgeTone::Blue),
+        "ru-Cyrl-x-anglo" => ("俄", "俄", "RU", BadgeTone::Red),
+        "uk-Cyrl" => ("乌", "烏", "UK", BadgeTone::Blue),
+        "uk-Cyrl-x-kmu55" => ("乌", "烏", "UK", BadgeTone::Amber),
+        "sr-Latn" => ("塞", "塞", "SR", BadgeTone::Neutral),
+        "sr-Cyrl" => ("塞", "塞", "SR", BadgeTone::Blue),
+        id if id == EXTENDED_CHARACTERS_ID => ("综", "綜", "EX", BadgeTone::Purple),
+        _ => ("多", "多", "PK", BadgeTone::Neutral),
+    };
+
+    let label = match script {
+        BadgeScript::SimplifiedChinese => zh_hans,
+        BadgeScript::TraditionalChinese => zh_hant,
+        BadgeScript::Latin => latin,
+    };
+
+    BadgeSpec {
+        label,
+        tone,
+        script,
     }
 }
 
@@ -277,18 +307,12 @@ pub(crate) fn render_tray_badge(
 
     let old_bmp = unsafe { SelectObject(hdc, hbm_color) };
 
-    let font_height = if spec.is_cjk {
+    let font_height = if spec.script.is_cjk() {
         -((size as f32 * 0.88).round() as i32)
     } else {
         -((size as f32 * 0.72).round() as i32)
     };
-    let face: Vec<u16> = if spec.is_cjk {
-        "Microsoft YaHei UI\0"
-    } else {
-        "Segoe UI\0"
-    }
-    .encode_utf16()
-    .collect();
+    let face: Vec<u16> = spec.script.gdi_face_nul().encode_utf16().collect();
 
     let hfont = unsafe {
         CreateFontW(
@@ -421,7 +445,7 @@ mod tests {
         let ru_anglo_en = badge_spec("ru-Cyrl-x-anglo", "fr-FR");
         assert_eq!(ru_ce_en.label, "RU");
         assert_eq!(ru_anglo_en.label, "RU");
-        assert!(!ru_ce_en.is_cjk);
+        assert!(!ru_ce_en.script.is_cjk());
 
         let uk_ce = badge_spec("uk-Cyrl", "zh-Hans");
         let uk_kmu = badge_spec("uk-Cyrl-x-kmu55", "zh-Hans");
@@ -444,5 +468,19 @@ mod tests {
         assert_eq!(badge_spec("sl", "zh-Hans").label, "文");
         assert_eq!(ext_en.label, "EX");
         assert_eq!(ext_zh.tone, BadgeTone::Purple);
+
+        // Traditional Chinese uses Taiwan terminology + Microsoft JhengHei UI
+        let uk_tw = badge_spec("uk-Cyrl", "zh-Hant");
+        let it_tw = badge_spec("it", "zh-TW");
+        let ro_hk = badge_spec("ro", "zh-HK");
+        let et_hant = badge_spec("et", "zh-Hant");
+        let ext_hant = badge_spec(EXTENDED_CHARACTERS_ID, "zh-Hant");
+        assert_eq!(uk_tw.label, "烏");
+        assert_eq!(it_tw.label, "意");
+        assert_eq!(ro_hk.label, "羅");
+        assert_eq!(et_hant.label, "愛");
+        assert_eq!(ext_hant.label, "綜");
+        assert_eq!(uk_tw.script, BadgeScript::TraditionalChinese);
+        assert_eq!(uk_tw.script.gdi_face_nul(), "Microsoft JhengHei UI\0");
     }
 }

@@ -27,6 +27,8 @@ pub enum InterfaceLanguage {
     System,
     #[serde(rename = "zh-Hans")]
     SimplifiedChinese,
+    #[serde(rename = "zh-Hant")]
+    TraditionalChinese,
     #[serde(rename = "en")]
     English,
     #[serde(rename = "fr")]
@@ -40,9 +42,10 @@ pub enum InterfaceLanguage {
 }
 
 impl InterfaceLanguage {
-    pub const ALL: [InterfaceLanguage; 7] = [
+    pub const ALL: [InterfaceLanguage; 8] = [
         Self::System,
         Self::SimplifiedChinese,
+        Self::TraditionalChinese,
         Self::English,
         Self::French,
         Self::German,
@@ -54,6 +57,7 @@ impl InterfaceLanguage {
         match self {
             Self::System => "system",
             Self::SimplifiedChinese => "zh-Hans",
+            Self::TraditionalChinese => "zh-Hant",
             Self::English => "en",
             Self::French => "fr",
             Self::German => "de",
@@ -66,6 +70,7 @@ impl InterfaceLanguage {
         match self {
             Self::System => None,
             Self::SimplifiedChinese => Some("zh-Hans"),
+            Self::TraditionalChinese => Some("zh-Hant"),
             Self::English => Some("en-US"),
             Self::French => Some("fr-FR"),
             Self::German => Some("de-DE"),
@@ -78,6 +83,7 @@ impl InterfaceLanguage {
         match tag.trim() {
             "" | "system" | "System" => Self::System,
             "zh" | "zh-Hans" | "zh-CN" | "zh-SG" => Self::SimplifiedChinese,
+            "zh-Hant" | "zh-TW" | "zh-HK" | "zh-MO" => Self::TraditionalChinese,
             "en" | "en-US" | "en-GB" => Self::English,
             "fr" | "fr-FR" | "fr-CA" => Self::French,
             "de" | "de-DE" | "de-AT" | "de-CH" => Self::German,
@@ -98,9 +104,10 @@ pub struct DisplayLocale {
 pub struct DisplayLocaleRegistry;
 
 impl DisplayLocaleRegistry {
-    /// Exact 35 display/annotation locales from macOS `DisplayLocale.swift`.
-    pub const ALL: [DisplayLocale; 35] = [
+    /// All 36 display/annotation locales (35 from macOS `DisplayLocale.swift` + `zh-Hant`).
+    pub const ALL: [DisplayLocale; 36] = [
         DisplayLocale { id: "zh-Hans", native_name: "简体中文", base_language: "zh" },
+        DisplayLocale { id: "zh-Hant", native_name: "繁體中文", base_language: "zh" },
         DisplayLocale { id: "en-US", native_name: "English (United States)", base_language: "en" },
         DisplayLocale { id: "en-GB", native_name: "English (United Kingdom)", base_language: "en" },
         DisplayLocale { id: "fr-FR", native_name: "Français (France)", base_language: "fr" },
@@ -143,9 +150,9 @@ impl DisplayLocaleRegistry {
             .find(|loc| loc.id.eq_ignore_ascii_case(id))
     }
 
-    /// Exact port of macOS `DisplayLocaleRegistry.matching(_:)`.
-    /// Traditional Chinese (`zh-Hant`, `zh-TW`, `zh-HK`, `zh-MO`) deliberately returns `None`
-    /// so resolution falls through to the next preferred language rather than forcing Simplified Chinese.
+    /// Matches a BCP-47 preference tag to one of the 36 supported display locales,
+    /// mapping `zh-Hant`/`zh-TW`/`zh-HK`/`zh-MO` to region-agnostic `zh-Hant` and
+    /// `zh-Hans`/`zh-CN`/`zh-SG` to region-agnostic `zh-Hans`.
     pub fn matching(preference: &str) -> Option<DisplayLocale> {
         let cleaned = preference.replace('_', "-").to_ascii_lowercase();
         let parts: Vec<&str> = cleaned.split('-').filter(|s| !s.is_empty()).collect();
@@ -162,7 +169,7 @@ impl DisplayLocaleRegistry {
         match base {
             "zh" => {
                 if has("hant") || has("tw") || has("hk") || has("mo") {
-                    None
+                    Self::find("zh-Hant")
                 } else {
                     Self::find("zh-Hans")
                 }
@@ -264,9 +271,9 @@ pub struct PluriKeysConfig {
     pub extended_characters_hidden_fallback: Option<String>,
     /// Mnemonic naming style for GreekSTEM (`\alpha` vs localized native names).
     pub greek_mnemonic_style: GreekMnemonicStyle,
-    /// UI locale ("system", "zh-Hans", "en", "fr", "de", "ru", "cs", or any 35 precise locale ID).
+    /// UI locale ("system", "zh-Hans", "zh-Hant", "en", "fr", "de", "ru", "cs", or any 36 precise locale ID).
     pub ui_locale: String,
-    /// Optional precise 35-locale shard ID (e.g. "de-CH", "fr-CA", "en-GB", "es-419", "pt-BR").
+    /// Optional precise 36-locale shard ID (e.g. "de-CH", "fr-CA", "en-GB", "es-419", "pt-BR").
     pub precise_display_locale: Option<String>,
     /// Enable Windows-idiomatic `Ctrl + Shift` tap-on-release language cycling.
     pub ctrl_shift_enabled: bool,
@@ -471,7 +478,7 @@ impl PluriKeysConfig {
         self.apply_ordered_choices(current)
     }
 
-    /// Sets the Display Language selection (`"system"` or any of the 35 `DisplayLocaleRegistry` IDs),
+    /// Sets the Display Language selection (`"system"` or any of the 36 `DisplayLocaleRegistry` IDs),
     /// matching macOS `SettingsWindowController.changeDisplayLanguage`.
     pub fn set_display_language_selection(&mut self, selection_id: &str) {
         if selection_id.eq_ignore_ascii_case("system") || selection_id.trim().is_empty() {

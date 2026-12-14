@@ -18,7 +18,7 @@ const GUIDE_LABELS_JSON: &str = include_str!("../../../data/extended_characters/
 const RANGE_LABELS_JSON: &str =
     include_str!("../../../data/extended_characters/CandidateRangeLabels.json");
 
-const STRUCTURED_FIELDS_SHARDS: [(&str, &str); 35] = [
+const STRUCTURED_FIELDS_SHARDS: [(&str, &str); 36] = [
     (
         "be-BY",
         include_str!("../../../data/extended_characters/locales/StructuredFields-be-BY.json"),
@@ -158,6 +158,10 @@ const STRUCTURED_FIELDS_SHARDS: [(&str, &str); 35] = [
     (
         "zh-Hans",
         include_str!("../../../data/extended_characters/locales/StructuredFields-zh-Hans.json"),
+    ),
+    (
+        "zh-Hant",
+        include_str!("../../../data/extended_characters/locales/StructuredFields-zh-Hant.json"),
     ),
 ];
 
@@ -670,7 +674,11 @@ impl ExtendedCharactersCatalog {
             .unwrap_or_default()
     }
 
-    // --- 35-Locale Localization & Structured 5-Column Metadata ---
+    // --- 36-Locale Localization & Structured 5-Column Metadata ---
+
+    pub fn has_structured_shard(&self, locale: &str) -> bool {
+        self.structured_resource(locale).is_some()
+    }
 
     fn structured_resource(&self, locale: &str) -> Option<Arc<ExtendedLocaleFieldsResource>> {
         if let Ok(cache) = self.structured_cache.read()

@@ -1,9 +1,9 @@
-; PluriKeys for Windows — 35-Language Modern Inno Setup Script
+; PluriKeys for Windows — 36-Language Modern Inno Setup Script
 ; SPDX-License-Identifier: MIT
 ; Copyright (c) 2026 PluriKeys Project
 
 #define MyAppName "PluriKeys"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "PluriKeys Project"
 #define MyAppExeName "plurikeys_settings.exe"
 #define TipClsid "{{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
@@ -35,6 +35,7 @@ UsePreviousLanguage=no
 Name: "en_US"; MessagesFile: "compiler:Default.isl,languages\en-US.isl"
 Name: "en_GB"; MessagesFile: "compiler:Default.isl,languages\en-GB.isl"
 Name: "zh_Hans"; MessagesFile: "compiler:Default.isl,languages\zh-Hans.isl"
+Name: "zh_Hant"; MessagesFile: "compiler:Default.isl,languages\zh-Hant.isl"
 Name: "be_BY"; MessagesFile: "compiler:Default.isl,languages\be-BY.isl"
 Name: "bg_BG"; MessagesFile: "compiler:Languages\Bulgarian.isl,languages\bg-BG.isl"
 Name: "cs_CZ"; MessagesFile: "compiler:Languages\Czech.isl,languages\cs-CZ.isl"

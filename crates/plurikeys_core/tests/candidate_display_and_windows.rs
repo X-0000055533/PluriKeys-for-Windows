@@ -195,8 +195,8 @@ fn windows_six_ui_languages_and_35_display_locales_resolve_cleanly() {
     let loc = LocalizationCatalog::global();
     let ext = ExtendedCharactersCatalog::global();
 
-    // All 6 native Windows UI languages + System
-    assert_eq!(InterfaceLanguage::ALL.len(), 7);
+    // All 7 native Windows UI languages + System
+    assert_eq!(InterfaceLanguage::ALL.len(), 8);
     for lang in InterfaceLanguage::ALL {
         let code = lang.code();
         assert_eq!(InterfaceLanguage::from_tag(code), lang);
@@ -206,13 +206,46 @@ fn windows_six_ui_languages_and_35_display_locales_resolve_cleanly() {
         }
     }
 
-    // All 35 precise candidate annotation locales resolve cleanly
-    assert_eq!(DisplayLocaleRegistry::ALL.len(), 35);
+    // All 36 precise candidate annotation locales resolve cleanly (including non-fallback zh-Hant)
+    assert_eq!(DisplayLocaleRegistry::ALL.len(), 36);
     for locale in DisplayLocaleRegistry::ALL {
         assert_eq!(DisplayLocaleRegistry::find(locale.id), Some(locale));
         assert!(!loc.greek_stem_notice(locale.id).is_empty());
         assert!(!ext.display_name(locale.id).is_empty());
+        for key in [
+            "settings.displayLanguage.detail",
+            "settings.shortcuts.detail",
+            "shortcut.error.system",
+        ] {
+            let val = loc.ui_string(locale.id, key);
+            assert!(
+                !val.contains("macOS"),
+                "locale {} key {} still contains macOS: {}",
+                locale.id,
+                key,
+                val
+            );
+        }
+        assert!(
+            ext.has_structured_shard(locale.id),
+            "structured shard failed schema check for locale {}",
+            locale.id
+        );
     }
+
+    // Verify zh-Hant uses Taiwan terminology + Orthodox Inherited character forms (脣, 腭, 啓)
+    let arrow = plurikeys_core::ExtendedCandidate::character("Arrows/2190", "←");
+    let vowel = plurikeys_core::ExtendedCandidate::character("IPA/00E6", "æ");
+    let palatal = plurikeys_core::ExtendedCandidate::character("IPA/00E7", "ç");
+    assert_eq!(ext.column_headers("zh-Hant")[0], "字元");
+    assert_eq!(ext.column_headers("zh-Hant")[2], "常用語言");
+    assert_eq!(ext.hub_title("hub.cyrillic", "zh-Hant"), "西里爾字母");
+    assert_eq!(ext.row_view(&arrow, "zh-Hant").name, "左箭頭");
+    assert!(ext.row_view(&vowel, "zh-Hant").name.contains("脣"));
+    assert!(ext.row_view(&palatal, "zh-Hant").name.contains("腭"));
+    assert_eq!(loc.ui_string("zh-Hant", "state.enabled"), "已開啓");
+    assert!(ext.format_range_label("zh-Hant", 10, 1, 8).contains("顯示"));
+    assert!(ext.display_name("zh-Hant").contains("字元"));
 }
 
 #[test]

@@ -205,8 +205,8 @@ fn regional_fallback_and_precise_display_locale_override() {
     let resolved = DisplayLocaleRegistry::resolve(&["de-AT".into(), "en-US".into()]);
     assert_eq!(resolved.id, "de-AT");
 
-    let fallback = DisplayLocaleRegistry::resolve(&["zh-Hant-TW".into(), "de-DE".into()]);
-    assert_eq!(fallback.id, "de-DE");
+    let zh_hant = DisplayLocaleRegistry::resolve(&["zh-Hant-TW".into(), "de-DE".into()]);
+    assert_eq!(zh_hant.id, "zh-Hant");
 
     let mut cfg = PluriKeysConfig::default();
     cfg.set_display_language_selection("de");

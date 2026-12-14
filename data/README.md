@@ -10,9 +10,9 @@ Extracted directly from `PluriKeys-2.0-R1` (frozen macOS source) with all macOS-
 - `typography/universal_terms.json` — Universal symbol semantic labels across 28 base writing profiles (editorial overrides merged).
 - `typography/native_typography_terms.json` — Reviewed native punctuation, quote, currency, dash, and spacing term tables.
 - `typography/symbol_keys.json` — 45 glyph-to-semantic-key mappings.
-- `extended_characters/` — Complete Extended Characters catalog (653 items) + 35 locale shards (`locales/StructuredFields-*.json`).
-- `localization/windows_ui/` — 6 Windows UI languages (`zh-Hans`, `en`, `fr`, `de`, `ru`, `cs`), stripped of macOS terminology and updated for `Ctrl + Shift` language cycling and Windows system tray.
-- `localization/annotations/` — All 35 locale annotation tables (`candidate.*`, `profile.*`, `greek.*`, `symbol.*`) for platform-neutral candidate descriptions.
+- `extended_characters/` — Complete Extended Characters catalog (776 items) + 36 locale shards (`locales/StructuredFields-*.json`).
+- `localization/windows_ui/` — All 36 Windows UI locale tables (including `zh-Hans` and `zh-Hant`), stripped of macOS terminology and updated for `Ctrl + Shift` language cycling and Windows system tray.
+- `localization/annotations/` — All 36 locale annotation tables (`candidate.*`, `profile.*`, `greek.*`, `symbol.*`) for platform-neutral candidate descriptions.
 
 ## Windows UX Baseline (Locked)
 
@@ -20,4 +20,4 @@ Extracted directly from `PluriKeys-2.0-R1` (frozen macOS source) with all macOS-
 - **Language cycling**: `Ctrl + Shift` (tap-on-release only, ignored if any other key/click occurs).
 - **Feature toggles**: Unbound by default; accessible via system tray menu and customizable in Settings.
 - **HUD**: Bottom-right corner above taskbar tray, Fluent Design (8px radius, Acrylic/Mica, system light/dark + accent).
-- **UI Languages**: `zh-Hans`, `en`, `fr`, `de`, `ru`, `cs` (no regional UI splits).
+- **UI Languages**: `zh-Hans`, `zh-Hant`, `en`, `fr`, `de`, `ru`, `cs` + all 36 display locale shards (`zh-Hans` and `zh-Hant` are region-agnostic).

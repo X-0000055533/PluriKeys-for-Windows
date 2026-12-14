@@ -1269,13 +1269,13 @@ mod tests {
     }
 
     #[test]
-    fn display_locale_registry_passes_through_traditional_chinese() {
-        assert_eq!(DisplayLocaleRegistry::matching("zh-Hant"), None);
-        assert_eq!(DisplayLocaleRegistry::matching("zh-HK"), None);
-        assert_eq!(DisplayLocaleRegistry::matching("zh-TW"), None);
+    fn display_locale_registry_resolves_traditional_chinese_region_agnostically() {
+        assert_eq!(DisplayLocaleRegistry::matching("zh-Hant").map(|l| l.id), Some("zh-Hant"));
+        assert_eq!(DisplayLocaleRegistry::matching("zh-HK").map(|l| l.id), Some("zh-Hant"));
+        assert_eq!(DisplayLocaleRegistry::matching("zh-TW").map(|l| l.id), Some("zh-Hant"));
         let resolved =
             DisplayLocaleRegistry::resolve(&["zh-HK".to_string(), "fr-CA".to_string()]);
-        assert_eq!(resolved.id, "fr-CA");
+        assert_eq!(resolved.id, "zh-Hant");
     }
 
     #[test]

@@ -20,6 +20,27 @@
     "cascadeEnter": "进入",
     "cascadeBack": "返回"
   },
+  "zh-Hant": {
+    "latin": "拉丁字母",
+    "math": "數學符號",
+    "arrows": "箭頭",
+    "currency": "貨幣",
+    "other": "特殊符號",
+    "hub": "反引號超級樞紐",
+    "notice": "在此配置下，原理工符號、數學符號和希臘字母助記等擴充功能開關均不生效。已收錄字元始終可用；希臘字母請使用反引號選單。其他語言配置的設定不受影響。",
+    "punctuation": "標點符號",
+    "uppercase": "",
+    "lowercase": "",
+    "title": "多語言總集",
+    "characterColumn": "字元",
+    "nameColumn": "名稱",
+    "languagesColumn": "常用語言",
+    "noteColumn": "註釋",
+    "exampleColumn": "用例",
+    "cascadeSelect": "選擇",
+    "cascadeEnter": "進入",
+    "cascadeBack": "返回"
+  },
   "en-US": {
     "latin": "Latin letters",
     "math": "Math Symbols",

@@ -43,7 +43,7 @@ jobs:
             choco install innosetup --no-progress -y
           }
 
-      - name: Package 35-locale Inno Setup installer
+      - name: Package 36-locale Inno Setup installer
         shell: pwsh
         run: cargo xtask package-installer
 

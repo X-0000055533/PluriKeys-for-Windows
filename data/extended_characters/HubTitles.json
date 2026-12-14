@@ -558,5 +558,21 @@
     "hub.typographyEngineering": "排版与工程",
     "hub.validationMarks": "校验标记",
     "literal.grave": "`"
+  },
+  "zh-Hant": {
+    "hub.cyrillic": "西里爾字母",
+    "hub.greek": "希臘字母",
+    "hub.ipa.fricatives": "國際音標 · 擦音",
+    "hub.ipa.nasalsOther": "國際音標 · 鼻音等子音",
+    "hub.ipa.stopsImplosives": "國際音標 · 塞音／內爆音",
+    "hub.ipa.stressModifiers": "國際音標 · 重音／修飾",
+    "hub.ipa.vowels": "國際音標 · 母音",
+    "hub.math.logic": "數學 · 邏輯",
+    "hub.math.operations": "數學 · 運算",
+    "hub.math.sets": "數學 · 集合",
+    "hub.pinyin": "漢語拼音",
+    "hub.typographyEngineering": "排版與工程",
+    "hub.validationMarks": "校對標記",
+    "literal.grave": "`"
   }
 }

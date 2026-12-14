@@ -93,7 +93,7 @@ pub(super) fn paint_display_about_page(
     y += 12.0;
 
     // Section 2: Compact About & Acknowledgements (zero Diagnostics button)
-    let version_title = "PluriKeys 1.0.1";
+    let version_title = "PluriKeys 1.0.2";
     let (vw, _) = canvas.measure_line(version_title, FONT_UI, 15.0, FontWeightKind::SemiBold)?;
     canvas.draw_line_text(
         version_title,
@@ -106,7 +106,7 @@ pub(super) fn paint_display_about_page(
         true,
     )?;
     let build_lbl = format!(
-        "{} 1.0.1 · Windows TSF (x64 + x86 Static MSVC CRT)",
+        "{} 1.0.2 · Windows TSF (x64 + x86 Static MSVC CRT)",
         state.ui_text("about.build", "Build")
     );
     canvas.draw_line_text(
@@ -149,7 +149,7 @@ pub(super) fn paint_display_about_page(
     )?;
 
     let win_ui_loc = LocalizationCatalog::windows_ui_locale(&loc);
-    let has_ref_translation = !is_english && win_ui_loc == "zh-Hans";
+    let has_ref_translation = !is_english && (win_ui_loc == "zh-Hans" || win_ui_loc == "zh-Hant");
     if has_ref_translation {
         let ref_lbl = state
             .ui_text("about.license.reference", "Reference translation")
@@ -282,13 +282,22 @@ pub(super) fn paint_display_about_page(
 fn build_license_text(win_ui_loc: &str, show_ref: bool) -> &'static str {
     if show_ref && win_ui_loc == "zh-Hans" {
         "PluriKeys for Windows (TSF) — MIT 许可证\n\
-Copyright (c) 2026 PluriKeys Project。本软件及其 Windows TSF 输入法引擎与设置中心均遵循 MIT 许可证开源发布。在保留版权声明与许可声明的前提下，您可以自由使用、复制、修改、合并、发布、分发和再授权本软件；本软件按“原样”提供，不附带任何明示或暗示担保。\n\n\
+Copyright (c) 2026 PluriKeys Project。本软件及其 Windows TSF 输入法引擎与设置中心均遵循 MIT 许可证开源发布。在保留版权声明与许可声明的前提下，您可以自由使用、复制、修改、合并、发布、分发和再授权本软件；本软件按「原样」提供，不附带任何明示或暗示担保。\n\n\
 PluriKeys Core / Microsoft PowerToys Quick Accent — MIT 许可证\n\
 语言配置数据、排版审校规则及精选 Quick Accent 字符映射在保留版权声明的前提下遵循 MIT 许可证授权使用。\n\n\
 Unicode CLDR — Unicode License v3\n\
-多语种货币名称与字符本地化注释衍生自 Unicode CLDR 数据集（Copyright © 1991-2026 Unicode, Inc.）。\n\n\
+多语种货币名称与字符多语注释衍生自 Unicode CLDR 数据集（Copyright © 1991-2026 Unicode, Inc.）。\n\n\
 FiraGO · IBM Plex Sans TC/JP · Frex Sans GB · Noto Sans Math/Symbols — SIL Open Font License 1.1\n\
 内置无衬线黑体与扩展符号字库遵循 SIL 开源字体许可证 1.1 版分发，仅在输入法与设置中心进程内私有加载，不修改系统字体目录。"
+    } else if show_ref && win_ui_loc == "zh-Hant" {
+        "PluriKeys for Windows (TSF) — MIT 授權條款\n\
+Copyright (c) 2026 PluriKeys Project。本軟體及其 Windows TSF 輸入法引擎與設定中心均遵循 MIT 授權條款開源發布。在保留版權聲明與授權聲明的前提下，您可以自由使用、複製、修改、合併、發布、分發與再授權本軟體；本軟體依「現狀」提供，不附帶任何明示或默示擔保。\n\n\
+PluriKeys Core / Microsoft PowerToys Quick Accent — MIT 授權條款\n\
+語言設定資料、排版審校規則及精選 Quick Accent 字元對應在保留版權聲明的前提下遵循 MIT 授權條款授權使用。\n\n\
+Unicode CLDR — Unicode License v3\n\
+多語種貨幣名稱與字元多語註釋衍生自 Unicode CLDR 資料集（Copyright © 1991-2026 Unicode, Inc.）。\n\n\
+FiraGO · IBM Plex Sans TC/JP · Frex Sans GB · Noto Sans Math/Symbols — SIL Open Font License 1.1\n\
+內建無襯線黑體與擴充符號字型遵循 SIL 開放字型授權條款 1.1 版分發，僅在輸入法與設定中心進程內私有載入，不修改系統字型目錄。"
     } else {
         "PluriKeys for Windows (TSF) — MIT License\n\
 Copyright (c) 2026 PluriKeys Project. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the MIT License conditions. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND.\n\n\

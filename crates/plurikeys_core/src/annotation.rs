@@ -17,7 +17,7 @@ const NATIVE_TERMS_JSON: &str =
     include_str!("../../../data/typography/native_typography_terms.json");
 const UNIVERSAL_TERMS_JSON: &str = include_str!("../../../data/typography/universal_terms.json");
 
-// All 35 Windows UI locales
+// All 36 Windows UI locales
 const UI_BE_BY: &str = include_str!("../../../data/localization/windows_ui/be-BY.json");
 const UI_BG_BG: &str = include_str!("../../../data/localization/windows_ui/bg-BG.json");
 const UI_CS_CZ: &str = include_str!("../../../data/localization/windows_ui/cs-CZ.json");
@@ -53,8 +53,9 @@ const UI_SR_LATN_RS: &str = include_str!("../../../data/localization/windows_ui/
 const UI_SV_SE: &str = include_str!("../../../data/localization/windows_ui/sv-SE.json");
 const UI_UK_UA: &str = include_str!("../../../data/localization/windows_ui/uk-UA.json");
 const UI_ZH_HANS: &str = include_str!("../../../data/localization/windows_ui/zh-Hans.json");
+const UI_ZH_HANT: &str = include_str!("../../../data/localization/windows_ui/zh-Hant.json");
 
-// All 35 candidate annotation locales
+// All 36 candidate annotation locales
 const ANN_BE_BY: &str = include_str!("../../../data/localization/annotations/be-BY.json");
 const ANN_BG_BG: &str = include_str!("../../../data/localization/annotations/bg-BG.json");
 const ANN_CS_CZ: &str = include_str!("../../../data/localization/annotations/cs-CZ.json");
@@ -90,6 +91,7 @@ const ANN_SR_LATN_RS: &str = include_str!("../../../data/localization/annotation
 const ANN_SV_SE: &str = include_str!("../../../data/localization/annotations/sv-SE.json");
 const ANN_UK_UA: &str = include_str!("../../../data/localization/annotations/uk-UA.json");
 const ANN_ZH_HANS: &str = include_str!("../../../data/localization/annotations/zh-Hans.json");
+const ANN_ZH_HANT: &str = include_str!("../../../data/localization/annotations/zh-Hant.json");
 
 /// Five-tier editorial review status matching macOS `TypographyReview`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -304,6 +306,7 @@ impl LocalizationCatalog {
             ("sv-SE", ANN_SV_SE),
             ("uk-UA", ANN_UK_UA),
             ("zh-Hans", ANN_ZH_HANS),
+            ("zh-Hant", ANN_ZH_HANT),
         ] {
             if let Ok(map) = serde_json::from_str::<HashMap<String, String>>(raw) {
                 annotations.insert(locale.to_string(), map);
@@ -347,6 +350,7 @@ impl LocalizationCatalog {
             ("sv-SE", UI_SV_SE),
             ("uk-UA", UI_UK_UA),
             ("zh-Hans", UI_ZH_HANS),
+            ("zh-Hant", UI_ZH_HANT),
         ] {
             if let Ok(map) = serde_json::from_str::<HashMap<String, String>>(raw) {
                 ui_strings.insert(locale.to_string(), map);
@@ -366,12 +370,12 @@ impl LocalizationCatalog {
         DisplayLocaleRegistry::selected(None, ui_locale, &[])
     }
 
-    /// Maps a UI locale tag (e.g. "en", "zh-Hans", "de-CH", "fr-CA") to one of the 35 annotation shards.
+    /// Maps a UI locale tag (e.g. "en", "zh-Hans", "zh-Hant", "de-CH", "fr-CA") to one of the 36 annotation shards.
     pub fn annotation_locale(ui_locale: &str) -> &'static str {
         Self::resolve_display_locale(ui_locale).id
     }
 
-    /// Maps any locale tag to one of the 35 supported Windows UI locales.
+    /// Maps any locale tag to one of the 36 supported Windows UI locales.
     pub fn windows_ui_locale(ui_locale: &str) -> &'static str {
         Self::resolve_display_locale(ui_locale).id
     }
