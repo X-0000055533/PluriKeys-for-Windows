@@ -10,10 +10,10 @@ pub(crate) mod hud;
 pub(crate) mod preview_symbol;
 
 use std::collections::HashMap;
-use std::sync::Once;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use anyhow::Result;
-use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Direct2D::Common::{
     D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT,
 };
@@ -31,7 +31,7 @@ use windows::Win32::Graphics::DirectComposition::{
     DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget, IDCompositionVisual,
 };
 use windows::Win32::Graphics::DirectWrite::{
-    DWRITE_FACTORY_TYPE_SHARED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL,
+    DWRITE_FACTORY_TYPE_ISOLATED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL,
     DWRITE_FONT_WEIGHT, DWRITE_MEASURING_MODE_NATURAL, DWRITE_TEXT_METRICS, DWRITE_TRIMMING,
     DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory,
     IDWriteFactory1, IDWriteTextFormat, IDWriteTextFormat1,
@@ -51,9 +51,10 @@ use windows::Win32::UI::HiDpi::{
     MDT_EFFECTIVE_DPI, SetThreadDpiAwarenessContext,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CS_HREDRAW, CS_VREDRAW, CreateWindowExW, DefWindowProcW, DestroyWindow, IsWindowVisible,
-    KillTimer, RegisterClassW, SW_HIDE, SW_SHOWNA, SWP_NOACTIVATE, SWP_SHOWWINDOW, SetTimer,
-    SetWindowPos, ShowWindow, WM_TIMER, WNDCLASSW, WS_CLIPCHILDREN, WS_EX_NOACTIVATE,
+    CS_HREDRAW, CS_VREDRAW, CreateWindowExW, DefWindowProcW, DestroyWindow, IsWindow,
+    IsWindowVisible, KillTimer, MA_NOACTIVATE, PostMessageW, RegisterClassW, SW_HIDE,
+    SWP_NOACTIVATE, SWP_SHOWWINDOW, SetTimer, SetWindowPos, ShowWindow, UnregisterClassW, WM_APP,
+    WM_MOUSEACTIVATE, WM_TIMER, WNDCLASSW, WS_CLIPCHILDREN, WS_EX_NOACTIVATE,
     WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
 };
 use windows_core::{HSTRING, Interface, PCWSTR, w};
@@ -66,8 +67,9 @@ use crate::fp_guard::ffi_guard;
 pub(crate) const OVERLAY_CLASS_NAME: PCWSTR = w!("PluriKeysOverlayWindow");
 const HUD_TIMER_ID: usize = 0x504B_0001;
 pub(crate) const MARQUEE_TIMER_ID: usize = 0x504B_0002;
+pub(crate) const WM_APP_REPOSITION: u32 = WM_APP + 1;
 
-static REGISTER_CLASS_ONCE: Once = Once::new();
+static WINDOW_CLASS_REGISTERED: AtomicBool = AtomicBool::new(false);
 
 extern "system" fn overlay_wnd_proc(
     hwnd: HWND,
@@ -75,6 +77,9 @@ extern "system" fn overlay_wnd_proc(
     wparam: WPARAM,
     lparam: LPARAM,
 ) -> LRESULT {
+    if msg == WM_MOUSEACTIVATE {
+        return LRESULT(MA_NOACTIVATE as isize);
+    }
     if msg == WM_TIMER {
         if wparam.0 == HUD_TIMER_ID {
             return ffi_guard(LRESULT(0), || {
@@ -92,22 +97,43 @@ extern "system" fn overlay_wnd_proc(
             });
         }
     }
+    if msg == WM_APP_REPOSITION {
+        return ffi_guard(LRESULT(0), || {
+            candidate::on_reposition_message(hwnd);
+            LRESULT(0)
+        });
+    }
     unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
 }
 
 fn ensure_window_class() {
-    REGISTER_CLASS_ONCE.call_once(|| {
-        let wc = WNDCLASSW {
-            style: CS_HREDRAW | CS_VREDRAW,
-            lpfnWndProc: Some(overlay_wnd_proc),
-            hInstance: module_hinstance().into(),
-            lpszClassName: OVERLAY_CLASS_NAME,
-            ..Default::default()
-        };
-        unsafe {
+    if WINDOW_CLASS_REGISTERED.load(Ordering::Acquire) {
+        return;
+    }
+    let hinst = module_hinstance();
+    let wc = WNDCLASSW {
+        style: CS_HREDRAW | CS_VREDRAW,
+        lpfnWndProc: Some(overlay_wnd_proc),
+        hInstance: hinst,
+        lpszClassName: OVERLAY_CLASS_NAME,
+        ..Default::default()
+    };
+    unsafe {
+        if RegisterClassW(&wc) == 0 {
+            // Clear any stale class left behind in this process and re-bind to
+            // the currently loaded module's `overlay_wnd_proc`.
+            let _ = UnregisterClassW(OVERLAY_CLASS_NAME, Some(hinst));
             let _ = RegisterClassW(&wc);
         }
-    });
+    }
+    WINDOW_CLASS_REGISTERED.store(true, Ordering::Release);
+}
+
+pub(crate) fn unregister_window_class(hinst: HINSTANCE) {
+    WINDOW_CLASS_REGISTERED.store(false, Ordering::Release);
+    unsafe {
+        let _ = UnregisterClassW(OVERLAY_CLASS_NAME, Some(hinst));
+    }
 }
 
 #[inline]
@@ -145,8 +171,11 @@ pub(crate) struct TextEngine {
 
 impl TextEngine {
     pub(crate) fn new(locale: &str) -> Result<Self> {
+        // Use an isolated DirectWrite factory so sandboxed hosts (e.g., Acrobat
+        // Protected Mode) never block on cross-process FontCache ALPC IPC when
+        // loading private bundled font files.
         let factory: IDWriteFactory1 =
-            unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_SHARED)? };
+            unsafe { DWriteCreateFactory(DWRITE_FACTORY_TYPE_ISOLATED)? };
         let bundled = BundledFontStack::load(&factory, locale);
         Ok(Self {
             factory,
@@ -496,7 +525,7 @@ pub(crate) struct PopupSurface {
 }
 
 impl PopupSurface {
-    pub(crate) fn new(parent: HWND) -> Result<Self> {
+    pub(crate) fn new() -> Result<Self> {
         ensure_window_class();
         let ex_style = WS_EX_NOACTIVATE
             | WS_EX_TOOLWINDOW
@@ -505,7 +534,9 @@ impl PopupSurface {
             | WS_EX_NOREDIRECTIONBITMAP;
         let style = WS_POPUP | WS_CLIPCHILDREN;
 
-        // Isolate Per-Monitor DPI v2 creation so DPI-unaware hosts do not blur our popup.
+        // Create an unowned Per-Monitor DPI v2 topmost popup (hwndParent = None).
+        // Attaching a host HWND as owner couples window/input queues across
+        // processes and DPI contexts, which deadlocks Acrobat Protected Mode.
         let hwnd = unsafe {
             let prev = SetThreadDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
             let created = CreateWindowExW(
@@ -517,7 +548,7 @@ impl PopupSurface {
                 0,
                 1,
                 1,
-                if parent.is_invalid() { None } else { Some(parent) },
+                None,
                 None,
                 Some(module_hinstance().into()),
                 None,
@@ -550,8 +581,12 @@ impl PopupSurface {
         }
     }
 
+    pub(crate) fn is_alive(&self) -> bool {
+        !self.hwnd.is_invalid() && unsafe { IsWindow(Some(self.hwnd)).as_bool() }
+    }
+
     pub(crate) fn is_visible(&self) -> bool {
-        !self.hwnd.is_invalid() && unsafe { IsWindowVisible(self.hwnd).as_bool() }
+        self.is_alive() && unsafe { IsWindowVisible(self.hwnd).as_bool() }
     }
 
     pub(crate) fn arm_auto_hide(&self, duration_ms: u32) {
@@ -575,6 +610,14 @@ impl PopupSurface {
         if !self.hwnd.is_invalid() {
             unsafe {
                 let _ = KillTimer(Some(self.hwnd), MARQUEE_TIMER_ID);
+            }
+        }
+    }
+
+    pub(crate) fn post_reposition(&self) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = PostMessageW(Some(self.hwnd), WM_APP_REPOSITION, WPARAM(0), LPARAM(0));
             }
         }
     }
@@ -609,7 +652,6 @@ impl PopupSurface {
                 height_px as i32,
                 SWP_NOACTIVATE | SWP_SHOWWINDOW,
             );
-            let _ = ShowWindow(self.hwnd, SW_SHOWNA);
         }
 
         let need_recreate = match self.gpu.as_mut() {
@@ -640,7 +682,12 @@ impl PopupSurface {
             return Ok(());
         }
         paint_res?;
-        gpu.present()?;
+        if let Err(err) = gpu.present() {
+            // DXGI_ERROR_DEVICE_REMOVED / RESET on sleep-wake, driver update, or
+            // RDP switch: drop broken GPU resources so the next frame rebuilds.
+            self.gpu = None;
+            return Err(err);
+        }
         Ok(())
     }
 }
@@ -649,10 +696,12 @@ impl Drop for PopupSurface {
     fn drop(&mut self) {
         if !self.hwnd.is_invalid() {
             candidate::unregister_marquee_target(self.hwnd);
-            unsafe {
-                let _ = KillTimer(Some(self.hwnd), HUD_TIMER_ID);
-                let _ = KillTimer(Some(self.hwnd), MARQUEE_TIMER_ID);
-                let _ = DestroyWindow(self.hwnd);
+            if self.is_alive() {
+                unsafe {
+                    let _ = KillTimer(Some(self.hwnd), HUD_TIMER_ID);
+                    let _ = KillTimer(Some(self.hwnd), MARQUEE_TIMER_ID);
+                    let _ = DestroyWindow(self.hwnd);
+                }
             }
         }
     }

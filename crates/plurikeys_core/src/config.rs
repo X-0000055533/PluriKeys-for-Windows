@@ -12,6 +12,11 @@ use crate::shortcut::ShortcutPreferences;
 
 pub const EXTENDED_CHARACTERS_ID: &str = "extended-characters";
 
+/// Built-in executable basenames whose `ITextStoreACP` implementations silently
+/// crash (e.g., `0xc0000005` inside `Acrobat.dll`) when any TSF write edit
+/// session (`InsertTextAtSelection` / `SetSelection` / `ITfComposition`) runs.
+pub const BUILTIN_DIRECT_COMMIT_HOSTS: [&str; 2] = ["acrobat.exe", "acrord32.exe"];
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "kebab-case")]
 pub enum GreekMnemonicStyle {
@@ -285,6 +290,12 @@ pub struct PluriKeysConfig {
     pub font_family: String,
     /// Base glyph font size in DIPs for the candidate list.
     pub font_size: f32,
+    /// Optional user-configured host executable names (e.g. `["legacyapp.exe"]`)
+    /// that bypass TSF `TF_ES_READWRITE` sessions and receive committed text
+    /// directly via Win32 Unicode character injection (`WM_CHAR` / `SendInput`),
+    /// in addition to `BUILTIN_DIRECT_COMMIT_HOSTS` (`acrobat.exe`, `acrord32.exe`).
+    #[serde(default, alias = "no_tsf_write_hosts", skip_serializing_if = "Vec::is_empty")]
+    pub direct_commit_hosts: Vec<String>,
 }
 
 impl Default for PluriKeysConfig {
@@ -306,6 +317,7 @@ impl Default for PluriKeysConfig {
             show_hud: true,
             font_family: "Segoe UI".to_string(),
             font_size: 16.0,
+            direct_commit_hosts: Vec::new(),
         }
     }
 }
@@ -360,6 +372,52 @@ impl PluriKeysConfig {
         // Windows policy: Ctrl+Shift cycling and bottom-right HUD are always enabled.
         self.ctrl_shift_enabled = true;
         self.show_hud = true;
+
+        let mut host_seen = HashSet::new();
+        let mut cleaned_hosts = Vec::with_capacity(self.direct_commit_hosts.len());
+        for raw in self.direct_commit_hosts.drain(..) {
+            let base = raw
+                .trim()
+                .rsplit(['\\', '/'])
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase();
+            if !base.is_empty() && host_seen.insert(base.clone()) {
+                cleaned_hosts.push(base);
+            }
+        }
+        self.direct_commit_hosts = cleaned_hosts;
+    }
+
+    /// Returns `true` if `exe_name_or_path` matches either `BUILTIN_DIRECT_COMMIT_HOSTS`
+    /// (`acrobat.exe`, `acrord32.exe`) or any user-configured entry in `direct_commit_hosts`
+    /// (case-insensitive, matching both `"foo.exe"` and stem `"foo"`).
+    pub fn prefers_direct_commit(&self, exe_name_or_path: &str) -> bool {
+        let base = exe_name_or_path
+            .trim()
+            .rsplit(['\\', '/'])
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        if base.is_empty() {
+            return false;
+        }
+        let stem = base.strip_suffix(".exe").unwrap_or(&base);
+        let matches_entry = |entry: &str| {
+            let e = entry
+                .trim()
+                .rsplit(['\\', '/'])
+                .next()
+                .unwrap_or("")
+                .trim()
+                .to_ascii_lowercase();
+            let e_stem = e.strip_suffix(".exe").unwrap_or(&e);
+            !e_stem.is_empty() && e_stem == stem
+        };
+        BUILTIN_DIRECT_COMMIT_HOSTS.iter().any(|h| matches_entry(h))
+            || self.direct_commit_hosts.iter().any(|h| matches_entry(h))
     }
 
     pub fn effective_greek_mnemonic_style(&self, profile_id: &str) -> GreekMnemonicStyle {
@@ -665,5 +723,33 @@ impl PluriKeysConfig {
             Self::sync_sandbox_mirrors(&text);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn prefers_direct_commit_matches_builtins_and_custom_hosts() {
+        let mut cfg = PluriKeysConfig::default();
+        assert!(cfg.prefers_direct_commit("Acrobat.exe"));
+        assert!(cfg.prefers_direct_commit(r"C:\Program Files\Adobe\Acrobat DC\Acrobat\Acrobat.exe"));
+        assert!(cfg.prefers_direct_commit("acrord32.exe"));
+        assert!(!cfg.prefers_direct_commit("notepad.exe"));
+
+        let parsed: PluriKeysConfig = toml::from_str(
+            r#"
+            active_language = "de"
+            no_tsf_write_hosts = ["C:\\Games\\MyCustomHost.EXE", "legacyeditor"]
+            "#,
+        )
+        .expect("parse custom direct commit hosts");
+        cfg = parsed;
+        cfg.normalize();
+        assert_eq!(cfg.direct_commit_hosts, vec!["mycustomhost.exe", "legacyeditor"]);
+        assert!(cfg.prefers_direct_commit("MyCustomHost.exe"));
+        assert!(cfg.prefers_direct_commit("legacyeditor.exe"));
+        assert!(cfg.prefers_direct_commit("Acrobat.exe"));
     }
 }

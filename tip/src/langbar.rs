@@ -27,6 +27,7 @@ use windows_core::{BOOL, BSTR, ComObject, GUID, IUnknown, Interface, Ref, Result
 
 use crate::fp_guard::com_guard;
 use crate::ids::CLSID_PLURIKEYS_TIP;
+use crate::session_ops::com_utf16_slice;
 
 #[derive(Debug, Clone)]
 pub(crate) enum MenuEntry {
@@ -205,7 +206,7 @@ impl ITfLangBarItemButton_Impl for LangBarButton_Impl {
                                 TF_LBMENUF_SEPARATOR,
                                 HBITMAP::default(),
                                 HBITMAP::default(),
-                                &[],
+                                com_utf16_slice(&[]),
                                 std::ptr::null_mut(),
                             )
                         };
@@ -230,7 +231,7 @@ impl ITfLangBarItemButton_Impl for LangBarButton_Impl {
                                 flags,
                                 HBITMAP::default(),
                                 HBITMAP::default(),
-                                &text_w,
+                                com_utf16_slice(&text_w),
                                 std::ptr::null_mut(),
                             )
                         };

@@ -34,11 +34,19 @@ pub(crate) struct HudToast {
 }
 
 impl HudToast {
-    pub(crate) fn new(parent: HWND, locale: &str) -> Result<Self> {
+    pub(crate) fn new(locale: &str) -> Result<Self> {
         Ok(Self {
-            surface: PopupSurface::new(parent)?,
+            surface: PopupSurface::new()?,
             text: TextEngine::new(locale)?,
         })
+    }
+
+    pub(crate) fn hwnd(&self) -> HWND {
+        self.surface.hwnd()
+    }
+
+    pub(crate) fn is_hwnd_alive(&self) -> bool {
+        self.surface.is_alive()
     }
 
     pub(crate) fn set_locale(&mut self, locale: &str) {

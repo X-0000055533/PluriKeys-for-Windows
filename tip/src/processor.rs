@@ -3,19 +3,16 @@
 
 //! Clean-room PluriKeys TSF Text Input Processor (`PluriKeysProcessor`).
 //!
-//! Incorporates all Windows TSF / Win32 / Sandbox safeguards:
-//! - `FpGuard::enter()` on every COM entry point.
-//! - `RefCell::try_borrow_mut()` + `key_busy` + deferred `composition_terminated`
-//!   drain to eliminate re-entrancy panics.
-//! - Atomic commit-and-passthrough for printable text (preventing `ö` + `e` -> `eö`
-//!   reordering in async hosts) and synchronous commit-before-passthrough inside
-//!   `OnTestKeyDown` for non-text boundary keys (`Enter`, `Tab`, arrows).
-//! - Direct `InsertTextSession` when committing with no active/pending composition.
-//! - Sandbox-tolerant `is_context_mutable()` (`VT_EMPTY` allowed) and non-fatal
-//!   `ITfLangBarItemMgr` / `ITfUIElementMgr` / `GUID_COMPARTMENT_KEYBOARD_OPENCLOSE`
-//!   setup so Acrobat Protected Mode and AppContainer hosts never abort.
-//! - Live `config.toml` hot-reload throttled outside active composition.
-//! - UILess `ITfUIElement` candidate exposure for fullscreen games and screen readers.
+//! Hybrid Adaptive Architecture:
+//! - Standard Windows hosts (Notepad, Word, browsers, VS Code, Terminal) keep native
+//!   inline dotted-underline TSF preedit (`ITfComposition`) and clean candidate popups.
+//! - Silent-crashing hosts (`acrobat.exe`, `acrord32.exe`, or user `direct_commit_hosts`
+//!   in `config.toml`) and any host whose TSF write session fails at runtime automatically
+//!   downgrade to zero-TSF-write mode: no `ITfComposition`, direct Win32 Unicode commit
+//!   (`SendMessageW(WM_CHAR)` -> `WM_UNICHAR` -> `SendInput(KEYEVENTF_UNICODE)`), and
+//!   native 1-row candidate card preview for single-character preedits.
+//! - 3-tier read-only caret discovery (`GetTextExt` -> `GetGUIThreadInfo` ->
+//!   `GetCursorPos` / `GetScreenExt`) and `VK_PACKET` passthrough.
 
 use std::cell::{Cell, RefCell};
 use std::process::Command;
@@ -25,11 +22,13 @@ use std::time::{Duration, Instant};
 use plurikeys_core::{
     CtrlShiftEvent, CtrlShiftTracker, CycleChoice, DeliveredKey, EXTENDED_CHARACTERS_ID,
     ExtendedCharactersCatalog, LocalizationCatalog, PanelPresentation, PluriKeysConfig,
-    PluriKeysSession, ShortcutAction, TextEffect,
+    PluriKeysSession, ShortcutAction,
+    TextEffect,
 };
 use windows::Win32::Foundation::{E_FAIL, HWND, LPARAM, POINT, RECT, WPARAM};
+use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
 use windows::Win32::System::Variant::VARIANT;
-use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetFocus, VK_PACKET};
 use windows::Win32::UI::TextServices::{
     GUID_COMPARTMENT_EMPTYCONTEXT, GUID_COMPARTMENT_KEYBOARD_DISABLED,
     GUID_COMPARTMENT_KEYBOARD_OPENCLOSE, GUID_LBI_INPUTMODE, GUID_PROP_ATTRIBUTE,
@@ -62,8 +61,7 @@ use crate::fp_guard::{com_guard, ffi_guard};
 use crate::ids::{
     CMD_CYCLE_LANGUAGE, CMD_EXTENDED_CHARS, CMD_LANG_BASE, CMD_OPEN_MENU, CMD_OPEN_SETTINGS,
     CMD_RELOAD_CONFIG, CMD_TOGGLE_GREEK, CMD_TOGGLE_MATH, CMD_TOGGLE_SPECIAL,
-    GUID_LANGBAR_LANG_BTN, GUID_LANGBAR_MENU_BTN, IDI_CONFIG, IDI_MAIN_DARK,
-    IDI_MAIN_LIGHT,
+    GUID_LANGBAR_LANG_BTN, GUID_LANGBAR_MENU_BTN, IDI_CONFIG, IDI_MAIN_DARK, IDI_MAIN_LIGHT,
 };
 use crate::key_map::RawKeyEvent;
 use crate::langbar::{LangBarButton, LangBarCallback, MenuEntry};
@@ -71,7 +69,8 @@ use crate::overlay::candidate::CandidatePopup;
 use crate::overlay::hud::HudToast;
 use crate::session_ops::{
     CaretQuerySession, ComposeEditSession, EndCompositionSession, InsertTextSession,
-    PendingComposition, request_read_sync, request_sync_or_async,
+    PendingComposition, deliver_text_direct_win32, query_cursor_or_view_fallback_rect,
+    query_win32_caret_rect, request_read_sync, request_sync_or_async,
 };
 use crate::tray_badge::render_tray_badge;
 use crate::ui_element::CandidateUiElement;
@@ -128,14 +127,28 @@ fn system_uses_light_theme() -> bool {
     true
 }
 
-fn is_safe_printable_text(key: &DeliveredKey) -> Option<&str> {
-    if let DeliveredKey::Text { text, .. } = key
-        && !text.is_empty()
-        && !text.chars().any(|c| c.is_control())
-    {
-        Some(text.as_str())
-    } else {
-        None
+fn detect_host_exe_name() -> String {
+    let mut buf = [0u16; 512];
+    let len = unsafe { GetModuleFileNameW(None, &mut buf) } as usize;
+    if len == 0 || len >= buf.len() {
+        return String::new();
+    }
+    let path = String::from_utf16_lossy(&buf[..len]);
+    path.rsplit(['\\', '/'])
+        .next()
+        .unwrap_or("")
+        .to_ascii_lowercase()
+}
+
+fn passthrough_printable_text(key: &DeliveredKey) -> Option<&str> {
+    match key {
+        DeliveredKey::Text { text, .. }
+            if !text.is_empty() && !text.chars().any(|c| c.is_control()) =>
+        {
+            Some(text.as_str())
+        }
+        DeliveredKey::Space => Some(" "),
+        _ => None,
     }
 }
 
@@ -148,6 +161,8 @@ struct ProcessorState {
     openclose_compartment: Option<ITfCompartment>,
     openclose_sink_cookie: u32,
     preedit_attr_atom: Option<VARIANT>,
+    host_exe_name: String,
+    tsf_write_failed: Rc<Cell<bool>>,
 
     session: PluriKeysSession,
     ctrl_shift: CtrlShiftTracker,
@@ -156,6 +171,7 @@ struct ProcessorState {
 
     composition: Rc<RefCell<Option<ITfComposition>>>,
     pending_comp: Rc<RefCell<Option<PendingComposition>>>,
+    pending_insert: Rc<RefCell<String>>,
     caret_rect: Rc<RefCell<Option<RECT>>>,
     caret_callback: Rc<RefCell<Option<Box<dyn Fn(RECT)>>>>,
 
@@ -182,12 +198,15 @@ impl ProcessorState {
             openclose_compartment: None,
             openclose_sink_cookie: TF_INVALID_COOKIE,
             preedit_attr_atom: None,
+            host_exe_name: detect_host_exe_name(),
+            tsf_write_failed: Rc::new(Cell::new(false)),
             session,
             ctrl_shift: CtrlShiftTracker::new(),
             last_config_poll: Instant::now(),
             last_tray_key: None,
             composition: Rc::new(RefCell::new(None)),
             pending_comp: Rc::new(RefCell::new(None)),
+            pending_insert: Rc::new(RefCell::new(String::new())),
             caret_rect: Rc::new(RefCell::new(None)),
             caret_callback: Rc::new(RefCell::new(None)),
             candidate_popup: None,
@@ -197,6 +216,28 @@ impl ProcessorState {
             langbar_items: Vec::new(),
             menu_lang_ids: Vec::new(),
         }
+    }
+
+    /// Returns `true` when the current host must bypass TSF write sessions
+    /// (`ITfComposition` / `InsertTextAtSelection`) and deliver committed Unicode
+    /// directly via Win32 `WM_CHAR` / `WM_UNICHAR` / `SendInput`.
+    fn uses_direct_commit(&self) -> bool {
+        self.tsf_write_failed.get()
+            || self
+                .session
+                .config()
+                .prefers_direct_commit(&self.host_exe_name)
+    }
+
+    fn overlay_hwnds(&self) -> [HWND; 2] {
+        let h_cand = self
+            .candidate_popup
+            .as_ref()
+            .and_then(|p| p.try_borrow().ok())
+            .map(|p| p.hwnd())
+            .unwrap_or_default();
+        let h_hud = self.hud_toast.as_ref().map(|h| h.hwnd()).unwrap_or_default();
+        [h_cand, h_hud]
     }
 
     fn update_overlay_locales(&mut self) {
@@ -280,7 +321,7 @@ impl ProcessorState {
         }
         if self.session.is_composing() {
             if let Some(ctx) = focus_ctx {
-                self.commit_boundary_on_context(ctx, sink);
+                self.commit_boundary_on_context(ctx, sink, true);
             } else {
                 self.session.clear();
                 *self.composition.borrow_mut() = None;
@@ -295,35 +336,55 @@ impl ProcessorState {
         }
     }
 
-    fn commit_boundary_on_context(&mut self, context: &ITfContext, sink: &ITfCompositionSink) {
+    fn commit_boundary_on_context(
+        &mut self,
+        context: &ITfContext,
+        sink: &ITfCompositionSink,
+        prefer_context_hwnd: bool,
+    ) {
         let decision = self.session.handle_key(DeliveredKey::Boundary);
         if !decision.effects.is_empty() {
-            self.flush_effects(context, sink, decision.effects);
-        } else if self.composition.borrow().is_some() {
-            self.end_active_composition(context, true);
+            self.flush_effects(context, sink, decision.effects, prefer_context_hwnd);
+        } else if self.composition.borrow().is_some() || self.session.is_composing() {
+            self.end_active_composition(context, true, prefer_context_hwnd);
         }
         self.hide_candidate_ui();
     }
 
-    fn ensure_overlays(&mut self, parent: HWND) {
-        let loc = self.session.effective_display_locale_id();
-        if self.candidate_popup.is_none()
-            && let Ok(popup) = CandidatePopup::new(parent, loc)
-        {
-            let shared = Rc::new(RefCell::new(popup));
-            CandidatePopup::register_marquee_target(&shared);
-            let weak = Rc::downgrade(&shared);
-            *self.caret_callback.borrow_mut() = Some(Box::new(move |rc: RECT| {
-                if let Some(p) = weak.upgrade()
-                    && let Ok(mut guard) = p.try_borrow_mut()
-                {
-                    guard.reposition(rc);
-                }
-            }));
-            self.candidate_popup = Some(shared);
+    fn ensure_candidate_popup(&mut self) {
+        let dead = self
+            .candidate_popup
+            .as_ref()
+            .and_then(|p| p.try_borrow().ok())
+            .is_some_and(|p| !p.is_hwnd_alive());
+        if dead {
+            self.candidate_popup = None;
+        }
+        if self.candidate_popup.is_none() {
+            let loc = self.session.effective_display_locale_id();
+            if let Ok(popup) = CandidatePopup::new(loc) {
+                let shared = Rc::new(RefCell::new(popup));
+                CandidatePopup::register_marquee_target(&shared);
+                let weak = Rc::downgrade(&shared);
+                *self.caret_callback.borrow_mut() = Some(Box::new(move |rc: RECT| {
+                    if let Some(p) = weak.upgrade()
+                        && let Ok(mut guard) = p.try_borrow_mut()
+                    {
+                        guard.schedule_reposition(rc);
+                    }
+                }));
+                self.candidate_popup = Some(shared);
+            }
+        }
+    }
+
+    fn ensure_hud_toast(&mut self) {
+        if self.hud_toast.as_ref().is_some_and(|h| !h.is_hwnd_alive()) {
+            self.hud_toast = None;
         }
         if self.hud_toast.is_none() {
-            self.hud_toast = HudToast::new(parent, loc).ok();
+            let loc = self.session.effective_display_locale_id();
+            self.hud_toast = HudToast::new(loc).ok();
         }
     }
 
@@ -347,28 +408,70 @@ impl ProcessorState {
             return;
         }
         let font_family = self.session.config().font_family.clone();
-        let parent = unsafe { GetFocus() };
-        self.ensure_overlays(parent);
+        self.ensure_hud_toast();
         if let Some(ref mut hud) = self.hud_toast {
             let _ = hud.show_banner(banner, &font_family);
         }
     }
 
+    /// 3-tier read-only caret discovery:
+    /// 1. TSF `TF_ES_SYNC | TF_ES_READ` (`GetSelection`/`comp.GetRange` + `GetTextExt`).
+    /// 2. Direct Win32 `GetGUIThreadInfo` + `ClientToScreen` if sync read lock was denied.
+    /// 3. `GetCursorPos` / `GetScreenExt` if no cached caret exists yet in this focus session.
+    fn refresh_caret_rect(&mut self, context: &ITfContext) {
+        let session: ITfEditSession = CaretQuerySession::new(
+            context.clone(),
+            self.composition.clone(),
+            self.caret_rect.clone(),
+        )
+        .into_interface();
+        if request_read_sync(context, self.client_id, &session).is_err()
+            && let Some(rc) = query_win32_caret_rect()
+            && let Ok(mut out) = self.caret_rect.try_borrow_mut()
+        {
+            *out = Some(rc);
+        }
+        let missing = self
+            .caret_rect
+            .try_borrow()
+            .map(|g| g.is_none())
+            .unwrap_or(false);
+        if missing
+            && let Some(rc) = query_cursor_or_view_fallback_rect(context)
+            && let Ok(mut out) = self.caret_rect.try_borrow_mut()
+        {
+            *out = Some(rc);
+        }
+    }
+
     fn sync_candidate_ui(&mut self, context: &ITfContext) {
-        let Some(panel) = self.session.panel_presentation() else {
-            self.hide_candidate_ui();
-            return;
+        let direct_mode = self.uses_direct_commit();
+        let panel = self.session.panel_presentation();
+        // In zero-TSF-write mode (Acrobat / broken hosts), there is no inline
+        // dotted preedit in the document, so pass the active preedit string to
+        // our overlay (drawn as an integrated dotted-underline preedit header
+        // above candidates, or as a compact standalone preedit pill).
+        let preedit = if direct_mode {
+            self.session.marked_text().filter(|s| !s.is_empty())
+        } else {
+            None
         };
 
+        if panel.is_none() && preedit.is_none() {
+            self.hide_candidate_ui();
+            return;
+        }
+
         let (uiless_items, uiless_sel) = match &panel {
-            PanelPresentation::Standard(view) => (
+            Some(PanelPresentation::Standard(view)) => (
                 view.rows.iter().map(|r| r.glyph.clone()).collect(),
                 view.selected_index,
             ),
-            PanelPresentation::Extended(view) => (
+            Some(PanelPresentation::Extended(view)) => (
                 view.rows.iter().map(|r| r.glyph.clone()).collect(),
                 view.selected_index,
             ),
+            None => (preedit.iter().cloned().collect(), 0),
         };
         let doc_mgr = unsafe { context.GetDocumentMgr().ok() };
         CandidateUiElement::begin_or_update(
@@ -388,17 +491,10 @@ impl ProcessorState {
             return;
         }
 
-        let parent = active_hwnd(context);
-        self.ensure_overlays(parent);
+        self.ensure_candidate_popup();
 
-        if self.caret_rect.borrow().is_none() {
-            let session: ITfEditSession = CaretQuerySession::new(
-                context.clone(),
-                self.composition.clone(),
-                self.caret_rect.clone(),
-            )
-            .into_interface();
-            let _ = request_read_sync(context, self.client_id, &session);
+        if direct_mode || self.caret_rect.borrow().is_none() {
+            self.refresh_caret_rect(context);
         }
 
         let caret = self.caret_rect.borrow().unwrap_or(RECT {
@@ -418,7 +514,13 @@ impl ProcessorState {
             && let Ok(mut p) = popup.try_borrow_mut()
         {
             p.set_glyph_locale(glyph_locale);
-            let _ = p.show(&panel, caret, &font_family, font_size);
+            let _ = p.show(
+                panel.as_ref(),
+                preedit.as_deref(),
+                caret,
+                &font_family,
+                font_size,
+            );
         }
     }
 
@@ -427,6 +529,7 @@ impl ProcessorState {
         context: &ITfContext,
         sink: &ITfCompositionSink,
         effects: Vec<TextEffect>,
+        prefer_context_hwnd: bool,
     ) {
         if effects.is_empty() {
             return;
@@ -439,17 +542,25 @@ impl ProcessorState {
                 TextEffect::Mark(s) => mark = Some(s),
             }
         }
+
+        // Bypass / self-healed direct Win32 commit path (Acrobat, Reader, user
+        // `direct_commit_hosts`, or any host whose TSF write failed at runtime).
+        if self.uses_direct_commit() {
+            if !commit.is_empty() {
+                let excluded = self.overlay_hwnds();
+                deliver_text_direct_win32(Some(context), &commit, prefer_context_hwnd, &excluded);
+            }
+            return;
+        }
+
         let preedit = mark.unwrap_or_else(|| self.session.marked_text().unwrap_or_default());
 
         // Fast path: direct InsertTextAtSelection when there is no active or pending
-        // composition and no new preedit (avoids redundant Start+EndComposition).
+        // inline composition and no new preedit.
         let has_active_or_pending =
             self.composition.borrow().is_some() || self.pending_comp.borrow().is_some();
         if !has_active_or_pending && preedit.is_empty() && !commit.is_empty() {
-            let insert_session: ITfEditSession =
-                InsertTextSession::new(context.clone(), commit, self.caret_rect.clone())
-                    .into_interface();
-            let _ = request_sync_or_async(context, self.client_id, &insert_session);
+            self.enqueue_tsf_insert(context, &commit, prefer_context_hwnd);
             return;
         }
 
@@ -463,20 +574,73 @@ impl ProcessorState {
             }
         }
 
+        let excluded = self.overlay_hwnds();
         let edit_session: ITfEditSession = ComposeEditSession::new(
             context.clone(),
             self.composition.clone(),
             sink.clone(),
             self.pending_comp.clone(),
             self.preedit_attr_atom.clone(),
+            self.tsf_write_failed.clone(),
+            excluded,
             self.caret_rect.clone(),
             self.caret_callback.clone(),
         )
         .into_interface();
-        let _ = request_sync_or_async(context, self.client_id, &edit_session);
+
+        if request_sync_or_async(context, self.client_id, &edit_session).is_err() {
+            // Self-heal: host rejected TSF edit sessions; switch to direct Win32 commit.
+            self.tsf_write_failed.set(true);
+            *self.composition.borrow_mut() = None;
+            if let Some(pending) = self.pending_comp.borrow_mut().take()
+                && !pending.commit.is_empty()
+            {
+                deliver_text_direct_win32(
+                    Some(context),
+                    &pending.commit,
+                    prefer_context_hwnd,
+                    &excluded,
+                );
+            }
+        }
     }
 
-    fn end_active_composition(&mut self, context: &ITfContext, commit_marked: bool) {
+    fn enqueue_tsf_insert(&mut self, context: &ITfContext, text: &str, prefer_context_hwnd: bool) {
+        if text.is_empty() {
+            return;
+        }
+        let excluded = self.overlay_hwnds();
+        self.pending_insert.borrow_mut().push_str(text);
+        let insert_session: ITfEditSession = InsertTextSession::new(
+            context.clone(),
+            self.pending_insert.clone(),
+            self.tsf_write_failed.clone(),
+            excluded,
+            self.caret_rect.clone(),
+            self.caret_callback.clone(),
+        )
+        .into_interface();
+
+        if request_sync_or_async(context, self.client_id, &insert_session).is_err() {
+            self.tsf_write_failed.set(true);
+            let remaining = std::mem::take(&mut *self.pending_insert.borrow_mut());
+            if !remaining.is_empty() {
+                deliver_text_direct_win32(
+                    Some(context),
+                    &remaining,
+                    prefer_context_hwnd,
+                    &excluded,
+                );
+            }
+        }
+    }
+
+    fn end_active_composition(
+        &mut self,
+        context: &ITfContext,
+        commit_marked: bool,
+        prefer_context_hwnd: bool,
+    ) {
         let final_text = if commit_marked {
             self.session.marked_text()
         } else {
@@ -485,6 +649,15 @@ impl ProcessorState {
         self.session.clear();
         *self.pending_comp.borrow_mut() = None;
         self.hide_candidate_ui();
+        if self.uses_direct_commit() {
+            if let Some(ref text) = final_text
+                && !text.is_empty()
+            {
+                let excluded = self.overlay_hwnds();
+                deliver_text_direct_win32(Some(context), text, prefer_context_hwnd, &excluded);
+            }
+            return;
+        }
         if self.composition.borrow().is_some() {
             let edit_session: ITfEditSession =
                 EndCompositionSession::new(context.clone(), self.composition.clone(), final_text)
@@ -760,16 +933,6 @@ fn load_resource_icon(res_id: u16) -> HICON {
     handle.map(|h| HICON(h.0)).unwrap_or_default()
 }
 
-fn active_hwnd(context: &ITfContext) -> HWND {
-    if let Ok(view) = unsafe { context.GetActiveView() }
-        && let Ok(hwnd) = unsafe { view.GetWnd() }
-        && !hwnd.is_invalid()
-    {
-        return hwnd;
-    }
-    unsafe { GetFocus() }
-}
-
 /// Checks whether a TSF context can accept keyboard input.
 /// Tolerates `VT_EMPTY` compartments (sandboxed / CUAS / Acrobat hosts).
 fn is_context_mutable(context: &ITfContext) -> bool {
@@ -846,7 +1009,8 @@ impl PluriKeysProcessor_Impl {
         // Non-fatally mark KEYBOARD_OPENCLOSE = 1 and advise compartment sink so
         // Windows taskbar & hosts recognize PluriKeys as active (safe in Acrobat sandbox).
         if let Ok(comp_mgr) = thread_mgr.cast::<ITfCompartmentMgr>()
-            && let Ok(comp) = unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }
+            && let Ok(comp) =
+                unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }
         {
             let _ = unsafe { comp.SetValue(tid, &VARIANT::from(1i32)) };
             if let Ok(comp_source) = comp.cast::<ITfSource>() {
@@ -943,6 +1107,13 @@ impl PluriKeysProcessor_Impl {
         is_key_down: bool,
         is_test_only: bool,
     ) -> Result<BOOL> {
+        // Always let synthesized Unicode packets (`SendInput(KEYEVENTF_UNICODE)` from
+        // our fallback injector, AutoHotkey, PowerToys, or dictation tools) pass
+        // straight through untouched without feeding back into `PluriKeysSession`.
+        if (wparam.0 & 0xFFFF) as u16 == VK_PACKET.0 {
+            return Ok(BOOL::from(false));
+        }
+
         let Some(context) = pic.as_ref() else {
             return Ok(BOOL::from(false));
         };
@@ -968,8 +1139,6 @@ impl PluriKeysProcessor_Impl {
             st.poll_config();
 
             // 1. Ctrl+Shift tap cycling (only when enabled & no mouse button is held).
-            // Because Ctrl/Shift pass through (FALSE), TSF only invokes OnTestKeyDown/OnTestKeyUp
-            // and never calls OnKeyDown/OnKeyUp for them, so state MUST advance during is_test_only.
             if !st.session.config().ctrl_shift_enabled || raw.any_mouse_down {
                 st.ctrl_shift.reset();
             } else if is_key_down {
@@ -998,7 +1167,7 @@ impl PluriKeysProcessor_Impl {
                     };
                     if ev == CtrlShiftEvent::CycleLanguage && st.session.can_cycle_language() {
                         if st.session.is_composing() {
-                            st.end_active_composition(context, true);
+                            st.end_active_composition(context, true, false);
                         }
                         if let Some(banner) = st.session.cycle_language() {
                             st.refresh_tray_icon();
@@ -1036,7 +1205,7 @@ impl PluriKeysProcessor_Impl {
                         return Ok(BOOL::from(true));
                     }
                     if st.session.is_composing() {
-                        st.end_active_composition(context, true);
+                        st.end_active_composition(context, true, false);
                     }
                     if let Some(banner) = st.session.execute_shortcut(action) {
                         st.refresh_tray_icon();
@@ -1048,9 +1217,9 @@ impl PluriKeysProcessor_Impl {
 
             // 3. Normal text & navigation keys -> PluriKeysSession.
             let Some(delivered) = raw.to_delivered_key() else {
-                // Non-text chord (e.g., Ctrl+C, Ctrl+V): commit active composition before host handles it.
+                // Non-text chord (e.g., Ctrl+C, Ctrl+V): commit active preedit before host handles it.
                 if is_test_only && !raw.is_modifier_vk() && st.session.is_composing() {
-                    st.end_active_composition(context, true);
+                    st.end_active_composition(context, true, false);
                 }
                 return Ok(BOOL::from(false));
             };
@@ -1059,18 +1228,18 @@ impl PluriKeysProcessor_Impl {
                 let mut probe = st.session.clone();
                 let decision = probe.handle_key(delivered.clone());
                 if !decision.consumed && !decision.effects.is_empty() {
-                    if is_safe_printable_text(&delivered).is_some() {
-                        // Atomic commit-and-passthrough for printable text: return TRUE so
-                        // OnKeyDown commits `pending + text` atomically in a single EditSession
-                        // (prevents `ö` + `e` -> `eö` reordering in async hosts).
+                    if passthrough_printable_text(&delivered).is_some() {
+                        // Atomic commit-and-passthrough for printable text & passive Space:
+                        // return TRUE so OnKeyDown commits `pending + text` atomically in
+                        // strict FIFO order (prevents `ö` + `e` -> `eö` reordering).
                         return Ok(BOOL::from(true));
                     }
                     // Non-text boundary key (Enter, Tab, arrows, Boundary): TSF will NOT call
-                    // OnKeyDown when OnTestKeyDown returns FALSE, so flush synchronously now.
+                    // OnKeyDown when OnTestKeyDown returns FALSE, so commit synchronously now.
                     let real = st.session.handle_key(delivered);
                     let comp_sink: ITfCompositionSink =
                         (&*self.as_interface::<ITfCompositionSink>()).clone();
-                    st.flush_effects(context, &comp_sink, real.effects);
+                    st.flush_effects(context, &comp_sink, real.effects, false);
                     st.sync_candidate_ui(context);
                 }
                 return Ok(BOOL::from(decision.consumed));
@@ -1080,7 +1249,7 @@ impl PluriKeysProcessor_Impl {
             let mut consumed = decision.consumed;
             if !consumed
                 && !decision.effects.is_empty()
-                && let Some(text) = is_safe_printable_text(&delivered)
+                && let Some(text) = passthrough_printable_text(&delivered)
             {
                 decision.effects.push(TextEffect::Commit(text.to_string()));
                 consumed = true;
@@ -1088,7 +1257,7 @@ impl PluriKeysProcessor_Impl {
             if !decision.effects.is_empty() {
                 let comp_sink: ITfCompositionSink =
                     (&*self.as_interface::<ITfCompositionSink>()).clone();
-                st.flush_effects(context, &comp_sink, decision.effects);
+                st.flush_effects(context, &comp_sink, decision.effects, false);
             }
             st.sync_candidate_ui(context);
 
@@ -1152,6 +1321,9 @@ impl ITfTextInputProcessor_Impl for PluriKeysProcessor_Impl {
             if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
                 *p = None;
             }
+            if let Ok(mut ins) = st.pending_insert.try_borrow_mut() {
+                ins.clear();
+            }
             st.session.clear();
             Ok(())
         })
@@ -1201,7 +1373,7 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
                     if let Some(ref ctx) = prev_ctx {
                         let comp_sink: ITfCompositionSink =
                             (&*self.as_interface::<ITfCompositionSink>()).clone();
-                        st.commit_boundary_on_context(ctx, &comp_sink);
+                        st.commit_boundary_on_context(ctx, &comp_sink, true);
                     } else {
                         st.session.clear();
                         if let Ok(mut c) = st.composition.try_borrow_mut() {
@@ -1285,7 +1457,6 @@ impl ITfCompositionSink_Impl for PluriKeysProcessor_Impl {
                 return Ok(());
             }
             if let Ok(mut st) = self.state.try_borrow_mut() {
-                // Clear GUID_PROP_ATTRIBUTE on the terminated composition range using ecwrite.
                 if let Some(comp) = pcomposition.as_ref()
                     && let Ok(range) = unsafe { comp.GetRange() }
                     && let Some(ref tm) = st.thread_mgr
@@ -1345,6 +1516,20 @@ impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
     fn OnKillThreadFocus(&self) -> Result<()> {
         com_guard(|| {
             if let Ok(mut st) = self.state.try_borrow_mut() {
+                if st.uses_direct_commit() && st.session.is_composing() {
+                    let focus_ctx = st
+                        .thread_mgr
+                        .as_ref()
+                        .and_then(|tm| unsafe { tm.GetFocus().ok() })
+                        .and_then(|dm| unsafe { dm.GetTop().ok() });
+                    if let Some(ref ctx) = focus_ctx {
+                        let comp_sink: ITfCompositionSink =
+                            (&*self.as_interface::<ITfCompositionSink>()).clone();
+                        st.commit_boundary_on_context(ctx, &comp_sink, true);
+                    } else {
+                        st.session.clear();
+                    }
+                }
                 st.ctrl_shift.reset();
                 st.hide_candidate_ui();
                 st.hide_hud();
