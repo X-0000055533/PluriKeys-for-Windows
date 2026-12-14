@@ -3,7 +3,7 @@
 ; Copyright (c) 2026 PluriKeys Project
 
 #define MyAppName "PluriKeys"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.1.1"
 #define MyAppPublisher "PluriKeys Project"
 #define MyAppExeName "plurikeys_settings.exe"
 #define TipClsid "{{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
@@ -107,3 +107,74 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchSettings}"; Flags: no
 
 [UninstallRun]
 Filename: "{app}\tsfreg.exe"; Parameters: "unregister"; RunOnceId: "UnregisterPluriKeysTSF"; StatusMsg: "{cm:UnregisteringTip}"; Flags: runhidden waituntilterminated
+
+[UninstallDelete]
+Type: files; Name: "{app}\plurikeys_tip.dll.old*"
+Type: files; Name: "{commonpf32}\{#MyAppName}\plurikeys_tip.dll.old*"
+
+[Code]
+procedure CleanupOldTipDlls(const Dir: String);
+var
+  FindRec: TFindRec;
+begin
+  if FindFirst(Dir + '\plurikeys_tip.dll.old*', FindRec) then
+  begin
+    try
+      repeat
+        if (FindRec.Attributes and FILE_ATTRIBUTE_DIRECTORY) = 0 then
+          DeleteFile(Dir + '\' + FindRec.Name);
+      until not FindNext(FindRec);
+    finally
+      FindClose(FindRec);
+    end;
+  end;
+end;
+
+procedure StageLockedTipDll(const DllPath: String);
+var
+  Stamp: String;
+  BackupPath: String;
+  Attempt: Integer;
+begin
+  if not FileExists(DllPath) then
+    Exit;
+
+  // If the DLL is not locked by any running process, remove it cleanly.
+  if DeleteFile(DllPath) then
+    Exit;
+
+  // Windows allows renaming a loaded DLL in place. Moving it aside lets the
+  // new DLL install immediately so newly launched apps pick it up without a reboot,
+  // while scheduling the old copy for automatic deletion on the next restart.
+  try
+    Stamp := GetDateTimeString('yyyymmddhhnnss', '-', '-');
+    BackupPath := DllPath + '.old.' + Stamp;
+    Attempt := 0;
+    while FileExists(BackupPath) and (Attempt < 100) do
+    begin
+      Attempt := Attempt + 1;
+      BackupPath := DllPath + '.old.' + Stamp + '.' + IntToStr(Attempt);
+    end;
+
+    if RenameFile(DllPath, BackupPath) then
+      RestartReplace(BackupPath, '');
+  except
+    // Fall back gracefully to Inno Setup's built-in restartreplace flag.
+  end;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  AppDir: String;
+  AppDir32: String;
+begin
+  if CurStep = ssInstall then
+  begin
+    AppDir := ExpandConstant('{app}');
+    AppDir32 := ExpandConstant('{commonpf32}\{#MyAppName}');
+    CleanupOldTipDlls(AppDir);
+    CleanupOldTipDlls(AppDir32);
+    StageLockedTipDll(AppDir + '\plurikeys_tip.dll');
+    StageLockedTipDll(AppDir32 + '\plurikeys_tip.dll');
+  end;
+end;

@@ -105,6 +105,7 @@ PluriKeys bundles a trimmed, metric-normalized SIL OFL 1.1 font stack loaded pri
 
 - **100% Offline**: Zero network requests, zero cloud dictionaries, zero telemetry, and no background updater.
 - **Zero External Runtimes**: No WebView2, Electron, or .NET dependency; statically linked MSVC CRT with dual x64 + x86 TSF DLLs for full compatibility across 64-bit, 32-bit, and Win11 UWP apps (Notepad, Windows Terminal, Edge, etc.).
+- **Hybrid Adaptive Compatibility Layer**: Standard apps use native TSF inline preedit, while known incompatible hosts (`Acrobat.exe`, `AcroRd32.exe` by default) or controls that reject TSF write sessions at runtime automatically fall back to zero-TSF-write mode with a lightweight dotted-underline preedit bar and direct Win32 Unicode delivery. Power users encountering crashes in additional legacy or non-standard hosts can add `direct_commit_hosts = ["example.exe"]` to `%APPDATA%\PluriKeys\config.toml`.
 
 ---
 

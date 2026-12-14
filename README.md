@@ -105,6 +105,7 @@ PluriKeys 默认内置出版级排版标点与货币符号支持（无需额外�
 
 - **完全离线运行**：零网络请求、零云端词库、零遥测统计、零后台自动更新。
 - **无外部运行时依赖**：不依赖 WebView2、Electron 或 .NET；静态链接 MSVC CRT，同时提供 x64 与 x86 双架构 TSF DLL，兼容 64 位、32 位桌面程序以及 Win11 记事本、Windows 终端、Edge 等现代应用。
+- **混合自适应兼容层**：常规应用走原生 TSF 行内预编辑；对已知 TSF 写会话异常的宿主（默认包含 `Acrobat.exe`、`AcroRd32.exe`）或运行时拒写控件，自动降级为零 TSF 写入 + 自绘虚线预编辑 + Win32 直写上屏。进阶用户如遇其他老旧或非标准软件闪退，可在 `%APPDATA%\PluriKeys\config.toml` 中添加 `direct_commit_hosts = ["example.exe"]` 强制启用直写模式。
 
 ---
 

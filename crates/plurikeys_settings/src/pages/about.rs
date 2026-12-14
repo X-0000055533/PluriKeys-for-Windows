@@ -93,7 +93,7 @@ pub(super) fn paint_display_about_page(
     y += 12.0;
 
     // Section 2: Compact About & Acknowledgements (zero Diagnostics button)
-    let version_title = "PluriKeys 1.1.0";
+    let version_title = "PluriKeys 1.1.1";
     let (vw, _) = canvas.measure_line(version_title, FONT_UI, 15.0, FontWeightKind::SemiBold)?;
     canvas.draw_line_text(
         version_title,
@@ -106,7 +106,7 @@ pub(super) fn paint_display_about_page(
         true,
     )?;
     let build_lbl = format!(
-        "{} 1.1.0 · Windows TSF (x64 + x86 Static MSVC CRT)",
+        "{} 1.1.1 · Windows TSF (x64 + x86 Static MSVC CRT)",
         state.ui_text("about.build", "Build")
     );
     canvas.draw_line_text(

@@ -1385,6 +1385,15 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
                     }
                 }
 
+                // Reset transient per-context TSF write-failure fallback when focus moves
+                // to a different ITfDocumentMgr so one broken or read-only control inside
+                // a multi-control process (e.g. Chrome/Edge/Office) does not permanently
+                // downgrade healthy inputs in the same process. Built-in and user-configured
+                // `direct_commit_hosts` remain in direct-commit mode regardless.
+                if pdimfocus.as_ref() != pdimprevfocus.as_ref() {
+                    st.tsf_write_failed.set(false);
+                }
+
                 st.hide_candidate_ui();
                 st.hide_hud();
                 st.refresh_system_preferences();
