@@ -71,6 +71,7 @@ The standalone Light-mode `plurikeys_settings.exe` (Direct2D / DirectWrite / Dir
 
 - **Live Config Hot-Reload**: Changes saved in Settings Center take effect on the very next keystroke without restarting apps or signing out.
 - **Dynamic HiDPI Taskbar Language Badge**: Crisp per-monitor DPI badge showing the active language code, plus a quick Reload Config menu entry.
+- **Adaptive Light/Dark Candidate & HUD Overlays**: The candidate popup and language/mode HUD toast automatically follow Windows Light/Dark mode and dark editing surfaces without manual theme switching.
 
 ### 6. Curated Bundled Open-Source Font Stack (Private In-Process Loading)
 
@@ -105,7 +106,7 @@ PluriKeys bundles a trimmed, metric-normalized SIL OFL 1.1 font stack loaded pri
 
 - **100% Offline**: Zero network requests, zero cloud dictionaries, zero telemetry, and no background updater.
 - **Zero External Runtimes**: No WebView2, Electron, or .NET dependency; statically linked MSVC CRT with dual x64 + x86 TSF DLLs for full compatibility across 64-bit, 32-bit, and Win11 UWP apps (Notepad, Windows Terminal, Edge, etc.).
-- **Hybrid Adaptive Compatibility Layer**: Standard apps use native TSF inline preedit, while known incompatible hosts (`Acrobat.exe`, `AcroRd32.exe` by default) or controls that reject TSF write sessions at runtime automatically fall back to zero-TSF-write mode with a lightweight dotted-underline preedit bar and direct Win32 Unicode delivery. Power users encountering crashes in additional legacy or non-standard hosts can add `direct_commit_hosts = ["example.exe"]` to `%APPDATA%\PluriKeys\config.toml`.
+- **Hardened Native TSF & Optional Direct-Commit Fallback**: Standard desktop and modern apps—including Adobe Acrobat and Reader—use native TSF inline preedit by default (with no built-in host exclusions). For controls that reject TSF write sessions at runtime, PluriKeys automatically falls back to zero-TSF-write mode with a standalone preedit overlay and direct Win32 Unicode delivery. Power users encountering compatibility issues in legacy or non-standard hosts can still add `direct_commit_hosts = ["example.exe"]` to `%APPDATA%\PluriKeys\config.toml`.
 
 ---
 
