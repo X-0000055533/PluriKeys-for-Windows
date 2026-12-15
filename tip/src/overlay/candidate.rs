@@ -20,7 +20,7 @@ use plurikeys_core::{CandidatePanelView, ExtendedPanelView, PanelPresentation};
 use windows::Win32::Foundation::{HWND, POINT, RECT};
 use windows::Win32::Graphics::Direct2D::Common::{D2D_RECT_F, D2D1_COLOR_F};
 use windows::Win32::Graphics::Direct2D::{
-    D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_ROUNDED_RECT, ID2D1DeviceContext, ID2D1SolidColorBrush,
+    D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_ROUNDED_RECT, ID2D1RenderTarget, ID2D1SolidColorBrush,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FONT_WEIGHT_BOLD, DWRITE_FONT_WEIGHT_MEDIUM, DWRITE_FONT_WEIGHT_NORMAL,
@@ -157,6 +157,10 @@ impl CandidatePopup {
 
     pub(crate) fn is_hwnd_alive(&self) -> bool {
         self.surface.is_alive()
+    }
+
+    pub(crate) fn is_visible(&self) -> bool {
+        self.surface.is_visible()
     }
 
     pub(crate) fn set_locale(&mut self, locale: &str) {
@@ -561,7 +565,7 @@ fn marquee_offset(elapsed: f32, max_shift: f32) -> f32 {
 }
 
 fn fill_card(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     rect: D2D_RECT_F,
     radius: f32,
@@ -580,7 +584,7 @@ fn fill_card(
 }
 
 fn draw_scrollbar(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     track: D2D_RECT_F,
     total_items: usize,
@@ -621,7 +625,7 @@ fn draw_scrollbar(
 
 #[allow(clippy::too_many_arguments)]
 fn draw_preedit_text_with_underline(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     preedit: &str,
@@ -676,7 +680,7 @@ fn draw_preedit_text_with_underline(
 
 #[allow(clippy::too_many_arguments)]
 fn draw_preedit_pill_card(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     preedit: &str,
@@ -714,7 +718,7 @@ fn draw_preedit_pill_card(
 
 #[allow(clippy::too_many_arguments)]
 fn draw_standard(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     view: &CandidatePanelView,
@@ -921,7 +925,7 @@ fn draw_standard(
 /// any cell on the selected row overflows its bounds and needs marquee animation.
 #[allow(clippy::too_many_arguments)]
 fn draw_extended(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     view: &ExtendedPanelView,

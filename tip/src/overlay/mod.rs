@@ -1,8 +1,21 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 PluriKeys Project
 
-//! Shared non-activating Per-Monitor-DPI-v2 Win32 popup window, Direct2D1 /
-//! DirectComposition surface, and DirectWrite text engine for PluriKeys overlays.
+//! Shared non-activating Per-Monitor-DPI-v2 Win32 layered popup window,
+//! `ID2D1DCRenderTarget` + 32-bpp premultiplied ARGB `DIBSection` surface
+//! (`UpdateLayeredWindow`), and isolated DirectWrite text engine for PluriKeys overlays.
+//!
+//! Why `ID2D1DCRenderTarget` + `UpdateLayeredWindow` instead of `D3D11` + `IDXGISwapChain1`:
+//! - `plurikeys_tip.dll` runs in-process inside every focused Windows application.
+//! - Game / screen-capture overlays (Steam Overlay, RivaTuner/RTSS, OBS Game Capture,
+//!   Discord Overlay, NVIDIA ShadowPlay) and CAD hooks intercept `IDXGISwapChain::Present`
+//!   process-wide, which can stamp FPS counters onto IME popups or deadlock/crash the
+//!   host's render thread.
+//! - Rendering via `ID2D1DCRenderTarget` into a 32-bpp DIB and presenting atomically with
+//!   `UpdateLayeredWindow(ULW_ALPHA)` preserves 100% of Direct2D + DirectWrite vector and
+//!   private font quality with zero `d3d11.dll` / `dxgi.dll` / `dcomp.dll` swapchains,
+//!   zero GPU device-removal crashes, minimal per-process memory, and full compatibility
+//!   with Remote Desktop, VMs, and restricted sandboxes.
 
 pub(crate) mod candidate;
 pub(crate) mod fonts;
@@ -10,25 +23,21 @@ pub(crate) mod hud;
 pub(crate) mod preview_symbol;
 
 use std::collections::HashMap;
+use std::ffi::c_void;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use anyhow::Result;
-use windows::Win32::Foundation::{HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM};
+use windows::Win32::Foundation::{
+    COLORREF, HINSTANCE, HWND, LPARAM, LRESULT, POINT, RECT, SIZE, WPARAM,
+};
 use windows::Win32::Graphics::Direct2D::Common::{
     D2D_RECT_F, D2D1_ALPHA_MODE_PREMULTIPLIED, D2D1_COLOR_F, D2D1_PIXEL_FORMAT,
 };
 use windows::Win32::Graphics::Direct2D::{
-    D2D1_BITMAP_OPTIONS_CANNOT_DRAW, D2D1_BITMAP_OPTIONS_TARGET, D2D1_BITMAP_PROPERTIES1,
-    D2D1_CREATION_PROPERTIES, D2D1_DEBUG_LEVEL_NONE, D2D1_DEVICE_CONTEXT_OPTIONS_NONE,
-    D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_DRAW_TEXT_OPTIONS_NONE, D2D1_THREADING_MODE_SINGLE_THREADED,
-    D2D1CreateDevice, ID2D1Device, ID2D1DeviceContext, ID2D1SolidColorBrush,
-};
-use windows::Win32::Graphics::Direct3D::{D3D_DRIVER_TYPE_HARDWARE, D3D_DRIVER_TYPE_WARP};
-use windows::Win32::Graphics::Direct3D11::{
-    D3D11_CREATE_DEVICE_BGRA_SUPPORT, D3D11_SDK_VERSION, D3D11CreateDevice,
-};
-use windows::Win32::Graphics::DirectComposition::{
-    DCompositionCreateDevice, IDCompositionDevice, IDCompositionTarget, IDCompositionVisual,
+    D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_DRAW_TEXT_OPTIONS_NONE, D2D1_FACTORY_TYPE_SINGLE_THREADED,
+    D2D1_FEATURE_LEVEL_DEFAULT, D2D1_RENDER_TARGET_PROPERTIES, D2D1_RENDER_TARGET_TYPE_DEFAULT,
+    D2D1_RENDER_TARGET_USAGE_NONE, D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE, D2D1CreateFactory,
+    ID2D1DCRenderTarget, ID2D1Factory, ID2D1RenderTarget, ID2D1SolidColorBrush,
 };
 use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FACTORY_TYPE_ISOLATED, DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL,
@@ -36,26 +45,24 @@ use windows::Win32::Graphics::DirectWrite::{
     DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP, DWriteCreateFactory,
     IDWriteFactory1, IDWriteTextFormat, IDWriteTextFormat1,
 };
-use windows::Win32::Graphics::Dxgi::Common::{
-    DXGI_ALPHA_MODE_PREMULTIPLIED, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC,
-};
-use windows::Win32::Graphics::Dxgi::{
-    DXGI_SCALING_STRETCH, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL,
-    DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGIDevice, IDXGIFactory2, IDXGISurface, IDXGISwapChain1,
-};
+use windows::Win32::Graphics::Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM;
 use windows::Win32::Graphics::Gdi::{
-    GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint, MonitorFromWindow,
+    AC_SRC_ALPHA, AC_SRC_OVER, BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BLENDFUNCTION,
+    CreateCompatibleDC, CreateDIBSection, DIB_RGB_COLORS, DeleteDC, DeleteObject, GetMonitorInfoW,
+    HBITMAP, HDC, HGDIOBJ, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromPoint,
+    MonitorFromWindow, SelectObject,
 };
 use windows::Win32::UI::HiDpi::{
     DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForMonitor, GetDpiForWindow,
     MDT_EFFECTIVE_DPI, SetThreadDpiAwarenessContext,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    CS_HREDRAW, CS_VREDRAW, CreateWindowExW, DefWindowProcW, DestroyWindow, IsWindow,
-    IsWindowVisible, KillTimer, MA_NOACTIVATE, PostMessageW, RegisterClassW, SW_HIDE,
-    SWP_NOACTIVATE, SWP_SHOWWINDOW, SetTimer, SetWindowPos, ShowWindow, UnregisterClassW, WM_APP,
-    WM_MOUSEACTIVATE, WM_TIMER, WNDCLASSW, WS_CLIPCHILDREN, WS_EX_NOACTIVATE,
-    WS_EX_NOREDIRECTIONBITMAP, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_EX_TRANSPARENT, WS_POPUP,
+    CS_HREDRAW, CS_VREDRAW, CreateWindowExW, DefWindowProcW, DestroyWindow, HWND_TOPMOST,
+    IsWindow, IsWindowVisible, KillTimer, MA_NOACTIVATE, PostMessageW, RegisterClassW, SW_HIDE,
+    SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_SHOWWINDOW, SetTimer, SetWindowPos, ShowWindow,
+    ULW_ALPHA, UnregisterClassW, UpdateLayeredWindow, WM_APP, WM_MOUSEACTIVATE, WM_TIMER,
+    WNDCLASSW, WS_CLIPCHILDREN, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
+    WS_EX_TRANSPARENT, WS_POPUP,
 };
 use windows_core::{HSTRING, Interface, PCWSTR, w};
 use windows_numerics::Vector2;
@@ -284,7 +291,7 @@ impl TextEngine {
 
     pub(crate) fn draw_text(
         &mut self,
-        dc: &ID2D1DeviceContext,
+        dc: &ID2D1RenderTarget,
         brush: &ID2D1SolidColorBrush,
         text: &str,
         style: &TextStyle,
@@ -295,7 +302,7 @@ impl TextEngine {
 
     pub(crate) fn draw_text_in_locale(
         &mut self,
-        dc: &ID2D1DeviceContext,
+        dc: &ID2D1RenderTarget,
         brush: &ID2D1SolidColorBrush,
         text: &str,
         style: &TextStyle,
@@ -327,7 +334,7 @@ impl TextEngine {
     /// `D2D1_DRAW_TEXT_OPTIONS_CLIP` never slices off CJK / arrow descenders.
     pub(crate) fn draw_text_ellipsis(
         &mut self,
-        dc: &ID2D1DeviceContext,
+        dc: &ID2D1RenderTarget,
         brush: &ID2D1SolidColorBrush,
         text: &str,
         style: &TextStyle,
@@ -365,176 +372,163 @@ impl TextEngine {
     }
 }
 
-struct GpuResources {
-    dxgi_device: IDXGIDevice,
-    _d2d_device: ID2D1Device,
-    dc: ID2D1DeviceContext,
-    dcomp_device: IDCompositionDevice,
-    _dcomp_target: IDCompositionTarget,
-    dcomp_visual: IDCompositionVisual,
-    swap_chain: Option<IDXGISwapChain1>,
+struct DibBuffer {
+    mem_dc: HDC,
+    dib: HBITMAP,
+    old_obj: HGDIOBJ,
+    bits: *mut u8,
     width_px: u32,
     height_px: u32,
 }
 
-impl GpuResources {
-    fn create(hwnd: HWND) -> Result<Self> {
-        let mut d3d_device = None;
-        let hw_ok = unsafe {
-            D3D11CreateDevice(
-                None,
-                D3D_DRIVER_TYPE_HARDWARE,
-                windows::Win32::Foundation::HMODULE::default(),
-                D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-                None,
-                D3D11_SDK_VERSION,
-                Some(&mut d3d_device),
-                None,
-                None,
-            )
-            .is_ok()
+impl DibBuffer {
+    fn create(width_px: u32, height_px: u32) -> Result<Self> {
+        let w = width_px.max(1);
+        let h = height_px.max(1);
+        let mem_dc = unsafe { CreateCompatibleDC(None) };
+        if mem_dc.is_invalid() {
+            anyhow::bail!("CreateCompatibleDC failed");
+        }
+        let bmi = BITMAPINFO {
+            bmiHeader: BITMAPINFOHEADER {
+                biSize: size_of::<BITMAPINFOHEADER>() as u32,
+                biWidth: w as i32,
+                // Negative height creates a top-down 32-bpp premultiplied BGRA DIBSection.
+                biHeight: -(h as i32),
+                biPlanes: 1,
+                biBitCount: 32,
+                biCompression: BI_RGB.0,
+                biSizeImage: w * h * 4,
+                ..Default::default()
+            },
+            ..Default::default()
         };
-        if !hw_ok {
-            unsafe {
-                D3D11CreateDevice(
-                    None,
-                    D3D_DRIVER_TYPE_WARP,
-                    windows::Win32::Foundation::HMODULE::default(),
-                    D3D11_CREATE_DEVICE_BGRA_SUPPORT,
-                    None,
-                    D3D11_SDK_VERSION,
-                    Some(&mut d3d_device),
-                    None,
-                    None,
-                )?;
+        let mut bits_void: *mut c_void = std::ptr::null_mut();
+        let dib = match unsafe {
+            CreateDIBSection(Some(mem_dc), &bmi, DIB_RGB_COLORS, &mut bits_void, None, 0)
+        } {
+            Ok(bmp) if !bits_void.is_null() => bmp,
+            _ => {
+                unsafe {
+                    let _ = DeleteDC(mem_dc);
+                }
+                anyhow::bail!("CreateDIBSection failed");
             }
-        }
-        let d3d_device =
-            d3d_device.ok_or_else(|| anyhow::anyhow!("D3D11CreateDevice returned None"))?;
-        let dxgi_device: IDXGIDevice = d3d_device.cast()?;
-
-        let creation = D2D1_CREATION_PROPERTIES {
-            threadingMode: D2D1_THREADING_MODE_SINGLE_THREADED,
-            debugLevel: D2D1_DEBUG_LEVEL_NONE,
-            options: D2D1_DEVICE_CONTEXT_OPTIONS_NONE,
         };
-        let d2d_device = unsafe { D2D1CreateDevice(&dxgi_device, Some(&creation))? };
-        let dc = unsafe { d2d_device.CreateDeviceContext(D2D1_DEVICE_CONTEXT_OPTIONS_NONE)? };
-
-        let dcomp_device: IDCompositionDevice = unsafe { DCompositionCreateDevice(&dxgi_device)? };
-        let dcomp_target = unsafe { dcomp_device.CreateTargetForHwnd(hwnd, true)? };
-        let dcomp_visual = unsafe { dcomp_device.CreateVisual()? };
-        unsafe {
-            dcomp_target.SetRoot(&dcomp_visual)?;
-        }
-
+        let old_obj = unsafe { SelectObject(mem_dc, dib.into()) };
         Ok(Self {
-            dxgi_device,
-            _d2d_device: d2d_device,
-            dc,
-            dcomp_device,
-            _dcomp_target: dcomp_target,
-            dcomp_visual,
-            swap_chain: None,
-            width_px: 0,
-            height_px: 0,
+            mem_dc,
+            dib,
+            old_obj,
+            bits: bits_void.cast::<u8>(),
+            width_px: w,
+            height_px: h,
         })
     }
 
-    fn ensure_swap_chain(&mut self, width_px: u32, height_px: u32, dpi: f32) -> Result<()> {
-        let w = width_px.max(1);
-        let h = height_px.max(1);
-        if self.swap_chain.is_some() && self.width_px == w && self.height_px == h {
-            unsafe { self.dc.SetDpi(dpi, dpi) };
-            return Ok(());
+    fn clear_zero(&mut self) {
+        let byte_len = (self.width_px as usize)
+            .saturating_mul(self.height_px as usize)
+            .saturating_mul(4);
+        if !self.bits.is_null() && byte_len > 0 {
+            unsafe {
+                std::ptr::write_bytes(self.bits, 0, byte_len);
+            }
         }
+    }
+}
 
-        unsafe { self.dc.SetTarget(None) };
-
-        let sc = if let Some(existing) = self.swap_chain.as_ref() {
-            unsafe {
-                existing.ResizeBuffers(2, w, h, DXGI_FORMAT_B8G8R8A8_UNORM, Default::default())?;
+impl Drop for DibBuffer {
+    fn drop(&mut self) {
+        unsafe {
+            if !self.mem_dc.is_invalid() {
+                if !self.old_obj.is_invalid() {
+                    let _ = SelectObject(self.mem_dc, self.old_obj);
+                }
+                if !self.dib.is_invalid() {
+                    let _ = DeleteObject(self.dib.into());
+                }
+                let _ = DeleteDC(self.mem_dc);
             }
-            existing.clone()
-        } else {
-            let adapter = unsafe { self.dxgi_device.GetAdapter()? };
-            let factory: IDXGIFactory2 = unsafe { adapter.GetParent()? };
-            let desc = DXGI_SWAP_CHAIN_DESC1 {
-                Width: w,
-                Height: h,
-                Format: DXGI_FORMAT_B8G8R8A8_UNORM,
-                Stereo: false.into(),
-                SampleDesc: DXGI_SAMPLE_DESC {
-                    Count: 1,
-                    Quality: 0,
-                },
-                BufferUsage: DXGI_USAGE_RENDER_TARGET_OUTPUT,
-                BufferCount: 2,
-                Scaling: DXGI_SCALING_STRETCH,
-                SwapEffect: DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL,
-                AlphaMode: DXGI_ALPHA_MODE_PREMULTIPLIED,
-                Flags: 0,
-            };
-            let created = unsafe {
-                factory.CreateSwapChainForComposition(&self.dxgi_device, &desc, None)?
-            };
-            unsafe {
-                self.dcomp_visual.SetContent(&created)?;
-            }
-            self.swap_chain = Some(created.clone());
-            created
-        };
+        }
+    }
+}
 
-        let surface: IDXGISurface = unsafe { sc.GetBuffer(0)? };
-        let bmp_props = D2D1_BITMAP_PROPERTIES1 {
+struct LayeredRenderer {
+    _d2d_factory: ID2D1Factory,
+    rt: ID2D1DCRenderTarget,
+    dib: Option<DibBuffer>,
+}
+
+impl LayeredRenderer {
+    fn create() -> Result<Self> {
+        let factory: ID2D1Factory =
+            unsafe { D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, None)? };
+        let props = D2D1_RENDER_TARGET_PROPERTIES {
+            r#type: D2D1_RENDER_TARGET_TYPE_DEFAULT,
             pixelFormat: D2D1_PIXEL_FORMAT {
                 format: DXGI_FORMAT_B8G8R8A8_UNORM,
                 alphaMode: D2D1_ALPHA_MODE_PREMULTIPLIED,
             },
-            dpiX: dpi,
-            dpiY: dpi,
-            bitmapOptions: D2D1_BITMAP_OPTIONS_TARGET | D2D1_BITMAP_OPTIONS_CANNOT_DRAW,
-            ..Default::default()
+            dpiX: 96.0,
+            dpiY: 96.0,
+            usage: D2D1_RENDER_TARGET_USAGE_NONE,
+            minLevel: D2D1_FEATURE_LEVEL_DEFAULT,
         };
-        let target_bmp =
-            unsafe { self.dc.CreateBitmapFromDxgiSurface(&surface, Some(&bmp_props))? };
+        let rt = unsafe { factory.CreateDCRenderTarget(&props)? };
         unsafe {
-            self.dc.SetTarget(&target_bmp);
-            self.dc.SetDpi(dpi, dpi);
+            // Grayscale AA avoids ClearType RGB subpixel fringing on per-pixel alpha layered surfaces.
+            rt.SetTextAntialiasMode(D2D1_TEXT_ANTIALIAS_MODE_GRAYSCALE);
         }
-
-        self.width_px = w;
-        self.height_px = h;
-        Ok(())
+        Ok(Self {
+            _d2d_factory: factory,
+            rt,
+            dib: None,
+        })
     }
 
-    fn present(&self) -> Result<()> {
-        if let Some(ref sc) = self.swap_chain {
-            unsafe {
-                sc.Present(0, Default::default()).ok()?;
-                self.dcomp_device.Commit()?;
-            }
+    fn ensure_dib(&mut self, width_px: u32, height_px: u32, dpi: f32) -> Result<&mut DibBuffer> {
+        let w = width_px.max(1);
+        let h = height_px.max(1);
+        let needs_alloc = self
+            .dib
+            .as_ref()
+            .is_none_or(|b| b.width_px != w || b.height_px != h);
+        if needs_alloc {
+            self.dib = Some(DibBuffer::create(w, h)?);
         }
-        Ok(())
+        let buf = self.dib.as_mut().unwrap();
+        buf.clear_zero();
+        let subrect = RECT {
+            left: 0,
+            top: 0,
+            right: w as i32,
+            bottom: h as i32,
+        };
+        unsafe {
+            self.rt.BindDC(buf.mem_dc, &subrect)?;
+            self.rt.SetDpi(dpi, dpi);
+        }
+        Ok(buf)
     }
 }
 
 pub(crate) struct PopupSurface {
     hwnd: HWND,
-    gpu: Option<GpuResources>,
+    renderer: Option<LayeredRenderer>,
 }
 
 impl PopupSurface {
     pub(crate) fn new() -> Result<Self> {
         ensure_window_class();
-        let ex_style = WS_EX_NOACTIVATE
+        let ex_style = WS_EX_LAYERED
+            | WS_EX_NOACTIVATE
             | WS_EX_TOOLWINDOW
             | WS_EX_TOPMOST
-            | WS_EX_TRANSPARENT
-            | WS_EX_NOREDIRECTIONBITMAP;
+            | WS_EX_TRANSPARENT;
         let style = WS_POPUP | WS_CLIPCHILDREN;
 
-        // Create an unowned Per-Monitor DPI v2 topmost popup (hwndParent = None).
+        // Create an unowned Per-Monitor DPI v2 topmost layered popup (hwndParent = None).
         // Attaching a host HWND as owner couples window/input queues across
         // processes and DPI contexts, which deadlocks Acrobat Protected Mode.
         let hwnd = unsafe {
@@ -557,8 +551,8 @@ impl PopupSurface {
             created?
         };
 
-        let gpu = GpuResources::create(hwnd).ok();
-        Ok(Self { hwnd, gpu })
+        let renderer = LayeredRenderer::create().ok();
+        Ok(Self { hwnd, renderer })
     }
 
     pub(crate) fn hwnd(&self) -> HWND {
@@ -632,61 +626,83 @@ impl PopupSurface {
         mut paint: F,
     ) -> Result<()>
     where
-        F: FnMut(&ID2D1DeviceContext, &ID2D1SolidColorBrush) -> Result<()>,
+        F: FnMut(&ID2D1RenderTarget, &ID2D1SolidColorBrush) -> Result<()>,
     {
-        if self.gpu.is_none() {
-            self.gpu = GpuResources::create(self.hwnd).ok();
+        if self.renderer.is_none() {
+            self.renderer = LayeredRenderer::create().ok();
         }
         let eff_dpi = if dpi > 0.0 { dpi } else { 96.0 };
         let scale = eff_dpi / 96.0;
         let width_px = (width_dip * scale).ceil().max(1.0) as u32;
         let height_px = (height_dip * scale).ceil().max(1.0) as u32;
 
-        unsafe {
-            let _ = SetWindowPos(
-                self.hwnd,
-                Some(windows::Win32::UI::WindowsAndMessaging::HWND_TOPMOST),
-                x_px,
-                y_px,
-                width_px as i32,
-                height_px as i32,
-                SWP_NOACTIVATE | SWP_SHOWWINDOW,
-            );
-        }
-
-        let need_recreate = match self.gpu.as_mut() {
-            Some(gpu) => gpu.ensure_swap_chain(width_px, height_px, eff_dpi).is_err(),
+        let need_recreate = match self.renderer.as_mut() {
+            Some(r) => r.ensure_dib(width_px, height_px, eff_dpi).is_err(),
             None => return Ok(()),
         };
         if need_recreate {
-            self.gpu = GpuResources::create(self.hwnd).ok();
-            let Some(gpu2) = self.gpu.as_mut() else {
+            self.renderer = LayeredRenderer::create().ok();
+            let Some(r2) = self.renderer.as_mut() else {
                 return Ok(());
             };
-            gpu2.ensure_swap_chain(width_px, height_px, eff_dpi)?;
+            r2.ensure_dib(width_px, height_px, eff_dpi)?;
         }
 
-        let Some(gpu) = self.gpu.as_mut() else {
+        let Some(renderer) = self.renderer.as_mut() else {
             return Ok(());
         };
-        let brush = unsafe { gpu.dc.CreateSolidColorBrush(&rgba(29, 29, 31, 1.0), None)? };
+        let rt: &ID2D1RenderTarget = &renderer.rt;
+        let brush = unsafe { rt.CreateSolidColorBrush(&rgba(29, 29, 31, 1.0), None)? };
         unsafe {
-            gpu.dc.BeginDraw();
-            gpu.dc.Clear(Some(&rgba(0, 0, 0, 0.0)));
+            rt.BeginDraw();
+            rt.Clear(Some(&rgba(0, 0, 0, 0.0)));
         }
-        let paint_res = paint(&gpu.dc, &brush);
-        let end_res = unsafe { gpu.dc.EndDraw(None, None) };
+        let paint_res = paint(rt, &brush);
+        let end_res = unsafe { rt.EndDraw(None, None) };
         if end_res.is_err() {
-            // Device lost (e.g., D2DERR_RECREATE_TARGET): rebuild on next frame.
-            self.gpu = None;
+            // D2DERR_RECREATE_TARGET: rebuild DCRenderTarget on next frame.
+            self.renderer = None;
             return Ok(());
         }
         paint_res?;
-        if let Err(err) = gpu.present() {
-            // DXGI_ERROR_DEVICE_REMOVED / RESET on sleep-wake, driver update, or
-            // RDP switch: drop broken GPU resources so the next frame rebuilds.
-            self.gpu = None;
-            return Err(err);
+
+        if let Some(ref dib) = renderer.dib {
+            let pt_dst = POINT { x: x_px, y: y_px };
+            let size = SIZE {
+                cx: width_px as i32,
+                cy: height_px as i32,
+            };
+            let pt_src = POINT { x: 0, y: 0 };
+            let blend = BLENDFUNCTION {
+                BlendOp: AC_SRC_OVER as u8,
+                BlendFlags: 0,
+                SourceConstantAlpha: 255,
+                AlphaFormat: AC_SRC_ALPHA as u8,
+            };
+            unsafe {
+                // Atomically commit per-pixel alpha bitmap, position, and size BEFORE
+                // ensuring visibility so frame 1 never flashes an uninitialized rect.
+                UpdateLayeredWindow(
+                    self.hwnd,
+                    None,
+                    Some(&pt_dst),
+                    Some(&size),
+                    Some(dib.mem_dc),
+                    Some(&pt_src),
+                    COLORREF(0),
+                    Some(&blend),
+                    ULW_ALPHA,
+                )?;
+                let _ = SetWindowPos(
+                    self.hwnd,
+                    Some(HWND_TOPMOST),
+                    0,
+                    0,
+                    0,
+                    0,
+                    SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE,
+                );
+            }
         }
         Ok(())
     }

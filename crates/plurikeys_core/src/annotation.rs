@@ -247,12 +247,97 @@ fn belarusian_double_quote_shape(value: &str) -> Option<&'static str> {
     }
 }
 
+const ANN_SHARDS: [(&str, &str); 36] = [
+    ("be-BY", ANN_BE_BY),
+    ("bg-BG", ANN_BG_BG),
+    ("cs-CZ", ANN_CS_CZ),
+    ("da-DK", ANN_DA_DK),
+    ("de-AT", ANN_DE_AT),
+    ("de-CH", ANN_DE_CH),
+    ("de-DE", ANN_DE_DE),
+    ("en-GB", ANN_EN_GB),
+    ("en-US", ANN_EN_US),
+    ("es-419", ANN_ES_419),
+    ("es-ES", ANN_ES_ES),
+    ("et-EE", ANN_ET_EE),
+    ("fi-FI", ANN_FI_FI),
+    ("fr-CA", ANN_FR_CA),
+    ("fr-FR", ANN_FR_FR),
+    ("hr-HR", ANN_HR_HR),
+    ("hu-HU", ANN_HU_HU),
+    ("is-IS", ANN_IS_IS),
+    ("it-IT", ANN_IT_IT),
+    ("lt-LT", ANN_LT_LT),
+    ("lv-LV", ANN_LV_LV),
+    ("nb-NO", ANN_NB_NO),
+    ("nl-NL", ANN_NL_NL),
+    ("pl-PL", ANN_PL_PL),
+    ("pt-BR", ANN_PT_BR),
+    ("pt-PT", ANN_PT_PT),
+    ("ro-RO", ANN_RO_RO),
+    ("ru-RU", ANN_RU_RU),
+    ("sk-SK", ANN_SK_SK),
+    ("sl-SI", ANN_SL_SI),
+    ("sr-Cyrl-RS", ANN_SR_CYRL_RS),
+    ("sr-Latn-RS", ANN_SR_LATN_RS),
+    ("sv-SE", ANN_SV_SE),
+    ("uk-UA", ANN_UK_UA),
+    ("zh-Hans", ANN_ZH_HANS),
+    ("zh-Hant", ANN_ZH_HANT),
+];
+
+const UI_SHARDS: [(&str, &str); 36] = [
+    ("be-BY", UI_BE_BY),
+    ("bg-BG", UI_BG_BG),
+    ("cs-CZ", UI_CS_CZ),
+    ("da-DK", UI_DA_DK),
+    ("de-AT", UI_DE_AT),
+    ("de-CH", UI_DE_CH),
+    ("de-DE", UI_DE_DE),
+    ("en-GB", UI_EN_GB),
+    ("en-US", UI_EN_US),
+    ("es-419", UI_ES_419),
+    ("es-ES", UI_ES_ES),
+    ("et-EE", UI_ET_EE),
+    ("fi-FI", UI_FI_FI),
+    ("fr-CA", UI_FR_CA),
+    ("fr-FR", UI_FR_FR),
+    ("hr-HR", UI_HR_HR),
+    ("hu-HU", UI_HU_HU),
+    ("is-IS", UI_IS_IS),
+    ("it-IT", UI_IT_IT),
+    ("lt-LT", UI_LT_LT),
+    ("lv-LV", UI_LV_LV),
+    ("nb-NO", UI_NB_NO),
+    ("nl-NL", UI_NL_NL),
+    ("pl-PL", UI_PL_PL),
+    ("pt-BR", UI_PT_BR),
+    ("pt-PT", UI_PT_PT),
+    ("ro-RO", UI_RO_RO),
+    ("ru-RU", UI_RU_RU),
+    ("sk-SK", UI_SK_SK),
+    ("sl-SI", UI_SL_SI),
+    ("sr-Cyrl-RS", UI_SR_CYRL_RS),
+    ("sr-Latn-RS", UI_SR_LATN_RS),
+    ("sv-SE", UI_SV_SE),
+    ("uk-UA", UI_UK_UA),
+    ("zh-Hans", UI_ZH_HANS),
+    ("zh-Hant", UI_ZH_HANT),
+];
+
+fn shard_index(shards: &[(&str, &str); 36], locale_id: &str) -> Option<usize> {
+    shards
+        .binary_search_by(|&(id, _)| id.cmp(locale_id))
+        .ok()
+        .or_else(|| shards.iter().position(|&(id, _)| id.eq_ignore_ascii_case(locale_id)))
+}
+
 pub struct LocalizationCatalog {
     symbol_keys: HashMap<String, String>,
     native_terms: NativeTypographyTerms,
     universal_terms: HashMap<String, HashMap<String, String>>,
-    annotations: HashMap<String, HashMap<String, String>>,
-    ui_strings: HashMap<String, HashMap<String, String>>,
+    annotations: [OnceLock<HashMap<String, String>>; 36],
+    ui_strings: [OnceLock<HashMap<String, String>>; 36],
 }
 
 impl LocalizationCatalog {
@@ -269,101 +354,27 @@ impl LocalizationCatalog {
         let universal_terms: HashMap<String, HashMap<String, String>> =
             serde_json::from_str(UNIVERSAL_TERMS_JSON).expect("valid universal_terms.json");
 
-        let mut annotations = HashMap::new();
-        for (locale, raw) in [
-            ("be-BY", ANN_BE_BY),
-            ("bg-BG", ANN_BG_BG),
-            ("cs-CZ", ANN_CS_CZ),
-            ("da-DK", ANN_DA_DK),
-            ("de-AT", ANN_DE_AT),
-            ("de-CH", ANN_DE_CH),
-            ("de-DE", ANN_DE_DE),
-            ("en-GB", ANN_EN_GB),
-            ("en-US", ANN_EN_US),
-            ("es-419", ANN_ES_419),
-            ("es-ES", ANN_ES_ES),
-            ("et-EE", ANN_ET_EE),
-            ("fi-FI", ANN_FI_FI),
-            ("fr-CA", ANN_FR_CA),
-            ("fr-FR", ANN_FR_FR),
-            ("hr-HR", ANN_HR_HR),
-            ("hu-HU", ANN_HU_HU),
-            ("is-IS", ANN_IS_IS),
-            ("it-IT", ANN_IT_IT),
-            ("lt-LT", ANN_LT_LT),
-            ("lv-LV", ANN_LV_LV),
-            ("nb-NO", ANN_NB_NO),
-            ("nl-NL", ANN_NL_NL),
-            ("pl-PL", ANN_PL_PL),
-            ("pt-BR", ANN_PT_BR),
-            ("pt-PT", ANN_PT_PT),
-            ("ro-RO", ANN_RO_RO),
-            ("ru-RU", ANN_RU_RU),
-            ("sk-SK", ANN_SK_SK),
-            ("sl-SI", ANN_SL_SI),
-            ("sr-Cyrl-RS", ANN_SR_CYRL_RS),
-            ("sr-Latn-RS", ANN_SR_LATN_RS),
-            ("sv-SE", ANN_SV_SE),
-            ("uk-UA", ANN_UK_UA),
-            ("zh-Hans", ANN_ZH_HANS),
-            ("zh-Hant", ANN_ZH_HANT),
-        ] {
-            if let Ok(map) = serde_json::from_str::<HashMap<String, String>>(raw) {
-                annotations.insert(locale.to_string(), map);
-            }
-        }
-
-        let mut ui_strings = HashMap::new();
-        for (locale, raw) in [
-            ("be-BY", UI_BE_BY),
-            ("bg-BG", UI_BG_BG),
-            ("cs-CZ", UI_CS_CZ),
-            ("da-DK", UI_DA_DK),
-            ("de-AT", UI_DE_AT),
-            ("de-CH", UI_DE_CH),
-            ("de-DE", UI_DE_DE),
-            ("en-GB", UI_EN_GB),
-            ("en-US", UI_EN_US),
-            ("es-419", UI_ES_419),
-            ("es-ES", UI_ES_ES),
-            ("et-EE", UI_ET_EE),
-            ("fi-FI", UI_FI_FI),
-            ("fr-CA", UI_FR_CA),
-            ("fr-FR", UI_FR_FR),
-            ("hr-HR", UI_HR_HR),
-            ("hu-HU", UI_HU_HU),
-            ("is-IS", UI_IS_IS),
-            ("it-IT", UI_IT_IT),
-            ("lt-LT", UI_LT_LT),
-            ("lv-LV", UI_LV_LV),
-            ("nb-NO", UI_NB_NO),
-            ("nl-NL", UI_NL_NL),
-            ("pl-PL", UI_PL_PL),
-            ("pt-BR", UI_PT_BR),
-            ("pt-PT", UI_PT_PT),
-            ("ro-RO", UI_RO_RO),
-            ("ru-RU", UI_RU_RU),
-            ("sk-SK", UI_SK_SK),
-            ("sl-SI", UI_SL_SI),
-            ("sr-Cyrl-RS", UI_SR_CYRL_RS),
-            ("sr-Latn-RS", UI_SR_LATN_RS),
-            ("sv-SE", UI_SV_SE),
-            ("uk-UA", UI_UK_UA),
-            ("zh-Hans", UI_ZH_HANS),
-            ("zh-Hant", UI_ZH_HANT),
-        ] {
-            if let Ok(map) = serde_json::from_str::<HashMap<String, String>>(raw) {
-                ui_strings.insert(locale.to_string(), map);
-            }
-        }
-
         Self {
             symbol_keys,
             native_terms,
             universal_terms,
-            annotations,
-            ui_strings,
+            annotations: std::array::from_fn(|_| OnceLock::new()),
+            ui_strings: std::array::from_fn(|_| OnceLock::new()),
         }
+    }
+
+    fn annotation_map(&self, locale_id: &str) -> Option<&HashMap<String, String>> {
+        let idx = shard_index(&ANN_SHARDS, locale_id)?;
+        Some(self.annotations[idx].get_or_init(|| {
+            serde_json::from_str::<HashMap<String, String>>(ANN_SHARDS[idx].1).unwrap_or_default()
+        }))
+    }
+
+    fn ui_map(&self, locale_id: &str) -> Option<&HashMap<String, String>> {
+        let idx = shard_index(&UI_SHARDS, locale_id)?;
+        Some(self.ui_strings[idx].get_or_init(|| {
+            serde_json::from_str::<HashMap<String, String>>(UI_SHARDS[idx].1).unwrap_or_default()
+        }))
     }
 
     pub fn resolve_display_locale(ui_locale: &str) -> DisplayLocale {
@@ -382,32 +393,29 @@ impl LocalizationCatalog {
 
     pub fn ui_string<'a>(&'a self, ui_locale: &str, key: &'a str) -> &'a str {
         let norm = Self::windows_ui_locale(ui_locale);
-        self.ui_strings
-            .get(norm)
+        self.ui_map(norm)
             .and_then(|m| m.get(key))
             .map(String::as_str)
             .or_else(|| self.annotation_string(ui_locale, key))
-            .or_else(|| self.ui_strings.get("en-US").and_then(|m| m.get(key)).map(String::as_str))
+            .or_else(|| self.ui_map("en-US").and_then(|m| m.get(key)).map(String::as_str))
             .unwrap_or(key)
     }
 
     pub fn ui_text<'a>(&'a self, ui_locale: &str, key: &str, fallback: &'a str) -> &'a str {
         let norm = Self::windows_ui_locale(ui_locale);
-        self.ui_strings
-            .get(norm)
+        self.ui_map(norm)
             .and_then(|m| m.get(key))
             .map(String::as_str)
             .or_else(|| self.annotation_string(ui_locale, key))
-            .or_else(|| self.ui_strings.get("en-US").and_then(|m| m.get(key)).map(String::as_str))
+            .or_else(|| self.ui_map("en-US").and_then(|m| m.get(key)).map(String::as_str))
             .unwrap_or(fallback)
     }
 
     pub fn annotation_string(&self, ui_locale: &str, key: &str) -> Option<&str> {
         let loc = Self::annotation_locale(ui_locale);
-        self.annotations
-            .get(loc)
+        self.annotation_map(loc)
             .and_then(|m| m.get(key))
-            .or_else(|| self.annotations.get("en-US").and_then(|m| m.get(key)))
+            .or_else(|| self.annotation_map("en-US").and_then(|m| m.get(key)))
             .map(String::as_str)
     }
 
@@ -808,8 +816,7 @@ impl LocalizationCatalog {
         };
 
         let source_meaning = writing_lang.and_then(|(_, shard)| {
-            self.annotations
-                .get(shard)
+            self.annotation_map(shard)
                 .and_then(|m| m.get(&lookup_key))
                 .map(String::as_str)
         });

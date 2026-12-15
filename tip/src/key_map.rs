@@ -4,33 +4,119 @@
 //! Win32 virtual-key & Set 1 scan-code translator for `plurikeys_core::DeliveredKey`.
 //!
 //! Includes Windows host workarounds & layout rules:
-//! - Uses physical Windows Set 1 scan codes (`0x02`–`0x35`) for US QWERTY
-//!   layout independence across non-US host keyboard layouts, falling back to
-//!   `ToUnicode(..., 0x04)` only for out-of-table keys (e.g. numpad, ISO 102nd key).
-//! - WPF apps frequently deliver `0` in the scan-code bits of `lparam`; falls
-//!   back to `MapVirtualKeyW(vk, MAPVK_VK_TO_VSC)` when `scan_code == 0`.
-//! - Preserves Cyrillic `'` uppercase soft/hard sign rule when CapsLock is active.
-//! - Maps `Shift+Left` / `Shift+Right` / `Shift+Enter` to `DeliveredKey::Boundary`
-//!   so selection extension and soft line breaks are never hijacked.
-//! - Inspects mouse button bits in `GetKeyboardState` so `Ctrl+Shift+Click`
-//!   never false-triggers language cycling.
+//! - Uses physical Windows Set 1 non-extended scan codes (`0x02`–`0x35`, plus JIS
+//!   `0x73` / `0x7D` backslash keys) for US QWERTY layout independence across non-US
+//!   host keyboard layouts, falling back to `ToUnicode(..., 0x04)` only for out-of-table
+//!   or extended keys (e.g. numpad `E0 35` `/`, ISO 102nd key).
+//! - WPF / Touch Keyboard / OSK deliver `0` in the scan-code bits of `lparam`; falls
+//!   back to `MapVirtualKeyW(vk, MAPVK_VK_TO_VSC)` and then a static US `VK -> VSC`
+//!   table (without calling `LoadKeyboardLayoutW`, which would pollute the taskbar).
+//! - Restricts `GetAsyncKeyState` strictly to `VK_SHIFT` (for WinUI 3 / CoreInput) while
+//!   keeping `Ctrl` / `Alt` / `Win` strictly message-queue-synchronized (`GetKeyboardState`
+//!   + `GetKeyState`), preventing fast-typing modifier bleed on lagging UI threads.
+//! - Detects synthesized European `AltGr` (`VK_LCONTROL` + `VK_RMENU`) so `AltGr` chords
+//!   never false-trigger `Ctrl + Shift` language cycling.
+//! - Tags post-commit replayed boundary keys (`Enter`, `Tab`, navigation keys) with
+//!   [`PLURIKEYS_SYNTH_EXTRA_INFO`] so `ITfKeyEventSink` passes them straight through.
 
 use plurikeys_core::DeliveredKey;
-use windows::Win32::Foundation::{LPARAM, WPARAM};
+use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, GetKeyState, GetKeyboardState, MAPVK_VK_TO_VSC, MapVirtualKeyW, ToUnicode,
-    VK_ADD, VK_BACK, VK_CAPITAL,
-    VK_CONTROL, VK_DECIMAL, VK_DELETE, VK_DIVIDE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LBUTTON,
-    VK_LCONTROL, VK_LEFT, VK_LMENU, VK_LSHIFT, VK_LWIN, VK_MBUTTON, VK_MENU, VK_MULTIPLY, VK_NEXT,
-    VK_NUMPAD0, VK_NUMPAD1, VK_NUMPAD2, VK_NUMPAD3, VK_NUMPAD4, VK_NUMPAD5, VK_NUMPAD6, VK_NUMPAD7,
-    VK_NUMPAD8, VK_NUMPAD9, VK_OEM_NEC_EQUAL, VK_PRIOR, VK_RBUTTON, VK_RCONTROL, VK_RETURN,
-    VK_RIGHT, VK_RMENU, VK_RSHIFT, VK_RWIN, VK_SHIFT, VK_SPACE, VK_SUBTRACT, VK_TAB, VK_UP,
+    GetAsyncKeyState, GetKeyState, GetKeyboardState, INPUT, INPUT_0, INPUT_KEYBOARD,
+    KEYBD_EVENT_FLAGS, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, MAPVK_VK_TO_VSC,
+    MapVirtualKeyW, SendInput, ToUnicode, VIRTUAL_KEY, VK_ADD, VK_BACK, VK_CAPITAL, VK_CONTROL,
+    VK_DECIMAL, VK_DELETE, VK_DIVIDE, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LBUTTON,
+    VK_LCONTROL, VK_LEFT, VK_LMENU, VK_LSHIFT, VK_LWIN, VK_MBUTTON, VK_MENU, VK_MULTIPLY,
+    VK_NEXT, VK_NUMPAD0, VK_NUMPAD1, VK_NUMPAD2, VK_NUMPAD3, VK_NUMPAD4, VK_NUMPAD5, VK_NUMPAD6,
+    VK_NUMPAD7, VK_NUMPAD8, VK_NUMPAD9, VK_OEM_1, VK_OEM_2, VK_OEM_3, VK_OEM_4, VK_OEM_5,
+    VK_OEM_6, VK_OEM_7, VK_OEM_COMMA, VK_OEM_MINUS, VK_OEM_NEC_EQUAL, VK_OEM_PERIOD,
+    VK_OEM_PLUS, VK_PRIOR, VK_RBUTTON, VK_RCONTROL, VK_RETURN, VK_RIGHT, VK_RMENU, VK_RSHIFT,
+    VK_RWIN, VK_SHIFT, VK_SPACE, VK_SUBTRACT, VK_TAB, VK_UP,
 };
+use windows::Win32::UI::WindowsAndMessaging::{PostMessageW, WM_KEYDOWN, WM_KEYUP};
+
+/// Magic `dwExtraInfo` tag (`"PKSY"`) attached to boundary keys replayed after an
+/// inline/async TSF commit so `PluriKeysProcessor` never intercepts its own replay.
+pub(crate) const PLURIKEYS_SYNTH_EXTRA_INFO: usize = 0x504B_5359;
+
+/// Describes an unconsumed boundary/navigation key (`Enter`, `Tab`, arrows, `Home`,
+/// `End`, `Delete`, etc.) that must be delivered to the host strictly *after* an
+/// active TSF composition edit session (`TF_ES_SYNC` or `TF_ES_ASYNC`) commits.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct PostCommitKeyReplay {
+    pub(crate) vk: u16,
+    pub(crate) scan_code: u32,
+    pub(crate) is_extended: bool,
+    pub(crate) fallback_hwnd: Option<HWND>,
+}
+
+/// Replays a single boundary keystroke into the input stream after preedit text has
+/// been committed, preserving any currently held hardware modifiers (such as `Shift`
+/// for `Shift+Enter` or `Shift+Arrow`). Falls back to `PostMessageW` if UIPI blocks
+/// `SendInput` inside a sandboxed host.
+pub(crate) fn replay_key_after_commit(replay: PostCommitKeyReplay) {
+    let ext_flag = if replay.is_extended {
+        KEYEVENTF_EXTENDEDKEY
+    } else {
+        KEYBD_EVENT_FLAGS(0)
+    };
+    let inputs = [
+        INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 {
+                ki: KEYBDINPUT {
+                    wVk: VIRTUAL_KEY(replay.vk),
+                    wScan: replay.scan_code as u16,
+                    dwFlags: ext_flag,
+                    time: 0,
+                    dwExtraInfo: PLURIKEYS_SYNTH_EXTRA_INFO,
+                },
+            },
+        },
+        INPUT {
+            r#type: INPUT_KEYBOARD,
+            Anonymous: INPUT_0 {
+                ki: KEYBDINPUT {
+                    wVk: VIRTUAL_KEY(replay.vk),
+                    wScan: replay.scan_code as u16,
+                    dwFlags: ext_flag | KEYEVENTF_KEYUP,
+                    time: 0,
+                    dwExtraInfo: PLURIKEYS_SYNTH_EXTRA_INFO,
+                },
+            },
+        },
+    ];
+    let sent = unsafe { SendInput(&inputs, size_of::<INPUT>() as i32) };
+    if sent == 0
+        && let Some(hwnd) = replay.fallback_hwnd
+        && !hwnd.is_invalid()
+    {
+        let ext_bit = if replay.is_extended { 1usize << 24 } else { 0 };
+        let sc_bits = ((replay.scan_code as usize) & 0xFF) << 16;
+        let lparam_down = (1usize | sc_bits | ext_bit) as isize;
+        let lparam_up = (1usize | sc_bits | ext_bit | (3usize << 30)) as isize;
+        unsafe {
+            let _ = PostMessageW(
+                Some(hwnd),
+                WM_KEYDOWN,
+                WPARAM(replay.vk as usize),
+                LPARAM(lparam_down),
+            );
+            let _ = PostMessageW(
+                Some(hwnd),
+                WM_KEYUP,
+                WPARAM(replay.vk as usize),
+                LPARAM(lparam_up),
+            );
+        }
+    }
+}
 
 #[derive(Debug, Clone)]
 pub(crate) struct RawKeyEvent {
     pub(crate) vk: u16,
     pub(crate) scan_code: u32,
+    pub(crate) is_extended: bool,
     pub(crate) shift: bool,
     pub(crate) ctrl: bool,
     pub(crate) alt: bool,
@@ -43,28 +129,49 @@ pub(crate) struct RawKeyEvent {
 impl RawKeyEvent {
     pub(crate) fn from_tsf(wparam: WPARAM, lparam: LPARAM) -> Self {
         let vk = (wparam.0 & 0xFFFF) as u16;
+        let is_extended = (lparam.0 as usize & 0x0100_0000) != 0;
         let mut scan_code = ((lparam.0 as usize & 0x00FF_0000) >> 16) as u32;
         if scan_code == 0 {
-            // WPF sends 0 for scan code bits in lParam.
+            // WPF, Touch Keyboard (TabTip), and OSK deliver 0 in lParam scan-code bits.
+            // First invert via the thread's active HKL, then fall back to static US VSCs
+            // without calling LoadKeyboardLayoutW (which would add stray taskbar entries).
             scan_code = unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) };
+            if scan_code == 0 {
+                scan_code = us_vk_to_scan_code(vk).unwrap_or(0);
+            }
         }
 
         let mut key_state = [0u8; 256];
         let _ = unsafe { GetKeyboardState(&mut key_state) };
 
-        // Combine thread keyboard state (`GetKeyboardState`/`GetKeyState`) with live
-        // hardware async state (`GetAsyncKeyState`): on Windows 11 TSF hosts (WinUI 3
-        // Notepad, Chromium/Electron, UWP), `GetKeyboardState` often lags behind
-        // `OnTestKeyDown`/`OnKeyDown` and misses `VK_SHIFT`.
-        let down = |k: u16| {
+        // Message-queue-synchronized key check for Ctrl / Alt / Win.
+        // Never use `GetAsyncKeyState` for Ctrl/Alt/Win: if a heavy host UI thread
+        // (Electron, Word, Visual Studio) lags by 30-50ms and the user types a trailing
+        // letter immediately followed by `Ctrl+S` or `Ctrl+C`, async hardware state
+        // would falsely poison the queued letter into a Ctrl chord and drop input.
+        let sync_down = |k: u16| {
             (key_state[k as usize] & 0x80) != 0
                 || (unsafe { GetKeyState(k as i32) } as u16 & 0x8000) != 0
-                || (unsafe { GetAsyncKeyState(k as i32) } as u16 & 0x8000) != 0
         };
-        let shift = down(VK_SHIFT.0) || down(VK_LSHIFT.0) || down(VK_RSHIFT.0);
-        let ctrl = down(VK_CONTROL.0) || down(VK_LCONTROL.0) || down(VK_RCONTROL.0);
-        let alt = down(VK_MENU.0) || down(VK_LMENU.0) || down(VK_RMENU.0);
-        let win = down(VK_LWIN.0) || down(VK_RWIN.0);
+        let async_down = |k: u16| (unsafe { GetAsyncKeyState(k as i32) } as u16 & 0x8000) != 0;
+
+        let ctrl = sync_down(VK_CONTROL.0) || sync_down(VK_LCONTROL.0) || sync_down(VK_RCONTROL.0);
+        let alt = sync_down(VK_MENU.0) || sync_down(VK_LMENU.0) || sync_down(VK_RMENU.0);
+        let win = sync_down(VK_LWIN.0) || sync_down(VK_RWIN.0);
+
+        // On Windows 11 CoreInput / WinUI 3 hosts (Notepad, Terminal, UWP), thread
+        // `GetKeyboardState` occasionally lags on `VK_SHIFT`; allow async fallback
+        // exclusively for Shift when no command modifier is active.
+        let sync_shift =
+            sync_down(VK_SHIFT.0) || sync_down(VK_LSHIFT.0) || sync_down(VK_RSHIFT.0);
+        let shift = sync_shift
+            || (!ctrl
+                && !alt
+                && !win
+                && (async_down(VK_SHIFT.0)
+                    || async_down(VK_LSHIFT.0)
+                    || async_down(VK_RSHIFT.0)));
+
         let caps_lock = (key_state[VK_CAPITAL.0 as usize] & 0x01) != 0
             || (unsafe { GetKeyState(VK_CAPITAL.0 as i32) } & 0x0001) != 0;
 
@@ -76,13 +183,13 @@ impl RawKeyEvent {
             key_state[VK_CAPITAL.0 as usize] |= 0x01;
         }
 
-        let mouse_down = |k: u16| (unsafe { GetAsyncKeyState(k as i32) } as u16 & 0x8000) != 0;
         let any_mouse_down =
-            mouse_down(VK_LBUTTON.0) || mouse_down(VK_RBUTTON.0) || mouse_down(VK_MBUTTON.0);
+            async_down(VK_LBUTTON.0) || async_down(VK_RBUTTON.0) || async_down(VK_MBUTTON.0);
 
         Self {
             vk,
             scan_code,
+            is_extended,
             shift,
             ctrl,
             alt,
@@ -99,6 +206,13 @@ impl RawKeyEvent {
 
     pub(crate) fn is_shift_vk(&self) -> bool {
         matches!(self.vk, x if x == VK_SHIFT.0 || x == VK_LSHIFT.0 || x == VK_RSHIFT.0)
+    }
+
+    /// Returns `true` when European `AltGr` (`VK_LCONTROL` + `VK_RMENU`) is active.
+    pub(crate) fn is_altgr(&self) -> bool {
+        (self.ctrl && self.alt)
+            || (self.vk == VK_RMENU.0 && self.ctrl)
+            || (self.vk == VK_MENU.0 && self.is_extended && self.ctrl)
     }
 
     pub(crate) fn is_modifier_vk(&self) -> bool {
@@ -168,15 +282,16 @@ impl RawKeyEvent {
             return Some(DeliveredKey::Boundary);
         }
 
-        // Prefer physical Windows Set 1 US QWERTY scan code mapping so PluriKeys
-        // behaves consistently regardless of the host Windows keyboard layout.
-        let text = if let Some(ch) =
-            scan_code_to_us_char(self.scan_code, self.shift, self.caps_lock)
+        // Prefer physical Windows Set 1 US QWERTY scan code mapping for non-extended
+        // main-keyboard keys so PluriKeys behaves consistently across host layouts
+        // without misclassifying extended keypad keys (e.g. `E0 35` Numpad `/`).
+        let text = if !self.is_extended
+            && let Some(ch) = scan_code_to_us_char(self.scan_code, self.shift, self.caps_lock)
         {
             ch.to_string()
         } else {
             // Fallback to ToUnicode (flag 0x04 preserves OS dead-key state) for
-            // numpad keys, ISO 102nd key (0x56), and non-standard layouts.
+            // numpad keys, extended keys, ISO 102nd key (0x56), and non-standard keys.
             let mut buf = [0u16; 8];
             let count = unsafe {
                 ToUnicode(
@@ -202,7 +317,9 @@ impl RawKeyEvent {
             Some(ch) => ch.is_uppercase() || (ch == '\'' && self.caps_lock && !self.shift),
             None => false,
         };
-        let symbol_key = physical_symbol_key(self.vk, self.scan_code, self.shift).map(str::to_string);
+        let symbol_key =
+            physical_symbol_key(self.vk, self.scan_code, self.is_extended, self.shift)
+                .map(str::to_string);
 
         Some(DeliveredKey::Text {
             text,
@@ -213,9 +330,66 @@ impl RawKeyEvent {
     }
 }
 
-/// Maps Windows Set 1 hardware scan codes (`0x02`–`0x35`) to physical US QWERTY
-/// characters. Letters respect `shift ^ caps_lock`; punctuation & digits respect
-/// `shift` only.
+/// Pure static US QWERTY `VK -> Set 1 scan code` fallback used only when a host
+/// (e.g. Touch Keyboard / synthetic automation) sends `scan_code == 0` AND
+/// `MapVirtualKeyW` returns `0`.
+pub(crate) fn us_vk_to_scan_code(vk: u16) -> Option<u32> {
+    let sc = match vk {
+        0x31 => 0x02,
+        0x32 => 0x03,
+        0x33 => 0x04,
+        0x34 => 0x05,
+        0x35 => 0x06,
+        0x36 => 0x07,
+        0x37 => 0x08,
+        0x38 => 0x09,
+        0x39 => 0x0A,
+        0x30 => 0x0B,
+        0x51 => 0x10,
+        0x57 => 0x11,
+        0x45 => 0x12,
+        0x52 => 0x13,
+        0x54 => 0x14,
+        0x59 => 0x15,
+        0x55 => 0x16,
+        0x49 => 0x17,
+        0x4F => 0x18,
+        0x50 => 0x19,
+        0x41 => 0x1E,
+        0x53 => 0x1F,
+        0x44 => 0x20,
+        0x46 => 0x21,
+        0x47 => 0x22,
+        0x48 => 0x23,
+        0x4A => 0x24,
+        0x4B => 0x25,
+        0x4C => 0x26,
+        0x5A => 0x2C,
+        0x58 => 0x2D,
+        0x43 => 0x2E,
+        0x56 => 0x2F,
+        0x42 => 0x30,
+        0x4E => 0x31,
+        0x4D => 0x32,
+        x if x == VK_OEM_3.0 => 0x29,
+        x if x == VK_OEM_MINUS.0 => 0x0C,
+        x if x == VK_OEM_PLUS.0 => 0x0D,
+        x if x == VK_OEM_4.0 => 0x1A,
+        x if x == VK_OEM_6.0 => 0x1B,
+        x if x == VK_OEM_5.0 => 0x2B,
+        x if x == VK_OEM_1.0 => 0x27,
+        x if x == VK_OEM_7.0 => 0x28,
+        x if x == VK_OEM_COMMA.0 => 0x33,
+        x if x == VK_OEM_PERIOD.0 => 0x34,
+        x if x == VK_OEM_2.0 => 0x35,
+        _ => return None,
+    };
+    Some(sc)
+}
+
+/// Maps non-extended Windows Set 1 hardware scan codes (`0x02`–`0x35`, plus Japanese
+/// JIS `0x73` Ro and `0x7D` Yen backslash keys) to physical US QWERTY characters.
+/// Letters respect `shift ^ caps_lock`; punctuation & digits respect `shift` only.
 pub(crate) fn scan_code_to_us_char(scan_code: u32, shift: bool, caps_lock: bool) -> Option<char> {
     let letter_upper = shift ^ caps_lock;
     let letter = |lo: char, hi: char| if letter_upper { hi } else { lo };
@@ -277,6 +451,11 @@ pub(crate) fn scan_code_to_us_char(scan_code: u32, shift: bool, caps_lock: bool)
         0x34 => sym('.', '>'),
         0x35 => sym('/', '?'),
 
+        // Dedicated Japanese JIS 106/109 physical backslash / Yen keys so `\alpha`
+        // Greek STEM mnemonics work naturally on JIS laptops.
+        0x73 => sym('\\', '_'),
+        0x7D => sym('\\', '|'),
+
         _ => return None,
     };
     Some(ch)
@@ -286,8 +465,13 @@ pub(crate) fn scan_code_to_us_char(scan_code: u32, shift: bool, caps_lock: bool)
 /// Regular main-keyboard punctuation (`'`, `` ` ``, `\`, `~`, etc.) MUST return `None`
 /// so Cyrillic `'` / `` ` `` rules, Extended `` ` `` cascade, `\` Greek STEM, and `~`
 /// spacing triggers activate as expected.
-pub(crate) fn physical_symbol_key(vk: u16, scan_code: u32, shift: bool) -> Option<&'static str> {
-    if (vk == 0x34 || scan_code == 0x05) && shift {
+pub(crate) fn physical_symbol_key(
+    vk: u16,
+    scan_code: u32,
+    is_extended: bool,
+    shift: bool,
+) -> Option<&'static str> {
+    if !is_extended && (vk == 0x34 || scan_code == 0x05) && shift {
         return Some("currency");
     }
     if vk == VK_NUMPAD0.0 {
@@ -345,10 +529,18 @@ pub(crate) fn physical_symbol_key(vk: u16, scan_code: u32, shift: bool) -> Optio
 mod tests {
     use super::*;
 
-    fn synthetic_raw(vk: u16, scan_code: u32, shift: bool, ctrl: bool, alt: bool, caps_lock: bool) -> RawKeyEvent {
+    fn synthetic_raw(
+        vk: u16,
+        scan_code: u32,
+        shift: bool,
+        ctrl: bool,
+        alt: bool,
+        caps_lock: bool,
+    ) -> RawKeyEvent {
         RawKeyEvent {
             vk,
             scan_code,
+            is_extended: false,
             shift,
             ctrl,
             alt,
@@ -360,13 +552,15 @@ mod tests {
     }
 
     #[test]
-    fn scan_code_us_letters_and_caps_lock() {
+    fn scan_code_us_letters_caps_lock_and_jis_backslash() {
         assert_eq!(scan_code_to_us_char(0x1E, false, false), Some('a'));
         assert_eq!(scan_code_to_us_char(0x1E, true, false), Some('A'));
         assert_eq!(scan_code_to_us_char(0x1E, false, true), Some('A'));
         assert_eq!(scan_code_to_us_char(0x1E, true, true), Some('a'));
         assert_eq!(scan_code_to_us_char(0x05, true, true), Some('$'));
         assert_eq!(scan_code_to_us_char(0x28, false, true), Some('\''));
+        assert_eq!(scan_code_to_us_char(0x73, false, false), Some('\\'));
+        assert_eq!(scan_code_to_us_char(0x7D, false, false), Some('\\'));
     }
 
     #[test]
@@ -434,14 +628,34 @@ mod tests {
     }
 
     #[test]
-    fn physical_symbol_keys_currency_and_numpad() {
-        assert_eq!(physical_symbol_key(0x34, 0x05, true), Some("currency"));
-        assert_eq!(physical_symbol_key(0x34, 0x05, false), None);
-        assert_eq!(physical_symbol_key(VK_NUMPAD5.0, 0x4C, false), Some("keypad5"));
-        assert_eq!(physical_symbol_key(VK_OEM_NEC_EQUAL.0, 0, false), Some("keypad="));
-        assert_eq!(physical_symbol_key(0xDE, 0x28, false), None);
-        assert_eq!(physical_symbol_key(0xC0, 0x29, false), None);
-        assert_eq!(physical_symbol_key(0xDC, 0x2B, false), None);
+    fn physical_symbol_keys_currency_numpad_and_extended_isolation() {
+        assert_eq!(physical_symbol_key(0x34, 0x05, false, true), Some("currency"));
+        assert_eq!(physical_symbol_key(0x34, 0x05, true, true), None);
+        assert_eq!(physical_symbol_key(0x34, 0x05, false, false), None);
+        assert_eq!(
+            physical_symbol_key(VK_NUMPAD5.0, 0x4C, false, false),
+            Some("keypad5")
+        );
+        assert_eq!(
+            physical_symbol_key(VK_DIVIDE.0, 0x35, true, true),
+            Some("keypad/")
+        );
+        assert_eq!(
+            physical_symbol_key(VK_OEM_NEC_EQUAL.0, 0, false, false),
+            Some("keypad=")
+        );
+        assert_eq!(physical_symbol_key(0xDE, 0x28, false, false), None);
+        assert_eq!(physical_symbol_key(0xC0, 0x29, false, false), None);
+        assert_eq!(physical_symbol_key(0xDC, 0x2B, false, false), None);
+    }
+
+    #[test]
+    fn altgr_and_us_vk_fallback_detection() {
+        let mut r = synthetic_raw(VK_RMENU.0, 0x38, false, true, true, false);
+        r.is_extended = true;
+        assert!(r.is_altgr());
+        assert_eq!(us_vk_to_scan_code(b'A' as u16), Some(0x1E));
+        assert_eq!(us_vk_to_scan_code(VK_OEM_5.0), Some(0x2B));
     }
 
     #[test]

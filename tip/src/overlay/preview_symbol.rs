@@ -10,7 +10,7 @@ use plurikeys_core::QuotePreviewStyle;
 use windows::Win32::Graphics::{
     Direct2D::{
         Common::D2D_RECT_F,
-        D2D1_DRAW_TEXT_OPTIONS_NONE, ID2D1DeviceContext, ID2D1SolidColorBrush,
+        D2D1_DRAW_TEXT_OPTIONS_NONE, ID2D1RenderTarget, ID2D1SolidColorBrush,
     },
     DirectWrite::DWRITE_MEASURING_MODE_NATURAL,
 };
@@ -87,7 +87,7 @@ fn build_belarusian_ruble_polygons() -> (Vec<(Pt, Pt)>, (f32, f32, f32, f32)) {
 }
 
 pub(crate) fn draw_belarusian_ruble_emblem(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
     dest: D2D_RECT_F,
 ) {
@@ -172,7 +172,7 @@ pub(crate) fn measure_preview_glyph(
 }
 
 pub(crate) fn draw_preview_glyph(
-    dc: &ID2D1DeviceContext,
+    dc: &ID2D1RenderTarget,
     engine: &mut TextEngine,
     brush: &ID2D1SolidColorBrush,
     glyph: &str,

@@ -27,9 +27,23 @@ jobs:
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
 
-      - name: Run workspace unit tests
+      - name: Verify version metadata consistency
         shell: pwsh
-        run: cargo test --workspace
+        run: |
+          $cargoVer = (Select-String -Path "Cargo.toml" -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
+          $issVer   = (Select-String -Path "installer/plurikeys-setup.iss" -Pattern '^#define MyAppVersion "([^"]+)"').Matches[0].Groups[1].Value
+          $wxiVer   = (Select-String -Path "installer/version.wxi" -Pattern 'Version = "([^"]+)"').Matches[0].Groups[1].Value
+          $rcVer    = (Select-String -Path "tip/rc/version.rc" -Pattern 'VER_PRODUCTVERSION_STR\s+"([^"\\]+)').Matches[0].Groups[1].Value
+          if (($cargoVer -ne $issVer) -or ($cargoVer -ne $wxiVer) -or ($cargoVer -ne $rcVer)) {
+            throw "Version mismatch across metadata: Cargo=$cargoVer, ISS=$issVer, WXI=$wxiVer, RC=$rcVer"
+          }
+          Write-Host "Verified consistent version: $cargoVer"
+
+      - name: Run workspace unit tests (x64 + x86)
+        shell: pwsh
+        run: |
+          cargo test --workspace
+          cargo test -p plurikeys_core --target i686-pc-windows-msvc
 
       - name: Build x64 + x86 Release binaries (static MSVC CRT)
         shell: pwsh

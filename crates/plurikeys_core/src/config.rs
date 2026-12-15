@@ -369,9 +369,6 @@ impl PluriKeysConfig {
         if !(10.0..=48.0).contains(&self.font_size) {
             self.font_size = 16.0;
         }
-        // Windows policy: Ctrl+Shift cycling and bottom-right HUD are always enabled.
-        self.ctrl_shift_enabled = true;
-        self.show_hud = true;
 
         let mut host_seen = HashSet::new();
         let mut cleaned_hosts = Vec::with_capacity(self.direct_commit_hosts.len());
@@ -650,17 +647,20 @@ impl PluriKeysConfig {
     }
 
     pub fn config_mtime() -> Option<std::time::SystemTime> {
-        if let Some(path) = Self::config_path()
-            && let Ok(meta) = fs::metadata(path)
-            && let Ok(mtime) = meta.modified()
-        {
-            return Some(mtime);
-        }
-        if let Some(rev_time) = Self::read_registry_rev_time() {
-            return Some(rev_time);
-        }
-        let low_path = Self::low_integrity_config_path()?;
-        fs::metadata(low_path).ok()?.modified().ok()
+        let file_mtime = Self::config_path()
+            .and_then(|p| fs::metadata(p).ok())
+            .and_then(|m| m.modified().ok());
+        let reg_mtime = Self::read_registry_rev_time();
+        let low_mtime = Self::low_integrity_config_path()
+            .and_then(|p| fs::metadata(p).ok())
+            .and_then(|m| m.modified().ok());
+
+        // Take the newest timestamp across primary file and sandbox mirrors so
+        // language switches inside sandboxed hosts propagate back to desktop hosts.
+        [file_mtime, reg_mtime, low_mtime]
+            .into_iter()
+            .flatten()
+            .max()
     }
 
     pub fn config_path() -> Option<PathBuf> {
@@ -674,11 +674,25 @@ impl PluriKeysConfig {
         };
         match fs::read_to_string(&path) {
             Ok(text) => {
-                let mut cfg: Self = toml::from_str(&text).unwrap_or_default();
+                let mut cfg: Self = match toml::from_str(&text) {
+                    Ok(parsed) => parsed,
+                    Err(_) => {
+                        // Preserve any hand-edited malformed config.toml in a sibling
+                        // backup before falling back to defaults so subsequent Ctrl+Shift
+                        // saves never silently destroy user edits.
+                        if !text.trim().is_empty() {
+                            let bak_path = path.with_extension("toml.corrupt.bak");
+                            let _ = fs::write(&bak_path, &text);
+                        }
+                        Self::default()
+                    }
+                };
                 cfg.normalize();
                 // Keep sandbox-readable mirrors in sync when loaded from an unsandboxed process.
-                if Self::read_registry_mirror().as_deref() != Some(text.as_str()) {
-                    Self::sync_sandbox_mirrors(&text);
+                if Self::read_registry_mirror().as_deref() != Some(text.as_str())
+                    && let Ok(clean_toml) = toml::to_string_pretty(&cfg)
+                {
+                    Self::sync_sandbox_mirrors(&clean_toml);
                 }
                 cfg
             }
@@ -710,17 +724,18 @@ impl PluriKeysConfig {
     }
 
     /// Atomically persists `config.toml` via sibling `.tmp` rename (with direct-write fallback)
-    /// and mirrors it to `HKCU\Software\PluriKeys` and `AppData\LocalLow\PluriKeys\config.toml`
-    /// so sandboxed/Protected Mode apps (such as Adobe Acrobat) always read the user's real config.
+    /// and always mirrors it to `HKCU\Software\PluriKeys` and `AppData\LocalLow\PluriKeys\config.toml`
+    /// even when `AppData\Roaming` is blocked inside a sandboxed host.
     pub fn save(&self) -> std::io::Result<()> {
-        let Some(path) = Self::config_path() else {
-            return Ok(());
-        };
         let mut normalized = self.clone();
         normalized.normalize();
-        if let Ok(text) = toml::to_string_pretty(&normalized) {
+        let Ok(text) = toml::to_string_pretty(&normalized) else {
+            return Ok(());
+        };
+        // Always update sandbox mirrors regardless of whether AppData\Roaming is writable.
+        Self::sync_sandbox_mirrors(&text);
+        if let Some(path) = Self::config_path() {
             Self::write_atomic_file(&path, &text)?;
-            Self::sync_sandbox_mirrors(&text);
         }
         Ok(())
     }
@@ -741,12 +756,16 @@ mod tests {
         let parsed: PluriKeysConfig = toml::from_str(
             r#"
             active_language = "de"
+            ctrl_shift_enabled = false
+            show_hud = false
             no_tsf_write_hosts = ["C:\\Games\\MyCustomHost.EXE", "legacyeditor"]
             "#,
         )
         .expect("parse custom direct commit hosts");
         cfg = parsed;
         cfg.normalize();
+        assert!(!cfg.ctrl_shift_enabled);
+        assert!(!cfg.show_hud);
         assert_eq!(cfg.direct_commit_hosts, vec!["mycustomhost.exe", "legacyeditor"]);
         assert!(cfg.prefers_direct_commit("MyCustomHost.exe"));
         assert!(cfg.prefers_direct_commit("legacyeditor.exe"));
