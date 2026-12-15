@@ -13,14 +13,17 @@
 use std::cell::{Cell, RefCell};
 
 use windows::Win32::Foundation::{E_FAIL, E_INVALIDARG, S_FALSE};
+use std::ffi::c_void;
+
 use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
+use windows::Win32::System::LibraryLoader::{GetModuleHandleW, GetProcAddress};
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::TextServices::{
     CLSID_TF_CategoryMgr, IEnumTfDisplayAttributeInfo, IEnumTfDisplayAttributeInfo_Impl,
     ITfCategoryMgr, ITfDisplayAttributeInfo, ITfDisplayAttributeInfo_Impl, TF_ATTR_INPUT,
     TF_CT_NONE, TF_DA_COLOR, TF_DA_COLOR_0, TF_DISPLAYATTRIBUTE, TF_LS_DOT,
 };
-use windows_core::{BSTR, ComObject, GUID, Result, implement};
+use windows_core::{BSTR, ComObject, GUID, HRESULT, Interface, Result, implement, s, w};
 
 use crate::fp_guard::com_guard;
 use crate::ids::GUID_DISPLAY_ATTR_PREEDIT;
@@ -40,11 +43,28 @@ pub(crate) fn preedit_display_attribute() -> TF_DISPLAYATTRIBUTE {
     }
 }
 
+fn create_category_mgr_comless() -> Option<ITfCategoryMgr> {
+    type FnCreateCategoryMgr = unsafe extern "system" fn(*mut *mut c_void) -> HRESULT;
+    let hmod = unsafe { GetModuleHandleW(w!("msctf.dll")) }.ok()?;
+    let proc = unsafe { GetProcAddress(hmod, s!("TF_CreateCategoryMgr")) }?;
+    let create_fn: FnCreateCategoryMgr = unsafe { std::mem::transmute(proc) };
+    let mut raw: *mut c_void = std::ptr::null_mut();
+    if unsafe { create_fn(&mut raw) }.is_ok() && !raw.is_null() {
+        Some(unsafe { ITfCategoryMgr::from_raw(raw) })
+    } else {
+        None
+    }
+}
+
 /// Registers `GUID_DISPLAY_ATTR_PREEDIT` with `ITfCategoryMgr` and returns the
 /// `VT_I4` (`i32`) `VARIANT` expected by `ITfProperty::SetValue`.
+/// Prefers `TF_CreateCategoryMgr` (COM-less / AppContainer / Protected Mode safe)
+/// and falls back to `CoCreateInstance` on legacy hosts.
 pub(crate) fn register_preedit_atom() -> Result<VARIANT> {
-    let cat_mgr: ITfCategoryMgr =
-        unsafe { CoCreateInstance(&CLSID_TF_CategoryMgr, None, CLSCTX_INPROC_SERVER)? };
+    let cat_mgr: ITfCategoryMgr = match create_category_mgr_comless() {
+        Some(mgr) => mgr,
+        None => unsafe { CoCreateInstance(&CLSID_TF_CategoryMgr, None, CLSCTX_INPROC_SERVER)? },
+    };
     let atom: u32 = unsafe { cat_mgr.RegisterGUID(&GUID_DISPLAY_ATTR_PREEDIT)? };
     Ok(VARIANT::from(atom as i32))
 }

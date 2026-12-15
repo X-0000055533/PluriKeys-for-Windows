@@ -12,10 +12,11 @@ use crate::shortcut::ShortcutPreferences;
 
 pub const EXTENDED_CHARACTERS_ID: &str = "extended-characters";
 
-/// Built-in executable basenames whose `ITextStoreACP` implementations silently
-/// crash (e.g., `0xc0000005` inside `Acrobat.dll`) when any TSF write edit
-/// session (`InsertTextAtSelection` / `SetSelection` / `ITfComposition`) runs.
-pub const BUILTIN_DIRECT_COMMIT_HOSTS: [&str; 2] = ["acrobat.exe", "acrord32.exe"];
+/// Built-in executable basenames that bypass native TSF write sessions by default.
+/// Kept empty now that PluriKeys adheres strictly to composition-scoped TSF edit
+/// sessions (users can still opt specific hosts into direct Win32 delivery via
+/// `direct_commit_hosts` in `config.toml`).
+pub const BUILTIN_DIRECT_COMMIT_HOSTS: [&str; 0] = [];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "kebab-case")]
@@ -748,9 +749,9 @@ mod tests {
     #[test]
     fn prefers_direct_commit_matches_builtins_and_custom_hosts() {
         let mut cfg = PluriKeysConfig::default();
-        assert!(cfg.prefers_direct_commit("Acrobat.exe"));
-        assert!(cfg.prefers_direct_commit(r"C:\Program Files\Adobe\Acrobat DC\Acrobat\Acrobat.exe"));
-        assert!(cfg.prefers_direct_commit("acrord32.exe"));
+        assert!(!cfg.prefers_direct_commit("Acrobat.exe"));
+        assert!(!cfg.prefers_direct_commit(r"C:\Program Files\Adobe\Acrobat DC\Acrobat\Acrobat.exe"));
+        assert!(!cfg.prefers_direct_commit("acrord32.exe"));
         assert!(!cfg.prefers_direct_commit("notepad.exe"));
 
         let parsed: PluriKeysConfig = toml::from_str(
@@ -769,6 +770,6 @@ mod tests {
         assert_eq!(cfg.direct_commit_hosts, vec!["mycustomhost.exe", "legacyeditor"]);
         assert!(cfg.prefers_direct_commit("MyCustomHost.exe"));
         assert!(cfg.prefers_direct_commit("legacyeditor.exe"));
-        assert!(cfg.prefers_direct_commit("Acrobat.exe"));
+        assert!(!cfg.prefers_direct_commit("Acrobat.exe"));
     }
 }

@@ -19,7 +19,9 @@
 
 pub(crate) mod candidate;
 pub(crate) mod fonts;
+pub(crate) mod host_style;
 pub(crate) mod hud;
+pub(crate) mod preedit;
 pub(crate) mod preview_symbol;
 
 use std::collections::HashMap;
@@ -74,7 +76,10 @@ use crate::fp_guard::ffi_guard;
 pub(crate) const OVERLAY_CLASS_NAME: PCWSTR = w!("PluriKeysOverlayWindow");
 const HUD_TIMER_ID: usize = 0x504B_0001;
 pub(crate) const MARQUEE_TIMER_ID: usize = 0x504B_0002;
+pub(crate) const CARET_BLINK_TIMER_ID: usize = 0x504B_0003;
+pub(crate) const CARET_SETTLE_TIMER_ID: usize = 0x504B_0004;
 pub(crate) const WM_APP_REPOSITION: u32 = WM_APP + 1;
+pub(crate) const WM_APP_REPOSITION_PREEDIT: u32 = WM_APP + 2;
 
 static WINDOW_CLASS_REGISTERED: AtomicBool = AtomicBool::new(false);
 
@@ -103,10 +108,29 @@ extern "system" fn overlay_wnd_proc(
                 LRESULT(0)
             });
         }
+        if wparam.0 == CARET_BLINK_TIMER_ID {
+            return ffi_guard(LRESULT(0), || {
+                preedit::on_caret_blink_timer(hwnd);
+                LRESULT(0)
+            });
+        }
+        if wparam.0 == CARET_SETTLE_TIMER_ID {
+            return ffi_guard(LRESULT(0), || {
+                let _ = unsafe { KillTimer(Some(hwnd), CARET_SETTLE_TIMER_ID) };
+                preedit::on_caret_settle_timer(hwnd);
+                LRESULT(0)
+            });
+        }
     }
     if msg == WM_APP_REPOSITION {
         return ffi_guard(LRESULT(0), || {
             candidate::on_reposition_message(hwnd);
+            LRESULT(0)
+        });
+    }
+    if msg == WM_APP_REPOSITION_PREEDIT {
+        return ffi_guard(LRESULT(0), || {
+            preedit::on_reposition_message(hwnd);
             LRESULT(0)
         });
     }
@@ -570,6 +594,8 @@ impl PopupSurface {
             unsafe {
                 let _ = KillTimer(Some(self.hwnd), HUD_TIMER_ID);
                 let _ = KillTimer(Some(self.hwnd), MARQUEE_TIMER_ID);
+                let _ = KillTimer(Some(self.hwnd), CARET_BLINK_TIMER_ID);
+                let _ = KillTimer(Some(self.hwnd), CARET_SETTLE_TIMER_ID);
                 let _ = ShowWindow(self.hwnd, SW_HIDE);
             }
         }
@@ -612,6 +638,53 @@ impl PopupSurface {
         if !self.hwnd.is_invalid() {
             unsafe {
                 let _ = PostMessageW(Some(self.hwnd), WM_APP_REPOSITION, WPARAM(0), LPARAM(0));
+            }
+        }
+    }
+
+    pub(crate) fn set_caret_blink_timer(&self, interval_ms: u32) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = KillTimer(Some(self.hwnd), CARET_BLINK_TIMER_ID);
+                let _ = SetTimer(Some(self.hwnd), CARET_BLINK_TIMER_ID, interval_ms, None);
+            }
+        }
+    }
+
+    pub(crate) fn kill_caret_blink_timer(&self) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = KillTimer(Some(self.hwnd), CARET_BLINK_TIMER_ID);
+            }
+        }
+    }
+
+    pub(crate) fn arm_caret_settle_timer(&self, delay_ms: u32) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = KillTimer(Some(self.hwnd), CARET_SETTLE_TIMER_ID);
+                let _ = SetTimer(Some(self.hwnd), CARET_SETTLE_TIMER_ID, delay_ms, None);
+            }
+        }
+    }
+
+    pub(crate) fn kill_caret_settle_timer(&self) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = KillTimer(Some(self.hwnd), CARET_SETTLE_TIMER_ID);
+            }
+        }
+    }
+
+    pub(crate) fn post_preedit_reposition(&self) {
+        if !self.hwnd.is_invalid() {
+            unsafe {
+                let _ = PostMessageW(
+                    Some(self.hwnd),
+                    WM_APP_REPOSITION_PREEDIT,
+                    WPARAM(0),
+                    LPARAM(0),
+                );
             }
         }
     }
@@ -712,10 +785,13 @@ impl Drop for PopupSurface {
     fn drop(&mut self) {
         if !self.hwnd.is_invalid() {
             candidate::unregister_marquee_target(self.hwnd);
+            preedit::unregister_preedit_target(self.hwnd);
             if self.is_alive() {
                 unsafe {
                     let _ = KillTimer(Some(self.hwnd), HUD_TIMER_ID);
                     let _ = KillTimer(Some(self.hwnd), MARQUEE_TIMER_ID);
+                    let _ = KillTimer(Some(self.hwnd), CARET_BLINK_TIMER_ID);
+                let _ = KillTimer(Some(self.hwnd), CARET_SETTLE_TIMER_ID);
                     let _ = DestroyWindow(self.hwnd);
                 }
             }
@@ -768,15 +844,27 @@ fn monitor_work_area_from_hmon(hmon: windows::Win32::Graphics::Gdi::HMONITOR) ->
     }
 }
 
-pub(crate) fn clamp_popup_position_in_work_area(
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum DockPlacement {
+    /// Dock below the anchor, flipping above if bottom space is insufficient.
+    Auto,
+    /// Explicitly dock below the anchor (coordinated with a companion preedit box).
+    Below,
+    /// Explicitly dock above the anchor (coordinated with a flipped companion preedit box).
+    Above,
+}
+
+pub(crate) fn clamp_popup_position_in_work_area_with_placement(
     caret: RECT,
     work: RECT,
     width_px: i32,
     height_px: i32,
+    gap_px: i32,
+    placement: DockPlacement,
 ) -> (i32, i32) {
     let margin = 6;
+    let gap = gap_px.max(2);
     let mut x = caret.left;
-    let mut y = caret.bottom + margin;
 
     if x + width_px > work.right - margin {
         x = (work.right - margin - width_px).max(work.left + margin);
@@ -785,24 +873,63 @@ pub(crate) fn clamp_popup_position_in_work_area(
         x = work.left + margin;
     }
 
-    if y + height_px > work.bottom - margin {
-        let above = caret.top - height_px - margin;
-        y = if above >= work.top + margin {
-            above
-        } else {
-            (work.bottom - margin - height_px).max(work.top + margin)
-        };
-    }
+    let y = match placement {
+        DockPlacement::Auto => {
+            let below = caret.bottom + gap;
+            if below + height_px <= work.bottom - margin {
+                below
+            } else {
+                let above = caret.top - height_px - gap;
+                if above >= work.top + margin {
+                    above
+                } else {
+                    (work.bottom - margin - height_px).max(work.top + margin)
+                }
+            }
+        }
+        DockPlacement::Below => {
+            let below = caret.bottom + gap;
+            if below + height_px <= work.bottom - margin {
+                below
+            } else {
+                (work.bottom - margin - height_px).max(work.top + margin)
+            }
+        }
+        DockPlacement::Above => (caret.top - height_px - gap).max(work.top + margin),
+    };
     (x, y)
 }
 
+#[cfg_attr(not(test), allow(dead_code))]
+pub(crate) fn clamp_popup_position_in_work_area(
+    caret: RECT,
+    work: RECT,
+    width_px: i32,
+    height_px: i32,
+) -> (i32, i32) {
+    clamp_popup_position_in_work_area_with_placement(
+        caret,
+        work,
+        width_px,
+        height_px,
+        6,
+        DockPlacement::Auto,
+    )
+}
+
 /// Computes a screen-clamped top-left pixel position for a candidate popup near `caret`.
-pub(crate) fn clamp_popup_position(caret: RECT, width_px: i32, height_px: i32) -> (i32, i32) {
+pub(crate) fn clamp_popup_position_with_placement(
+    caret: RECT,
+    width_px: i32,
+    height_px: i32,
+    gap_px: i32,
+    placement: DockPlacement,
+) -> (i32, i32) {
     let work = monitor_work_area(POINT {
         x: caret.left,
         y: caret.bottom,
     });
-    clamp_popup_position_in_work_area(caret, work, width_px, height_px)
+    clamp_popup_position_in_work_area_with_placement(caret, work, width_px, height_px, gap_px, placement)
 }
 
 #[cfg(test)]

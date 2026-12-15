@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 PluriKeys Project
 
-//! Floating Light-mode language/mode switch HUD toast with auto-hide timer.
+//! Floating Light/Dark adaptive language/mode switch HUD toast with auto-hide timer.
 //!
 //! Matches 1:1 HUD geometry (`24 DIP` Medium text, `22×14 DIP` padding,
 //! `180×60 DIP` minimum size), respects configured `font_family`, and anchors
@@ -16,9 +16,10 @@ use windows::Win32::Graphics::DirectWrite::DWRITE_FONT_WEIGHT_MEDIUM;
 use windows::Win32::UI::Input::KeyboardAndMouse::GetFocus;
 use windows::Win32::UI::WindowsAndMessaging::{GetCursorPos, GetForegroundWindow};
 
+use super::host_style::{OverlayPalette, OverlayTheme};
 use super::{
     PopupSurface, TextEngine, TextStyle, dpi_for_point, monitor_work_area,
-    monitor_work_area_for_window, rgba,
+    monitor_work_area_for_window,
 };
 
 const HUD_AUTO_HIDE_MS: u32 = 950;
@@ -57,7 +58,7 @@ impl HudToast {
         self.surface.hide();
     }
 
-    pub(crate) fn show_banner(&mut self, banner: &str, font_family: &str) -> Result<()> {
+    pub(crate) fn show_banner(&mut self, banner: &str, font_family: &str, theme: OverlayTheme) -> Result<()> {
         if banner.trim().is_empty() {
             return Ok(());
         }
@@ -66,11 +67,12 @@ impl HudToast {
         } else {
             font_family
         };
+        let palette = OverlayPalette::for_theme(theme);
         let style = TextStyle {
             font_family: family.to_string(),
             font_size: HUD_FONT_SIZE,
             weight: DWRITE_FONT_WEIGHT_MEDIUM,
-            color: rgba(29, 29, 31, 1.0),
+            color: palette.fg,
         };
         let (tw, th) = self.text.measure_text(banner, &style)?;
         let width_dip = (tw + HUD_PAD_X * 2.0).max(HUD_MIN_WIDTH);
@@ -121,9 +123,9 @@ impl HudToast {
                     radiusY: 12.0,
                 };
                 unsafe {
-                    brush.SetColor(&rgba(244, 244, 246, 0.98));
+                    brush.SetColor(&palette.hud_bg);
                     dc.FillRoundedRectangle(&rr, brush);
-                    brush.SetColor(&rgba(0, 0, 0, 0.14));
+                    brush.SetColor(&palette.hud_border);
                     dc.DrawRoundedRectangle(&rr, brush, 1.0, None);
                 }
                 let text_x = ((width_dip - tw) * 0.5).max(HUD_PAD_X);

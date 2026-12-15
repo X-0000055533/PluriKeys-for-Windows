@@ -7,12 +7,15 @@
 use std::ffi::{OsStr, OsString, c_void};
 use std::os::windows::ffi::OsStringExt;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use windows::Win32::Foundation::{CLASS_E_NOAGGREGATION, E_INVALIDARG, HINSTANCE, HMODULE};
 use windows::Win32::System::Com::{IClassFactory, IClassFactory_Impl};
-use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
-use windows_core::{BOOL, ComObject, GUID, IUnknown, Interface, Ref, Result, implement, w};
+use windows::Win32::System::LibraryLoader::{
+    GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, GET_MODULE_HANDLE_EX_FLAG_PIN, GetModuleFileNameW,
+    GetModuleHandleExW,
+};
+use windows_core::{BOOL, ComObject, GUID, IUnknown, Interface, PCWSTR, Ref, Result, implement, w};
 use windows_registry::LOCAL_MACHINE;
 
 use crate::fp_guard::com_guard;
@@ -20,6 +23,8 @@ use crate::processor::PluriKeysProcessor;
 
 static MODULE_HINSTANCE: AtomicUsize = AtomicUsize::new(0);
 static DLL_REF_COUNT: AtomicUsize = AtomicUsize::new(0);
+static ASYNC_CALLBACK_COUNT: AtomicUsize = AtomicUsize::new(0);
+static DLL_PINNED: AtomicBool = AtomicBool::new(false);
 
 const HKEY_LOCAL_MACHINE_RAW: isize = -2147483646i32 as isize; // 0x80000002
 const RRF_RT_REG_SZ: u32 = 0x0000_0002;
@@ -55,8 +60,44 @@ pub(crate) fn release_dll_ref() {
     DLL_REF_COUNT.fetch_sub(1, Ordering::Relaxed);
 }
 
+pub(crate) fn add_async_callback_ref() {
+    ASYNC_CALLBACK_COUNT.fetch_add(1, Ordering::Relaxed);
+}
+
+pub(crate) fn release_async_callback_ref() {
+    ASYNC_CALLBACK_COUNT.fetch_sub(1, Ordering::Release);
+}
+
+/// Pins the TIP DLL in the host process once activated so aggressive COM
+/// unloading (`CoFreeUnusedLibraries` in multi-document hosts such as Acrobat)
+/// can never unmap code while async TSF edit sessions, Win32 timers, or overlay
+/// window procedures are still in flight. Must NOT be called from `DllMain`.
+pub(crate) fn pin_dll_module() {
+    if DLL_PINNED
+        .compare_exchange(false, true, Ordering::AcqRel, Ordering::Relaxed)
+        .is_err()
+    {
+        return;
+    }
+    let mut pinned = HMODULE::default();
+    let addr = pin_dll_module as *const () as *const u16;
+    let ok = unsafe {
+        GetModuleHandleExW(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,
+            PCWSTR(addr),
+            &mut pinned,
+        )
+    }
+    .is_ok();
+    if !ok {
+        DLL_PINNED.store(false, Ordering::Release);
+    }
+}
+
 pub(crate) fn can_unload_now() -> bool {
-    DLL_REF_COUNT.load(Ordering::Acquire) == 0
+    !DLL_PINNED.load(Ordering::Acquire)
+        && DLL_REF_COUNT.load(Ordering::Acquire) == 0
+        && ASYNC_CALLBACK_COUNT.load(Ordering::Acquire) == 0
 }
 
 fn push_unique_path(out: &mut Vec<PathBuf>, candidate: PathBuf) {

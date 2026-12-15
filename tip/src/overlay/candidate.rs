@@ -5,8 +5,8 @@
 //!
 //! Renders both `PanelPresentation::Standard(CandidatePanelView)` and
 //! `PanelPresentation::Extended(ExtendedPanelView)` (1-pane 5-column table and
-//! 2-pane `188 + 6 + 604` DIP cascade view) in PluriKeys' fixed Light Classic
-//! Blue palette (`#007AFF` selection highlights), with 1:1 geometry, scrollbar,
+//! 2-pane `188 + 6 + 604` DIP cascade view) with Light/Dark adaptive palettes
+//! (`#007AFF` / `#0A84FF` selection highlights), 1:1 geometry, scrollbar,
 //! user-configured `font_family` / `font_size`, and 30fps horizontal marquee
 //! scrolling for overflowing selected table cells.
 
@@ -18,7 +18,7 @@ use std::time::Instant;
 use anyhow::Result;
 use plurikeys_core::{CandidatePanelView, ExtendedPanelView, PanelPresentation};
 use windows::Win32::Foundation::{HWND, POINT, RECT};
-use windows::Win32::Graphics::Direct2D::Common::{D2D_RECT_F, D2D1_COLOR_F};
+use windows::Win32::Graphics::Direct2D::Common::D2D_RECT_F;
 use windows::Win32::Graphics::Direct2D::{
     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_ROUNDED_RECT, ID2D1RenderTarget, ID2D1SolidColorBrush,
 };
@@ -27,24 +27,12 @@ use windows::Win32::Graphics::DirectWrite::{
     DWRITE_FONT_WEIGHT_SEMI_BOLD,
 };
 
+use super::host_style::{OverlayPalette, OverlayTheme};
 use super::preview_symbol::{draw_preview_glyph, measure_preview_glyph};
-use super::{PopupSurface, TextEngine, TextStyle, clamp_popup_position, dpi_for_point, rgba};
-
-const FG: D2D1_COLOR_F = rgba(29, 29, 31, 1.0);
-const MUTED: D2D1_COLOR_F = rgba(110, 110, 115, 1.0);
-const BG: D2D1_COLOR_F = rgba(244, 244, 246, 1.0);
-const HEADER_BG: D2D1_COLOR_F = rgba(255, 255, 255, 1.0);
-const BORDER: D2D1_COLOR_F = rgba(0, 0, 0, 0.125);
-const DIVIDER: D2D1_COLOR_F = rgba(0, 0, 0, 0.08);
-const SEL_ACTIVE: D2D1_COLOR_F = rgba(0, 122, 255, 0.22);
-const SEL_INACTIVE: D2D1_COLOR_F = rgba(0, 122, 255, 0.10);
-const TABLE_SEL_ACTIVE: D2D1_COLOR_F = rgba(0, 122, 255, 0.16);
-const TABLE_SEL_INACTIVE: D2D1_COLOR_F = rgba(0, 122, 255, 0.07);
-const SCROLL_TRACK: D2D1_COLOR_F = rgba(0, 0, 0, 0.05);
-const SCROLL_THUMB: D2D1_COLOR_F = rgba(0, 0, 0, 0.24);
-const PREEDIT_UNDERLINE: D2D1_COLOR_F = rgba(0, 122, 255, 0.72);
-const PREEDIT_MIN_WIDTH: f32 = 44.0;
-const PREEDIT_EXT_GAP: f32 = 4.0;
+use super::{
+    DockPlacement, PopupSurface, TextEngine, TextStyle, clamp_popup_position_with_placement,
+    dpi_for_point,
+};
 
 // Standard candidate panel 1:1 geometry
 const MIN_PANEL_WIDTH: f32 = 170.0;
@@ -114,10 +102,11 @@ pub(crate) struct CandidatePopup {
     font_family: String,
     font_size: f32,
     glyph_locale: Option<&'static str>,
+    theme: OverlayTheme,
     last_panel: Option<PanelPresentation>,
-    last_preedit: Option<String>,
     last_caret: Option<RECT>,
-    pending_reposition: Option<RECT>,
+    last_placement: DockPlacement,
+    pending_reposition: Option<(RECT, DockPlacement)>,
     marquee_key: Option<(usize, String)>,
     marquee_start: Instant,
     marquee_active: bool,
@@ -131,9 +120,10 @@ impl CandidatePopup {
             font_family: "Segoe UI".to_string(),
             font_size: 16.0,
             glyph_locale: None,
+            theme: OverlayTheme::Light,
             last_panel: None,
-            last_preedit: None,
             last_caret: None,
+            last_placement: DockPlacement::Auto,
             pending_reposition: None,
             marquee_key: None,
             marquee_start: Instant::now(),
@@ -186,21 +176,45 @@ impl CandidatePopup {
 
     pub(crate) fn hide(&mut self) {
         self.last_panel = None;
-        self.last_preedit = None;
         self.last_caret = None;
+        self.last_placement = DockPlacement::Auto;
         self.pending_reposition = None;
         self.marquee_key = None;
         self.stop_marquee();
         self.surface.hide();
     }
 
+    /// Measures the rendered pixel height of `panel` at the monitor DPI of `anchor`
+    /// so a companion `PreeditPopup` can make a unified above/below flip decision.
+    pub(crate) fn measure_panel_height_px(
+        &mut self,
+        panel: &PanelPresentation,
+        anchor: RECT,
+        font_family: &str,
+        font_size: f32,
+        theme: OverlayTheme,
+    ) -> Result<i32> {
+        self.set_typography(font_family, font_size);
+        let palette = OverlayPalette::for_theme(theme);
+        let (_, height_dip) = match panel {
+            PanelPresentation::Standard(view) => self.measure_standard(view, &palette)?,
+            PanelPresentation::Extended(view) => measure_extended_dimensions(view),
+        };
+        let target_dpi = dpi_for_point(POINT {
+            x: anchor.left,
+            y: anchor.bottom,
+        });
+        let scale = target_dpi / 96.0;
+        Ok((height_dip * scale).ceil() as i32)
+    }
+
     /// Schedules an asynchronous reposition via `PostMessageW` so TSF
-    /// `DoEditSession` callbacks never invoke `SetWindowPos` or GPU `Present`
+    /// `DoEditSession` callbacks never invoke `SetWindowPos` or `UpdateLayeredWindow`
     /// synchronously while holding the host document lock.
-    pub(crate) fn schedule_reposition(&mut self, caret: RECT) {
-        if self.surface.is_visible() && (self.last_panel.is_some() || self.last_preedit.is_some()) {
+    pub(crate) fn schedule_reposition(&mut self, caret: RECT, placement: DockPlacement) {
+        if self.surface.is_visible() && self.last_panel.is_some() {
             let already_queued = self.pending_reposition.is_some();
-            self.pending_reposition = Some(caret);
+            self.pending_reposition = Some((caret, placement));
             if !already_queued {
                 self.surface.post_reposition();
             }
@@ -208,15 +222,16 @@ impl CandidatePopup {
     }
 
     fn flush_pending_reposition(&mut self) {
-        let Some(caret) = self.pending_reposition.take() else {
+        let Some((caret, placement)) = self.pending_reposition.take() else {
             return;
         };
-        if self.surface.is_visible() && (self.last_panel.is_some() || self.last_preedit.is_some()) {
-            let panel = self.last_panel.clone();
-            let preedit = self.last_preedit.clone();
+        if self.surface.is_visible()
+            && let Some(panel) = self.last_panel.clone()
+        {
             let family = self.font_family.clone();
             let size = self.font_size;
-            let _ = self.show(panel.as_ref(), preedit.as_deref(), caret, &family, size);
+            let theme = self.theme;
+            let _ = self.show(&panel, caret, &family, size, theme, placement);
         }
     }
 
@@ -233,11 +248,9 @@ impl CandidatePopup {
             return;
         }
         if let Some(caret) = self.last_caret
-            && (self.last_panel.is_some() || self.last_preedit.is_some())
+            && let Some(panel) = self.last_panel.clone()
         {
-            let panel = self.last_panel.clone();
-            let preedit = self.last_preedit.clone();
-            let _ = self.render(panel.as_ref(), preedit.as_deref(), caret);
+            let _ = self.render(&panel, caret, self.last_placement);
         } else {
             self.stop_marquee();
         }
@@ -245,83 +258,43 @@ impl CandidatePopup {
 
     pub(crate) fn show(
         &mut self,
-        panel: Option<&PanelPresentation>,
-        preedit: Option<&str>,
+        panel: &PanelPresentation,
         caret: RECT,
         font_family: &str,
         font_size: f32,
+        theme: OverlayTheme,
+        placement: DockPlacement,
     ) -> Result<()> {
-        let clean_preedit = preedit.filter(|s| !s.is_empty());
-        if panel.is_none() && clean_preedit.is_none() {
-            self.hide();
-            return Ok(());
-        }
         self.set_typography(font_family, font_size);
+        self.theme = theme;
         let next_key = match panel {
-            Some(PanelPresentation::Extended(view)) => view
+            PanelPresentation::Extended(view) => view
                 .rows
                 .get(view.selected_index)
                 .map(|r| (view.selected_index, r.glyph.clone())),
-            _ => None,
+            PanelPresentation::Standard(_) => None,
         };
         if next_key != self.marquee_key {
             self.marquee_key = next_key;
             self.marquee_start = Instant::now();
         }
-        self.last_panel = panel.cloned();
-        self.last_preedit = clean_preedit.map(str::to_string);
+        self.last_panel = Some(panel.clone());
         self.last_caret = Some(caret);
+        self.last_placement = placement;
         self.pending_reposition = None;
-        self.render(panel, clean_preedit, caret)
-    }
-
-    fn preedit_band_height(&self) -> f32 {
-        (self.font_size + 12.0).max(28.0)
-    }
-
-    fn measure_preedit_pill(&mut self, preedit: &str) -> Result<(f32, f32)> {
-        let style = TextStyle {
-            font_family: self.font_family.clone(),
-            font_size: self.font_size,
-            weight: DWRITE_FONT_WEIGHT_SEMI_BOLD,
-            color: FG,
-        };
-        let (tw, _) = self.text.measure_text(preedit, &style)?;
-        let width = (tw + 28.0).clamp(PREEDIT_MIN_WIDTH, MAX_PANEL_WIDTH);
-        Ok((width, self.preedit_band_height()))
+        self.render(panel, caret, placement)
     }
 
     fn render(
         &mut self,
-        panel: Option<&PanelPresentation>,
-        preedit: Option<&str>,
+        panel: &PanelPresentation,
         caret: RECT,
+        placement: DockPlacement,
     ) -> Result<()> {
-        let preedit_pill = match preedit {
-            Some(p) if !p.is_empty() => Some((p, self.measure_preedit_pill(p)?)),
-            _ => None,
-        };
-
-        let (width_dip, height_dip, ext_y_offset) = match panel {
-            Some(PanelPresentation::Standard(view)) => {
-                let (w, h) = self.measure_standard(view, preedit_pill.map(|(_, (pw, ph))| (pw, ph)))?;
-                (w, h, 0.0)
-            }
-            Some(PanelPresentation::Extended(view)) => {
-                let (ew, eh) = measure_extended_dimensions(view);
-                if let Some((_, (_, ph))) = preedit_pill {
-                    let offset = ph + PREEDIT_EXT_GAP;
-                    (ew, eh + offset, offset)
-                } else {
-                    (ew, eh, 0.0)
-                }
-            }
-            None => {
-                let Some((_, (pw, ph))) = preedit_pill else {
-                    return Ok(());
-                };
-                (pw, ph, 0.0)
-            }
+        let palette = OverlayPalette::for_theme(self.theme);
+        let (width_dip, height_dip) = match panel {
+            PanelPresentation::Standard(view) => self.measure_standard(view, &palette)?,
+            PanelPresentation::Extended(view) => measure_extended_dimensions(view),
         };
 
         let target_dpi = dpi_for_point(POINT {
@@ -331,7 +304,12 @@ impl CandidatePopup {
         let scale = target_dpi / 96.0;
         let width_px = (width_dip * scale).ceil() as i32;
         let height_px = (height_dip * scale).ceil() as i32;
-        let (x_px, y_px) = clamp_popup_position(caret, width_px, height_px);
+        let gap_px = match placement {
+            DockPlacement::Auto => (6.0 * scale).round() as i32,
+            DockPlacement::Below | DockPlacement::Above => (4.0 * scale).round() as i32,
+        };
+        let (x_px, y_px) =
+            clamp_popup_position_with_placement(caret, width_px, height_px, gap_px, placement);
 
         let elapsed = self.marquee_start.elapsed().as_secs_f32();
         let mut needs_marquee = false;
@@ -346,75 +324,32 @@ impl CandidatePopup {
             height_dip,
             target_dpi,
             |dc, brush| match panel {
-                Some(PanelPresentation::Standard(view)) => draw_standard(
+                PanelPresentation::Standard(view) => draw_standard(
                     dc,
                     brush,
                     text,
                     view,
-                    preedit_pill.map(|(p, (_, ph))| (p, ph)),
+                    &palette,
                     width_dip,
                     height_dip,
                     &font_family,
                     font_size,
                     glyph_locale,
                 ),
-                Some(PanelPresentation::Extended(view)) => {
-                    if let Some((p_text, (pw, ph))) = preedit_pill {
-                        draw_preedit_pill_card(
-                            dc,
-                            brush,
-                            text,
-                            p_text,
-                            pw,
-                            ph,
-                            &font_family,
-                            font_size,
-                            glyph_locale,
-                        )?;
-                    }
-                    let mut saved_xf = windows_numerics::Matrix3x2::identity();
-                    if ext_y_offset > 0.0 {
-                        unsafe {
-                            dc.GetTransform(&mut saved_xf);
-                            let mut shifted = saved_xf;
-                            shifted.M32 += ext_y_offset;
-                            dc.SetTransform(&shifted);
-                        }
-                    }
-                    let res = draw_extended(
+                PanelPresentation::Extended(view) => {
+                    let overflow = draw_extended(
                         dc,
                         brush,
                         text,
                         view,
+                        &palette,
                         width_dip,
-                        height_dip - ext_y_offset,
+                        height_dip,
                         &font_family,
                         font_size,
                         elapsed,
-                    );
-                    if ext_y_offset > 0.0 {
-                        unsafe {
-                            dc.SetTransform(&saved_xf);
-                        }
-                    }
-                    let overflow = res?;
+                    )?;
                     needs_marquee = overflow;
-                    Ok(())
-                }
-                None => {
-                    if let Some((p_text, (pw, ph))) = preedit_pill {
-                        draw_preedit_pill_card(
-                            dc,
-                            brush,
-                            text,
-                            p_text,
-                            pw,
-                            ph,
-                            &font_family,
-                            font_size,
-                            glyph_locale,
-                        )?;
-                    }
                     Ok(())
                 }
             },
@@ -434,7 +369,7 @@ impl CandidatePopup {
     fn measure_standard(
         &mut self,
         view: &CandidatePanelView,
-        preedit_dim: Option<(f32, f32)>,
+        palette: &OverlayPalette,
     ) -> Result<(f32, f32)> {
         let glyph_size = self.font_size;
         let row_h = (glyph_size + 14.0).max(30.0);
@@ -442,39 +377,35 @@ impl CandidatePopup {
             font_family: self.font_family.clone(),
             font_size: glyph_size,
             weight: DWRITE_FONT_WEIGHT_SEMI_BOLD,
-            color: FG,
+            color: palette.fg,
         };
         let ann_style = TextStyle {
             font_family: self.font_family.clone(),
             font_size: 11.5,
             weight: DWRITE_FONT_WEIGHT_NORMAL,
-            color: MUTED,
+            color: palette.muted,
         };
         let hint_style = TextStyle {
             font_family: self.font_family.clone(),
             font_size: 12.0,
             weight: DWRITE_FONT_WEIGHT_NORMAL,
-            color: MUTED,
+            color: palette.muted,
         };
         let notice_style = TextStyle {
             font_family: self.font_family.clone(),
             font_size: 13.0,
             weight: DWRITE_FONT_WEIGHT_MEDIUM,
-            color: FG,
+            color: palette.fg,
         };
 
-        let (preedit_w, preedit_extra_h) = match preedit_dim {
-            Some((pw, ph)) => (pw, ph + 1.0),
-            None => (0.0, 0.0),
-        };
-        let mut max_w = MIN_PANEL_WIDTH.max(preedit_w);
+        let mut max_w = MIN_PANEL_WIDTH;
         if let Some(ref notice) = view.notice
             && view.rows.is_empty()
         {
             let (nw, _) = self.text.measure_text(notice, &notice_style)?;
             max_w = max_w.max(nw.min(MAX_PANEL_WIDTH - 32.0) + 32.0);
             let width = max_w.clamp(MIN_PANEL_WIDTH, MAX_PANEL_WIDTH);
-            return Ok((width, preedit_extra_h + 12.0 + row_h));
+            return Ok((width, 12.0 + row_h));
         }
 
         let (start, end) = standard_visible_window(view.rows.len(), view.selected_index);
@@ -506,7 +437,7 @@ impl CandidatePopup {
         let width = max_w.clamp(MIN_PANEL_WIDTH, MAX_PANEL_WIDTH);
         let visible_rows = end.saturating_sub(start);
         let rows_h = (visible_rows as f32) * row_h;
-        let height = preedit_extra_h + 12.0 + rows_h;
+        let height = 12.0 + rows_h;
         Ok((width, height))
     }
 }
@@ -567,6 +498,7 @@ fn marquee_offset(elapsed: f32, max_shift: f32) -> f32 {
 fn fill_card(
     dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
+    palette: &OverlayPalette,
     rect: D2D_RECT_F,
     radius: f32,
 ) {
@@ -576,9 +508,9 @@ fn fill_card(
         radiusY: radius,
     };
     unsafe {
-        brush.SetColor(&BG);
+        brush.SetColor(&palette.bg);
         dc.FillRoundedRectangle(&rr, brush);
-        brush.SetColor(&BORDER);
+        brush.SetColor(&palette.border);
         dc.DrawRoundedRectangle(&rr, brush, 1.0, None);
     }
 }
@@ -586,6 +518,7 @@ fn fill_card(
 fn draw_scrollbar(
     dc: &ID2D1RenderTarget,
     brush: &ID2D1SolidColorBrush,
+    palette: &OverlayPalette,
     track: D2D_RECT_F,
     total_items: usize,
     visible_items: usize,
@@ -616,104 +549,11 @@ fn draw_scrollbar(
         radiusY: 3.0,
     };
     unsafe {
-        brush.SetColor(&SCROLL_TRACK);
+        brush.SetColor(&palette.scroll_track);
         dc.FillRoundedRectangle(&track_rr, brush);
-        brush.SetColor(&SCROLL_THUMB);
+        brush.SetColor(&palette.scroll_thumb);
         dc.FillRoundedRectangle(&thumb_rr, brush);
     }
-}
-
-#[allow(clippy::too_many_arguments)]
-fn draw_preedit_text_with_underline(
-    dc: &ID2D1RenderTarget,
-    brush: &ID2D1SolidColorBrush,
-    text: &mut TextEngine,
-    preedit: &str,
-    left: f32,
-    top: f32,
-    right: f32,
-    band_h: f32,
-    font_family: &str,
-    font_size: f32,
-    glyph_locale: Option<&str>,
-) -> Result<()> {
-    let style = TextStyle {
-        font_family: font_family.to_string(),
-        font_size,
-        weight: DWRITE_FONT_WEIGHT_SEMI_BOLD,
-        color: FG,
-    };
-    let (tw, th) = text.measure_text(preedit, &style)?;
-    let avail_w = (right - left).max(12.0);
-    let text_top = top + ((band_h - th) * 0.44).max(2.0);
-    let rect = D2D_RECT_F {
-        left,
-        top: text_top,
-        right,
-        bottom: top + band_h - 2.0,
-    };
-    text.draw_text_in_locale(dc, brush, preedit, &style, &rect, glyph_locale)?;
-
-    // Subtle dotted underline mimicking Windows' native TSF inline preedit cue.
-    let underline_w = tw.min(avail_w).max(8.0);
-    let underline_y = (text_top + th + 1.0).min(top + band_h - 3.5);
-    let mut dot_x = left;
-    let end_x = left + underline_w;
-    unsafe {
-        brush.SetColor(&PREEDIT_UNDERLINE);
-        while dot_x < end_x {
-            let dot_r = (dot_x + 2.0).min(end_x);
-            dc.FillRectangle(
-                &D2D_RECT_F {
-                    left: dot_x,
-                    top: underline_y,
-                    right: dot_r,
-                    bottom: underline_y + 1.5,
-                },
-                brush,
-            );
-            dot_x += 4.0;
-        }
-    }
-    Ok(())
-}
-
-#[allow(clippy::too_many_arguments)]
-fn draw_preedit_pill_card(
-    dc: &ID2D1RenderTarget,
-    brush: &ID2D1SolidColorBrush,
-    text: &mut TextEngine,
-    preedit: &str,
-    width: f32,
-    height: f32,
-    font_family: &str,
-    font_size: f32,
-    glyph_locale: Option<&str>,
-) -> Result<()> {
-    fill_card(
-        dc,
-        brush,
-        D2D_RECT_F {
-            left: 0.5,
-            top: 0.5,
-            right: width - 0.5,
-            bottom: height - 0.5,
-        },
-        8.0,
-    );
-    draw_preedit_text_with_underline(
-        dc,
-        brush,
-        text,
-        preedit,
-        14.0,
-        0.0,
-        width - 14.0,
-        height,
-        font_family,
-        font_size,
-        glyph_locale,
-    )
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -722,7 +562,7 @@ fn draw_standard(
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     view: &CandidatePanelView,
-    preedit: Option<(&str, f32)>,
+    palette: &OverlayPalette,
     width: f32,
     height: f32,
     font_family: &str,
@@ -732,6 +572,7 @@ fn draw_standard(
     fill_card(
         dc,
         brush,
+        palette,
         D2D_RECT_F {
             left: 0.5,
             top: 0.5,
@@ -746,56 +587,28 @@ fn draw_standard(
         font_family: font_family.to_string(),
         font_size,
         weight: DWRITE_FONT_WEIGHT_SEMI_BOLD,
-        color: FG,
+        color: palette.fg,
     };
     let ann_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: 11.5,
         weight: DWRITE_FONT_WEIGHT_NORMAL,
-        color: MUTED,
+        color: palette.muted,
     };
     let hint_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: 12.0,
         weight: DWRITE_FONT_WEIGHT_NORMAL,
-        color: MUTED,
+        color: palette.muted,
     };
     let notice_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: 13.0,
         weight: DWRITE_FONT_WEIGHT_MEDIUM,
-        color: FG,
+        color: palette.fg,
     };
 
     let mut y = 6.0f32;
-    if let Some((preedit_text, band_h)) = preedit {
-        draw_preedit_text_with_underline(
-            dc,
-            brush,
-            text,
-            preedit_text,
-            14.0,
-            0.5,
-            width - 14.0,
-            band_h,
-            font_family,
-            font_size,
-            glyph_locale,
-        )?;
-        unsafe {
-            brush.SetColor(&DIVIDER);
-            dc.FillRectangle(
-                &D2D_RECT_F {
-                    left: 8.0,
-                    top: band_h,
-                    right: width - 8.0,
-                    bottom: band_h + 1.0,
-                },
-                brush,
-            );
-        }
-        y = band_h + 7.0;
-    }
     if let Some(ref notice) = view.notice
         && view.rows.is_empty()
     {
@@ -831,7 +644,7 @@ fn draw_standard(
                 radiusY: 6.0,
             };
             unsafe {
-                brush.SetColor(&SEL_ACTIVE);
+                brush.SetColor(&palette.sel_active);
                 dc.FillRoundedRectangle(&rr, brush);
             }
         }
@@ -929,6 +742,7 @@ fn draw_extended(
     brush: &ID2D1SolidColorBrush,
     text: &mut TextEngine,
     view: &ExtendedPanelView,
+    palette: &OverlayPalette,
     width: f32,
     height: f32,
     font_family: &str,
@@ -939,25 +753,25 @@ fn draw_extended(
         font_family: font_family.to_string(),
         font_size: 11.5,
         weight: DWRITE_FONT_WEIGHT_BOLD,
-        color: MUTED,
+        color: palette.muted,
     };
     let glyph_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: font_size.clamp(13.0, 20.0),
         weight: DWRITE_FONT_WEIGHT_SEMI_BOLD,
-        color: FG,
+        color: palette.fg,
     };
     let cell_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: 12.0,
         weight: DWRITE_FONT_WEIGHT_NORMAL,
-        color: FG,
+        color: palette.fg,
     };
     let muted_style = TextStyle {
         font_family: font_family.to_string(),
         font_size: 11.5,
         weight: DWRITE_FONT_WEIGHT_NORMAL,
-        color: MUTED,
+        color: palette.muted,
     };
 
     let (_, muted_line_h) = text.measure_text("1–8 / 14", &muted_style).unwrap_or((48.0, 17.0));
@@ -970,7 +784,7 @@ fn draw_extended(
             right: CASCADE_LEFT_WIDTH - 0.5,
             bottom: height - 0.5,
         };
-        fill_card(dc, brush, left_rect, 9.0);
+        fill_card(dc, brush, palette, left_rect, 9.0);
 
         let has_left_scroll = cascade.categories.len() > EXT_MAX_ROWS;
         let left_content_right = if has_left_scroll {
@@ -997,9 +811,9 @@ fn draw_extended(
                 };
                 unsafe {
                     brush.SetColor(if !cascade.focus_on_characters {
-                        &SEL_ACTIVE
+                        &palette.sel_active
                     } else {
-                        &SEL_INACTIVE
+                        &palette.sel_inactive
                     });
                     dc.FillRoundedRectangle(&rr, brush);
                 }
@@ -1023,6 +837,7 @@ fn draw_extended(
             draw_scrollbar(
                 dc,
                 brush,
+                palette,
                 D2D_RECT_F {
                     left: CASCADE_LEFT_WIDTH - EXT_SCROLLBAR_WIDTH + 2.0,
                     top: 10.0,
@@ -1041,7 +856,7 @@ fn draw_extended(
             .unwrap_or(&cascade.category_navigation_hint);
         if !footer_text.is_empty() {
             unsafe {
-                brush.SetColor(&DIVIDER);
+                brush.SetColor(&palette.divider);
                 dc.FillRectangle(
                     &D2D_RECT_F {
                         left: 1.5,
@@ -1079,11 +894,11 @@ fn draw_extended(
         right: width - 0.5,
         bottom: height - 0.5,
     };
-    fill_card(dc, brush, table_rect, 9.0);
+    fill_card(dc, brush, palette, table_rect, 9.0);
 
     // Header strip (`EXT_HEADER_HEIGHT = 28.0`)
     unsafe {
-        brush.SetColor(&HEADER_BG);
+        brush.SetColor(&palette.header_bg);
         dc.FillRectangle(
             &D2D_RECT_F {
                 left: right_left + 1.5,
@@ -1093,7 +908,7 @@ fn draw_extended(
             },
             brush,
         );
-        brush.SetColor(&DIVIDER);
+        brush.SetColor(&palette.divider);
         dc.FillRectangle(
             &D2D_RECT_F {
                 left: right_left + 1.5,
@@ -1161,9 +976,9 @@ fn draw_extended(
             };
             unsafe {
                 brush.SetColor(if view.selection_active {
-                    &TABLE_SEL_ACTIVE
+                    &palette.table_sel_active
                 } else {
-                    &TABLE_SEL_INACTIVE
+                    &palette.table_sel_inactive
                 });
                 dc.FillRoundedRectangle(&rr, brush);
             }
@@ -1241,6 +1056,7 @@ fn draw_extended(
         draw_scrollbar(
             dc,
             brush,
+            palette,
             D2D_RECT_F {
                 left: width - EXT_SCROLLBAR_WIDTH + 2.0,
                 top: EXT_HEADER_HEIGHT + 6.0,
@@ -1256,7 +1072,7 @@ fn draw_extended(
     // Bottom footer bar (navigation hint left, range footer right)
     if view.navigation_hint.is_some() || view.range_footer.is_some() {
         unsafe {
-            brush.SetColor(&DIVIDER);
+            brush.SetColor(&palette.divider);
             dc.FillRectangle(
                 &D2D_RECT_F {
                     left: right_left + 1.5,
