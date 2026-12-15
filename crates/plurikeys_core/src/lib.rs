@@ -15,8 +15,9 @@ pub use annotation::{
     TypographyReview, visible_glyph,
 };
 pub use config::{
-    BUILTIN_DIRECT_COMMIT_HOSTS, CycleChoice, DisplayLocale, DisplayLocaleRegistry,
-    EXTENDED_CHARACTERS_ID, GreekMnemonicStyle, InterfaceLanguage, PluriKeysConfig,
+    BUILTIN_DIRECT_COMMIT_HOSTS, BUILTIN_LANGID_TAG_HOSTS, CycleChoice, DisplayLocale,
+    DisplayLocaleRegistry, EXTENDED_CHARACTERS_ID, GreekMnemonicStyle, InterfaceLanguage,
+    PluriKeysConfig, windows_langid_for_profile,
 };
 pub use ctrl_shift::{CtrlShiftEvent, CtrlShiftTracker};
 pub use extended::{

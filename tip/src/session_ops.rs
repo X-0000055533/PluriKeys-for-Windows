@@ -35,7 +35,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
     SendInput, VIRTUAL_KEY,
 };
 use windows::Win32::UI::TextServices::{
-    GUID_PROP_ATTRIBUTE, GUID_PROP_INPUTSCOPE, IS_PASSWORD, ITfComposition, ITfCompositionSink,
+    GUID_PROP_ATTRIBUTE, GUID_PROP_INPUTSCOPE, GUID_PROP_LANGID, IS_PASSWORD, ITfComposition,
+    ITfCompositionSink,
     ITfContext, ITfContextComposition, ITfEditSession, ITfEditSession_Impl, ITfInputScope,
     ITfInsertAtSelection, ITfRange, InputScope, TF_AE_NONE, TF_ANCHOR_END, TF_ANCHOR_START,
     TF_DEFAULT_SELECTION, TF_ES_ASYNC, TF_ES_ASYNCDONTCARE, TF_ES_READ, TF_ES_READWRITE,
@@ -97,6 +98,7 @@ pub(crate) struct PendingComposition {
     pub(crate) commit: String,
     pub(crate) preedit: String,
     pub(crate) post_replay: Option<PostCommitKeyReplay>,
+    pub(crate) commit_langid: Option<u16>,
 }
 
 /// Side-effecting actions deferred out of `ITfEditSession::DoEditSession` so no
@@ -507,6 +509,20 @@ fn start_new_composition(
     Ok((comp, comp_range))
 }
 
+/// Tags a freshly committed TSF range with `GUID_PROP_LANGID` (`VT_I4` DWORD)
+/// so office hosts (MS Office, WPS Office, LibreOffice) apply the active
+/// PluriKeys writing profile's language for proofing and font selection instead
+/// of the outer CJK registration slot. Errors are silently ignored.
+fn apply_commit_langid(context: &ITfContext, ec: u32, range: &ITfRange, langid: Option<u16>) {
+    let Some(id) = langid else {
+        return;
+    };
+    if let Ok(prop) = unsafe { context.GetProperty(&GUID_PROP_LANGID) } {
+        let var = VARIANT::from(id as i32);
+        let _ = unsafe { prop.SetValue(ec, range, &var) };
+    }
+}
+
 /// Terminates a composition in the exact order used by Weasel / CorvusSKK / KeyTao:
 /// 1. Clear display attribute property on the range.
 /// 2. Collapse selection to the end of the range *before* `EndComposition` (never
@@ -884,6 +900,7 @@ impl ITfEditSession_Impl for ComposeEditSession_Impl {
                 }
 
                 let committed_range = unsafe { comp.GetRange() }.unwrap_or(comp_range);
+                apply_commit_langid(&self.context, ec, &committed_range, pending.commit_langid);
                 if preedit_w.is_empty() {
                     self.record_caret(ec, &committed_range, &mut actions);
                     end_composition_cleanly(
@@ -1010,6 +1027,7 @@ pub(crate) struct EndCompositionSession {
     context: ITfContext,
     composition_slot: Rc<RefCell<Option<ActiveComposition>>>,
     final_text: Option<String>,
+    commit_langid: Option<u16>,
     in_own_edit: Rc<Cell<bool>>,
 }
 
@@ -1018,12 +1036,14 @@ impl EndCompositionSession {
         context: ITfContext,
         composition_slot: Rc<RefCell<Option<ActiveComposition>>>,
         final_text: Option<String>,
+        commit_langid: Option<u16>,
         in_own_edit: Rc<Cell<bool>>,
     ) -> ComObject<Self> {
         Self {
             context,
             composition_slot,
             final_text,
+            commit_langid,
             in_own_edit,
         }
         .into()
@@ -1057,6 +1077,9 @@ impl ITfEditSession_Impl for EndCompositionSession_Impl {
                     let _ = unsafe { range.SetText(ec, 0, com_utf16_slice(&utf16)) };
                 }
                 let final_range = unsafe { active.comp.GetRange() }.unwrap_or(range);
+                if !is_empty_clear {
+                    apply_commit_langid(&self.context, ec, &final_range, self.commit_langid);
+                }
                 end_composition_cleanly(
                     &self.context,
                     ec,

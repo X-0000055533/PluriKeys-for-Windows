@@ -18,6 +18,105 @@ pub const EXTENDED_CHARACTERS_ID: &str = "extended-characters";
 /// `direct_commit_hosts` in `config.toml`).
 pub const BUILTIN_DIRECT_COMMIT_HOSTS: [&str; 0] = [];
 
+/// Built-in office executable basenames where PluriKeys tags committed TSF
+/// text (including ordinary printable Latin characters via lightweight
+/// controlled TSF commit) with `GUID_PROP_LANGID` matching the active writing
+/// profile. This prevents CJK-slot East Asian font fallback and enables
+/// per-language proofing in Microsoft Office, WPS Office, and LibreOffice
+/// without altering native passthrough in browsers, terminals, games, or
+/// Adobe Acrobat.
+pub const BUILTIN_LANGID_TAG_HOSTS: [&str; 9] = [
+    "winword.exe",
+    "outlook.exe",
+    "powerpnt.exe",
+    "onenote.exe",
+    "excel.exe",
+    "wps.exe",
+    "wpp.exe",
+    "et.exe",
+    "soffice.bin",
+];
+
+/// Maps each of the 30 PluriKeys writing profile IDs to its canonical Windows
+/// `LANGID` (MS-LCID) for TSF `GUID_PROP_LANGID` text tagging.
+pub fn windows_langid_for_profile(profile_id: &str) -> u16 {
+    match profile_id {
+        "en" => 0x0409,                            // English (United States)
+        "de" => 0x0407,                            // German (Germany)
+        "fr" => 0x040C,                            // French (France)
+        "nl" => 0x0413,                            // Dutch (Netherlands)
+        "it" => 0x0410,                            // Italian (Italy)
+        "es" => 0x0C0A,                            // Spanish (Spain, Modern Sort)
+        "pt" => 0x0816,                            // Portuguese (Portugal)
+        "pl" => 0x0415,                            // Polish (Poland)
+        "cs" => 0x0405,                            // Czech (Czech Republic)
+        "sk" => 0x041B,                            // Slovak (Slovakia)
+        "hu" => 0x040E,                            // Hungarian (Hungary)
+        "ro" => 0x0418,                            // Romanian (Romania)
+        "ru-Cyrl" | "ru-Cyrl-x-anglo" => 0x0419,   // Russian (Russia)
+        "be-Cyrl" => 0x0423,                       // Belarusian (Belarus)
+        "uk-Cyrl" | "uk-Cyrl-x-kmu55" => 0x0422,   // Ukrainian (Ukraine)
+        "hr" => 0x041A,                            // Croatian (Croatia)
+        "sr-Latn" => 0x241A,                       // Serbian (Latin, Serbia)
+        "sr-Cyrl" => 0x281A,                       // Serbian (Cyrillic, Serbia)
+        "bg-Cyrl" => 0x0402,                       // Bulgarian (Bulgaria)
+        "et" => 0x0425,                            // Estonian (Estonia)
+        "lv" => 0x0426,                            // Latvian (Latvia)
+        "lt" => 0x0427,                            // Lithuanian (Lithuania)
+        "da" => 0x0406,                            // Danish (Denmark)
+        "no" => 0x0414,                            // Norwegian Bokmål (Norway)
+        "sv" => 0x041D,                            // Swedish (Sweden)
+        "fi" => 0x040B,                            // Finnish (Finland)
+        "is" => 0x040F,                            // Icelandic (Iceland)
+        "sl" => 0x0424,                            // Slovenian (Slovenia)
+        _ => 0x0409,                               // Extended Characters / fallback -> en-US
+    }
+}
+
+fn normalize_host_list(hosts: &mut Vec<String>) {
+    let mut host_seen = HashSet::new();
+    let mut cleaned = Vec::with_capacity(hosts.len());
+    for raw in hosts.drain(..) {
+        let base = raw
+            .trim()
+            .rsplit(['\\', '/'])
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        if !base.is_empty() && host_seen.insert(base.clone()) {
+            cleaned.push(base);
+        }
+    }
+    *hosts = cleaned;
+}
+
+fn matches_host_list(exe_name_or_path: &str, builtins: &[&str], custom: &[String]) -> bool {
+    let base = exe_name_or_path
+        .trim()
+        .rsplit(['\\', '/'])
+        .next()
+        .unwrap_or("")
+        .trim()
+        .to_ascii_lowercase();
+    if base.is_empty() {
+        return false;
+    }
+    let stem = base.strip_suffix(".exe").unwrap_or(&base);
+    let matches_entry = |entry: &str| {
+        let e = entry
+            .trim()
+            .rsplit(['\\', '/'])
+            .next()
+            .unwrap_or("")
+            .trim()
+            .to_ascii_lowercase();
+        let e_stem = e.strip_suffix(".exe").unwrap_or(&e);
+        !e_stem.is_empty() && (e == base || e_stem == stem)
+    };
+    builtins.iter().any(|h| matches_entry(h)) || custom.iter().any(|h| matches_entry(h))
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "kebab-case")]
 pub enum GreekMnemonicStyle {
@@ -297,6 +396,12 @@ pub struct PluriKeysConfig {
     /// in addition to `BUILTIN_DIRECT_COMMIT_HOSTS` (`acrobat.exe`, `acrord32.exe`).
     #[serde(default, alias = "no_tsf_write_hosts", skip_serializing_if = "Vec::is_empty")]
     pub direct_commit_hosts: Vec<String>,
+    /// Optional additional host executable names (e.g. `["wordpad.exe"]`) that
+    /// opt into `GUID_PROP_LANGID` text-language tagging and controlled Latin
+    /// commit, in addition to `BUILTIN_LANGID_TAG_HOSTS` (Microsoft Office,
+    /// WPS Office, and LibreOffice).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub langid_tag_hosts: Vec<String>,
 }
 
 impl Default for PluriKeysConfig {
@@ -319,6 +424,7 @@ impl Default for PluriKeysConfig {
             font_family: "Segoe UI".to_string(),
             font_size: 16.0,
             direct_commit_hosts: Vec::new(),
+            langid_tag_hosts: Vec::new(),
         }
     }
 }
@@ -371,51 +477,30 @@ impl PluriKeysConfig {
             self.font_size = 16.0;
         }
 
-        let mut host_seen = HashSet::new();
-        let mut cleaned_hosts = Vec::with_capacity(self.direct_commit_hosts.len());
-        for raw in self.direct_commit_hosts.drain(..) {
-            let base = raw
-                .trim()
-                .rsplit(['\\', '/'])
-                .next()
-                .unwrap_or("")
-                .trim()
-                .to_ascii_lowercase();
-            if !base.is_empty() && host_seen.insert(base.clone()) {
-                cleaned_hosts.push(base);
-            }
-        }
-        self.direct_commit_hosts = cleaned_hosts;
+        normalize_host_list(&mut self.direct_commit_hosts);
+        normalize_host_list(&mut self.langid_tag_hosts);
     }
 
     /// Returns `true` if `exe_name_or_path` matches either `BUILTIN_DIRECT_COMMIT_HOSTS`
-    /// (`acrobat.exe`, `acrord32.exe`) or any user-configured entry in `direct_commit_hosts`
+    /// or any user-configured entry in `direct_commit_hosts`
     /// (case-insensitive, matching both `"foo.exe"` and stem `"foo"`).
     pub fn prefers_direct_commit(&self, exe_name_or_path: &str) -> bool {
-        let base = exe_name_or_path
-            .trim()
-            .rsplit(['\\', '/'])
-            .next()
-            .unwrap_or("")
-            .trim()
-            .to_ascii_lowercase();
-        if base.is_empty() {
-            return false;
-        }
-        let stem = base.strip_suffix(".exe").unwrap_or(&base);
-        let matches_entry = |entry: &str| {
-            let e = entry
-                .trim()
-                .rsplit(['\\', '/'])
-                .next()
-                .unwrap_or("")
-                .trim()
-                .to_ascii_lowercase();
-            let e_stem = e.strip_suffix(".exe").unwrap_or(&e);
-            !e_stem.is_empty() && e_stem == stem
-        };
-        BUILTIN_DIRECT_COMMIT_HOSTS.iter().any(|h| matches_entry(h))
-            || self.direct_commit_hosts.iter().any(|h| matches_entry(h))
+        matches_host_list(
+            exe_name_or_path,
+            &BUILTIN_DIRECT_COMMIT_HOSTS,
+            &self.direct_commit_hosts,
+        )
+    }
+
+    /// Returns `true` if `exe_name_or_path` matches either `BUILTIN_LANGID_TAG_HOSTS`
+    /// (Microsoft Office, WPS Office, LibreOffice) or any user-configured entry in
+    /// `langid_tag_hosts`.
+    pub fn prefers_langid_tagging(&self, exe_name_or_path: &str) -> bool {
+        matches_host_list(
+            exe_name_or_path,
+            &BUILTIN_LANGID_TAG_HOSTS,
+            &self.langid_tag_hosts,
+        )
     }
 
     pub fn effective_greek_mnemonic_style(&self, profile_id: &str) -> GreekMnemonicStyle {
@@ -771,5 +856,51 @@ mod tests {
         assert!(cfg.prefers_direct_commit("MyCustomHost.exe"));
         assert!(cfg.prefers_direct_commit("legacyeditor.exe"));
         assert!(!cfg.prefers_direct_commit("Acrobat.exe"));
+    }
+
+    #[test]
+    fn prefers_langid_tagging_matches_office_builtins_and_custom_hosts() {
+        let mut cfg = PluriKeysConfig::default();
+        assert!(cfg.prefers_langid_tagging("WINWORD.EXE"));
+        assert!(cfg.prefers_langid_tagging(r"C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE"));
+        assert!(cfg.prefers_langid_tagging("wps.exe"));
+        assert!(cfg.prefers_langid_tagging(r"C:\Program Files\LibreOffice\program\soffice.bin"));
+        assert!(!cfg.prefers_langid_tagging("Acrobat.exe"));
+        assert!(!cfg.prefers_langid_tagging("chrome.exe"));
+        assert!(!cfg.prefers_langid_tagging("notepad.exe"));
+
+        let parsed: PluriKeysConfig = toml::from_str(
+            r#"
+            langid_tag_hosts = ["C:\\Program Files\\Windows NT\\Accessories\\wordpad.exe", "CustomWriter"]
+            "#,
+        )
+        .expect("parse custom langid tag hosts");
+        cfg = parsed;
+        cfg.normalize();
+        assert_eq!(cfg.langid_tag_hosts, vec!["wordpad.exe", "customwriter"]);
+        assert!(cfg.prefers_langid_tagging("wordpad.exe"));
+        assert!(cfg.prefers_langid_tagging("CustomWriter.exe"));
+        assert!(cfg.prefers_langid_tagging("winword.exe"));
+        assert!(!cfg.prefers_langid_tagging("Acrobat.exe"));
+    }
+
+    #[test]
+    fn windows_langid_covers_all_thirty_profiles() {
+        let catalog = ProfileCatalog::global();
+        assert_eq!(catalog.profiles.len(), 30);
+        for profile in &catalog.profiles {
+            let langid = windows_langid_for_profile(&profile.id);
+            assert_ne!(langid, 0, "profile {} must map to a valid LANGID", profile.id);
+        }
+        assert_eq!(windows_langid_for_profile("en"), 0x0409);
+        assert_eq!(windows_langid_for_profile("de"), 0x0407);
+        assert_eq!(windows_langid_for_profile("fr"), 0x040C);
+        assert_eq!(windows_langid_for_profile("ru-Cyrl"), 0x0419);
+        assert_eq!(windows_langid_for_profile("ru-Cyrl-x-anglo"), 0x0419);
+        assert_eq!(windows_langid_for_profile("uk-Cyrl"), 0x0422);
+        assert_eq!(windows_langid_for_profile("uk-Cyrl-x-kmu55"), 0x0422);
+        assert_eq!(windows_langid_for_profile("sr-Latn"), 0x241A);
+        assert_eq!(windows_langid_for_profile("sr-Cyrl"), 0x281A);
+        assert_eq!(windows_langid_for_profile(EXTENDED_CHARACTERS_ID), 0x0409);
     }
 }

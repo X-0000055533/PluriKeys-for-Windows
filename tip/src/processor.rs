@@ -23,7 +23,7 @@ use std::time::{Duration, Instant};
 use plurikeys_core::{
     CtrlShiftEvent, CtrlShiftTracker, CycleChoice, DeliveredKey, EXTENDED_CHARACTERS_ID,
     ExtendedCharactersCatalog, LocalizationCatalog, PanelPresentation, PluriKeysConfig,
-    PluriKeysSession, ShortcutAction, TextEffect,
+    PluriKeysSession, ShortcutAction, TextEffect, windows_langid_for_profile,
 };
 use windows::Win32::Foundation::{E_FAIL, HWND, LPARAM, POINT, RECT, WPARAM};
 use windows::Win32::System::LibraryLoader::GetModuleFileNameW;
@@ -376,6 +376,22 @@ impl ProcessorState {
     /// Returns `true` when the current context bypasses TSF write sessions.
     fn uses_direct_commit(&self) -> bool {
         self.tsf_write_failed.get() || self.is_dedicated_direct_host()
+    }
+
+    /// Returns `true` when the current host opts into `GUID_PROP_LANGID` text
+    /// language tagging and lightweight controlled Latin commit (MS Office,
+    /// WPS Office, LibreOffice, or user `langid_tag_hosts`).
+    fn uses_langid_tagging(&self) -> bool {
+        !self.uses_direct_commit()
+            && self
+                .session
+                .config()
+                .prefers_langid_tagging(&self.host_exe_name)
+    }
+
+    fn active_commit_langid(&self) -> Option<u16> {
+        self.uses_langid_tagging()
+            .then(|| windows_langid_for_profile(&self.session.config().active_language))
     }
 
     fn unadvise_watched_context(&mut self) {
@@ -986,6 +1002,7 @@ impl ProcessorState {
         }
 
         let preedit = mark.unwrap_or_else(|| self.session.marked_text().unwrap_or_default());
+        let commit_langid = self.active_commit_langid();
 
         {
             let mut slot = self.pending_comp.borrow_mut();
@@ -995,11 +1012,15 @@ impl ProcessorState {
                 if post_replay.is_some() {
                     existing.post_replay = post_replay;
                 }
+                if commit_langid.is_some() {
+                    existing.commit_langid = commit_langid;
+                }
             } else {
                 *slot = Some(PendingComposition {
                     commit,
                     preedit,
                     post_replay,
+                    commit_langid,
                 });
             }
         }
@@ -1081,6 +1102,7 @@ impl ProcessorState {
                 context.clone(),
                 self.composition.clone(),
                 final_text,
+                self.active_commit_langid(),
                 self.in_own_edit_session.clone(),
             )
             .into_interface();
@@ -1866,11 +1888,18 @@ impl PluriKeysProcessor_Impl {
 
             if is_test_only {
                 // Strictly read-only probe in OnTestKeyDown: NEVER mutate document state or
-                // launch TSF write sessions here. Returning TRUE whenever `consumed` OR
-                // `!effects.is_empty()` routes boundary commits cleanly into OnKeyDown.
+                // launch TSF write sessions here. Returning TRUE whenever `consumed`,
+                // `!effects.is_empty()`, or a controlled Latin commit in an office host
+                // routes the keystroke cleanly into OnKeyDown.
                 let mut probe = st.session.clone();
-                let decision = probe.handle_key(delivered);
-                return Ok(BOOL::from(decision.consumed || !decision.effects.is_empty()));
+                let decision = probe.handle_key(delivered.clone());
+                let controlled_latin = !decision.consumed
+                    && decision.effects.is_empty()
+                    && st.uses_langid_tagging()
+                    && passthrough_printable_text(&delivered).is_some();
+                return Ok(BOOL::from(
+                    decision.consumed || !decision.effects.is_empty() || controlled_latin,
+                ));
             }
 
             let was_composing =
@@ -1905,6 +1934,16 @@ impl PluriKeysProcessor_Impl {
                         fallback_hwnd: resolve_target_hwnd(Some(context), false, &excluded),
                     });
                 }
+            } else if !consumed
+                && decision.effects.is_empty()
+                && st.uses_langid_tagging()
+                && let Some(text) = passthrough_printable_text(&delivered)
+            {
+                // Office hosts (MS Office, WPS Office, LibreOffice): route ordinary
+                // printable Latin keys through a lightweight TSF commit so every
+                // word receives the active profile's `GUID_PROP_LANGID` consistently.
+                decision.effects.push(TextEffect::Commit(text.to_string()));
+                consumed = true;
             }
 
             if consumed && (raw.vk as usize) < 256 {
