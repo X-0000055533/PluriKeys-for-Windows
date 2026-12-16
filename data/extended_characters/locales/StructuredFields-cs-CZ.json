@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maorština · havajština · samojština · latina",
+      "name": "Velké latinské písmeno O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maorština · havajština · samojština · latina",
+      "name": "Malé latinské písmeno o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latina",
+      "name": "Velké latinské písmeno O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latina",
+      "name": "Malé latinské písmeno o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "dlouhá samohláska Ā",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "dlouhá samohláska ā",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "dlouhá samohláska Ē",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "dlouhá samohláska ē",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "dlouhá samohláska Ī",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "dlouhá samohláska ī",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "dlouhá samohláska Ō",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "dlouhá samohláska ō",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "dlouhá samohláska Ū",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "dlouhá samohláska ū",
+      "note": "Hepburnův přepis (dlouhá samohláska s makronem)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "dlouhá samohláska Â",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "dlouhá samohláska â",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "dlouhá samohláska Ê",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "dlouhá samohláska ê",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "dlouhá samohláska Î",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "dlouhá samohláska î",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "dlouhá samohláska Ô",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "dlouhá samohláska ô",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "dlouhá samohláska Û",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "dlouhá samohláska û",
+      "note": "Kunrei-šiki / ISO 3602 (dlouhá samohláska se stříškou)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "samohláska Ŏ",
+      "note": "McCune–Reischauer pro hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "samohláska ŏ",
+      "note": "McCune–Reischauer pro hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "samohláska Ŭ",
+      "note": "McCune–Reischauer pro hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "samohláska ŭ",
+      "note": "McCune–Reischauer pro hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "apostrof přídechu",
+      "note": "značka McCune–Reischauer pro přídechové souhlásky kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

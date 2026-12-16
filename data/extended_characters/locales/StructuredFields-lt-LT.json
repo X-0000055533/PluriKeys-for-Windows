@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maorių · havajiečių · samojiečių · lotynų",
+      "name": "Lotynų didžioji raidė O (makronas)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maorių · havajiečių · samojiečių · lotynų",
+      "name": "Lotynų mažoji raidė o (makronas)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "lotynų",
+      "name": "Lotynų didžioji raidė O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "lotynų",
+      "name": "Lotynų mažoji raidė o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "ilgasis balsis Ā",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "ilgasis balsis ā",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "ilgasis balsis Ē",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "ilgasis balsis ē",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "ilgasis balsis Ī",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "ilgasis balsis ī",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "ilgasis balsis Ō",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "ilgasis balsis ō",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "ilgasis balsis Ū",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "ilgasis balsis ū",
+      "note": "Hepburno romanizacija (ilgasis balsis su brūkšniu)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "ilgasis balsis Â",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "ilgasis balsis â",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "ilgasis balsis Ê",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "ilgasis balsis ê",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "ilgasis balsis Î",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "ilgasis balsis î",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "ilgasis balsis Ô",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "ilgasis balsis ô",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "ilgasis balsis Û",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "ilgasis balsis û",
+      "note": "Kunrei-shiki / ISO 3602 (ilgasis balsis su cirkumfleksu)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "balsis Ŏ",
+      "note": "McCune–Reischauer hangul balsiui ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "balsis ŏ",
+      "note": "McCune–Reischauer hangul balsiui ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "balsis Ŭ",
+      "note": "McCune–Reischauer hangul balsiui ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "balsis ŭ",
+      "note": "McCune–Reischauer hangul balsiui ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspiracijos apostrofas",
+      "note": "McCune–Reischauer ženklas aspiruotiems priebalsiams kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

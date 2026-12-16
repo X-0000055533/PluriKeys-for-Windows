@@ -3204,6 +3204,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maoryski · hawajski · samoański · łacina",
+      "name": "Łacińska wielka litera O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maoryski · hawajski · samoański · łacina",
+      "name": "Łacińska mała litera o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "łacina",
+      "name": "Łacińska wielka litera O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "łacina",
+      "name": "Łacińska mała litera o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "samogłoska długa Ā",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "samogłoska długa ā",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "samogłoska długa Ē",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "samogłoska długa ē",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "samogłoska długa Ī",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "samogłoska długa ī",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "samogłoska długa Ō",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "samogłoska długa ō",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "samogłoska długa Ū",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "samogłoska długa ū",
+      "note": "transkrypcja Hepburna (długa samogłoska z makronem)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "samogłoska długa Â",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "samogłoska długa â",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "samogłoska długa Ê",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "samogłoska długa ê",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "samogłoska długa Î",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "samogłoska długa î",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "samogłoska długa Ô",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "samogłoska długa ô",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "samogłoska długa Û",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "samogłoska długa û",
+      "note": "Kunrei-shiki / ISO 3602 (długa samogłoska z cyrkumfleksem)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "samogłoska Ŏ",
+      "note": "McCune–Reischauer dla hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "samogłoska ŏ",
+      "note": "McCune–Reischauer dla hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "samogłoska Ŭ",
+      "note": "McCune–Reischauer dla hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "samogłoska ŭ",
+      "note": "McCune–Reischauer dla hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "apostrof przydechu",
+      "note": "znak przydechu McCune–Reischauer dla spółgłosek kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

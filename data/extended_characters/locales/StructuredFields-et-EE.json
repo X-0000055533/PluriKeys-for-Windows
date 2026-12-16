@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maoori · havai · samoa · ladina",
+      "name": "Ladina suurtäht O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maoori · havai · samoa · ladina",
+      "name": "Ladina väiketäht o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "ladina",
+      "name": "Ladina suurtäht O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "ladina",
+      "name": "Ladina väiketäht o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "pikk täishäälik Ā",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "pikk täishäälik ā",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "pikk täishäälik Ē",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "pikk täishäälik ē",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "pikk täishäälik Ī",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "pikk täishäälik ī",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "pikk täishäälik Ō",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "pikk täishäälik ō",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "pikk täishäälik Ū",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "pikk täishäälik ū",
+      "note": "Hepburni latinisatsioon (pikk vokaal makroniga)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "pikk täishäälik Â",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "pikk täishäälik â",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "pikk täishäälik Ê",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "pikk täishäälik ê",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "pikk täishäälik Î",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "pikk täishäälik î",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "pikk täishäälik Ô",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "pikk täishäälik ô",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "pikk täishäälik Û",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "pikk täishäälik û",
+      "note": "Kunrei-shiki / ISO 3602 (pikk vokaal tsirkumfleksiga)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "täishäälik Ŏ",
+      "note": "McCune–Reischauer hanguli ㅓ jaoks"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "täishäälik ŏ",
+      "note": "McCune–Reischauer hanguli ㅓ jaoks"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "täishäälik Ŭ",
+      "note": "McCune–Reischauer hanguli ㅡ jaoks"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "täishäälik ŭ",
+      "note": "McCune–Reischauer hanguli ㅡ jaoks"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspiratsiooniülakoma",
+      "note": "McCune–Reischaueri märk aspireeritud konsonantidele kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

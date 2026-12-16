@@ -3,7 +3,7 @@
 ; Copyright (c) 2026 PluriKeys Project
 
 #define MyAppName "PluriKeys"
-#define MyAppVersion "1.3.0"
+#define MyAppVersion "1.3.1"
 #define MyAppPublisher "PluriKeys Project"
 #define MyAppExeName "plurikeys_settings.exe"
 #define TipClsid "{{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"

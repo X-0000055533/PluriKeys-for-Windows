@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maori · hawaii · szamoai · latin",
+      "name": "Latin nagybetű O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maori · hawaii · szamoai · latin",
+      "name": "Latin kisbetű o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latin",
+      "name": "Latin nagybetű O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latin",
+      "name": "Latin kisbetű o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "hosszú magánhangzó Ā",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "hosszú magánhangzó ā",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "hosszú magánhangzó Ē",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "hosszú magánhangzó ē",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "hosszú magánhangzó Ī",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "hosszú magánhangzó ī",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "hosszú magánhangzó Ō",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "hosszú magánhangzó ō",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "hosszú magánhangzó Ū",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "hosszú magánhangzó ū",
+      "note": "Hepburn-átírás (hosszú magánhangzó makronnal)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "hosszú magánhangzó Â",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "hosszú magánhangzó â",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "hosszú magánhangzó Ê",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "hosszú magánhangzó ê",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "hosszú magánhangzó Î",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "hosszú magánhangzó î",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "hosszú magánhangzó Ô",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "hosszú magánhangzó ô",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "hosszú magánhangzó Û",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "hosszú magánhangzó û",
+      "note": "Kunrei-siki / ISO 3602 (hosszú magánhangzó kalappal)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "magánhangzó Ŏ",
+      "note": "McCune–Reischauer a hangul ㅓ jelölésére"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "magánhangzó ŏ",
+      "note": "McCune–Reischauer a hangul ㅓ jelölésére"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "magánhangzó Ŭ",
+      "note": "McCune–Reischauer a hangul ㅡ jelölésére"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "magánhangzó ŭ",
+      "note": "McCune–Reischauer a hangul ㅡ jelölésére"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "hehezeti aposztróf",
+      "note": "McCune–Reischauer-jel a hehezetelt mássalhangzókhoz: kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

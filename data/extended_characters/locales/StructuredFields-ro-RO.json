@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maori · hawaiiană · samoană · latină",
+      "name": "Literă latină majusculă O (macron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maori · hawaiiană · samoană · latină",
+      "name": "Literă latină minusculă o (macron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latină",
+      "name": "Literă latină majusculă O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latină",
+      "name": "Literă latină minusculă o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "vocală lungă Ā",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "vocală lungă ā",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "vocală lungă Ē",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "vocală lungă ē",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "vocală lungă Ī",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "vocală lungă ī",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "vocală lungă Ō",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "vocală lungă ō",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "vocală lungă Ū",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "vocală lungă ū",
+      "note": "sistemul Hepburn (vocală lungă cu macron)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "vocală lungă Â",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "vocală lungă â",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "vocală lungă Ê",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "vocală lungă ê",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "vocală lungă Î",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "vocală lungă î",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "vocală lungă Ô",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "vocală lungă ô",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "vocală lungă Û",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "vocală lungă û",
+      "note": "Kunrei-shiki / ISO 3602 (vocală lungă cu circumflex)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "vocală Ŏ",
+      "note": "McCune–Reischauer pentru hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "vocală ŏ",
+      "note": "McCune–Reischauer pentru hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "vocală Ŭ",
+      "note": "McCune–Reischauer pentru hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "vocală ŭ",
+      "note": "McCune–Reischauer pentru hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "apostrof de aspirație",
+      "note": "semn McCune–Reischauer pentru consoane aspirate kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

@@ -3204,6 +3204,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "Maori · Hawaïaans · Samoaans · Latijn",
+      "name": "Latijnse hoofdletter O (macron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "Maori · Hawaïaans · Samoaans · Latijn",
+      "name": "Latijnse kleine letter o (macron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "Latijn",
+      "name": "Latijnse hoofdletter O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "Latijn",
+      "name": "Latijnse kleine letter o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "lange klinker Ā",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "lange klinker ā",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "lange klinker Ē",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "lange klinker ē",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "lange klinker Ī",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "lange klinker ī",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "lange klinker Ō",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "lange klinker ō",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "lange klinker Ū",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "lange klinker ū",
+      "note": "Hepburn-romanisatie (lange klinker met macron)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "lange klinker Â",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "lange klinker â",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "lange klinker Ê",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "lange klinker ê",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "lange klinker Î",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "lange klinker î",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "lange klinker Ô",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "lange klinker ô",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "lange klinker Û",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "lange klinker û",
+      "note": "Kunrei-shiki / ISO 3602 (lange klinker met circumflex)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "klinker Ŏ",
+      "note": "McCune–Reischauer voor Hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "klinker ŏ",
+      "note": "McCune–Reischauer voor Hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "klinker Ŭ",
+      "note": "McCune–Reischauer voor Hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "klinker ŭ",
+      "note": "McCune–Reischauer voor Hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspiratie-apostrof",
+      "note": "McCune–Reischauer-teken voor geaspireerde medeklinkers kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

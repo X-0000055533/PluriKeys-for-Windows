@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maoru · havajiešu · samoāņu · latīņu",
+      "name": "Latīņu lielais burts O (makrons)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maoru · havajiešu · samoāņu · latīņu",
+      "name": "Latīņu mazais burts o (makrons)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latīņu",
+      "name": "Latīņu lielais burts O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latīņu",
+      "name": "Latīņu mazais burts o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "garais patskanis Ā",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "garais patskanis ā",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "garais patskanis Ē",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "garais patskanis ē",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "garais patskanis Ī",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "garais patskanis ī",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "garais patskanis Ō",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "garais patskanis ō",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "garais patskanis Ū",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "garais patskanis ū",
+      "note": "Hepbērna romanizācija (garais patskanis ar garumzīmi)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "garais patskanis Â",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "garais patskanis â",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "garais patskanis Ê",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "garais patskanis ê",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "garais patskanis Î",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "garais patskanis î",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "garais patskanis Ô",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "garais patskanis ô",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "garais patskanis Û",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "garais patskanis û",
+      "note": "Kunrei-shiki / ISO 3602 (garais patskanis ar cirkumfleksu)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "patskanis Ŏ",
+      "note": "Makjūna–Reišauera sistēma hangilam ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "patskanis ŏ",
+      "note": "Makjūna–Reišauera sistēma hangilam ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "patskanis Ŭ",
+      "note": "Makjūna–Reišauera sistēma hangilam ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "patskanis ŭ",
+      "note": "Makjūna–Reišauera sistēma hangilam ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspirācijas apostrofs",
+      "note": "Makjūna–Reišauera zīme aspirētiem līdzskaņiem kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

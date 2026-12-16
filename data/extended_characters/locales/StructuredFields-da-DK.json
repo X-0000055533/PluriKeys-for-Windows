@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maori · hawaiiansk · samoansk · latin",
+      "name": "Latinsk stort bogstav O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maori · hawaiiansk · samoansk · latin",
+      "name": "Bogstav o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latin",
+      "name": "Latinsk stort bogstav O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latin",
+      "name": "Bogstav o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "lang vokal Ā",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "lang vokal ā",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "lang vokal Ē",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "lang vokal ē",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "lang vokal Ī",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "lang vokal ī",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "lang vokal Ō",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "lang vokal ō",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "lang vokal Ū",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "lang vokal ū",
+      "note": "Hepburn-romanisering (lang vokal med makron)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "lang vokal Â",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "lang vokal â",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "lang vokal Ê",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "lang vokal ê",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "lang vokal Î",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "lang vokal î",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "lang vokal Ô",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "lang vokal ô",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "lang vokal Û",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "lang vokal û",
+      "note": "Kunrei-shiki / ISO 3602 (lang vokal med cirkumfleks)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "vokal Ŏ",
+      "note": "McCune–Reischauer for hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "vokal ŏ",
+      "note": "McCune–Reischauer for hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "vokal Ŭ",
+      "note": "McCune–Reischauer for hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "vokal ŭ",
+      "note": "McCune–Reischauer for hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspirationsapostrof",
+      "note": "McCune–Reischauer-tegn for aspirerede konsonanter kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

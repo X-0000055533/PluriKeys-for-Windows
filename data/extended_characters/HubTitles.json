@@ -14,7 +14,9 @@
     "hub.typographyEngineering": "Тыпаграфіка і тэхнічныя знакі",
     "hub.validationMarks": "Галачкі і крыжыкі",
     "literal.grave": "`",
-    "hub.math.roman": "Матэматыка · Рымскія лічбы"
+    "hub.math.roman": "Матэматыка · Рымскія лічбы",
+    "hub.romaji": "Японская раманізацыя (Ромадзі)",
+    "hub.koreanRomanization": "Карэйская раманізацыя"
   },
   "bg-BG": {
     "hub.cyrillic": "Кирилски букви",
@@ -31,7 +33,9 @@
     "hub.typographyEngineering": "Типография и технически символи",
     "hub.validationMarks": "Отметки и кръстчета",
     "literal.grave": "`",
-    "hub.math.roman": "Математика · Римски цифри"
+    "hub.math.roman": "Математика · Римски цифри",
+    "hub.romaji": "Японска романизация (Ромаджи)",
+    "hub.koreanRomanization": "Корейска романизация"
   },
   "cs-CZ": {
     "hub.cyrillic": "Cyrilická písmena",
@@ -48,7 +52,9 @@
     "hub.typographyEngineering": "Typografie a technika",
     "hub.validationMarks": "Zaškrtnutí a křížky",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Římské číslice"
+    "hub.math.roman": "Matematika · Římské číslice",
+    "hub.romaji": "Japonská romanizace (Rómadži)",
+    "hub.koreanRomanization": "Korejská romanizace"
   },
   "da-DK": {
     "hub.cyrillic": "Kyrilliske bogstaver",
@@ -65,7 +71,9 @@
     "hub.typographyEngineering": "Typografi og teknik",
     "hub.validationMarks": "Flueben og krydser",
     "literal.grave": "`",
-    "hub.math.roman": "Matematik · Romertal"
+    "hub.math.roman": "Matematik · Romertal",
+    "hub.romaji": "Japansk romanisering (Rōmaji)",
+    "hub.koreanRomanization": "Koreansk romanisering"
   },
   "de-AT": {
     "hub.cyrillic": "Kyrillische Buchstaben",
@@ -82,7 +90,9 @@
     "hub.typographyEngineering": "Typografie und Technik",
     "hub.validationMarks": "Häkchen und Kreuze",
     "literal.grave": "`",
-    "hub.math.roman": "Mathematik · Römische Ziffern"
+    "hub.math.roman": "Mathematik · Römische Ziffern",
+    "hub.romaji": "Japanische Umschrift (Rōmaji)",
+    "hub.koreanRomanization": "Koreanische Umschrift"
   },
   "de-CH": {
     "hub.cyrillic": "Kyrillische Buchstaben",
@@ -99,7 +109,9 @@
     "hub.typographyEngineering": "Typografie und Technik",
     "hub.validationMarks": "Häkchen und Kreuze",
     "literal.grave": "`",
-    "hub.math.roman": "Mathematik · Römische Ziffern"
+    "hub.math.roman": "Mathematik · Römische Ziffern",
+    "hub.romaji": "Japanische Umschrift (Rōmaji)",
+    "hub.koreanRomanization": "Koreanische Umschrift"
   },
   "de-DE": {
     "hub.cyrillic": "Kyrillische Buchstaben",
@@ -116,7 +128,9 @@
     "hub.typographyEngineering": "Typografie und Technik",
     "hub.validationMarks": "Häkchen und Kreuze",
     "literal.grave": "`",
-    "hub.math.roman": "Mathematik · Römische Ziffern"
+    "hub.math.roman": "Mathematik · Römische Ziffern",
+    "hub.romaji": "Japanische Umschrift (Rōmaji)",
+    "hub.koreanRomanization": "Koreanische Umschrift"
   },
   "en-GB": {
     "hub.cyrillic": "Cyrillic Letters",
@@ -133,7 +147,9 @@
     "hub.typographyEngineering": "Typography and Engineering",
     "hub.validationMarks": "Tick and Cross Marks",
     "literal.grave": "`",
-    "hub.math.roman": "Math Symbols · Roman Numerals"
+    "hub.math.roman": "Math Symbols · Roman Numerals",
+    "hub.romaji": "Japanese Romanization (Rōmaji)",
+    "hub.koreanRomanization": "Korean Romanization"
   },
   "en-US": {
     "hub.cyrillic": "Cyrillic Letters",
@@ -150,7 +166,9 @@
     "hub.typographyEngineering": "Typography and Engineering",
     "hub.validationMarks": "Check and Cross Marks",
     "literal.grave": "`",
-    "hub.math.roman": "Math Symbols · Roman Numerals"
+    "hub.math.roman": "Math Symbols · Roman Numerals",
+    "hub.romaji": "Japanese Romanization (Rōmaji)",
+    "hub.koreanRomanization": "Korean Romanization"
   },
   "es-419": {
     "hub.cyrillic": "Letras cirílicas",
@@ -167,7 +185,9 @@
     "hub.typographyEngineering": "Tipografía e ingeniería",
     "hub.validationMarks": "Marcas de verificación y cruces",
     "literal.grave": "`",
-    "hub.math.roman": "Matemáticas · Números romanos"
+    "hub.math.roman": "Matemáticas · Números romanos",
+    "hub.romaji": "Romanización japonesa (Rōmaji)",
+    "hub.koreanRomanization": "Romanización coreana"
   },
   "es-ES": {
     "hub.cyrillic": "Letras cirílicas",
@@ -184,7 +204,9 @@
     "hub.typographyEngineering": "Tipografía e ingeniería",
     "hub.validationMarks": "Marcas de verificación y cruces",
     "literal.grave": "`",
-    "hub.math.roman": "Matemáticas · Números romanos"
+    "hub.math.roman": "Matemáticas · Números romanos",
+    "hub.romaji": "Romanización japonesa (Rōmaji)",
+    "hub.koreanRomanization": "Romanización coreana"
   },
   "et-EE": {
     "hub.cyrillic": "Kirillitsa tähed",
@@ -201,7 +223,9 @@
     "hub.typographyEngineering": "Tüpograafia ja tehnika",
     "hub.validationMarks": "Linnukesed ja ristid",
     "literal.grave": "`",
-    "hub.math.roman": "Matemaatika · Rooma numbrid"
+    "hub.math.roman": "Matemaatika · Rooma numbrid",
+    "hub.romaji": "Jaapani latinisatsioon (Rōmaji)",
+    "hub.koreanRomanization": "Korea latinisatsioon"
   },
   "fi-FI": {
     "hub.cyrillic": "Kyrilliset kirjaimet",
@@ -218,7 +242,9 @@
     "hub.typographyEngineering": "Typografia ja tekniikka",
     "hub.validationMarks": "Valintamerkit ja rastit",
     "literal.grave": "`",
-    "hub.math.roman": "Matematiikka · Roomalaiset numerot"
+    "hub.math.roman": "Matematiikka · Roomalaiset numerot",
+    "hub.romaji": "Japanin romanisaatio (Rōmaji)",
+    "hub.koreanRomanization": "Korean romanisaatio"
   },
   "fr-CA": {
     "hub.cyrillic": "Lettres cyrilliques",
@@ -235,7 +261,9 @@
     "hub.typographyEngineering": "Typographie et ingénierie",
     "hub.validationMarks": "Coches et croix",
     "literal.grave": "`",
-    "hub.math.roman": "Mathématiques · Chiffres romains"
+    "hub.math.roman": "Mathématiques · Chiffres romains",
+    "hub.romaji": "Romanisation du japonais (Rōmaji)",
+    "hub.koreanRomanization": "Romanisation du coréen"
   },
   "fr-FR": {
     "hub.cyrillic": "Lettres cyrilliques",
@@ -252,7 +280,9 @@
     "hub.typographyEngineering": "Typographie et ingénierie",
     "hub.validationMarks": "Coches et croix",
     "literal.grave": "`",
-    "hub.math.roman": "Mathématiques · Chiffres romains"
+    "hub.math.roman": "Mathématiques · Chiffres romains",
+    "hub.romaji": "Romanisation du japonais (Rōmaji)",
+    "hub.koreanRomanization": "Romanisation du coréen"
   },
   "hr-HR": {
     "hub.cyrillic": "Ćirilična slova",
@@ -269,7 +299,9 @@
     "hub.typographyEngineering": "Tipografija i tehnički znakovi",
     "hub.validationMarks": "Kvačice i križići",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Rimski brojevi"
+    "hub.math.roman": "Matematika · Rimski brojevi",
+    "hub.romaji": "Japanska romanizacija (Rōmaji)",
+    "hub.koreanRomanization": "Korejska romanizacija"
   },
   "hu-HU": {
     "hub.cyrillic": "Cirill betűk",
@@ -286,7 +318,9 @@
     "hub.typographyEngineering": "Tipográfia és műszaki jelek",
     "hub.validationMarks": "Pipák és keresztek",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Római számok"
+    "hub.math.roman": "Matematika · Római számok",
+    "hub.romaji": "Japán átírás (Rómadzsi)",
+    "hub.koreanRomanization": "Koreai átírás"
   },
   "is-IS": {
     "hub.cyrillic": "Kýrillískir stafir",
@@ -303,7 +337,9 @@
     "hub.typographyEngineering": "Leturfræði og tækni",
     "hub.validationMarks": "Hak og krossar",
     "literal.grave": "`",
-    "hub.math.roman": "Stærðfræði · Rómverskar tölur"
+    "hub.math.roman": "Stærðfræði · Rómverskar tölur",
+    "hub.romaji": "Japönsk umritun (Rōmaji)",
+    "hub.koreanRomanization": "Kóresk umritun"
   },
   "it-IT": {
     "hub.cyrillic": "Lettere cirilliche",
@@ -320,7 +356,9 @@
     "hub.typographyEngineering": "Tipografia e ingegneria",
     "hub.validationMarks": "Segni di spunta e croci",
     "literal.grave": "`",
-    "hub.math.roman": "Matematica · Numeri romani"
+    "hub.math.roman": "Matematica · Numeri romani",
+    "hub.romaji": "Romanizzazione del giapponese (Rōmaji)",
+    "hub.koreanRomanization": "Romanizzazione del coreano"
   },
   "lt-LT": {
     "hub.cyrillic": "Kirilicos raidės",
@@ -337,7 +375,9 @@
     "hub.typographyEngineering": "Tipografija ir techniniai ženklai",
     "hub.validationMarks": "Varnelės ir kryželiai",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Romėniški skaitmenys"
+    "hub.math.roman": "Matematika · Romėniški skaitmenys",
+    "hub.romaji": "Japonų romanizacija (Rōmaji)",
+    "hub.koreanRomanization": "Korėjiečių romanizacija"
   },
   "lv-LV": {
     "hub.cyrillic": "Kirilicas burti",
@@ -354,7 +394,9 @@
     "hub.typographyEngineering": "Tipogrāfija un tehnika",
     "hub.validationMarks": "Ķeksīši un krustiņi",
     "literal.grave": "`",
-    "hub.math.roman": "Matemātika · Romiešu cipari"
+    "hub.math.roman": "Matemātika · Romiešu cipari",
+    "hub.romaji": "Japāņu romanizācija (Rōmaji)",
+    "hub.koreanRomanization": "Korejiešu romanizācija"
   },
   "nb-NO": {
     "hub.cyrillic": "Kyrilliske bokstaver",
@@ -371,7 +413,9 @@
     "hub.typographyEngineering": "Typografi og tekniske tegn",
     "hub.validationMarks": "Hakemerker og kryss",
     "literal.grave": "`",
-    "hub.math.roman": "Matematikk · Romertall"
+    "hub.math.roman": "Matematikk · Romertall",
+    "hub.romaji": "Japansk romanisering (Rōmaji)",
+    "hub.koreanRomanization": "Koreansk romanisering"
   },
   "nl-NL": {
     "hub.cyrillic": "Cyrillische letters",
@@ -388,7 +432,9 @@
     "hub.typographyEngineering": "Typografie en techniek",
     "hub.validationMarks": "Vinkjes en kruisjes",
     "literal.grave": "`",
-    "hub.math.roman": "Wiskunde · Romeinse cijfers"
+    "hub.math.roman": "Wiskunde · Romeinse cijfers",
+    "hub.romaji": "Japanse romanisatie (Rōmaji)",
+    "hub.koreanRomanization": "Koreaanse romanisatie"
   },
   "pl-PL": {
     "hub.cyrillic": "Litery cyrylickie",
@@ -405,7 +451,9 @@
     "hub.typographyEngineering": "Typografia i technika",
     "hub.validationMarks": "Znaczniki wyboru i krzyżyki",
     "literal.grave": "`",
-    "hub.math.roman": "Matematyka · Cyfry rzymskie"
+    "hub.math.roman": "Matematyka · Cyfry rzymskie",
+    "hub.romaji": "Latynizacja japońskiego (Rōmaji)",
+    "hub.koreanRomanization": "Latynizacja koreańskiego"
   },
   "pt-BR": {
     "hub.cyrillic": "Letras cirílicas",
@@ -422,7 +470,9 @@
     "hub.typographyEngineering": "Tipografia e engenharia",
     "hub.validationMarks": "Marcas de verificação e cruzes",
     "literal.grave": "`",
-    "hub.math.roman": "Matemática · Algarismos romanos"
+    "hub.math.roman": "Matemática · Algarismos romanos",
+    "hub.romaji": "Romanização do japonês (Rōmaji)",
+    "hub.koreanRomanization": "Romanização do coreano"
   },
   "pt-PT": {
     "hub.cyrillic": "Letras cirílicas",
@@ -439,7 +489,9 @@
     "hub.typographyEngineering": "Tipografia e engenharia",
     "hub.validationMarks": "Marcas de verificação e cruzes",
     "literal.grave": "`",
-    "hub.math.roman": "Matemática · Algarismos romanos"
+    "hub.math.roman": "Matemática · Algarismos romanos",
+    "hub.romaji": "Romanização do japonês (Rōmaji)",
+    "hub.koreanRomanization": "Romanização do coreano"
   },
   "ro-RO": {
     "hub.cyrillic": "Litere chirilice",
@@ -456,7 +508,9 @@
     "hub.typographyEngineering": "Tipografie și inginerie",
     "hub.validationMarks": "Bife și cruci",
     "literal.grave": "`",
-    "hub.math.roman": "Matematică · Cifre romane"
+    "hub.math.roman": "Matematică · Cifre romane",
+    "hub.romaji": "Romanizarea japonezei (Rōmaji)",
+    "hub.koreanRomanization": "Romanizarea coreenei"
   },
   "ru-RU": {
     "hub.cyrillic": "Кириллические буквы",
@@ -473,7 +527,9 @@
     "hub.typographyEngineering": "Типографика и технические знаки",
     "hub.validationMarks": "Галочки и крестики",
     "literal.grave": "`",
-    "hub.math.roman": "Математика · Римские цифры"
+    "hub.math.roman": "Математика · Римские цифры",
+    "hub.romaji": "Японская романизация (Ромадзи)",
+    "hub.koreanRomanization": "Корейская романизация"
   },
   "sk-SK": {
     "hub.cyrillic": "Cyrilické písmená",
@@ -490,7 +546,9 @@
     "hub.typographyEngineering": "Typografia a technika",
     "hub.validationMarks": "Zaškrtnutia a krížiky",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Rímske číslice"
+    "hub.math.roman": "Matematika · Rímske číslice",
+    "hub.romaji": "Japonská romanizácia (Rómadži)",
+    "hub.koreanRomanization": "Kórejská romanizácia"
   },
   "sl-SI": {
     "hub.cyrillic": "Cirilične črke",
@@ -507,7 +565,9 @@
     "hub.typographyEngineering": "Tipografija in tehnika",
     "hub.validationMarks": "Kljukice in križci",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Rimske številke"
+    "hub.math.roman": "Matematika · Rimske številke",
+    "hub.romaji": "Japonska romanizacija (Rōmaji)",
+    "hub.koreanRomanization": "Korejska romanizacija"
   },
   "sr-Cyrl-RS": {
     "hub.cyrillic": "Ћириличка слова",
@@ -524,7 +584,9 @@
     "hub.typographyEngineering": "Типографија и технички знаци",
     "hub.validationMarks": "Квачице и крстићи",
     "literal.grave": "`",
-    "hub.math.roman": "Математика · Римски бројеви"
+    "hub.math.roman": "Математика · Римски бројеви",
+    "hub.romaji": "Јапанска романизација (Ромаџи)",
+    "hub.koreanRomanization": "Корејска романизација"
   },
   "sr-Latn-RS": {
     "hub.cyrillic": "Ćirilična slova",
@@ -541,7 +603,9 @@
     "hub.typographyEngineering": "Tipografija i tehnički znaci",
     "hub.validationMarks": "Kvačice i krstići",
     "literal.grave": "`",
-    "hub.math.roman": "Matematika · Rimski brojevi"
+    "hub.math.roman": "Matematika · Rimski brojevi",
+    "hub.romaji": "Japanska romanizacija (Romadži)",
+    "hub.koreanRomanization": "Korejska romanizacija"
   },
   "sv-SE": {
     "hub.cyrillic": "Kyrilliska bokstäver",
@@ -558,7 +622,9 @@
     "hub.typographyEngineering": "Typografi och teknik",
     "hub.validationMarks": "Bockar och kryss",
     "literal.grave": "`",
-    "hub.math.roman": "Matematik · Romerska siffror"
+    "hub.math.roman": "Matematik · Romerska siffror",
+    "hub.romaji": "Japansk romanisering (Rōmaji)",
+    "hub.koreanRomanization": "Koreansk romanisering"
   },
   "uk-UA": {
     "hub.cyrillic": "Кириличні літери",
@@ -575,7 +641,9 @@
     "hub.typographyEngineering": "Типографіка й технічні знаки",
     "hub.validationMarks": "Галочки й хрестики",
     "literal.grave": "`",
-    "hub.math.roman": "Математика · Римські цифри"
+    "hub.math.roman": "Математика · Римські цифри",
+    "hub.romaji": "Японська романізація (Ромадзі)",
+    "hub.koreanRomanization": "Корейська романізація"
   },
   "zh-Hans": {
     "hub.cyrillic": "西里尔字母",
@@ -592,7 +660,9 @@
     "hub.typographyEngineering": "排版与工程",
     "hub.validationMarks": "校验标记",
     "literal.grave": "`",
-    "hub.math.roman": "数学 · 罗马字母"
+    "hub.math.roman": "数学 · 罗马数字",
+    "hub.romaji": "日语罗马字",
+    "hub.koreanRomanization": "韩语罗马字"
   },
   "zh-Hant": {
     "hub.cyrillic": "西里爾字母",
@@ -609,6 +679,8 @@
     "hub.typographyEngineering": "排版與工程",
     "hub.validationMarks": "校對標記",
     "literal.grave": "`",
-    "hub.math.roman": "數學 · 羅馬字母"
+    "hub.math.roman": "數學 · 羅馬數字",
+    "hub.romaji": "日語羅馬字",
+    "hub.koreanRomanization": "韓語羅馬字"
   }
 }

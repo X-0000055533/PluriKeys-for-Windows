@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maorščina · havajščina · samojščina · latinščina",
+      "name": "Latinična velika črka O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maorščina · havajščina · samojščina · latinščina",
+      "name": "Latinična mala črka o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latinščina",
+      "name": "Latinična velika črka O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latinščina",
+      "name": "Latinična mala črka o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "dolgi samoglasnik Ā",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "dolgi samoglasnik ā",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "dolgi samoglasnik Ē",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "dolgi samoglasnik ē",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "dolgi samoglasnik Ī",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "dolgi samoglasnik ī",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "dolgi samoglasnik Ō",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "dolgi samoglasnik ō",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "dolgi samoglasnik Ū",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "dolgi samoglasnik ū",
+      "note": "Hepburnova romanizacija (dolgi samoglasnik z makronom)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "dolgi samoglasnik Â",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "dolgi samoglasnik â",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "dolgi samoglasnik Ê",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "dolgi samoglasnik ê",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "dolgi samoglasnik Î",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "dolgi samoglasnik î",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "dolgi samoglasnik Ô",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "dolgi samoglasnik ô",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "dolgi samoglasnik Û",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "dolgi samoglasnik û",
+      "note": "Kunrei-shiki / ISO 3602 (dolgi samoglasnik s strešico)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "samoglasnik Ŏ",
+      "note": "McCune–Reischauer za hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "samoglasnik ŏ",
+      "note": "McCune–Reischauer za hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "samoglasnik Ŭ",
+      "note": "McCune–Reischauer za hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "samoglasnik ŭ",
+      "note": "McCune–Reischauer za hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "opuščaj za pridih",
+      "note": "oznaka McCune–Reischauer za pridihnjene soglasnike kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

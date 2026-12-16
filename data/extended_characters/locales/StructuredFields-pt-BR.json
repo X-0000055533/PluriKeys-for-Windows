@@ -3204,6 +3204,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maori · havaiano · samoano · latim",
+      "name": "Letra latina maiúscula O (mácron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maori · havaiano · samoano · latim",
+      "name": "Letra latina minúscula o (mácron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latim",
+      "name": "Letra latina maiúscula O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latim",
+      "name": "Letra latina minúscula o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "vogal longa Ā",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "vogal longa ā",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "vogal longa Ē",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "vogal longa ē",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "vogal longa Ī",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "vogal longa ī",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "vogal longa Ō",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "vogal longa ō",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "vogal longa Ū",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "vogal longa ū",
+      "note": "romanização Hepburn (vogal longa com mácron)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "vogal longa Â",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "vogal longa â",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "vogal longa Ê",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "vogal longa ê",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "vogal longa Î",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "vogal longa î",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "vogal longa Ô",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "vogal longa ô",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "vogal longa Û",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "vogal longa û",
+      "note": "Kunrei-shiki / ISO 3602 (vogal longa com circunflexo)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "vogal Ŏ",
+      "note": "McCune–Reischauer para o hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "vogal ŏ",
+      "note": "McCune–Reischauer para o hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "vogal Ŭ",
+      "note": "McCune–Reischauer para o hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "vogal ŭ",
+      "note": "McCune–Reischauer para o hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "apóstrofo de aspiração",
+      "note": "marcador McCune–Reischauer para consoantes aspiradas kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

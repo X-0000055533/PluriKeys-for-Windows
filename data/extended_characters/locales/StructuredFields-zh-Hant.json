@@ -3324,6 +3324,147 @@
       "example": "ↈ",
       "name": "古羅馬數字 100000",
       "note": "古體 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "毛利語、夏威夷語、薩摩亞語、拉丁語",
+      "name": "拉丁大寫字母 O（長音符）"
+    },
+    "Latin/014D": {
+      "commonLanguages": "毛利語、夏威夷語、薩摩亞語、拉丁語",
+      "name": "拉丁小寫字母 o（長音符）"
+    },
+    "Latin/014E": {
+      "commonLanguages": "拉丁語",
+      "name": "拉丁大寫字母 O（短音符）"
+    },
+    "Latin/014F": {
+      "commonLanguages": "拉丁語",
+      "name": "拉丁小寫字母 o（短音符）"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "長音母音 Ā",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "長音母音 ā",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "長音母音 Ē",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "長音母音 ē",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "長音母音 Ī",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "長音母音 ī",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "長音母音 Ō",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "長音母音 ō",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "長音母音 Ū",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "長音母音 ū",
+      "note": "平文式羅馬字（Hepburn），標示長音"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "長音母音 Â",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "長音母音 â",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "長音母音 Ê",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "長音母音 ê",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "長音母音 Î",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "長音母音 î",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "長音母音 Ô",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "長音母音 ô",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "長音母音 Û",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "長音母音 û",
+      "note": "訓令式 / ISO 3602 羅馬字，以抑揚符標示長音"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "母音 Ŏ",
+      "note": "馬科恩-賴肖爾式（McCune–Reischauer），對應諺文 ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "母音 ŏ",
+      "note": "馬科恩-賴肖爾式（McCune–Reischauer），對應諺文 ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "母音 Ŭ",
+      "note": "馬科恩-賴肖爾式（McCune–Reischauer），對應諺文 ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "母音 ŭ",
+      "note": "馬科恩-賴肖爾式（McCune–Reischauer），對應諺文 ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "送氣撇號",
+      "note": "馬科恩-賴肖爾式用於標示送氣子音 kʼ、tʼ、pʼ、chʼ（ㅋ、ㅌ、ㅍ、ㅊ）"
     }
   },
   "configurationId": "extendedCharacters",

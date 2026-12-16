@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maóríska · havaíska · samóska · latína",
+      "name": "Latneskur hástafur O (makrón)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maóríska · havaíska · samóska · latína",
+      "name": "Latneskur lágstafur o (makrón)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latína",
+      "name": "Latneskur hástafur O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latína",
+      "name": "Latneskur lágstafur o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "langt sérhljóð Ā",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "langt sérhljóð ā",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "langt sérhljóð Ē",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "langt sérhljóð ē",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "langt sérhljóð Ī",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "langt sérhljóð ī",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "langt sérhljóð Ō",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "langt sérhljóð ō",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "langt sérhljóð Ū",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "langt sérhljóð ū",
+      "note": "Hepburn-umritun (langt sérhljóð með lengdarmerki)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "langt sérhljóð Â",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "langt sérhljóð â",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "langt sérhljóð Ê",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "langt sérhljóð ê",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "langt sérhljóð Î",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "langt sérhljóð î",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "langt sérhljóð Ô",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "langt sérhljóð ô",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "langt sérhljóð Û",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "langt sérhljóð û",
+      "note": "Kunrei-shiki / ISO 3602 (langt sérhljóð með hatti)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "sérhljóð Ŏ",
+      "note": "McCune–Reischauer fyrir hangul ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "sérhljóð ŏ",
+      "note": "McCune–Reischauer fyrir hangul ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "sérhljóð Ŭ",
+      "note": "McCune–Reischauer fyrir hangul ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "sérhljóð ŭ",
+      "note": "McCune–Reischauer fyrir hangul ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "fráblástursúrfellingarmerki",
+      "note": "McCune–Reischauer-merki fyrir fráblásin samhljóð kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",

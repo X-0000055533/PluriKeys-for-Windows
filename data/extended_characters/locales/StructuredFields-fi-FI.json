@@ -3203,6 +3203,147 @@
       "example": "ↈ",
       "name": "Roman numeral one hundred thousand",
       "note": "archaic 100000"
+    },
+    "Latin/014C": {
+      "commonLanguages": "maori · havaiji · samoa · latina",
+      "name": "Latinalainen suuraakkonen O (makron)"
+    },
+    "Latin/014D": {
+      "commonLanguages": "maori · havaiji · samoa · latina",
+      "name": "Latinalainen pienaakkonen o (makron)"
+    },
+    "Latin/014E": {
+      "commonLanguages": "latina",
+      "name": "Latinalainen suuraakkonen O (breve)"
+    },
+    "Latin/014F": {
+      "commonLanguages": "latina",
+      "name": "Latinalainen pienaakkonen o (breve)"
+    },
+    "Romaji/0100": {
+      "example": "Ākēdo",
+      "name": "pitkä vokaali Ā",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/0101": {
+      "example": "okāsan",
+      "name": "pitkä vokaali ā",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/0112": {
+      "example": "Ēgo",
+      "name": "pitkä vokaali Ē",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/0113": {
+      "example": "onēsan",
+      "name": "pitkä vokaali ē",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/012A": {
+      "example": "Īda",
+      "name": "pitkä vokaali Ī",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/012B": {
+      "example": "onīsan",
+      "name": "pitkä vokaali ī",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/014C": {
+      "example": "Ōsaka",
+      "name": "pitkä vokaali Ō",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/014D": {
+      "example": "Tōkyō",
+      "name": "pitkä vokaali ō",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/016A": {
+      "example": "Ūroncha",
+      "name": "pitkä vokaali Ū",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/016B": {
+      "example": "Kyūshū",
+      "name": "pitkä vokaali ū",
+      "note": "Hepburn-romanisaatio (pitkä vokaali makronilla)"
+    },
+    "Romaji/00C2": {
+      "example": "Âkêdo",
+      "name": "pitkä vokaali Â",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00E2": {
+      "example": "okâsan",
+      "name": "pitkä vokaali â",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00CA": {
+      "example": "Êgo",
+      "name": "pitkä vokaali Ê",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00EA": {
+      "example": "onêsan",
+      "name": "pitkä vokaali ê",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00CE": {
+      "example": "Îda",
+      "name": "pitkä vokaali Î",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00EE": {
+      "example": "onîsan",
+      "name": "pitkä vokaali î",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00D4": {
+      "example": "Ôsaka",
+      "name": "pitkä vokaali Ô",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00F4": {
+      "example": "Tôkyô",
+      "name": "pitkä vokaali ô",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00DB": {
+      "example": "Ûrontya",
+      "name": "pitkä vokaali Û",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "Romaji/00FB": {
+      "example": "Kyûsyû",
+      "name": "pitkä vokaali û",
+      "note": "Kunrei-shiki / ISO 3602 (pitkä vokaali sirkumfleksilla)"
+    },
+    "KoreanRom/014E": {
+      "example": "Ŏmŏni",
+      "name": "vokaali Ŏ",
+      "note": "McCune–Reischauer hangul-vokaalille ㅓ"
+    },
+    "KoreanRom/014F": {
+      "example": "Sŏul · Chosŏn",
+      "name": "vokaali ŏ",
+      "note": "McCune–Reischauer hangul-vokaalille ㅓ"
+    },
+    "KoreanRom/016C": {
+      "example": "Ŭljiro",
+      "name": "vokaali Ŭ",
+      "note": "McCune–Reischauer hangul-vokaalille ㅡ"
+    },
+    "KoreanRom/016D": {
+      "example": "Hangŭl",
+      "name": "vokaali ŭ",
+      "note": "McCune–Reischauer hangul-vokaalille ㅡ"
+    },
+    "KoreanRom/02BC": {
+      "example": "Pʼyŏngyang · tʼaekwŏndo",
+      "name": "aspiraatioheittomerkki",
+      "note": "McCune–Reischauer-merkki aspiroiduille konsonanteille kʼ, tʼ, pʼ, chʼ (ㅋ, ㅌ, ㅍ, ㅊ)"
     }
   },
   "configurationId": "extendedCharacters",
