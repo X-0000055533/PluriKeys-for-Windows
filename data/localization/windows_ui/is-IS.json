@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Kveikja eða slökkva á sértáknum",
   "state.disabled": "Slökkt",
   "state.enabled": "Kveikt",
-  "uiLanguage.system": "Fylgja kerfinu"
+  "uiLanguage.system": "Fylgja kerfinu",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Rómverskar tölur",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Lyklar (dæmi)"
 }

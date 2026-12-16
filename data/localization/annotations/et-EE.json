@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukraina (ukraina latinisatsioon · 2010. aasta süsteem)",
   "symbol.GreekSTEM": "Kreeka tähed",
   "symbol.Math": "Matemaatilised sümbolid",
-  "symbol.Special": "Erimärgid"
+  "symbol.Special": "Erimärgid",
+  "symbol.Roman": "Rooma numbrid",
+  "candidate.romanInputMode": "Rooma numbrite sisestusrežiim",
+  "candidate.roman.uppercase": "Suurtäheline rooma number",
+  "candidate.roman.lowercase": "Väiketäheline rooma number"
 }

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ucraino (romanizzazione ucraina · sistema del 2010)",
   "symbol.GreekSTEM": "Lettere greche",
   "symbol.Math": "Simboli matematici",
-  "symbol.Special": "Simboli speciali"
+  "symbol.Special": "Simboli speciali",
+  "symbol.Roman": "Numeri romani",
+  "candidate.romanInputMode": "Modalità di inserimento numeri romani",
+  "candidate.roman.uppercase": "Numero romano maiuscolo",
+  "candidate.roman.lowercase": "Numero romano minuscolo"
 }

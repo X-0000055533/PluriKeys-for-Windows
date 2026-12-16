@@ -36,6 +36,7 @@ pub(crate) const CMD_EXTENDED_CHARS: u32 = 42_000;
 pub(crate) const CMD_TOGGLE_SPECIAL: u32 = 42_001;
 pub(crate) const CMD_TOGGLE_MATH: u32 = 42_002;
 pub(crate) const CMD_TOGGLE_GREEK: u32 = 42_003;
+pub(crate) const CMD_TOGGLE_ROMAN: u32 = 42_007;
 pub(crate) const CMD_RELOAD_CONFIG: u32 = 42_004;
 pub(crate) const CMD_OPEN_SETTINGS: u32 = 42_005;
 pub(crate) const CMD_CYCLE_LANGUAGE: u32 = 42_006;

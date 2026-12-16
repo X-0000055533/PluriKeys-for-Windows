@@ -359,6 +359,10 @@ impl CycleChoice {
     }
 }
 
+fn default_true() -> bool {
+    true
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PluriKeysConfig {
@@ -370,6 +374,8 @@ pub struct PluriKeysConfig {
     pub special_enabled: bool,
     pub math_enabled: bool,
     pub greek_stem_enabled: bool,
+    #[serde(default = "default_true")]
+    pub roman_numerals_enabled: bool,
     /// Extended Characters configuration & position in the cycle list.
     pub extended_characters_enabled: bool,
     pub extended_characters_position: usize,
@@ -412,6 +418,7 @@ impl Default for PluriKeysConfig {
             special_enabled: false,
             math_enabled: false,
             greek_stem_enabled: false,
+            roman_numerals_enabled: true,
             extended_characters_enabled: false,
             extended_characters_position: 0,
             extended_characters_hidden_fallback: None,

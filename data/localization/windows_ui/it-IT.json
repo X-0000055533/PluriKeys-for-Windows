@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Attiva o disattiva i simboli speciali",
   "state.disabled": "Disattivato",
   "state.enabled": "Attivato",
-  "uiLanguage.system": "Segui il sistema"
+  "uiLanguage.system": "Segui il sistema",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Numeri romani",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Tasti (esempi)"
 }

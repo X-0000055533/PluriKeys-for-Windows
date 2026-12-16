@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainisch (ukrainische Umschrift · System 2010)",
   "symbol.GreekSTEM": "Griechische Buchstaben",
   "symbol.Math": "Mathematische Symbole",
-  "symbol.Special": "Sonderzeichen"
+  "symbol.Special": "Sonderzeichen",
+  "symbol.Roman": "Römische Ziffern",
+  "candidate.romanInputMode": "Eingabemodus für römische Ziffern",
+  "candidate.roman.uppercase": "Große römische Ziffer",
+  "candidate.roman.lowercase": "Kleine römische Ziffer"
 }

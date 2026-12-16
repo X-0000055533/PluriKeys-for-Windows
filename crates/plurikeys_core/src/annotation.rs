@@ -452,6 +452,7 @@ impl LocalizationCatalog {
             "Special" => ("symbol.Special", "Special Symbols"),
             "Math" => ("symbol.Math", "Math Symbols"),
             "GreekSTEM" => ("symbol.GreekSTEM", "Greek Letters"),
+            "Roman" => ("symbol.Roman", "Roman Numerals"),
             _ => ("symbol.Special", symbol_set),
         };
         self.ui_text(ui_locale, key, fallback).to_string()
@@ -478,6 +479,54 @@ impl LocalizationCatalog {
         self.annotation_string(ui_locale, "candidate.greekSTEMInputMode")
             .unwrap_or("Greek letter input mode")
             .to_string()
+    }
+
+    pub fn roman_notice(&self, ui_locale: &str) -> String {
+        self.annotation_string(ui_locale, "candidate.romanInputMode")
+            .unwrap_or("Roman numeral input mode")
+            .to_string()
+    }
+
+    pub fn roman_caption(
+        &self,
+        digits: &str,
+        is_ascii: bool,
+        uppercase: bool,
+        profile_id: &str,
+        ui_locale: &str,
+    ) -> String {
+        let resolved_locale = Self::resolve_display_locale(ui_locale);
+        let prefix = if is_ascii { "[ASCII]" } else { "[Unicode]" };
+        let key = if uppercase { "candidate.roman.uppercase" } else { "candidate.roman.lowercase" };
+        let fallback = if uppercase { "Uppercase Roman numeral" } else { "Lowercase Roman numeral" };
+        let display_meaning = self.annotation_string(resolved_locale.id, key).unwrap_or(fallback);
+
+        if resolved_locale.base_language == "zh" {
+            let shard = match profile_id {
+                "en" => Some("en-US"), "de" => Some("de-DE"), "fr" => Some("fr-FR"),
+                "nl" => Some("nl-NL"), "it" => Some("it-IT"), "es" => Some("es-ES"),
+                "pt" => Some("pt-PT"), "pl" => Some("pl-PL"), "cs" => Some("cs-CZ"),
+                "sk" => Some("sk-SK"), "hu" => Some("hu-HU"), "ro" => Some("ro-RO"),
+                "ru-Cyrl" | "ru-Cyrl-x-anglo" => Some("ru-RU"),
+                "be-Cyrl" => Some("be-BY"),
+                "uk-Cyrl" | "uk-Cyrl-x-kmu55" => Some("uk-UA"),
+                "hr" => Some("hr-HR"), "sr-Latn" => Some("sr-Latn-RS"),
+                "sr-Cyrl" => Some("sr-Cyrl-RS"), "bg-Cyrl" => Some("bg-BG"),
+                "et" => Some("et-EE"), "lv" => Some("lv-LV"), "lt" => Some("lt-LT"),
+                "da" => Some("da-DK"), "no" => Some("nb-NO"), "sv" => Some("sv-SE"),
+                "fi" => Some("fi-FI"), "is" => Some("is-IS"), "sl" => Some("sl-SI"),
+                _ => None,
+            };
+            if let Some(src) = shard
+                .and_then(|s| self.annotation_map(s))
+                .and_then(|m| m.get(key))
+                .map(String::as_str)
+                .filter(|s| !s.is_empty() && *s != display_meaning)
+            {
+                return format!("{prefix} · {src} · {display_meaning} {digits}");
+            }
+        }
+        format!("{prefix} · {display_meaning} {digits}")
     }
 
     /// Exact port of macOS `PreviewSymbolRenderer` preview eligibility rules.

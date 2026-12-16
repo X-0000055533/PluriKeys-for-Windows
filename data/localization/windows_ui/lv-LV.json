@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Ieslēgt vai izslēgt speciālās rakstzīmes",
   "state.disabled": "Izslēgts",
   "state.enabled": "Ieslēgts",
-  "uiLanguage.system": "Atbilstoši sistēmai"
+  "uiLanguage.system": "Atbilstoši sistēmai",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Romiešu cipari",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Taustiņi (piemēri)"
 }

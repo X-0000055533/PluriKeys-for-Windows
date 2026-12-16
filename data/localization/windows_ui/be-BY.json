@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Пераключыць спецыяльныя сімвалы",
   "state.disabled": "Выкл.",
   "state.enabled": "Укл.",
-  "uiLanguage.system": "Як у сістэме"
+  "uiLanguage.system": "Як у сістэме",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Рымскія лічбы",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Клавішы (прыклады)"
 }

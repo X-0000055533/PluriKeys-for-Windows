@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ucraineană (transliterare ucraineană · sistemul din 2010)",
   "symbol.GreekSTEM": "Litere grecești",
   "symbol.Math": "Simboluri matematice",
-  "symbol.Special": "Simboluri speciale"
+  "symbol.Special": "Simboluri speciale",
+  "symbol.Roman": "Cifre romane",
+  "candidate.romanInputMode": "Mod de introducere a cifrelor romane",
+  "candidate.roman.uppercase": "Cifră romană majusculă",
+  "candidate.roman.lowercase": "Cifră romană minusculă"
 }

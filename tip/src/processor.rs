@@ -64,7 +64,7 @@ use crate::factory::{add_dll_ref, install_root_candidates, module_hinstance, pin
 use crate::fp_guard::{com_guard, ffi_guard};
 use crate::ids::{
     CMD_CYCLE_LANGUAGE, CMD_EXTENDED_CHARS, CMD_LANG_BASE, CMD_OPEN_MENU, CMD_OPEN_SETTINGS,
-    CMD_RELOAD_CONFIG, CMD_TOGGLE_GREEK, CMD_TOGGLE_MATH, CMD_TOGGLE_SPECIAL,
+    CMD_RELOAD_CONFIG, CMD_TOGGLE_GREEK, CMD_TOGGLE_MATH, CMD_TOGGLE_ROMAN, CMD_TOGGLE_SPECIAL,
     GUID_LANGBAR_LANG_BTN, GUID_LANGBAR_MENU_BTN, IDI_CONFIG, IDI_MAIN_DARK, IDI_MAIN_LIGHT,
 };
 use crate::key_map::{
@@ -1143,6 +1143,11 @@ impl ProcessorState {
                     let _ = self.session.toggle_greek_stem();
                 }
             }
+            CMD_TOGGLE_ROMAN => {
+                if !self.session.is_extended_mode() {
+                    let _ = self.session.toggle_roman_numerals();
+                }
+            }
             CMD_RELOAD_CONFIG => {
                 self.session.reload_config();
                 self.update_overlay_locales();
@@ -1264,6 +1269,12 @@ impl ProcessorState {
             id: CMD_TOGGLE_GREEK,
             label: catalog.symbol_set_name("GreekSTEM", loc),
             checked: cfg.greek_stem_enabled,
+            disabled: is_ext,
+        });
+        entries.push(MenuEntry::Item {
+            id: CMD_TOGGLE_ROMAN,
+            label: catalog.symbol_set_name("Roman", loc),
+            checked: cfg.roman_numerals_enabled,
             disabled: is_ext,
         });
         entries.push(MenuEntry::Separator);

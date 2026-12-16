@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainska (ukrainsk romanisering · 2010 års system)",
   "symbol.GreekSTEM": "Grekiska bokstäver",
   "symbol.Math": "Matematiska symboler",
-  "symbol.Special": "Specialtecken"
+  "symbol.Special": "Specialtecken",
+  "symbol.Roman": "Romerska siffror",
+  "candidate.romanInputMode": "Inmatningsläge för romerska siffror",
+  "candidate.roman.uppercase": "Stor romersk siffra",
+  "candidate.roman.lowercase": "Liten romersk siffra"
 }

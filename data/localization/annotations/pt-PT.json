@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ucraniano (romanização ucraniana · sistema de 2010)",
   "symbol.GreekSTEM": "Letras gregas",
   "symbol.Math": "Símbolos matemáticos",
-  "symbol.Special": "Símbolos especiais"
+  "symbol.Special": "Símbolos especiais",
+  "symbol.Roman": "Algarismos romanos",
+  "candidate.romanInputMode": "Modo de entrada de algarismos romanos",
+  "candidate.roman.uppercase": "Algarismo romano maiúsculo",
+  "candidate.roman.lowercase": "Algarismo romano minúsculo"
 }

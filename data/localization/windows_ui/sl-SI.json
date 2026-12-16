@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Vklopi ali izklopi posebne znake",
   "state.disabled": "Izklopljeno",
   "state.enabled": "Vklopljeno",
-  "uiLanguage.system": "Sledi sistemu"
+  "uiLanguage.system": "Sledi sistemu",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Rimske številke",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Tipke (primeri)"
 }

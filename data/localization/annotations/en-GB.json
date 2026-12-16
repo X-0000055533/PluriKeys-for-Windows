@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainian (Ukrainian Romanisation · 2010 Scheme)",
   "symbol.GreekSTEM": "Greek Letters",
   "symbol.Math": "Math Symbols",
-  "symbol.Special": "Special Symbols"
+  "symbol.Special": "Special Symbols",
+  "symbol.Roman": "Roman Numerals",
+  "candidate.romanInputMode": "Roman numeral input mode",
+  "candidate.roman.uppercase": "Uppercase Roman numeral",
+  "candidate.roman.lowercase": "Lowercase Roman numeral"
 }

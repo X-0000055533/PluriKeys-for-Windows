@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukraina (ukrainan romanisointi · vuoden 2010 järjestelmä)",
   "symbol.GreekSTEM": "Kreikkalaiset kirjaimet",
   "symbol.Math": "Matemaattiset symbolit",
-  "symbol.Special": "Erikoismerkit"
+  "symbol.Special": "Erikoismerkit",
+  "symbol.Roman": "Roomalaiset numerot",
+  "candidate.romanInputMode": "Roomalaisten numeroiden syöttötila",
+  "candidate.roman.uppercase": "Iso roomalainen numero",
+  "candidate.roman.lowercase": "Pieni roomalainen numero"
 }

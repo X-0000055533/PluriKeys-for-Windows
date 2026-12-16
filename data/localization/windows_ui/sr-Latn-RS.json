@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Uključi ili isključi specijalne simbole",
   "state.disabled": "Isključeno",
   "state.enabled": "Uključeno",
-  "uiLanguage.system": "Prati sistem"
+  "uiLanguage.system": "Prati sistem",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Rimski brojevi",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Tasteri (primeri)"
 }

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Украинский (украинская транслитерация · система 2010 года)",
   "symbol.GreekSTEM": "Греческие буквы",
   "symbol.Math": "Математические символы",
-  "symbol.Special": "Специальные символы"
+  "symbol.Special": "Специальные символы",
+  "symbol.Roman": "Римские цифры",
+  "candidate.romanInputMode": "Режим ввода римских цифр",
+  "candidate.roman.uppercase": "Прописная римская цифра",
+  "candidate.roman.lowercase": "Строчная римская цифра"
 }

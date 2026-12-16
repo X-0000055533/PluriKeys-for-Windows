@@ -3119,6 +3119,211 @@
       "example": "~/Documents",
       "name": "波浪號",
       "note": "ASCII 字元（U+007E）；在類 Unix 系統路徑中常表示用戶主目錄。"
+    },
+    "Roman/2160": {
+      "example": "Ⅰ",
+      "name": "羅馬數字 1",
+      "note": "大寫 1"
+    },
+    "Roman/2161": {
+      "example": "Ⅱ",
+      "name": "羅馬數字 2",
+      "note": "大寫 2"
+    },
+    "Roman/2162": {
+      "example": "Ⅲ",
+      "name": "羅馬數字 3",
+      "note": "大寫 3"
+    },
+    "Roman/2163": {
+      "example": "Ⅳ",
+      "name": "羅馬數字 4",
+      "note": "大寫 4"
+    },
+    "Roman/2164": {
+      "example": "Ⅴ",
+      "name": "羅馬數字 5",
+      "note": "大寫 5"
+    },
+    "Roman/2165": {
+      "example": "Ⅵ",
+      "name": "羅馬數字 6",
+      "note": "大寫 6"
+    },
+    "Roman/2166": {
+      "example": "Ⅶ",
+      "name": "羅馬數字 7",
+      "note": "大寫 7"
+    },
+    "Roman/2167": {
+      "example": "Ⅷ",
+      "name": "羅馬數字 8",
+      "note": "大寫 8"
+    },
+    "Roman/2168": {
+      "example": "Ⅸ",
+      "name": "羅馬數字 9",
+      "note": "大寫 9"
+    },
+    "Roman/2169": {
+      "example": "Ⅹ",
+      "name": "羅馬數字 10",
+      "note": "大寫 10"
+    },
+    "Roman/216A": {
+      "example": "Ⅺ",
+      "name": "羅馬數字 11",
+      "note": "大寫 11"
+    },
+    "Roman/216B": {
+      "example": "Ⅻ",
+      "name": "羅馬數字 12",
+      "note": "大寫 12"
+    },
+    "Roman/216C": {
+      "example": "Ⅼ",
+      "name": "羅馬數字 50",
+      "note": "大寫 50"
+    },
+    "Roman/216D": {
+      "example": "Ⅽ",
+      "name": "羅馬數字 100",
+      "note": "大寫 100"
+    },
+    "Roman/216E": {
+      "example": "Ⅾ",
+      "name": "羅馬數字 500",
+      "note": "大寫 500"
+    },
+    "Roman/216F": {
+      "example": "Ⅿ",
+      "name": "羅馬數字 1000",
+      "note": "大寫 1000"
+    },
+    "Roman/2170": {
+      "example": "ⅰ",
+      "name": "小寫羅馬數字 1",
+      "note": "小寫 1"
+    },
+    "Roman/2171": {
+      "example": "ⅱ",
+      "name": "小寫羅馬數字 2",
+      "note": "小寫 2"
+    },
+    "Roman/2172": {
+      "example": "ⅲ",
+      "name": "小寫羅馬數字 3",
+      "note": "小寫 3"
+    },
+    "Roman/2173": {
+      "example": "ⅳ",
+      "name": "小寫羅馬數字 4",
+      "note": "小寫 4"
+    },
+    "Roman/2174": {
+      "example": "ⅴ",
+      "name": "小寫羅馬數字 5",
+      "note": "小寫 5"
+    },
+    "Roman/2175": {
+      "example": "ⅵ",
+      "name": "小寫羅馬數字 6",
+      "note": "小寫 6"
+    },
+    "Roman/2176": {
+      "example": "ⅶ",
+      "name": "小寫羅馬數字 7",
+      "note": "小寫 7"
+    },
+    "Roman/2177": {
+      "example": "ⅷ",
+      "name": "小寫羅馬數字 8",
+      "note": "小寫 8"
+    },
+    "Roman/2178": {
+      "example": "ⅸ",
+      "name": "小寫羅馬數字 9",
+      "note": "小寫 9"
+    },
+    "Roman/2179": {
+      "example": "ⅹ",
+      "name": "小寫羅馬數字 10",
+      "note": "小寫 10"
+    },
+    "Roman/217A": {
+      "example": "ⅺ",
+      "name": "小寫羅馬數字 11",
+      "note": "小寫 11"
+    },
+    "Roman/217B": {
+      "example": "ⅻ",
+      "name": "小寫羅馬數字 12",
+      "note": "小寫 12"
+    },
+    "Roman/217C": {
+      "example": "ⅼ",
+      "name": "小寫羅馬數字 50",
+      "note": "小寫 50"
+    },
+    "Roman/217D": {
+      "example": "ⅽ",
+      "name": "小寫羅馬數字 100",
+      "note": "小寫 100"
+    },
+    "Roman/217E": {
+      "example": "ⅾ",
+      "name": "小寫羅馬數字 500",
+      "note": "小寫 500"
+    },
+    "Roman/217F": {
+      "example": "ⅿ",
+      "name": "小寫羅馬數字 1000",
+      "note": "小寫 1000"
+    },
+    "Roman/2180": {
+      "example": "ↀ",
+      "name": "古羅馬數字 1000 (ↀ)",
+      "note": "古體 1000"
+    },
+    "Roman/2181": {
+      "example": "ↁ",
+      "name": "古羅馬數字 5000",
+      "note": "古體 5000"
+    },
+    "Roman/2182": {
+      "example": "ↂ",
+      "name": "古羅馬數字 10000",
+      "note": "古體 10000"
+    },
+    "Roman/2183": {
+      "example": "Ↄ",
+      "name": "羅馬數字反寫 C",
+      "note": "克勞狄反西格瑪"
+    },
+    "Roman/2184": {
+      "example": "ↄ",
+      "name": "小寫反寫 C",
+      "note": "小寫克勞狄反西格瑪"
+    },
+    "Roman/2185": {
+      "example": "ↅ",
+      "name": "羅馬數字 6 晚期體",
+      "note": "晚期 6"
+    },
+    "Roman/2186": {
+      "example": "ↆ",
+      "name": "羅馬數字 50 早期體",
+      "note": "早期 50"
+    },
+    "Roman/2187": {
+      "example": "ↇ",
+      "name": "古羅馬數字 50000",
+      "note": "古體 50000"
+    },
+    "Roman/2188": {
+      "example": "ↈ",
+      "name": "古羅馬數字 100000",
+      "note": "古體 100000"
     }
   },
   "configurationId": "extendedCharacters",

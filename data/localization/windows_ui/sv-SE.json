@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Växla specialtecken på/av",
   "state.disabled": "Av",
   "state.enabled": "På",
-  "uiLanguage.system": "Följ systemet"
+  "uiLanguage.system": "Följ systemet",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Romerska siffror",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Tangenter (exempel)"
 }

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainsk (ukrainsk romanisering · 2010-systemet)",
   "symbol.GreekSTEM": "Greske bokstaver",
   "symbol.Math": "Matematiske symboler",
-  "symbol.Special": "Spesialtegn"
+  "symbol.Special": "Spesialtegn",
+  "symbol.Roman": "Romertall",
+  "candidate.romanInputMode": "Inndatamodus for romertall",
+  "candidate.roman.uppercase": "Stort romertall",
+  "candidate.roman.lowercase": "Lite romertall"
 }

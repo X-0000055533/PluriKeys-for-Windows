@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukraiņu (ukraiņu romanizācija · 2010. gada sistēma)",
   "symbol.GreekSTEM": "Grieķu burti",
   "symbol.Math": "Matemātiskie simboli",
-  "symbol.Special": "Speciālās rakstzīmes"
+  "symbol.Special": "Speciālās rakstzīmes",
+  "symbol.Roman": "Romiešu cipari",
+  "candidate.romanInputMode": "Romiešu ciparu ievades režīms",
+  "candidate.roman.uppercase": "Lielais romiešu cipars",
+  "candidate.roman.lowercase": "Mazais romiešu cipars"
 }

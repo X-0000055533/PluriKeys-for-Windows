@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Activer/désactiver les symboles spéciaux",
   "state.disabled": "Désactivé",
   "state.enabled": "Activé",
-  "uiLanguage.system": "Suivre le système"
+  "uiLanguage.system": "Suivre le système",
+  "settings.roman.cardDetail": "Tapez | suivi de 1–3999 pour convertir en chiffres romains Unicode ou ASCII.",
+  "settings.guide.romanMode": "Chiffres romains",
+  "settings.guide.romanIntro": "Tapez | suivi des chiffres 1–3999 pour convertir en chiffres romains (Unicode précomposé 1–12 privilégié, avec variantes ASCII).",
+  "settings.guide.romanKeyColumn": "Touches (exemples)"
 }

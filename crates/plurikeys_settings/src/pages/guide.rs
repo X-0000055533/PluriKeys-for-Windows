@@ -134,6 +134,7 @@ pub(super) fn paint_guide_page(
             .to_string(),
         loc_cat.symbol_set_name("Math", loc),
         loc_cat.symbol_set_name("Special", loc),
+        loc_cat.ui_text(loc, "settings.guide.romanMode", "Roman Numerals").to_string(),
     ];
     let tab_h = 30.0;
     canvas.fill_rect(
@@ -551,7 +552,7 @@ pub(super) fn paint_guide_page(
             viewport,
             scroll_y,
             scroll_x,
-            state.guide_mode == 2,
+            state.guide_mode,
         )?
     };
     pop_clip(canvas);
@@ -1271,7 +1272,7 @@ fn paint_global_symbol_guide_body(
     vp: RectF,
     scroll_y: f32,
     scroll_x: f32,
-    is_math: bool,
+    guide_mode: usize,
 ) -> Result<(f32, f32)> {
     let loc = state.locale_id();
     let loc_cat = LocalizationCatalog::global();
@@ -1283,10 +1284,10 @@ fn paint_global_symbol_guide_body(
 
     let intro = loc_cat.ui_text(
         loc,
-        if is_math {
-            "settings.stem.detail"
-        } else {
-            "settings.special.detail"
+        match guide_mode {
+            2 => "settings.stem.detail",
+            4 => "settings.guide.romanIntro",
+            _ => "settings.special.detail",
         },
         "",
     );
@@ -1302,13 +1303,17 @@ fn paint_global_symbol_guide_body(
         pal.text_secondary,
     )? + 10.0;
 
-    let list = if is_math {
-        InputGuideCatalog::math_mappings()
-    } else {
-        InputGuideCatalog::special_mappings()
+    let list = match guide_mode {
+        2 => InputGuideCatalog::math_mappings(),
+        4 => InputGuideCatalog::roman_mappings(),
+        _ => InputGuideCatalog::special_mappings(),
     };
 
-    let hdr_key = loc_cat.ui_text(loc, "settings.guide.keyColumn", "Keys");
+    let hdr_key = if guide_mode == 4 {
+        loc_cat.ui_text(loc, "settings.guide.romanKeyColumn", "Keys (examples)")
+    } else {
+        loc_cat.ui_text(loc, "settings.guide.keyColumn", "Keys")
+    };
     let hdr_out = loc_cat.ui_text(loc, "settings.guide.outputColumn", "Output");
     let hdr_sym = loc_cat.ui_text(loc, "settings.guide.symbolNameColumn", "Symbol name");
 
@@ -1318,7 +1323,7 @@ fn paint_global_symbol_guide_body(
             .0
             + 8.0,
     );
-    let out_w = 66.0f32.max(
+    let mut out_w = (if guide_mode == 4 { 112.0f32 } else { 66.0f32 }).max(
         canvas
             .measure_line(hdr_out, FONT_UI, 11.6, FontWeightKind::SemiBold)?
             .0
@@ -1332,20 +1337,29 @@ fn paint_global_symbol_guide_body(
     let annotations: Vec<String> = list
         .iter()
         .map(|m| {
-            loc_cat
-                .format_candidate(
-                    &InputCandidate::new(m.output.clone(), None),
-                    en_prof,
-                    loc,
-                    GreekMnemonicStyle::English,
-                )
-                .annotation
-                .unwrap_or_default()
+            if guide_mode == 4 {
+                {
+                    let mut parts = m.source_hint.as_deref().unwrap_or("").split('|');
+                    let digits = parts.next().unwrap_or("");
+                    let is_ascii = parts.next() == Some("a");
+                    let uppercase = parts.next() != Some("l");
+                    loc_cat.roman_caption(digits, is_ascii, uppercase, &state.config.active_language, loc)
+                }
+            } else {
+                loc_cat
+                    .format_candidate(&InputCandidate::new(m.output.clone(), None), en_prof, loc, GreekMnemonicStyle::English)
+                    .annotation
+                    .unwrap_or_default()
+            }
         })
         .collect();
     for (m, ann) in list.iter().zip(annotations.iter()) {
         let (kw, _) = canvas.measure_line(&m.keys, FONT_MONO, 13.0, FontWeightKind::SemiBold)?;
         key_w = key_w.max(kw.ceil() + 10.0);
+        if guide_mode == 4 {
+            let (ow, _) = canvas.measure_line(&m.output, FONT_UI, 14.0, FontWeightKind::Regular)?;
+            out_w = out_w.max(ow.ceil() + 12.0);
+        }
         if !ann.is_empty() {
             let (aw, _) = canvas.measure_line(ann, FONT_UI, 12.6, FontWeightKind::Regular)?;
             sym_w = sym_w.max(aw.ceil() + 12.0);
@@ -1438,7 +1452,7 @@ fn paint_global_symbol_guide_body(
         cy += row_h;
     }
 
-    if !is_math {
+    if guide_mode == 3 {
         let note = loc_cat.ui_text(loc, "settings.guide.numeroNote", "");
         cy += 8.0
             + canvas.draw_spaced_wrapped_text(

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainien (translittération ukrainienne · système de 2010)",
   "symbol.GreekSTEM": "Lettres grecques",
   "symbol.Math": "Symboles mathématiques",
-  "symbol.Special": "Symboles spéciaux"
+  "symbol.Special": "Symboles spéciaux",
+  "symbol.Roman": "Chiffres romains",
+  "candidate.romanInputMode": "Mode de saisie des chiffres romains",
+  "candidate.roman.uppercase": "Chiffre romain majuscule",
+  "candidate.roman.lowercase": "Chiffre romain minuscule"
 }

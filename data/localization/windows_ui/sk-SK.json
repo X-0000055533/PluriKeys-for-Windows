@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Prepnúť špeciálne symboly",
   "state.disabled": "Vypnuté",
   "state.enabled": "Zapnuté",
-  "uiLanguage.system": "Podľa systému"
+  "uiLanguage.system": "Podľa systému",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Rímske číslice",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Klávesy (príklady)"
 }

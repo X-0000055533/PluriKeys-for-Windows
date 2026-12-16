@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrajinština (ukrajinský přepis · systém 2010)",
   "symbol.GreekSTEM": "Řecká písmena",
   "symbol.Math": "Matematické symboly",
-  "symbol.Special": "Speciální znaky"
+  "symbol.Special": "Speciální znaky",
+  "symbol.Roman": "Římské číslice",
+  "candidate.romanInputMode": "Režim zadávání římských číslic",
+  "candidate.roman.uppercase": "Velká římská číslice",
+  "candidate.roman.lowercase": "Malá římská číslice"
 }

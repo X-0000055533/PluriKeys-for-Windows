@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Oekraïens (Oekraïense romanisering · schema 2010)",
   "symbol.GreekSTEM": "Griekse letters",
   "symbol.Math": "Wiskundige symbolen",
-  "symbol.Special": "Speciale symbolen"
+  "symbol.Special": "Speciale symbolen",
+  "symbol.Roman": "Romeinse cijfers",
+  "candidate.romanInputMode": "Invoermodus voor Romeinse cijfers",
+  "candidate.roman.uppercase": "Romeins cijfer (hoofdletters)",
+  "candidate.roman.lowercase": "Romeins cijfer (kleine letters)"
 }

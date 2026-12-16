@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "烏克蘭語（本土轉寫 · 2010 式）",
   "symbol.GreekSTEM": "希臘字母",
   "symbol.Math": "數學符號",
-  "symbol.Special": "特殊符號"
+  "symbol.Special": "特殊符號",
+  "symbol.Roman": "羅馬數字",
+  "candidate.romanInputMode": "已進入羅馬數字輸入模式",
+  "candidate.roman.uppercase": "大寫羅馬字母",
+  "candidate.roman.lowercase": "小寫羅馬字母"
 }

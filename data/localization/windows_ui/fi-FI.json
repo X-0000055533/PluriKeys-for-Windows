@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Ota erikoismerkit käyttöön tai pois käytöstä",
   "state.disabled": "Pois",
   "state.enabled": "Päällä",
-  "uiLanguage.system": "Noudata järjestelmää"
+  "uiLanguage.system": "Noudata järjestelmää",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Roomalaiset numerot",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Näppäimet (esimerkit)"
 }

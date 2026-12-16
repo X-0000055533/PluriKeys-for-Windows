@@ -2999,6 +2999,211 @@
       "example": "~/Documents",
       "name": "Tylda",
       "note": "Znak ASCII U+007E; w ścieżkach systemów uniksowych ~ zwykle oznacza katalog domowy."
+    },
+    "Roman/2160": {
+      "example": "Ⅰ",
+      "name": "Roman numeral one",
+      "note": "value 1 (uppercase)"
+    },
+    "Roman/2161": {
+      "example": "Ⅱ",
+      "name": "Roman numeral two",
+      "note": "value 2 (uppercase)"
+    },
+    "Roman/2162": {
+      "example": "Ⅲ",
+      "name": "Roman numeral three",
+      "note": "value 3 (uppercase)"
+    },
+    "Roman/2163": {
+      "example": "Ⅳ",
+      "name": "Roman numeral four",
+      "note": "value 4 (uppercase)"
+    },
+    "Roman/2164": {
+      "example": "Ⅴ",
+      "name": "Roman numeral five",
+      "note": "value 5 (uppercase)"
+    },
+    "Roman/2165": {
+      "example": "Ⅵ",
+      "name": "Roman numeral six",
+      "note": "value 6 (uppercase)"
+    },
+    "Roman/2166": {
+      "example": "Ⅶ",
+      "name": "Roman numeral seven",
+      "note": "value 7 (uppercase)"
+    },
+    "Roman/2167": {
+      "example": "Ⅷ",
+      "name": "Roman numeral eight",
+      "note": "value 8 (uppercase)"
+    },
+    "Roman/2168": {
+      "example": "Ⅸ",
+      "name": "Roman numeral nine",
+      "note": "value 9 (uppercase)"
+    },
+    "Roman/2169": {
+      "example": "Ⅹ",
+      "name": "Roman numeral ten",
+      "note": "value 10 (uppercase)"
+    },
+    "Roman/216A": {
+      "example": "Ⅺ",
+      "name": "Roman numeral eleven",
+      "note": "value 11 (uppercase)"
+    },
+    "Roman/216B": {
+      "example": "Ⅻ",
+      "name": "Roman numeral twelve",
+      "note": "value 12 (uppercase)"
+    },
+    "Roman/216C": {
+      "example": "Ⅼ",
+      "name": "Roman numeral fifty",
+      "note": "value 50 (uppercase)"
+    },
+    "Roman/216D": {
+      "example": "Ⅽ",
+      "name": "Roman numeral one hundred",
+      "note": "value 100 (uppercase)"
+    },
+    "Roman/216E": {
+      "example": "Ⅾ",
+      "name": "Roman numeral five hundred",
+      "note": "value 500 (uppercase)"
+    },
+    "Roman/216F": {
+      "example": "Ⅿ",
+      "name": "Roman numeral one thousand",
+      "note": "value 1000 (uppercase)"
+    },
+    "Roman/2170": {
+      "example": "ⅰ",
+      "name": "Small Roman numeral one",
+      "note": "value 1 (lowercase)"
+    },
+    "Roman/2171": {
+      "example": "ⅱ",
+      "name": "Small Roman numeral two",
+      "note": "value 2 (lowercase)"
+    },
+    "Roman/2172": {
+      "example": "ⅲ",
+      "name": "Small Roman numeral three",
+      "note": "value 3 (lowercase)"
+    },
+    "Roman/2173": {
+      "example": "ⅳ",
+      "name": "Small Roman numeral four",
+      "note": "value 4 (lowercase)"
+    },
+    "Roman/2174": {
+      "example": "ⅴ",
+      "name": "Small Roman numeral five",
+      "note": "value 5 (lowercase)"
+    },
+    "Roman/2175": {
+      "example": "ⅵ",
+      "name": "Small Roman numeral six",
+      "note": "value 6 (lowercase)"
+    },
+    "Roman/2176": {
+      "example": "ⅶ",
+      "name": "Small Roman numeral seven",
+      "note": "value 7 (lowercase)"
+    },
+    "Roman/2177": {
+      "example": "ⅷ",
+      "name": "Small Roman numeral eight",
+      "note": "value 8 (lowercase)"
+    },
+    "Roman/2178": {
+      "example": "ⅸ",
+      "name": "Small Roman numeral nine",
+      "note": "value 9 (lowercase)"
+    },
+    "Roman/2179": {
+      "example": "ⅹ",
+      "name": "Small Roman numeral ten",
+      "note": "value 10 (lowercase)"
+    },
+    "Roman/217A": {
+      "example": "ⅺ",
+      "name": "Small Roman numeral eleven",
+      "note": "value 11 (lowercase)"
+    },
+    "Roman/217B": {
+      "example": "ⅻ",
+      "name": "Small Roman numeral twelve",
+      "note": "value 12 (lowercase)"
+    },
+    "Roman/217C": {
+      "example": "ⅼ",
+      "name": "Small Roman numeral fifty",
+      "note": "value 50 (lowercase)"
+    },
+    "Roman/217D": {
+      "example": "ⅽ",
+      "name": "Small Roman numeral one hundred",
+      "note": "value 100 (lowercase)"
+    },
+    "Roman/217E": {
+      "example": "ⅾ",
+      "name": "Small Roman numeral five hundred",
+      "note": "value 500 (lowercase)"
+    },
+    "Roman/217F": {
+      "example": "ⅿ",
+      "name": "Small Roman numeral one thousand",
+      "note": "value 1000 (lowercase)"
+    },
+    "Roman/2180": {
+      "example": "ↀ",
+      "name": "Roman numeral one thousand C D",
+      "note": "archaic 1000"
+    },
+    "Roman/2181": {
+      "example": "ↁ",
+      "name": "Roman numeral five thousand",
+      "note": "archaic 5000"
+    },
+    "Roman/2182": {
+      "example": "ↂ",
+      "name": "Roman numeral ten thousand",
+      "note": "archaic 10000"
+    },
+    "Roman/2183": {
+      "example": "Ↄ",
+      "name": "Roman numeral reversed one hundred",
+      "note": "Claudian antisigma"
+    },
+    "Roman/2184": {
+      "example": "ↄ",
+      "name": "Small letter reversed C",
+      "note": "lowercase Claudian antisigma"
+    },
+    "Roman/2185": {
+      "example": "ↅ",
+      "name": "Roman numeral six late form",
+      "note": "late form of 6"
+    },
+    "Roman/2186": {
+      "example": "ↆ",
+      "name": "Roman numeral fifty early form",
+      "note": "early form of 50"
+    },
+    "Roman/2187": {
+      "example": "ↇ",
+      "name": "Roman numeral fifty thousand",
+      "note": "archaic 50000"
+    },
+    "Roman/2188": {
+      "example": "ↈ",
+      "name": "Roman numeral one hundred thousand",
+      "note": "archaic 100000"
     }
   },
   "configurationId": "extendedCharacters",

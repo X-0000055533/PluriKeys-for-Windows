@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Украінская (раманізацыя · схема 2010 года)",
   "symbol.GreekSTEM": "Грэчаскія літары",
   "symbol.Math": "Матэматычныя сімвалы",
-  "symbol.Special": "Спецыяльныя сімвалы"
+  "symbol.Special": "Спецыяльныя сімвалы",
+  "symbol.Roman": "Рымскія лічбы",
+  "candidate.romanInputMode": "Рэжым уводу рымскіх лічбаў",
+  "candidate.roman.uppercase": "Вялікая рымская лічба",
+  "candidate.roman.lowercase": "Малая рымская лічба"
 }

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "乌克兰语（本土转写 · 2010 式）",
   "symbol.GreekSTEM": "希腊字母",
   "symbol.Math": "数学符号",
-  "symbol.Special": "特殊符号"
+  "symbol.Special": "特殊符号",
+  "symbol.Roman": "罗马数字",
+  "candidate.romanInputMode": "已进入罗马数字输入模式",
+  "candidate.roman.uppercase": "大写罗马字母",
+  "candidate.roman.lowercase": "小写罗马字母"
 }

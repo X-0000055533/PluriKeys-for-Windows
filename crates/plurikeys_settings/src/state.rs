@@ -76,6 +76,7 @@ pub enum UiAction {
     ToggleSpecial,
     ToggleMath,
     ToggleGreekStem,
+    ToggleRomanNumerals,
     SetGreekStyle(GreekMnemonicStyle),
     // Input Guide
     SetGuideMode(usize),
@@ -562,6 +563,12 @@ impl AppState {
                     self.save_config();
                 }
             }
+            UiAction::ToggleRomanNumerals => {
+                if !self.is_extended_active() {
+                    self.config.roman_numerals_enabled = !self.config.roman_numerals_enabled;
+                    self.save_config();
+                }
+            }
             UiAction::SetGreekStyle(style) => {
                 if !self.is_extended_active() && self.config.active_language != "en" {
                     self.config.greek_mnemonic_style = style;
@@ -569,7 +576,7 @@ impl AppState {
                 }
             }
             UiAction::SetGuideMode(mode) => {
-                let m = mode.min(3);
+                let m = mode.min(4);
                 if m != self.guide_mode {
                     if m == 1 {
                         let profiles = &ProfileCatalog::global().profiles;

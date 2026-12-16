@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrajinščina (ukrajinska romanizacija · sistem iz leta 2010)",
   "symbol.GreekSTEM": "Grške črke",
   "symbol.Math": "Matematični simboli",
-  "symbol.Special": "Posebni znaki"
+  "symbol.Special": "Posebni znaki",
+  "symbol.Roman": "Rimske številke",
+  "candidate.romanInputMode": "Način vnosa rimskih številk",
+  "candidate.roman.uppercase": "Velika rimska številka",
+  "candidate.roman.lowercase": "Mala rimska številka"
 }

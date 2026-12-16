@@ -4,7 +4,7 @@
 
 **PluriKeys for Windows** is a native Windows Text Services Framework (TSF) input method written in pure Rust for multilingual typing, editorial typography, and STEM symbol entry, ported with full functional parity from macOS `PluriKeys`.
 
-Instead of juggling dozens of physical keyboard layouts, you can use a single standard US QWERTY keyboard with one consistent input model to type across **30 European and Cyrillic writing profiles**, **editorial quotation marks, dashes, and non-breaking spaces**, **Greek and mathematical symbols**, and **776 extended Unicode characters**. PluriKeys runs with **zero WebView2, zero network access, and zero telemetry**, and bundles a curated printing-style open-source font stack loaded privately in-process.
+Instead of juggling dozens of physical keyboard layouts, you can use a single standard US QWERTY keyboard with one consistent input model to type across **30 European and Cyrillic writing profiles**, **editorial quotation marks, dashes, and non-breaking spaces**, **Greek and mathematical symbols**, **Roman numeral conversion**, and **817 extended Unicode characters**. PluriKeys runs with **zero WebView2, zero network access, and zero telemetry**, and bundles a curated printing-style open-source font stack loaded privately in-process.
 
 ## Screenshots
 
@@ -44,20 +44,21 @@ PluriKeys provides editorial punctuation and currency menus out of the box (with
 - **Regional Display Overrides**: Dedicated regional distinctions for `de-CH`, `fr-CA`, `en-GB`, `es-419`, and `pt-BR`.
 - **Optional Special Symbols Toggle**: When enabled in Settings Center, adds quick entry for the section sign (`§`), numero sign (`№`), copyright and registered/trademark symbols (`©` / `®` / `™`), and five directional arrows.
 
-### 3. STEM Input (Greek Alphabet & Math Symbols)
+### 3. STEM Input (Greek Alphabet, Math Symbols & Roman Numerals)
 
 Type standard Unicode scientific symbols in any Windows application (Word, browsers, Notepad, Terminal) without switching tools:
 
 - **Greek Mnemonics**: Supports both **English mnemonics** (`\alpha` → `α`, `\pi` → `π`, `\Omega` → `Ω`) and all **672 native localized mnemonics** across Cyrillic and European languages (`\hama` → `γ`, `\ljambda` → `λ`, `\ameha` → `ω`, `\my` → `μ`), with strict case discipline and automatic commit on non-matching input.
 - **Math Operator Shortcuts**: Quick sequences such as `!=` (≠), `<=` (≤), `>=` (≥), `->` (→), `+-` (±), `/0` (∅), and `inf` (∞).
+- **Roman Numeral Conversion (`|`)**: Type `|` in any standard writing profile followed by `1–3999` to convert Arabic numerals into Roman numerals in real time. Prefers precomposed Unicode forms for `1–12` (e.g., `|12` → `Ⅻ`, `|2026` → `ⅯⅯⅩⅩⅥ`) and lists all four candidates (Unicode upper/lower and ASCII upper/lower) with `[Unicode]` / `[ASCII]` localized captions; pressing Space or Enter right after a bare `|` passes through normally.
 
-### 4. 776 Extended Characters & Two-Pane Cascade View
+### 4. 817 Extended Characters & Two-Pane Cascade View
 
 Switch to **Extended Characters** whenever you need rare Latin letters, historical forms, superscripts/subscripts, arrows, or technical symbols:
 
 - **5-Column Metadata Table**: Displays `Character · Name · Common languages · Notes · Examples`, localized across all 36 display locales.
 - **Titlecase Digraph Classification**: Accurately separates titlecase digraphs from uppercase forms (`Dz` → `ǅ/ǲ` vs `DZ` → `Ǆ/Ǳ`).
-- **Two-Pane `` ` `` Cascade Browser**: Press backtick (`` ` ``) to open a category-and-item two-pane cascade view browsing all 776 characters by chapter.
+- **Two-Pane `` ` `` Cascade Browser**: Press backtick (`` ` ``) to open a category-and-item two-pane cascade view browsing all 817 characters by chapter (including the new **Math Symbols · Roman Numerals** category covering all 41 Unicode Roman numerals `U+2160–U+2188`, archaic forms included).
 - **30fps Overflow Marquee**: Long annotations or examples on the selected row smoothly scroll within their clipped cell bounds.
 
 ### 5. Native Direct2D Settings Center & Live Hot-Reload
@@ -65,8 +66,8 @@ Switch to **Extended Characters** whenever you need rare Latin letters, historic
 The standalone Light-mode `plurikeys_settings.exe` (Direct2D / DirectWrite / DirectComposition, Per-Monitor DPI v2, single-instance activation) is organized into **4 core sections**:
 
 1. **Languages**: Enable/disable writing profiles, reorder the `Ctrl + Shift` cycle list, and click or double-click to activate immediately.
-2. **Symbols & STEM**: Manage the optional Special Symbols toggle (`§`, `№`, copyright/trademark signs, and five directional arrows), Math and Greek toggles, English/Native mnemonic style, plus `Ctrl + Shift` quick-tap, on-screen HUD, and custom shortcut recorders with `Win+Space` and European `AltGr` conflict guards.
-3. **Input Guide**: 4-segment interactive reference (`Languages`, `Greek`, `Math`, `Special`) with live search, `Common`/`All` and case filters, 7 Cyrillic transliteration history essays with official legislation references, and paginated Extended Characters browsing.
+2. **Symbols & STEM**: Manage the optional Special Symbols toggle (`§`, `№`, copyright/trademark signs, and five directional arrows), Math, Greek, and Roman Numerals toggles, English/Native mnemonic style, plus `Ctrl + Shift` quick-tap, on-screen HUD, and custom shortcut recorders with `Win+Space` and European `AltGr` conflict guards.
+3. **Input Guide**: 5-segment interactive reference (`Languages`, `Greek`, `Math`, `Special`, `Roman Numerals`) with live search, `Common`/`All` and case filters, 7 Cyrillic transliteration history essays with official legislation references, and paginated 817-item Extended Characters browsing.
 4. **Display & About**: `Follow System` plus all **36 display locales** (`zh-Hans`, `zh-Hant`, and 34 European/American regional locales, updating both UI strings and candidate annotations immediately), along with bilingual acknowledgements, open-source/font licenses, and a built-in Diagnostics sheet.
 
 - **Live Config Hot-Reload**: Changes saved in Settings Center take effect on the very next keystroke without restarting apps or signing out.
@@ -83,7 +84,7 @@ PluriKeys bundles a trimmed, metric-normalized SIL OFL 1.1 font stack loaded pri
   - `Frex Sans GB`: Simplified-only Hanzi (zero overlap with TC, matching inktrap printing aesthetics);
   - `IBM Plex Sans JP`: full Japanese Kana and JP-only Shinjitai Kanji (zero overlap with TC/GB).
 - **High-Contrast Candidate Hierarchy**: Candidate glyphs render in native **`SemiBold (600)`** against `Regular (400)` annotations and shortcut hints for effortless scanning without thickening diacritics.
-- **Extended Symbol Coverage**: `Noto Sans Supplement`, `Noto Sans Math`, `Noto Sans Symbols`, and `Noto Sans Symbols 2`.
+- **Extended Symbol Coverage**: `Noto Sans Supplement` (including `U+2184` `ↄ`), `Noto Sans Math`, `Noto Sans Symbols`, and `Noto Sans Symbols 2`.
 
 ---
 

@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ucraniano (romanización ucraniana · sistema de 2010)",
   "symbol.GreekSTEM": "Letras griegas",
   "symbol.Math": "Símbolos matemáticos",
-  "symbol.Special": "Símbolos especiales"
+  "symbol.Special": "Símbolos especiales",
+  "symbol.Roman": "Números romanos",
+  "candidate.romanInputMode": "Modo de entrada de números romanos",
+  "candidate.roman.uppercase": "Número romano en mayúsculas",
+  "candidate.roman.lowercase": "Número romano en minúsculas"
 }

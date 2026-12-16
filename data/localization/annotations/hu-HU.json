@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrán (ukrán latin betűs átírás · 2010-es rendszer)",
   "symbol.GreekSTEM": "Görög betűk",
   "symbol.Math": "Matematikai jelek",
-  "symbol.Special": "Speciális jelek"
+  "symbol.Special": "Speciális jelek",
+  "symbol.Roman": "Római számok",
+  "candidate.romanInputMode": "Római szám beviteli mód",
+  "candidate.roman.uppercase": "Nagybetűs római szám",
+  "candidate.roman.lowercase": "Kisbetűs római szám"
 }

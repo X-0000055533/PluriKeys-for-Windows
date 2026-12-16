@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Переключить специальные символы",
   "state.disabled": "Выкл.",
   "state.enabled": "Вкл.",
-  "uiLanguage.system": "Как в системе"
+  "uiLanguage.system": "Как в системе",
+  "settings.roman.cardDetail": "Введите | и число от 1 до 3999 для преобразования в римские цифры Unicode или ASCII.",
+  "settings.guide.romanMode": "Римские цифры",
+  "settings.guide.romanIntro": "Введите | и цифры от 1 до 3999 для преобразования в римские цифры (приоритет у предсоставленных символов Unicode 1–12, также доступны варианты ASCII).",
+  "settings.guide.romanKeyColumn": "Клавиши (примеры)"
 }

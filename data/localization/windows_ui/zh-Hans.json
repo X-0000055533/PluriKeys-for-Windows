@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "开关特殊符号",
   "state.disabled": "已关闭",
   "state.enabled": "已开启",
-  "uiLanguage.system": "跟随系统"
+  "uiLanguage.system": "跟随系统",
+  "settings.roman.cardDetail": "输入 | 后跟 1–3999 的数字，直接转换为 Unicode 或 ASCII 罗马数字。",
+  "settings.guide.romanMode": "罗马数字",
+  "settings.guide.romanIntro": "输入 | 后跟 1–3999 的阿拉伯数字即可转换为罗马数字（优先使用 1–12 预组 Unicode 字符，同时提供 ASCII 备选）。",
+  "settings.guide.romanKeyColumn": "输入键位（示例）"
 }

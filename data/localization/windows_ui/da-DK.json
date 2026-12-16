@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Slå specialtegn til eller fra",
   "state.disabled": "Fra",
   "state.enabled": "Til",
-  "uiLanguage.system": "Følg systemet"
+  "uiLanguage.system": "Følg systemet",
+  "settings.roman.cardDetail": "Type | followed by 1–3999 to convert to Unicode or ASCII Roman numerals.",
+  "settings.guide.romanMode": "Romertal",
+  "settings.guide.romanIntro": "Type | followed by digits 1–3999 to convert to Roman numerals (precomposed Unicode 1–12 preferred, with ASCII alternatives).",
+  "settings.guide.romanKeyColumn": "Taster (eksempler)"
 }

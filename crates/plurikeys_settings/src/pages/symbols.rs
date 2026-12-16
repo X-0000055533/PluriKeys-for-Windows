@@ -200,6 +200,14 @@ pub(super) fn paint_symbols_stem_page(
         y = sub_y + 32.0;
     }
 
+    let roman_title = state.ui_text("symbol.Roman", "Roman Numerals").to_string();
+    let roman_detail = state.ui_text("settings.roman.cardDetail", "").to_string();
+    y = paint_compact_toggle_row(
+        canvas, state, pal, area.left, y, area.width(),
+        &roman_title, "|4 → Ⅳ   |12 → Ⅻ   |2026 → ⅯⅯⅩⅩⅥ", &roman_detail,
+        state.config.roman_numerals_enabled, !ext, UiAction::ToggleRomanNumerals,
+    )?;
+
     canvas.fill_rect(RectF::xywh(area.left, y + 4.0, area.width(), 1.0), pal.divider, 0.0)?;
     Ok(())
 }

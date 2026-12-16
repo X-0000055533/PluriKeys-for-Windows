@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Ukrainiečių (ukrainiečių romanizacija · 2010 m. sistema)",
   "symbol.GreekSTEM": "Graikiškos raidės",
   "symbol.Math": "Matematiniai simboliai",
-  "symbol.Special": "Specialieji simboliai"
+  "symbol.Special": "Specialieji simboliai",
+  "symbol.Roman": "Romėniški skaitmenys",
+  "candidate.romanInputMode": "Romėniškų skaitmenų įvesties režimas",
+  "candidate.roman.uppercase": "Didysis romėniškas skaitmuo",
+  "candidate.roman.lowercase": "Mažasis romėniškas skaitmuo"
 }

@@ -94,5 +94,9 @@
   "shortcut.toggleSpecial": "Sonderzeichen umschalten",
   "state.disabled": "Aus",
   "state.enabled": "Ein",
-  "uiLanguage.system": "Systemeinstellung"
+  "uiLanguage.system": "Systemeinstellung",
+  "settings.roman.cardDetail": "Geben Sie | gefolgt von 1–3999 ein, um in Unicode- oder ASCII-Römische Ziffern umzuwandeln.",
+  "settings.guide.romanMode": "Römische Ziffern",
+  "settings.guide.romanIntro": "Geben Sie | gefolgt von den Ziffern 1–3999 ein, um in römische Ziffern umzuwandeln (vorkomponiertes Unicode 1–12 bevorzugt, mit ASCII-Alternativen).",
+  "settings.guide.romanKeyColumn": "Tasten (Beispiele)"
 }

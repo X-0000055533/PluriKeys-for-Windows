@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 PluriKeys Project
 
-use crate::annotation::{CandidateRowDisplay, LocalizationCatalog};
+use crate::annotation::{CandidateRowDisplay, LocalizationCatalog, QuotePreviewStyle};
 use crate::config::{EXTENDED_CHARACTERS_ID, PluriKeysConfig};
 use crate::extended::{ExtendedCharactersCatalog, ExtendedCharactersSession, ExtendedPanelView};
 use crate::profile::{InputCandidate, OutputUnicode, ProfileCatalog};
@@ -76,6 +76,7 @@ struct Continuations {
 enum Backtrack {
     None,
     Greek(String),
+    Roman(String),
     SymbolMnemonic(String),
     Sequence(String),
 }
@@ -107,7 +108,7 @@ impl Pending {
     }
 
     fn captures_enter_key(&self) -> bool {
-        self.shows_panel() && (self.explicitly_navigated || self.continuations.greek.is_some())
+        self.shows_panel() && (self.explicitly_navigated || self.continuations.greek.is_some() || matches!(self.backtrack, Backtrack::Roman(ref d) if !d.is_empty()))
     }
 }
 
@@ -297,6 +298,70 @@ impl PluriKeysSession {
         )
     }
 
+    pub fn toggle_roman_numerals(&mut self) -> String {
+        self.clear();
+        self.config.roman_numerals_enabled = !self.config.roman_numerals_enabled;
+        let _ = self.config.save();
+        self.last_mtime = PluriKeysConfig::config_mtime();
+        let loc = self.effective_display_locale_id();
+        LocalizationCatalog::global().hud_feature_banner(
+            "Roman",
+            self.config.roman_numerals_enabled,
+            loc,
+        )
+    }
+
+    pub fn roman_candidates(val: u16) -> Vec<InputCandidate> {
+        vec![
+            InputCandidate::new(Self::format_roman(val, true, true), None),
+            InputCandidate::new(Self::format_roman(val, true, false), None),
+            InputCandidate::new(Self::format_roman(val, false, true), None),
+            InputCandidate::new(Self::format_roman(val, false, false), None),
+        ]
+    }
+
+    pub fn format_roman(val: u16, unicode: bool, uppercase: bool) -> String {
+        if val == 0 || val > 3999 {
+            return String::new();
+        }
+        if unicode {
+            const PRE_U: [&str; 12] = ["Ⅰ", "Ⅱ", "Ⅲ", "Ⅳ", "Ⅴ", "Ⅵ", "Ⅶ", "Ⅷ", "Ⅸ", "Ⅹ", "Ⅺ", "Ⅻ"];
+            const PRE_L: [&str; 12] = ["ⅰ", "ⅱ", "ⅲ", "ⅳ", "ⅴ", "ⅵ", "ⅶ", "ⅷ", "ⅸ", "ⅹ", "ⅺ", "ⅻ"];
+            if val <= 12 {
+                return (if uppercase { PRE_U } else { PRE_L })[(val - 1) as usize].to_string();
+            }
+            const TU: [(u16, &str); 18] = [
+                (1000, "Ⅿ"), (900, "ⅭⅯ"), (500, "Ⅾ"), (400, "ⅭⅮ"), (100, "Ⅽ"), (90, "ⅩⅭ"),
+                (50, "Ⅼ"), (40, "ⅩⅬ"), (10, "Ⅹ"), (9, "Ⅸ"), (8, "Ⅷ"), (7, "Ⅶ"),
+                (6, "Ⅵ"), (5, "Ⅴ"), (4, "Ⅳ"), (3, "Ⅲ"), (2, "Ⅱ"), (1, "Ⅰ"),
+            ];
+            const TL: [(u16, &str); 18] = [
+                (1000, "ⅿ"), (900, "ⅽⅿ"), (500, "ⅾ"), (400, "ⅽⅾ"), (100, "ⅽ"), (90, "ⅹⅽ"),
+                (50, "ⅼ"), (40, "ⅹⅼ"), (10, "ⅹ"), (9, "ⅸ"), (8, "ⅷ"), (7, "ⅶ"),
+                (6, "ⅵ"), (5, "ⅴ"), (4, "ⅳ"), (3, "ⅲ"), (2, "ⅱ"), (1, "ⅰ"),
+            ];
+            let (mut rem, mut out) = (val, String::new());
+            for &(v, sym) in if uppercase { &TU } else { &TL } {
+                while rem >= v { out.push_str(sym); rem -= v; }
+            }
+            out
+        } else {
+            const TU: [(u16, &str); 13] = [
+                (1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+                (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"),
+            ];
+            const TL: [(u16, &str); 13] = [
+                (1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"),
+                (50, "l"), (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"),
+            ];
+            let (mut rem, mut out) = (val, String::new());
+            for &(v, sym) in if uppercase { &TU } else { &TL } {
+                while rem >= v { out.push_str(sym); rem -= v; }
+            }
+            out
+        }
+    }
+
     /// Executes a matched custom `ShortcutAction`, returning `(handled, Some(hud_banner))`.
     /// Matching macOS `InputController.swift:333-348`, overlay toggles are disabled while in
     /// Extended Characters mode so global shortcuts never mutate background language flags silently.
@@ -335,6 +400,32 @@ impl PluriKeysSession {
                 rows: Vec::new(),
                 selected_index: 0,
                 notice: Some(loc_cat.greek_stem_notice(loc)),
+            }));
+        }
+        if let Backtrack::Roman(ref digits) = pending.backtrack {
+            if digits.is_empty() {
+                return Some(PanelPresentation::Standard(CandidatePanelView {
+                    rows: Vec::new(),
+                    selected_index: 0,
+                    notice: Some(loc_cat.roman_notice(loc)),
+                }));
+            }
+            let profile = ProfileCatalog::global().get(&self.config.active_language);
+            let rows = pending
+                .candidates
+                .iter()
+                .enumerate()
+                .map(|(idx, cand)| CandidateRowDisplay {
+                    glyph: cand.text.clone(),
+                    annotation: Some(loc_cat.roman_caption(digits, idx >= 2, idx % 2 == 0, &profile.id, loc)),
+                    hint: None,
+                    preview_style: QuotePreviewStyle::Native,
+                })
+                .collect();
+            return Some(PanelPresentation::Standard(CandidatePanelView {
+                rows,
+                selected_index: pending.index,
+                notice: None,
             }));
         }
 
@@ -473,6 +564,18 @@ impl PluriKeysSession {
     ) -> InputDecision {
         let catalog = ProfileCatalog::global();
         let profile = catalog.get(&self.config.active_language);
+
+        // 0. Roman numeral `|` mode entry
+        if text == "|" && self.config.roman_numerals_enabled && symbol_key.is_none() {
+            self.begin(
+                vec![InputCandidate::new("|", None)],
+                Continuations::default(),
+                Backtrack::Roman(String::new()),
+                false, false, true, true,
+            );
+            effects.push(TextEffect::Mark("|".to_string()));
+            return InputDecision::new(true, effects);
+        }
 
         // 1. Greek STEM `\` mode entry
         if text == "\\" && self.config.greek_stem_enabled && symbol_key.is_none() {
@@ -626,6 +729,35 @@ impl PluriKeysSession {
                     return InputDecision::new(false, self.commit());
                 }
                 let input_text = Self::normalized_letter(&text, uppercase);
+
+                // 0. Active Roman numeral `|...` continuation
+                if let Some(current) = self.pending.clone()
+                    && let Backtrack::Roman(ref digits) = current.backtrack
+                {
+                    let ch = input_text.chars().next();
+                    let is_digit = input_text.len() == 1 && ch.is_some_and(|c| c.is_ascii_digit());
+                    if is_digit && !(digits.is_empty() && input_text == "0") {
+                        let next_digits = format!("{digits}{input_text}");
+                        if let Ok(val) = next_digits.parse::<u16>()
+                            && (1..=3999).contains(&val)
+                        {
+                            let old = current.text().to_string();
+                            let mut value = current;
+                            value.candidates = Self::roman_candidates(val);
+                            value.index = 0;
+                            value.backtrack = Backtrack::Roman(next_digits);
+                            value.keep_panel_when_single = true;
+                            value.panel_is_passive = false;
+                            value.explicitly_navigated = false;
+                            let new = value.text().to_string();
+                            self.pending = Some(value);
+                            let effects = if old == new { Vec::new() } else { vec![TextEffect::Mark(new)] };
+                            return InputDecision::new(true, effects);
+                        }
+                    }
+                    let effects = self.commit();
+                    return self.start_text(&text, uppercase, symbol_key.as_deref(), caps_lock, effects);
+                }
 
                 // A. Active Greek STEM `\...` continuation
                 if let Some(current) = self.pending.clone()
@@ -818,7 +950,7 @@ impl PluriKeysSession {
             }
 
             DeliveredKey::Space => {
-                let captured = self.pending.as_ref().is_some_and(Pending::shows_panel);
+                let captured = self.pending.as_ref().is_some_and(|p| p.shows_panel() && !matches!(p.backtrack, Backtrack::Roman(ref d) if d.is_empty()));
                 InputDecision::new(captured, self.commit())
             }
 
@@ -844,6 +976,38 @@ impl PluriKeysSession {
                 };
 
                 match value.backtrack.clone() {
+                    Backtrack::Roman(digits) => {
+                        if digits.is_empty() {
+                            return InputDecision::new(true, self.cancel());
+                        }
+                        let mut chars = digits.chars();
+                        chars.next_back();
+                        let shortened = chars.as_str().to_string();
+                        let old = value.text().to_string();
+                        if shortened.is_empty() {
+                            value.candidates = vec![InputCandidate::new("|", None)];
+                            value.index = 0;
+                            value.backtrack = Backtrack::Roman(String::new());
+                            value.keep_panel_when_single = true;
+                            value.panel_is_passive = true;
+                            value.explicitly_navigated = false;
+                        } else if let Ok(val) = shortened.parse::<u16>() && (1..=3999).contains(&val) {
+                            value.candidates = Self::roman_candidates(val);
+                            value.index = 0;
+                            value.backtrack = Backtrack::Roman(shortened);
+                            value.keep_panel_when_single = true;
+                            value.panel_is_passive = false;
+                            value.explicitly_navigated = false;
+                        } else {
+                            return InputDecision::new(true, self.cancel());
+                        }
+                        let next_text = value.text().to_string();
+                        self.pending = Some(value);
+                        return InputDecision::new(
+                            true,
+                            if old == next_text { Vec::new() } else { vec![TextEffect::Mark(next_text)] },
+                        );
+                    }
                     Backtrack::Greek(greek) => {
                         if greek.is_empty() {
                             return InputDecision::new(true, self.cancel());

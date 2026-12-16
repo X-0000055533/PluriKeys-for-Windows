@@ -308,6 +308,28 @@ impl InputGuideCatalog {
         out
     }
 
+    pub fn roman_mappings() -> Vec<InputGuideMapping> {
+        let samples = ["1", "4", "12", "14", "2026", "3999"];
+        let forms = [
+            (true, true, "u|U"),
+            (true, false, "u|l"),
+            (false, true, "a|U"),
+            (false, false, "a|l"),
+        ];
+        let mut out = Vec::with_capacity(samples.len() * forms.len());
+        for n in samples {
+            let val: u16 = n.parse().unwrap();
+            for (unicode, uppercase, tag) in forms {
+                out.push(InputGuideMapping {
+                    keys: format!("|{n}"),
+                    output: crate::session::PluriKeysSession::format_roman(val, unicode, uppercase),
+                    source_hint: Some(format!("{n}|{tag}")),
+                });
+            }
+        }
+        out
+    }
+
     pub fn special_mappings() -> Vec<InputGuideMapping> {
         let catalog = ProfileCatalog::global();
         let mut out = Vec::new();

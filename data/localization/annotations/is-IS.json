@@ -162,5 +162,9 @@
   "profile.uk-Cyrl-x-kmu55": "Úkraínska (úkraínsk umritun með latínuletri · kerfi frá 2010)",
   "symbol.GreekSTEM": "Grískir stafir",
   "symbol.Math": "Stærðfræðitákn",
-  "symbol.Special": "Sérstök tákn"
+  "symbol.Special": "Sérstök tákn",
+  "symbol.Roman": "Rómverskar tölur",
+  "candidate.romanInputMode": "Innsláttarhamur rómverskra talna",
+  "candidate.roman.uppercase": "Hástafa rómversk tala",
+  "candidate.roman.lowercase": "Lágstafa rómversk tala"
 }
