@@ -2200,6 +2200,7 @@ impl ITfTextEditSink_Impl for PluriKeysProcessor_Impl {
             if !st.is_dedicated_direct_host() {
                 st.tsf_write_failed.set(false);
             }
+            st.cached_pwd_scope = None;
             if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
                 *cr = None;
             }

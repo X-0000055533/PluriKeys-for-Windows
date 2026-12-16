@@ -732,6 +732,13 @@ impl PluriKeysConfig {
         }
     }
 
+    /// Compares the stored sandbox mirror against canonical `clean_toml` (never
+    /// raw `config.toml` text) so hand-edited comments, whitespace, or key
+    /// ordering do not cause endless mirror rewrites across processes.
+    fn should_sync_sandbox_mirror(mirror_text: Option<&str>, clean_toml: &str) -> bool {
+        mirror_text != Some(clean_toml)
+    }
+
     pub fn config_mtime() -> Option<std::time::SystemTime> {
         let file_mtime = Self::config_path()
             .and_then(|p| fs::metadata(p).ok())
@@ -775,8 +782,10 @@ impl PluriKeysConfig {
                 };
                 cfg.normalize();
                 // Keep sandbox-readable mirrors in sync when loaded from an unsandboxed process.
-                if Self::read_registry_mirror().as_deref() != Some(text.as_str())
-                    && let Ok(clean_toml) = toml::to_string_pretty(&cfg)
+                // Compare against `clean_toml` (not raw `text`) so hand-edited comments,
+                // whitespace, or key ordering in `config.toml` do not re-trigger mirror writes.
+                if let Ok(clean_toml) = toml::to_string_pretty(&cfg)
+                    && Self::should_sync_sandbox_mirror(Self::read_registry_mirror().as_deref(), &clean_toml)
                 {
                     Self::sync_sandbox_mirrors(&clean_toml);
                 }
@@ -902,5 +911,28 @@ mod tests {
         assert_eq!(windows_langid_for_profile("sr-Latn"), 0x241A);
         assert_eq!(windows_langid_for_profile("sr-Cyrl"), 0x281A);
         assert_eq!(windows_langid_for_profile(EXTENDED_CHARACTERS_ID), 0x0409);
+    }
+
+    #[test]
+    fn sandbox_mirror_sync_skips_when_canonical_toml_matches() {
+        let hand_edited_toml = r#"
+# user comment
+active_language = "de"
+ctrl_shift_enabled = false
+"#;
+        let mut cfg: PluriKeysConfig = toml::from_str(hand_edited_toml).expect("parse hand-edited toml");
+        cfg.normalize();
+        let clean_toml = toml::to_string_pretty(&cfg).expect("serialize clean toml");
+
+        // First load (no mirror yet) or stale mirror should trigger sync.
+        assert!(PluriKeysConfig::should_sync_sandbox_mirror(None, &clean_toml));
+        assert!(PluriKeysConfig::should_sync_sandbox_mirror(
+            Some("active_language = \"en\"\n"),
+            &clean_toml
+        ));
+        // Subsequent loads with the synced canonical mirror must NOT re-trigger writes,
+        // even though `hand_edited_toml != clean_toml`.
+        assert_ne!(hand_edited_toml, clean_toml);
+        assert!(!PluriKeysConfig::should_sync_sandbox_mirror(Some(&clean_toml), &clean_toml));
     }
 }
