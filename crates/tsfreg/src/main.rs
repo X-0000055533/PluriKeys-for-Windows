@@ -521,17 +521,46 @@ fn remove_com_registration() {
 /// Grants read-execute ACLs to AppContainer (`*S-1-15-2-1`, `*S-1-15-2-2`) and
 /// Restricted (`*S-1-5-12`, used by Adobe Acrobat Protected Mode) tokens on the
 /// DLL file itself, its dedicated `PluriKeys` folder, and any adjacent `fonts/` directory.
+fn run_icacls(target: &Path, args: &[&str]) {
+    match Command::new("icacls").arg(target).args(args).output() {
+        Ok(out) if out.status.success() => {}
+        Ok(out) => {
+            let stderr = String::from_utf8_lossy(&out.stderr);
+            eprintln!(
+                "Warning: icacls failed for {} (exit {:?}): {}",
+                target.display(),
+                out.status.code(),
+                stderr.trim()
+            );
+        }
+        Err(err) => {
+            eprintln!(
+                "Warning: failed to run icacls for {}: {}",
+                target.display(),
+                err
+            );
+        }
+    }
+}
+
 fn grant_sandbox_acls(dll_path: &Path) {
-    let _ = Command::new("icacls")
-        .arg(dll_path)
-        .args([
-            "/grant",
-            "*S-1-5-12:(RX)",
-            "*S-1-15-2-1:(RX)",
-            "*S-1-15-2-2:(RX)",
-            "/Q",
-        ])
-        .output();
+    const RX_ARGS: &[&str] = &[
+        "/grant",
+        "*S-1-5-12:(RX)",
+        "*S-1-15-2-1:(RX)",
+        "*S-1-15-2-2:(RX)",
+        "/Q",
+    ];
+    const FONTS_RX_ARGS: &[&str] = &[
+        "/grant",
+        "*S-1-5-12:(OI)(CI)(RX)",
+        "*S-1-15-2-1:(OI)(CI)(RX)",
+        "*S-1-15-2-2:(OI)(CI)(RX)",
+        "/T",
+        "/Q",
+    ];
+
+    run_icacls(dll_path, RX_ARGS);
 
     if let Some(dir) = dll_path.parent() {
         if dir.file_name().is_some_and(|n| {
@@ -539,16 +568,7 @@ fn grant_sandbox_acls(dll_path: &Path) {
                 || n.eq_ignore_ascii_case("x64")
                 || n.eq_ignore_ascii_case("x86")
         }) {
-            let _ = Command::new("icacls")
-                .arg(dir)
-                .args([
-                    "/grant",
-                    "*S-1-5-12:(RX)",
-                    "*S-1-15-2-1:(RX)",
-                    "*S-1-15-2-2:(RX)",
-                    "/Q",
-                ])
-                .output();
+            run_icacls(dir, RX_ARGS);
         }
 
         for fonts_dir in [
@@ -559,17 +579,7 @@ fn grant_sandbox_acls(dll_path: &Path) {
         .flatten()
         {
             if fonts_dir.is_dir() {
-                let _ = Command::new("icacls")
-                    .arg(&fonts_dir)
-                    .args([
-                        "/grant",
-                        "*S-1-5-12:(OI)(CI)(RX)",
-                        "*S-1-15-2-1:(OI)(CI)(RX)",
-                        "*S-1-15-2-2:(OI)(CI)(RX)",
-                        "/T",
-                        "/Q",
-                    ])
-                    .output();
+                run_icacls(&fonts_dir, FONTS_RX_ARGS);
             }
         }
     }

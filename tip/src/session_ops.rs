@@ -35,7 +35,8 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
     SendInput, VIRTUAL_KEY,
 };
 use windows::Win32::UI::TextServices::{
-    GUID_PROP_ATTRIBUTE, GUID_PROP_INPUTSCOPE, GUID_PROP_LANGID, IS_PASSWORD, ITfComposition,
+    GUID_PROP_ATTRIBUTE, GUID_PROP_INPUTSCOPE, GUID_PROP_LANGID, IS_ALPHANUMERIC_PIN,
+    IS_NUMERIC_PASSWORD, IS_NUMERIC_PIN, IS_PASSWORD, ITfComposition,
     ITfCompositionSink,
     ITfContext, ITfContextComposition, ITfEditSession, ITfEditSession_Impl, ITfInputScope,
     ITfInsertAtSelection, ITfRange, InputScope, TF_AE_NONE, TF_ANCHOR_END, TF_ANCHOR_START,
@@ -44,7 +45,8 @@ use windows::Win32::UI::TextServices::{
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     GUITHREADINFO, GetCursorPos, GetGUIThreadInfo, GetWindowRect, IsWindow, IsWindowUnicode,
-    KillTimer, SendMessageW, SetTimer, UNICODE_NOCHAR, WM_CHAR, WM_UNICHAR,
+    KillTimer, SMTO_ABORTIFHUNG, SendMessageTimeoutW, SetTimer, UNICODE_NOCHAR, WM_CHAR,
+    WM_UNICHAR,
 };
 use windows_core::{BOOL, ComObject, Interface, Result, implement};
 
@@ -596,10 +598,40 @@ pub(crate) fn resolve_target_hwnd(
     }
 }
 
-fn send_unicode_via_send_input(text: &str) -> bool {
+const DIRECT_SEND_TIMEOUT_MS: u32 = 50;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum SendInputOutcome {
+    AllSent,
+    PartialSent,
+    Blocked,
+}
+
+fn send_message_with_timeout(
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+) -> Option<usize> {
+    let mut result: usize = 0;
+    let ok = unsafe {
+        SendMessageTimeoutW(
+            hwnd,
+            msg,
+            wparam,
+            lparam,
+            SMTO_ABORTIFHUNG,
+            DIRECT_SEND_TIMEOUT_MS,
+            Some(&mut result),
+        )
+    };
+    (ok.0 != 0).then_some(result)
+}
+
+fn send_unicode_via_send_input(text: &str) -> SendInputOutcome {
     let units: Vec<u16> = text.encode_utf16().collect();
     if units.is_empty() {
-        return true;
+        return SendInputOutcome::AllSent;
     }
     let mut inputs = Vec::with_capacity(units.len() * 2);
     for unit in units {
@@ -629,17 +661,23 @@ fn send_unicode_via_send_input(text: &str) -> bool {
         });
     }
     let sent = unsafe { SendInput(&inputs, size_of::<INPUT>() as i32) };
-    sent == inputs.len() as u32
+    if sent == inputs.len() as u32 {
+        SendInputOutcome::AllSent
+    } else if sent == 0 {
+        SendInputOutcome::Blocked
+    } else {
+        SendInputOutcome::PartialSent
+    }
 }
 
 /// Delivers committed Unicode text directly without acquiring a TSF `TF_ES_READWRITE` lock:
 /// - When `prefer_wm_char == true` (user `direct_commit_hosts` or focus-loss flushes where
-///   `SendInput` would hit the newly focused window): delivers synchronous `SendMessageW(WM_CHAR)`
-///   directly to `hwnd` first.
+///   `SendInput` would hit the newly focused window): delivers `SendMessageTimeoutW(WM_CHAR)`
+///   directly to `hwnd` first so hung cross-thread windows cannot stall the input thread.
 /// - When `prefer_wm_char == false` (foreground desktop runtime fallback): prefers
 ///   `SendInput(KEYEVENTF_UNICODE)` (`VK_PACKET`) first so non-BMP surrogate pairs and
 ///   windowless/custom event loops receive atomic Unicode packets, falling back to
-///   `WM_CHAR` / `WM_UNICHAR` if `SendInput` is blocked.
+///   `WM_CHAR` / `WM_UNICHAR` only when `SendInput` is blocked (returns 0).
 pub(crate) fn deliver_text_direct_win32(
     context: Option<&ITfContext>,
     text: &str,
@@ -650,49 +688,55 @@ pub(crate) fn deliver_text_direct_win32(
     if text.is_empty() {
         return;
     }
-    if !prefer_wm_char && !prefer_context_hwnd && send_unicode_via_send_input(text) {
+    if !prefer_wm_char
+        && !prefer_context_hwnd
+        && send_unicode_via_send_input(text) != SendInputOutcome::Blocked
+    {
         return;
     }
     if let Some(hwnd) = resolve_target_hwnd(context, prefer_context_hwnd, excluded_overlays) {
         if unsafe { IsWindowUnicode(hwnd).as_bool() } {
             for unit in text.encode_utf16() {
-                unsafe {
-                    let _ =
-                        SendMessageW(hwnd, WM_CHAR, Some(WPARAM(unit as usize)), Some(LPARAM(1)));
+                if send_message_with_timeout(hwnd, WM_CHAR, WPARAM(unit as usize), LPARAM(1))
+                    .is_none()
+                {
+                    break;
                 }
             }
             return;
         }
 
-        let supports_unichar = unsafe {
-            SendMessageW(
-                hwnd,
-                WM_UNICHAR,
-                Some(WPARAM(UNICODE_NOCHAR as usize)),
-                Some(LPARAM(0)),
-            )
-        }
-        .0 != 0;
+        let supports_unichar = send_message_with_timeout(
+            hwnd,
+            WM_UNICHAR,
+            WPARAM(UNICODE_NOCHAR as usize),
+            LPARAM(0),
+        )
+        .unwrap_or(0)
+            != 0;
         if supports_unichar {
             for ch in text.chars() {
-                unsafe {
-                    let _ = SendMessageW(
-                        hwnd,
-                        WM_UNICHAR,
-                        Some(WPARAM(ch as u32 as usize)),
-                        Some(LPARAM(1)),
-                    );
+                if send_message_with_timeout(
+                    hwnd,
+                    WM_UNICHAR,
+                    WPARAM(ch as u32 as usize),
+                    LPARAM(1),
+                )
+                .is_none()
+                {
+                    break;
                 }
             }
             return;
         }
 
-        if send_unicode_via_send_input(text) {
+        if send_unicode_via_send_input(text) != SendInputOutcome::Blocked {
             return;
         }
         for unit in text.encode_utf16() {
-            unsafe {
-                let _ = SendMessageW(hwnd, WM_CHAR, Some(WPARAM(unit as usize)), Some(LPARAM(1)));
+            if send_message_with_timeout(hwnd, WM_CHAR, WPARAM(unit as usize), LPARAM(1)).is_none()
+            {
+                break;
             }
         }
         return;
@@ -1192,7 +1236,12 @@ impl ITfEditSession_Impl for PasswordScopeQuerySession_Impl {
                 && !scopes_ptr.is_null()
             {
                 let slice = unsafe { std::slice::from_raw_parts(scopes_ptr, count as usize) };
-                if slice.contains(&IS_PASSWORD) {
+                if slice.iter().any(|s| {
+                    matches!(
+                        *s,
+                        IS_PASSWORD | IS_NUMERIC_PASSWORD | IS_NUMERIC_PIN | IS_ALPHANUMERIC_PIN
+                    )
+                }) {
                     self.is_password_out.set(true);
                 }
                 unsafe {

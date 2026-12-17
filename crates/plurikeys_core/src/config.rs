@@ -436,6 +436,13 @@ impl Default for PluriKeysConfig {
     }
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ConfigSource {
+    Primary,
+    Registry,
+    LowIntegrity,
+}
+
 impl PluriKeysConfig {
     /// Exact port of macOS `InputSettings.normalize()` + `ExtendedCharactersSelection`.
     pub fn normalize(&mut self) {
@@ -720,7 +727,7 @@ impl PluriKeysConfig {
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        let tmp_path = path.with_extension("toml.tmp");
+        let tmp_path = path.with_extension(format!("{}.toml.tmp", std::process::id()));
         if fs::write(&tmp_path, text).is_ok() {
             if fs::rename(&tmp_path, path).is_err() {
                 let _ = fs::remove_file(&tmp_path);
@@ -768,56 +775,139 @@ impl PluriKeysConfig {
         Some(PathBuf::from(appdata).join("PluriKeys").join("config.toml"))
     }
 
+    fn pick_newest_source(
+        candidates: &[(ConfigSource, Option<std::time::SystemTime>)],
+    ) -> Option<ConfigSource> {
+        let mut best: Option<(ConfigSource, Option<std::time::SystemTime>)> = None;
+        for &(src, mtime) in candidates {
+            let replace = match best {
+                None => true,
+                Some((_, best_t)) => match (mtime, best_t) {
+                    (Some(t), Some(bt)) => t > bt,
+                    (Some(_), None) => true,
+                    _ => false,
+                },
+            };
+            if replace {
+                best = Some((src, mtime));
+            }
+        }
+        best.map(|(src, _)| src)
+    }
+
     pub fn load() -> Self {
         let Some(path) = Self::config_path() else {
             return Self::default();
         };
-        match fs::read_to_string(&path) {
-            Ok(text) => {
-                let mut cfg: Self = match toml::from_str(&text) {
-                    Ok(parsed) => parsed,
+
+        let mut primary_not_found = false;
+        let mut primary_malformed = false;
+        let primary_candidate: Option<(Option<std::time::SystemTime>, Self)> =
+            match fs::read_to_string(&path) {
+                Ok(text) => match toml::from_str::<Self>(&text) {
+                    Ok(mut parsed) => {
+                        parsed.normalize();
+                        let mtime = fs::metadata(&path).ok().and_then(|m| m.modified().ok());
+                        Some((mtime, parsed))
+                    }
                     Err(_) => {
                         // Preserve any hand-edited malformed config.toml in a sibling
-                        // backup before falling back to defaults so subsequent Ctrl+Shift
-                        // saves never silently destroy user edits.
+                        // backup before falling back so subsequent Ctrl+Shift saves never
+                        // silently destroy user edits.
                         if !text.trim().is_empty() {
                             let bak_path = path.with_extension("toml.corrupt.bak");
                             let _ = fs::write(&bak_path, &text);
                         }
-                        Self::default()
+                        primary_malformed = true;
+                        None
                     }
-                };
+                },
+                Err(err) => {
+                    primary_not_found = err.kind() == std::io::ErrorKind::NotFound;
+                    None
+                }
+            };
+
+        let reg_text = Self::read_registry_mirror();
+        let reg_candidate: Option<(Option<std::time::SystemTime>, Self)> = reg_text
+            .as_deref()
+            .and_then(|text| toml::from_str::<Self>(text).ok())
+            .map(|mut cfg| {
                 cfg.normalize();
-                // Keep sandbox-readable mirrors in sync when loaded from an unsandboxed process.
+                (Self::read_registry_rev_time(), cfg)
+            });
+
+        let low_path = Self::low_integrity_config_path();
+        let low_text = low_path
+            .as_ref()
+            .and_then(|lp| fs::read_to_string(lp).ok());
+        let low_candidate: Option<(Option<std::time::SystemTime>, Self)> = low_text
+            .as_deref()
+            .and_then(|text| toml::from_str::<Self>(text).ok())
+            .map(|mut cfg| {
+                cfg.normalize();
+                let mtime = low_path
+                    .as_ref()
+                    .and_then(|lp| fs::metadata(lp).ok())
+                    .and_then(|m| m.modified().ok());
+                (mtime, cfg)
+            });
+
+        let mut sources = Vec::with_capacity(3);
+        if let Some((mtime, _)) = &primary_candidate {
+            sources.push((ConfigSource::Primary, *mtime));
+        }
+        if let Some((mtime, _)) = &reg_candidate {
+            sources.push((ConfigSource::Registry, *mtime));
+        }
+        if let Some((mtime, _)) = &low_candidate {
+            sources.push((ConfigSource::LowIntegrity, *mtime));
+        }
+
+        match Self::pick_newest_source(&sources) {
+            Some(ConfigSource::Primary) => {
+                let (_, cfg) = primary_candidate.unwrap();
+                // Keep sandbox-readable mirrors in sync when primary is newest.
                 // Compare against `clean_toml` (not raw `text`) so hand-edited comments,
                 // whitespace, or key ordering in `config.toml` do not re-trigger mirror writes.
                 if let Ok(clean_toml) = toml::to_string_pretty(&cfg)
-                    && Self::should_sync_sandbox_mirror(Self::read_registry_mirror().as_deref(), &clean_toml)
+                    && Self::should_sync_sandbox_mirror(reg_text.as_deref(), &clean_toml)
                 {
                     Self::sync_sandbox_mirrors(&clean_toml);
                 }
                 cfg
             }
-            Err(err) => {
-                // Sandboxed hosts (e.g., Adobe Acrobat Protected Mode) block AppData\Roaming.
-                // Fall back to the HKCU registry mirror and AppData\LocalLow mirror before defaults.
-                if let Some(text) = Self::read_registry_mirror()
-                    && let Ok(mut cfg) = toml::from_str::<Self>(&text)
-                {
-                    cfg.normalize();
-                    return cfg;
+            Some(ConfigSource::Registry) => {
+                let (_, cfg) = reg_candidate.unwrap();
+                if let Ok(clean_toml) = toml::to_string_pretty(&cfg) {
+                    if primary_candidate.is_some() {
+                        let _ = Self::write_atomic_file(&path, &clean_toml);
+                    }
+                    if let Some(lp) = &low_path
+                        && Self::should_sync_sandbox_mirror(low_text.as_deref(), &clean_toml)
+                    {
+                        let _ = Self::write_atomic_file(lp, &clean_toml);
+                    }
                 }
-                if let Some(low_path) = Self::low_integrity_config_path()
-                    && let Ok(text) = fs::read_to_string(&low_path)
-                    && let Ok(mut cfg) = toml::from_str::<Self>(&text)
-                {
-                    cfg.normalize();
-                    return cfg;
+                cfg
+            }
+            Some(ConfigSource::LowIntegrity) => {
+                let (_, cfg) = low_candidate.unwrap();
+                if let Ok(clean_toml) = toml::to_string_pretty(&cfg) {
+                    if primary_candidate.is_some() {
+                        let _ = Self::write_atomic_file(&path, &clean_toml);
+                    }
+                    if Self::should_sync_sandbox_mirror(reg_text.as_deref(), &clean_toml) {
+                        Self::write_registry_mirror(&clean_toml);
+                    }
                 }
+                cfg
+            }
+            None => {
                 let mut cfg = Self::default();
                 cfg.normalize();
                 // Only initialize config.toml on genuine first-run NotFound; never write inside sandboxes.
-                if err.kind() == std::io::ErrorKind::NotFound {
+                if primary_not_found && !primary_malformed {
                     let _ = cfg.save();
                 }
                 cfg
@@ -941,5 +1031,36 @@ ctrl_shift_enabled = false
         // even though `hand_edited_toml != clean_toml`.
         assert_ne!(hand_edited_toml, clean_toml);
         assert!(!PluriKeysConfig::should_sync_sandbox_mirror(Some(&clean_toml), &clean_toml));
+    }
+
+    #[test]
+    fn newest_source_arbitration_prefers_newer_sandbox_mirror_over_stale_primary() {
+        let t1 = std::time::UNIX_EPOCH + std::time::Duration::from_secs(100);
+        let t2 = std::time::UNIX_EPOCH + std::time::Duration::from_secs(200);
+
+        // Sandbox mirror updated more recently than primary -> mirror wins.
+        assert_eq!(
+            PluriKeysConfig::pick_newest_source(&[
+                (ConfigSource::Primary, Some(t1)),
+                (ConfigSource::Registry, Some(t2)),
+                (ConfigSource::LowIntegrity, Some(t1)),
+            ]),
+            Some(ConfigSource::Registry)
+        );
+        assert_eq!(
+            PluriKeysConfig::pick_newest_source(&[
+                (ConfigSource::Primary, Some(t1)),
+                (ConfigSource::LowIntegrity, Some(t2)),
+            ]),
+            Some(ConfigSource::LowIntegrity)
+        );
+        // Equal timestamps keep Primary precedence.
+        assert_eq!(
+            PluriKeysConfig::pick_newest_source(&[
+                (ConfigSource::Primary, Some(t2)),
+                (ConfigSource::Registry, Some(t2)),
+            ]),
+            Some(ConfigSource::Primary)
+        );
     }
 }
