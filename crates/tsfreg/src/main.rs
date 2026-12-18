@@ -677,7 +677,9 @@ fn cmd_register(
     }
 
     store_install_metadata(x64_dll, lang_id);
-    let _ = cmd_toggle_tip(true, lang_id);
+    if let Err(err) = cmd_toggle_tip(true, lang_id) {
+        eprintln!("Warning: profile registered but auto-enable failed: {err}");
+    }
     println!(
         "Registered PluriKeys TSF profile (LANGID=0x{lang_id:04x}, x64={}, x86={})",
         x64_dll.display(),

@@ -723,14 +723,23 @@ fn send_unicode_via_send_input(text: &str) -> SendInputOutcome {
             },
         });
     }
-    let sent = unsafe { SendInput(&inputs, size_of::<INPUT>() as i32) };
-    if sent == inputs.len() as u32 {
-        SendInputOutcome::AllSent
-    } else if sent == 0 {
-        SendInputOutcome::Blocked
-    } else {
-        SendInputOutcome::PartialSent
+    let mut offset = 0usize;
+    for _ in 0..3 {
+        let remaining = &inputs[offset..];
+        let sent = unsafe { SendInput(remaining, size_of::<INPUT>() as i32) } as usize;
+        if sent == 0 {
+            return if offset == 0 {
+                SendInputOutcome::Blocked
+            } else {
+                SendInputOutcome::PartialSent
+            };
+        }
+        offset += sent;
+        if offset >= inputs.len() {
+            return SendInputOutcome::AllSent;
+        }
     }
+    SendInputOutcome::PartialSent
 }
 
 /// Delivers committed Unicode text directly without acquiring a TSF `TF_ES_READWRITE` lock:

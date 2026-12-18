@@ -574,7 +574,10 @@ impl LayeredRenderer {
         if needs_alloc {
             self.dib = Some(DibBuffer::create(w, h)?);
         }
-        let buf = self.dib.as_mut().unwrap();
+        let buf = self
+            .dib
+            .as_mut()
+            .ok_or_else(|| windows_core::Error::from(windows::Win32::Foundation::E_FAIL))?;
         buf.clear_zero();
         let subrect = RECT {
             left: 0,

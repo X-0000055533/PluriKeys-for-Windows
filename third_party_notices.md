@@ -1,13 +1,13 @@
 # Third-Party Notices
 
-PluriKeys for Windows is licensed under the MIT License (see [LICENSE](https:///gemini/official/search?q=LICENSE)).  
+PluriKeys for Windows is licensed under the MIT License (see [LICENSE](LICENSE)).  
 This file lists third-party assets, standards, and technical references associated with this repository and its distributed installer.
 
 ---
 
 ## 1. Bundled Fonts (Distributed in `fonts/` and the Windows Installer)
 
-All bundled fonts are loaded privately in-process via DirectWrite without modifying Windows system fonts, and are redistributed under the **SIL Open Font License, Version 1.1 (OFL-1.1)** (see [fonts/OFL.txt](https:///gemini/official/search?q=fonts%2FOFL.txt)):
+All bundled fonts are loaded privately in-process via DirectWrite without modifying Windows system fonts, and are redistributed under the **SIL Open Font License, Version 1.1 (OFL-1.1)** (see [fonts/OFL.txt](fonts/OFL.txt)):
 
 - **FiraGO** (`FiraGO-Regular.ttf`, `FiraGO-SemiBold.ttf`, `FiraGO-Bold.ttf`)  
   Copyright (c) 2018 bBox Type GmbH  
