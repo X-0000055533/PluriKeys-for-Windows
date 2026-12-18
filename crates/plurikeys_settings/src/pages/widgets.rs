@@ -151,9 +151,7 @@ pub(super) fn paint_pivot_tab(
     if focused {
         canvas.stroke_rect(rc, pal.focus_ring, 3.0, 1.5)?;
     }
-    let fg = if selected {
-        pal.text_primary
-    } else if hovered {
+    let fg = if selected || hovered {
         pal.text_primary
     } else {
         pal.text_secondary

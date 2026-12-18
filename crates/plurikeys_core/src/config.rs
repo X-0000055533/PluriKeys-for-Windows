@@ -716,7 +716,7 @@ impl PluriKeysConfig {
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|d| d.as_millis() as u64)
                 .unwrap_or(1);
-            let _ = key.set_string("ConfigRevMs", &ms.to_string());
+            let _ = key.set_string("ConfigRevMs", ms.to_string());
         }
     }
 
@@ -724,16 +724,31 @@ impl PluriKeysConfig {
     fn write_registry_mirror(_text: &str) {}
 
     fn write_atomic_file(path: &PathBuf, text: &str) -> std::io::Result<()> {
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static TMP_SEQ: AtomicU64 = AtomicU64::new(1);
+
         if let Some(parent) = path.parent() {
             fs::create_dir_all(parent)?;
         }
-        let tmp_path = path.with_extension(format!("{}.toml.tmp", std::process::id()));
+        let seq = TMP_SEQ.fetch_add(1, Ordering::Relaxed);
+        let tmp_path = path.with_extension(format!("{}.{}.toml.tmp", std::process::id(), seq));
         if fs::write(&tmp_path, text).is_ok() {
-            if fs::rename(&tmp_path, path).is_err() {
+            let mut renamed = false;
+            for attempt in 0..3 {
+                if fs::rename(&tmp_path, path).is_ok() {
+                    renamed = true;
+                    break;
+                }
+                if attempt < 2 {
+                    std::thread::sleep(std::time::Duration::from_millis(8));
+                }
+            }
+            if !renamed {
                 let _ = fs::remove_file(&tmp_path);
                 fs::write(path, text)?;
             }
         } else {
+            let _ = fs::remove_file(&tmp_path);
             fs::write(path, text)?;
         }
         Ok(())
@@ -751,6 +766,21 @@ impl PluriKeysConfig {
     /// ordering do not cause endless mirror rewrites across processes.
     fn should_sync_sandbox_mirror(mirror_text: Option<&str>, clean_toml: &str) -> bool {
         mirror_text != Some(clean_toml)
+    }
+
+    /// Returns the revision timestamp of the HKCU registry mirror without
+    /// touching the filesystem (safe for AppContainer / SearchHost / SecureMode).
+    pub fn registry_mtime() -> Option<std::time::SystemTime> {
+        Self::read_registry_rev_time()
+    }
+
+    /// Loads configuration strictly from the HKCU registry mirror without any
+    /// filesystem read or write (safe for AppContainer / SearchHost / SecureMode).
+    pub fn load_registry_only() -> Option<Self> {
+        let text = Self::read_registry_mirror()?;
+        let mut parsed = toml::from_str::<Self>(&text).ok()?;
+        parsed.normalize();
+        Some(parsed)
     }
 
     pub fn config_mtime() -> Option<std::time::SystemTime> {
@@ -795,6 +825,7 @@ impl PluriKeysConfig {
         best.map(|(src, _)| src)
     }
 
+    #[inline(never)]
     pub fn load() -> Self {
         let Some(path) = Self::config_path() else {
             return Self::default();
@@ -880,7 +911,7 @@ impl PluriKeysConfig {
             Some(ConfigSource::Registry) => {
                 let (_, cfg) = reg_candidate.unwrap();
                 if let Ok(clean_toml) = toml::to_string_pretty(&cfg) {
-                    if primary_candidate.is_some() {
+                    if primary_candidate.as_ref().is_some_and(|(_, p)| p != &cfg) {
                         let _ = Self::write_atomic_file(&path, &clean_toml);
                     }
                     if let Some(lp) = &low_path
@@ -894,7 +925,7 @@ impl PluriKeysConfig {
             Some(ConfigSource::LowIntegrity) => {
                 let (_, cfg) = low_candidate.unwrap();
                 if let Ok(clean_toml) = toml::to_string_pretty(&cfg) {
-                    if primary_candidate.is_some() {
+                    if primary_candidate.as_ref().is_some_and(|(_, p)| p != &cfg) {
                         let _ = Self::write_atomic_file(&path, &clean_toml);
                     }
                     if Self::should_sync_sandbox_mirror(reg_text.as_deref(), &clean_toml) {

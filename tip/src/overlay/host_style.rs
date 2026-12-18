@@ -22,7 +22,8 @@ use windows::Win32::Foundation::{COLORREF, HWND, LPARAM, POINT, RECT, WPARAM};
 use windows::Win32::Graphics::Direct2D::Common::D2D1_COLOR_F;
 use windows::Win32::Graphics::Gdi::{
     BI_RGB, BITMAPINFO, BITMAPINFOHEADER, BitBlt, CreateCompatibleDC, CreateDIBSection,
-    DIB_RGB_COLORS, DeleteDC, DeleteObject, GetDC, GetObjectW, HFONT, LOGFONTW, ReleaseDC, SRCCOPY,
+    DIB_RGB_COLORS, DeleteDC, DeleteObject, GdiFlush, GetDC, GetMonitorInfoW, GetObjectW, HFONT,
+    LOGFONTW, MONITOR_DEFAULTTONULL, MONITORINFO, MonitorFromPoint, ReleaseDC, SRCCOPY,
     SelectObject,
 };
 use windows::Win32::System::Variant::{VT_BSTR, VT_I4, VT_R4, VT_UI4};
@@ -31,13 +32,14 @@ use windows::Win32::UI::TextServices::{
     TSATTRID_Font_SizePts, TSATTRID_Font_Style_Color,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
-    GetSystemMetrics, SM_CXVIRTUALSCREEN, SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN,
-    SM_YVIRTUALSCREEN, SendMessageW, WM_GETFONT,
+    GetClassNameW, GetSystemMetrics, GetWindowThreadProcessId, SM_CXVIRTUALSCREEN,
+    SM_CYVIRTUALSCREEN, SM_XVIRTUALSCREEN, SM_YVIRTUALSCREEN, SMTO_ABORTIFHUNG,
+    SendMessageTimeoutW, WM_GETFONT,
 };
 use windows_core::{ComObject, Result, implement};
 use windows_registry::CURRENT_USER;
 
-use super::{dpi_for_point, rgba};
+use super::{caret_anchor_point, dpi_for_point, rgba, run_in_dpi_v2};
 use crate::fp_guard::com_guard;
 use crate::session_ops::{current_selection_range, request_read_sync};
 
@@ -78,15 +80,64 @@ impl Default for CharFormatW {
     }
 }
 
+mod hc_ffi {
+    use core::ffi::c_void;
+
+    pub const SPI_GETHIGHCONTRAST: u32 = 0x0042;
+    pub const HCF_HIGHCONTRASTON: u32 = 0x0000_0001;
+    pub const COLOR_WINDOW: i32 = 5;
+    pub const COLOR_WINDOWTEXT: i32 = 8;
+    pub const COLOR_HIGHLIGHT: i32 = 13;
+    pub const COLOR_GRAYTEXT: i32 = 17;
+
+    #[repr(C)]
+    pub struct HighContrastW {
+        pub cb_size: u32,
+        pub dw_flags: u32,
+        pub lpsz_default_scheme: *mut u16,
+    }
+
+    #[link(name = "user32")]
+    unsafe extern "system" {
+        pub fn SystemParametersInfoW(
+            ui_action: u32,
+            ui_param: u32,
+            pv_param: *mut c_void,
+            f_win_ini: u32,
+        ) -> i32;
+        pub fn GetSysColor(n_index: i32) -> u32;
+    }
+}
+
+pub(crate) fn is_high_contrast_enabled() -> bool {
+    let mut hc = hc_ffi::HighContrastW {
+        cb_size: size_of::<hc_ffi::HighContrastW>() as u32,
+        dw_flags: 0,
+        lpsz_default_scheme: std::ptr::null_mut(),
+    };
+    let ok = unsafe {
+        hc_ffi::SystemParametersInfoW(
+            hc_ffi::SPI_GETHIGHCONTRAST,
+            hc.cb_size,
+            (&mut hc as *mut hc_ffi::HighContrastW).cast::<c_void>(),
+            0,
+        )
+    };
+    ok != 0 && (hc.dw_flags & hc_ffi::HCF_HIGHCONTRASTON) != 0
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum OverlayTheme {
     Light,
     Dark,
+    HighContrast,
 }
 
 impl OverlayTheme {
     pub(crate) fn system() -> Self {
-        if apps_use_light_theme() {
+        if is_high_contrast_enabled() {
+            Self::HighContrast
+        } else if apps_use_light_theme() {
             Self::Light
         } else {
             Self::Dark
@@ -151,10 +202,37 @@ impl OverlayPalette {
         hud_border: rgba(255, 255, 255, 0.16),
     };
 
-    pub(crate) const fn for_theme(theme: OverlayTheme) -> Self {
+    pub(crate) fn high_contrast() -> Self {
+        let bg_rgb = colorref_to_rgb(unsafe { hc_ffi::GetSysColor(hc_ffi::COLOR_WINDOW) });
+        let fg_rgb = colorref_to_rgb(unsafe { hc_ffi::GetSysColor(hc_ffi::COLOR_WINDOWTEXT) });
+        let hi_rgb = colorref_to_rgb(unsafe { hc_ffi::GetSysColor(hc_ffi::COLOR_HIGHLIGHT) });
+        let muted_rgb = colorref_to_rgb(unsafe { hc_ffi::GetSysColor(hc_ffi::COLOR_GRAYTEXT) });
+        let bg = rgba(bg_rgb.0, bg_rgb.1, bg_rgb.2, 1.0);
+        let fg = rgba(fg_rgb.0, fg_rgb.1, fg_rgb.2, 1.0);
+        let muted = rgba(muted_rgb.0, muted_rgb.1, muted_rgb.2, 1.0);
+        Self {
+            fg,
+            muted,
+            bg,
+            header_bg: bg,
+            border: fg,
+            divider: fg,
+            sel_active: rgba(hi_rgb.0, hi_rgb.1, hi_rgb.2, 0.55),
+            sel_inactive: rgba(hi_rgb.0, hi_rgb.1, hi_rgb.2, 0.28),
+            table_sel_active: rgba(hi_rgb.0, hi_rgb.1, hi_rgb.2, 0.55),
+            table_sel_inactive: rgba(hi_rgb.0, hi_rgb.1, hi_rgb.2, 0.28),
+            scroll_track: bg,
+            scroll_thumb: fg,
+            hud_bg: bg,
+            hud_border: fg,
+        }
+    }
+
+    pub(crate) fn for_theme(theme: OverlayTheme) -> Self {
         match theme {
             OverlayTheme::Light => Self::LIGHT,
             OverlayTheme::Dark => Self::DARK,
+            OverlayTheme::HighContrast => Self::high_contrast(),
         }
     }
 }
@@ -198,6 +276,22 @@ impl HostPreeditStyle {
         font_family: Option<String>,
         font_size_dip: Option<f32>,
     ) -> Self {
+        if matches!(theme, OverlayTheme::HighContrast) {
+            let pal = OverlayPalette::high_contrast();
+            let bg_rgb = colorref_to_rgb(unsafe { hc_ffi::GetSysColor(hc_ffi::COLOR_WINDOW) });
+            return Self {
+                font_family,
+                font_size_dip,
+                fg: pal.fg,
+                underline: pal.fg,
+                bg: pal.bg,
+                border: pal.border,
+                is_dark: relative_luminance(bg_rgb) < 0.42,
+                from_host_probe: false,
+                bg_sampled: false,
+                inline_safe: false,
+            };
+        }
         if theme.is_dark() {
             Self {
                 font_family,
@@ -228,7 +322,9 @@ impl HostPreeditStyle {
     }
 
     pub(crate) fn candidate_theme(&self) -> OverlayTheme {
-        if self.from_host_probe {
+        if is_high_contrast_enabled() {
+            OverlayTheme::HighContrast
+        } else if self.from_host_probe {
             if self.is_dark {
                 OverlayTheme::Dark
             } else {
@@ -406,7 +502,7 @@ impl ITfEditSession_Impl for HostStyleQuerySession_Impl {
                 } else {
                     0.0
                 };
-                if pts >= 6.0 && pts <= 72.0 {
+                if (6.0..=72.0).contains(&pts) {
                     result.font_size_dip = Some(pts * (96.0 / 72.0));
                 }
             }
@@ -436,10 +532,48 @@ impl ITfEditSession_Impl for HostStyleQuerySession_Impl {
     }
 }
 
-fn probe_win32_font_and_color(
+const PROBE_SEND_TIMEOUT_MS: u32 = 50;
+
+fn send_probe_message_timeout(
     hwnd: HWND,
-    dpi_scale: f32,
-) -> (Option<String>, Option<f32>, Option<(u8, u8, u8)>) {
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+) -> Option<usize> {
+    let mut result: usize = 0;
+    let ok = unsafe {
+        SendMessageTimeoutW(
+            hwnd,
+            msg,
+            wparam,
+            lparam,
+            SMTO_ABORTIFHUNG,
+            PROBE_SEND_TIMEOUT_MS,
+            Some(&mut result),
+        )
+    };
+    (ok.0 != 0).then_some(result)
+}
+
+fn is_same_process_hwnd(hwnd: HWND) -> bool {
+    let mut pid = 0u32;
+    let _ = unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
+    pid != 0 && pid == std::process::id()
+}
+
+fn is_richedit_window_class(hwnd: HWND) -> bool {
+    let mut cls_buf = [0u16; 64];
+    let len = unsafe { GetClassNameW(hwnd, &mut cls_buf) } as usize;
+    if len == 0 {
+        return false;
+    }
+    let cls = String::from_utf16_lossy(&cls_buf[..len]).to_ascii_lowercase();
+    cls.starts_with("richedit")
+}
+
+type Win32FontColorProbe = (Option<String>, Option<f32>, Option<(u8, u8, u8)>);
+
+fn probe_win32_font_and_color(hwnd: HWND, dpi_scale: f32) -> Win32FontColorProbe {
     if hwnd.is_invalid() || hwnd.0.is_null() {
         return (None, None, None);
     }
@@ -448,17 +582,21 @@ fn probe_win32_font_and_color(
     let mut font_size_dip: Option<f32> = None;
     let mut text_color: Option<(u8, u8, u8)> = None;
 
-    // 1. RichEdit EM_GETCHARFORMAT (no-op returning 0 on non-RichEdit windows).
+    // 1. RichEdit EM_GETCHARFORMAT (`WM_USER + 58`): ONLY send to verified same-process
+    //    RichEdit window classes so arbitrary controls using `WM_USER + 58` privately
+    //    never dereference our stack `CharFormatW` pointer.
     let mut cf = CharFormatW::default();
-    let mask = unsafe {
-        SendMessageW(
+    let mask = if is_same_process_hwnd(hwnd) && is_richedit_window_class(hwnd) {
+        send_probe_message_timeout(
             hwnd,
             EM_GETCHARFORMAT,
-            Some(WPARAM(SCF_SELECTION)),
-            Some(LPARAM(&mut cf as *mut CharFormatW as isize)),
+            WPARAM(SCF_SELECTION),
+            LPARAM(&mut cf as *mut CharFormatW as isize),
         )
-    }
-    .0 as u32;
+        .unwrap_or(0) as u32
+    } else {
+        0
+    };
     if mask != 0 {
         if (cf.dw_mask & CFM_SIZE) != 0 && cf.y_height > 0 {
             let pts = cf.y_height as f32 / 20.0;
@@ -484,11 +622,11 @@ fn probe_win32_font_and_color(
         }
     }
 
-    // 2. Standard Win32 WM_GETFONT -> LOGFONTW.
+    // 2. Standard Win32 WM_GETFONT -> LOGFONTW (timeout-guarded against hung threads).
     if font_family.is_none() || font_size_dip.is_none() {
-        let hfont_raw = unsafe { SendMessageW(hwnd, WM_GETFONT, Some(WPARAM(0)), Some(LPARAM(0))) };
-        if hfont_raw.0 != 0 {
-            let hfont = HFONT(hfont_raw.0 as *mut c_void);
+        let hfont_raw = send_probe_message_timeout(hwnd, WM_GETFONT, WPARAM(0), LPARAM(0)).unwrap_or(0);
+        if hfont_raw != 0 {
+            let hfont = HFONT(hfont_raw as *mut c_void);
             let mut lf = LOGFONTW::default();
             let got = unsafe {
                 GetObjectW(
@@ -514,7 +652,7 @@ fn probe_win32_font_and_color(
                     // Negative lfHeight is exact character em-height in device pixels;
                     // positive lfHeight includes internal leading (~15%).
                     let em_px = if lf.lfHeight < 0 {
-                        (-lf.lfHeight) as f32
+                        lf.lfHeight.unsigned_abs() as f32
                     } else {
                         lf.lfHeight as f32 * 0.85
                     };
@@ -546,8 +684,10 @@ fn sample_caret_right_strip(caret: RECT, dpi_scale: f32) -> Option<RightStripSam
     let mid_y = caret.top + caret_h / 2;
     let src_y = mid_y - strip_h / 2;
 
-    // Virtual-screen bounds guard: BitBlt fills out-of-bounds pixels with black (0,0,0),
-    // which would corrupt both median background and ink detection on multi-monitor edges.
+    // Execute physical virtual-screen bounds check, monitor containment check, and
+    // BitBlt under PMv2 so DPI-unaware hosts never sample scaled/offset coordinates
+    // and L-shaped multi-monitor dead zones never return synthetic black (0,0,0) pixels.
+    run_in_dpi_v2(|| {
     let vx = unsafe { GetSystemMetrics(SM_XVIRTUALSCREEN) };
     let vy = unsafe { GetSystemMetrics(SM_YVIRTUALSCREEN) };
     let vw = unsafe { GetSystemMetrics(SM_CXVIRTUALSCREEN) };
@@ -558,6 +698,31 @@ fn sample_caret_right_strip(caret: RECT, dpi_scale: f32) -> Option<RightStripSam
         || src_y < vy
         || src_x.saturating_add(strip_w) > vx.saturating_add(vw)
         || src_y.saturating_add(strip_h) > vy.saturating_add(vh)
+    {
+        return None;
+    }
+
+    let hmon = unsafe {
+        MonitorFromPoint(
+            POINT { x: src_x, y: src_y },
+            MONITOR_DEFAULTTONULL,
+        )
+    };
+    if hmon.is_invalid() {
+        return None;
+    }
+    let mut mon_info = MONITORINFO {
+        cbSize: size_of::<MONITORINFO>() as u32,
+        ..Default::default()
+    };
+    if !unsafe { GetMonitorInfoW(hmon, &mut mon_info) }.as_bool() {
+        return None;
+    }
+    let mr = mon_info.rcMonitor;
+    if src_x < mr.left
+        || src_y < mr.top
+        || src_x.saturating_add(strip_w) > mr.right
+        || src_y.saturating_add(strip_h) > mr.bottom
     {
         return None;
     }
@@ -627,6 +792,9 @@ fn sample_caret_right_strip(caret: RECT, dpi_scale: f32) -> Option<RightStripSam
     .is_ok();
 
     let result = if copied {
+        unsafe {
+            let _ = GdiFlush();
+        }
         let slice = unsafe {
             std::slice::from_raw_parts(bits_void.cast::<u8>(), (strip_w * strip_h * 4) as usize)
         };
@@ -642,6 +810,7 @@ fn sample_caret_right_strip(caret: RECT, dpi_scale: f32) -> Option<RightStripSam
         let _ = ReleaseDC(None, screen_dc);
     }
     result
+    })
 }
 
 pub(crate) fn analyze_right_strip_bgra(
@@ -658,7 +827,7 @@ pub(crate) fn analyze_right_strip_bgra(
     let mut rs = Vec::with_capacity(count);
     let mut gs = Vec::with_capacity(count);
     let mut bs = Vec::with_capacity(count);
-    for px in bgra[..count * 4].chunks_exact(4) {
+    for px in bgra[..count * 4].as_chunks::<4>().0 {
         bs.push(px[0]);
         gs.push(px[1]);
         rs.push(px[2]);
@@ -675,7 +844,7 @@ pub(crate) fn analyze_right_strip_bgra(
     let mut ink_pixels = 0usize;
     let mut non_bg_pixels = 0usize;
     let mut col_has_ink = vec![false; width];
-    for (idx, px) in bgra[..count * 4].chunks_exact(4).enumerate() {
+    for (idx, px) in bgra[..count * 4].as_chunks::<4>().0.iter().enumerate() {
         let dr = (px[2] as i32 - bg_rgb.0 as i32).abs();
         let dg = (px[1] as i32 - bg_rgb.1 as i32).abs();
         let db = (px[0] as i32 - bg_rgb.2 as i32).abs();
@@ -733,10 +902,7 @@ pub(crate) fn probe_host_preedit_style(
     if (font_family.is_none() || font_size_dip.is_none() || api_fg.is_none())
         && let Some(hwnd) = target_hwnd
     {
-        let dpi_scale = dpi_for_point(POINT {
-            x: caret.left,
-            y: caret.bottom,
-        }) / 96.0;
+        let dpi_scale = dpi_for_point(caret_anchor_point(caret)) / 96.0;
         let (w_font, w_size, w_color) = probe_win32_font_and_color(hwnd, dpi_scale);
         if font_family.is_none() {
             font_family = w_font;
@@ -750,10 +916,7 @@ pub(crate) fn probe_host_preedit_style(
     }
 
     let strip = if is_exact_line {
-        let dpi_scale = dpi_for_point(POINT {
-            x: caret.left,
-            y: caret.bottom,
-        }) / 96.0;
+        let dpi_scale = dpi_for_point(caret_anchor_point(caret)) / 96.0;
         sample_caret_right_strip(caret, dpi_scale)
     } else {
         None

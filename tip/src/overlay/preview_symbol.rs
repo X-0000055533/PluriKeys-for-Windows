@@ -27,7 +27,9 @@ struct Pt {
     y: f32,
 }
 
-fn build_belarusian_ruble_polygons() -> (Vec<(Pt, Pt)>, (f32, f32, f32, f32)) {
+type RublePolygonData = (Vec<(Pt, Pt)>, (f32, f32, f32, f32));
+
+fn build_belarusian_ruble_polygons() -> RublePolygonData {
     let pt = |x: f32, y_cg: f32| Pt { x, y: 10.0 - y_cg };
 
     let add_cubic = |edges: &mut Vec<(Pt, Pt)>, p0: Pt, c1: Pt, c2: Pt, p3: Pt| {

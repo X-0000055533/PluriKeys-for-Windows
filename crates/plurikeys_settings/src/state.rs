@@ -135,6 +135,7 @@ pub fn cached_extended_guide() -> &'static ExtendedGuideDocument {
 
 pub struct AppState {
     pub config: PluriKeysConfig,
+    pub last_config_mtime: Option<std::time::SystemTime>,
     pub system_locales: Vec<String>,
     pub selected_page: SettingsPage,
 
@@ -189,8 +190,10 @@ impl AppState {
     pub fn new() -> Self {
         let system_locales = query_windows_system_locales();
         let config = PluriKeysConfig::load();
+        let last_config_mtime = PluriKeysConfig::config_mtime();
         let mut s = Self {
             config,
+            last_config_mtime,
             system_locales,
             selected_page: SettingsPage::Languages,
             primary_scroll: 0.0,
@@ -315,16 +318,25 @@ impl AppState {
     pub fn save_config(&mut self) {
         self.config.normalize();
         let _ = self.config.save();
+        self.last_config_mtime = PluriKeysConfig::config_mtime();
         self.sync_selected_enabled_to_active();
+    }
+
+    pub fn poll_config_if_changed(&mut self) {
+        let current = PluriKeysConfig::config_mtime();
+        if current.is_some() && current != self.last_config_mtime {
+            let disk = PluriKeysConfig::load();
+            self.last_config_mtime = PluriKeysConfig::config_mtime();
+            if disk != self.config {
+                self.config = disk;
+                self.sync_selected_enabled_to_active();
+            }
+        }
     }
 
     pub fn reload_if_changed_on_disk(&mut self) {
         self.system_locales = query_windows_system_locales();
-        let disk = PluriKeysConfig::load();
-        if disk != self.config {
-            self.config = disk;
-            self.sync_selected_enabled_to_active();
-        }
+        self.poll_config_if_changed();
     }
 
     pub fn register_hit(

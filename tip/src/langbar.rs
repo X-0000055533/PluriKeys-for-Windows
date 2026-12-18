@@ -105,7 +105,7 @@ impl LangBarButton {
     pub(crate) fn set_icon(&self, new_icon: HICON, owned: bool) {
         let prev = self.icon.replace(new_icon);
         let prev_owned = self.icon_owned.replace(owned);
-        if prev_owned && !prev.is_invalid() {
+        if prev_owned && !prev.is_invalid() && prev != new_icon {
             let _ = unsafe { DestroyIcon(prev) };
         }
         self.notify_sinks(TF_LBI_ICON);
@@ -121,10 +121,13 @@ impl LangBarButton {
     }
 
     fn notify_sinks(&self, flags: u32) {
-        if let Ok(sinks) = self.sinks.try_borrow() {
-            for sink in sinks.values() {
-                let _ = unsafe { sink.OnUpdate(flags) };
-            }
+        let snapshot: Vec<ITfLangBarItemSink> = self
+            .sinks
+            .try_borrow()
+            .map(|sinks| sinks.values().cloned().collect())
+            .unwrap_or_default();
+        for sink in snapshot {
+            let _ = unsafe { sink.OnUpdate(flags) };
         }
     }
 }

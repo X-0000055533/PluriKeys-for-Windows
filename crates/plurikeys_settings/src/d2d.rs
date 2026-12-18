@@ -758,6 +758,7 @@ impl D2dCanvas {
         )
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub fn draw_wrapped_text(
         &mut self,
         text: &str,
@@ -908,7 +909,8 @@ impl D2dCanvas {
         dest: D2D_RECT_F,
     ) {
         let pt = |x: f32, y_cg: f32| (x, 10.0 - y_cg);
-        let add_cubic = |edges: &mut Vec<((f32, f32), (f32, f32))>,
+        type EdgeSeg = ((f32, f32), (f32, f32));
+        let add_cubic = |edges: &mut Vec<EdgeSeg>,
                          p0: (f32, f32),
                          c1: (f32, f32),
                          c2: (f32, f32),
@@ -997,7 +999,7 @@ impl D2dCanvas {
                 }
                 idx += 2;
             }
-            if yn >= 6.03 - 0.14 && yn <= 6.83 + 0.14 {
+            if (6.03 - 0.14..=6.83 + 0.14).contains(&yn) {
                 unsafe {
                     dc.FillRectangle(
                         &D2D_RECT_F {

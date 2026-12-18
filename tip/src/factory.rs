@@ -57,7 +57,7 @@ pub(crate) fn add_dll_ref() {
 }
 
 pub(crate) fn release_dll_ref() {
-    DLL_REF_COUNT.fetch_sub(1, Ordering::Relaxed);
+    let _ = DLL_REF_COUNT.try_update(Ordering::Release, Ordering::Relaxed, |v| v.checked_sub(1));
 }
 
 pub(crate) fn add_async_callback_ref() {
@@ -134,7 +134,7 @@ pub(crate) fn collect_program_files_roots(
 }
 
 fn read_hklm_64_sz(subkey: windows_core::PCWSTR, value: windows_core::PCWSTR) -> Option<String> {
-    let mut buf = [0u16; 1024];
+    let mut buf = vec![0u16; 1024];
     let mut byte_len = (buf.len() * size_of::<u16>()) as u32;
     let status = unsafe {
         RegGetValueW(
@@ -171,7 +171,7 @@ pub(crate) fn install_root_candidates() -> Vec<PathBuf> {
 
     // 1. Loaded DLL directory and its parent (`build\x64` / `build\x86` -> `build`).
     let hmod = module_hmodule();
-    let mut buf = [0u16; 1024];
+    let mut buf = vec![0u16; 1024];
     let len = unsafe { GetModuleFileNameW(Some(hmod), &mut buf) } as usize;
     if len > 0 && len < buf.len() {
         let dll_path = PathBuf::from(OsString::from_wide(&buf[..len]));

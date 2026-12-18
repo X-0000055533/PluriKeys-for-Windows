@@ -49,9 +49,9 @@ impl CandidateUiElement {
         !self.host_renders_ui.get()
     }
 
-    pub(crate) fn begin_or_update(
+    /// Updates local UIElement candidate state without invoking host COM callbacks.
+    pub(crate) fn stage_update(
         this: &ComObject<Self>,
-        ui_mgr: Option<&ITfUIElementMgr>,
         doc_mgr: Option<ITfDocumentMgr>,
         items: Vec<String>,
         selection: usize,
@@ -62,7 +62,15 @@ impl CandidateUiElement {
             st.doc_mgr = doc_mgr;
         }
         this.shown.set(true);
+    }
 
+    /// Invokes `ITfUIElementMgr::BeginUIElement` / `UpdateUIElement` strictly
+    /// *outside* any `RefCell<ProcessorState>` borrow so host `ITfUIElementSink`
+    /// re-entrancy never stalls.
+    pub(crate) fn notify_host_unlocked(
+        this: &ComObject<Self>,
+        ui_mgr: Option<&ITfUIElementMgr>,
+    ) {
         let Some(mgr) = ui_mgr else {
             this.host_renders_ui.set(false);
             return;
@@ -84,19 +92,28 @@ impl CandidateUiElement {
         }
     }
 
-    pub(crate) fn end(this: &ComObject<Self>, ui_mgr: Option<&ITfUIElementMgr>) {
+    pub(crate) fn stage_end(this: &ComObject<Self>) -> Option<u32> {
         this.shown.set(false);
         this.host_renders_ui.set(false);
-        if let Some(id) = this.element_id.take()
-            && let Some(mgr) = ui_mgr
-        {
-            let _ = unsafe { mgr.EndUIElement(id) };
-        }
         if let Ok(mut st) = this.state.try_borrow_mut() {
             st.items.clear();
             st.selection = 0;
             st.doc_mgr = None;
         }
+        this.element_id.take()
+    }
+
+    pub(crate) fn notify_end_unlocked(ui_mgr: Option<&ITfUIElementMgr>, id: Option<u32>) {
+        if let Some(id) = id
+            && let Some(mgr) = ui_mgr
+        {
+            let _ = unsafe { mgr.EndUIElement(id) };
+        }
+    }
+
+    pub(crate) fn end(this: &ComObject<Self>, ui_mgr: Option<&ITfUIElementMgr>) {
+        let id = Self::stage_end(this);
+        Self::notify_end_unlocked(ui_mgr, id);
     }
 }
 
@@ -186,9 +203,18 @@ impl ITfCandidateListUIElement_Impl for CandidateUiElement_Impl {
             if pupagecnt.is_null() {
                 return Err(E_INVALIDARG.into());
             }
-            unsafe { pupagecnt.write(1) };
-            if !pindex.is_null() && usize_cap >= 1 {
-                unsafe { pindex.write(0) };
+            let has_items = self
+                .state
+                .try_borrow()
+                .map(|st| !st.items.is_empty())
+                .unwrap_or(false);
+            if has_items {
+                unsafe { pupagecnt.write(1) };
+                if !pindex.is_null() && usize_cap >= 1 {
+                    unsafe { pindex.write(0) };
+                }
+            } else {
+                unsafe { pupagecnt.write(0) };
             }
             Ok(())
         })

@@ -96,7 +96,10 @@ fn cargo_build(pkg: &str, target: &str, release: bool) -> Result<(), String> {
     if release {
         cmd.arg("--release");
     }
-    cmd.env("RUSTFLAGS", "-Ctarget-feature=+crt-static");
+    cmd.env(
+        "RUSTFLAGS",
+        "-Ctarget-feature=+crt-static -Ccontrol-flow-guard -Clink-arg=/CETCOMPAT",
+    );
     let status = cmd
         .status()
         .map_err(|e| format!("failed to launch cargo for {pkg} ({target}): {e}"))?;

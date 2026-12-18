@@ -16,8 +16,9 @@
 //!   bypass transliteration and smart quotes.
 
 use std::cell::{Cell, RefCell};
-use std::process::Command;
-use std::rc::Rc;
+use std::process::{Command, Stdio};
+use std::rc::{Rc, Weak};
+use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
 use plurikeys_core::{
@@ -43,13 +44,14 @@ use windows::Win32::UI::TextServices::{
     ITfTextLayoutSink_Impl, ITfThreadFocusSink, ITfThreadFocusSink_Impl, ITfThreadMgr,
     ITfThreadMgrEventSink, ITfThreadMgrEventSink_Impl, ITfUIElementMgr, TF_CONVERSIONMODE_NATIVE,
     TF_INVALID_COOKIE, TF_LBI_STYLE_BTN_BUTTON, TF_LBI_STYLE_BTN_MENU, TF_LC_CHANGE,
-    TF_SD_READONLY, TF_TMAE_SECUREMODE, TF_TMAE_UIELEMENTENABLEDONLY, TfLayoutCode,
+    TF_SD_READONLY, TF_TMAE_SECUREMODE, TfLayoutCode,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     AppendMenuW, CreatePopupMenu, DestroyMenu, ES_PASSWORD, GWL_STYLE, GetClassNameW,
-    GetCursorPos, GetMessageExtraInfo, GetWindowLongW, HICON, IMAGE_ICON, LR_DEFAULTSIZE,
-    LR_SHARED, LoadImageW, MF_CHECKED, MF_GRAYED, MF_SEPARATOR, MF_STRING, MF_UNCHECKED,
-    TPM_BOTTOMALIGN, TPM_LEFTALIGN, TPM_LEFTBUTTON, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu,
+    GetCursorPos, GetForegroundWindow, GetMessageExtraInfo, GetWindowLongW, HICON, IMAGE_ICON,
+    LR_DEFAULTSIZE, LR_SHARED, LoadImageW, MF_CHECKED, MF_GRAYED, MF_SEPARATOR, MF_STRING,
+    MF_UNCHECKED, PostMessageW, SetForegroundWindow, TPM_BOTTOMALIGN, TPM_LEFTALIGN,
+    TPM_LEFTBUTTON, TPM_NONOTIFY, TPM_RETURNCMD, TrackPopupMenu, WM_NULL,
 };
 use windows_core::{
     BOOL, ComObject, GUID, HSTRING, IUnknownImpl, Interface, PCWSTR, Ref, Result, implement,
@@ -71,7 +73,7 @@ use crate::key_map::{
     PLURIKEYS_SYNTH_EXTRA_INFO, PostCommitKeyReplay, RawKeyEvent, replay_key_after_commit,
 };
 use crate::langbar::{LangBarButton, LangBarCallback, MenuEntry};
-use crate::overlay::DockPlacement;
+use crate::overlay::{DockPlacement, TextEngine};
 use crate::overlay::candidate::CandidatePopup;
 use crate::overlay::host_style::{HostPreeditStyle, OverlayTheme, probe_host_preedit_style};
 use crate::overlay::hud::HudToast;
@@ -79,15 +81,91 @@ use crate::overlay::preedit::PreeditPopup;
 use crate::session_ops::{
     ActiveComposition, CaretAnchor, CaretCallback, CaretQuality, CaretQuerySession,
     ComposeEditSession, EndCompositionSession, PasswordScopeQuerySession, PendingComposition,
-    PostSessionQueue, deliver_text_direct_win32, drain_post_session_queue,
-    query_cursor_or_view_fallback_rect, query_win32_caret_rect, request_read_sync,
-    request_write_async_dont_care, request_write_async_only, resolve_target_hwnd,
-    selection_outside_composition,
+    PostSessionQueue, clear_async_post_actions, deliver_text_direct_win32,
+    drain_post_session_queue, query_cursor_or_view_fallback_rect, query_win32_caret_rect,
+    request_read_sync, request_write_async_dont_care, request_write_async_only, request_write_sync,
+    resolve_target_hwnd, selection_outside_composition, terminate_composition_direct,
 };
 use crate::tray_badge::render_tray_badge;
 use crate::ui_element::CandidateUiElement;
 
-const CONFIG_POLL_INTERVAL: Duration = Duration::from_millis(350);
+const CONFIG_POLL_INTERVAL: Duration = Duration::from_millis(1500);
+
+mod token_ffi {
+    use core::ffi::c_void;
+
+    pub const TOKEN_QUERY: u32 = 0x0008;
+    pub const TOKEN_ELEVATION: u32 = 20;
+    pub const TOKEN_IS_APP_CONTAINER: u32 = 29;
+
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        pub fn GetCurrentProcess() -> *mut c_void;
+        pub fn CloseHandle(hobject: *mut c_void) -> i32;
+    }
+
+    #[link(name = "advapi32")]
+    unsafe extern "system" {
+        pub fn OpenProcessToken(
+            process_handle: *mut c_void,
+            desired_access: u32,
+            token_handle: *mut *mut c_void,
+        ) -> i32;
+        pub fn GetTokenInformation(
+            token_handle: *mut c_void,
+            token_information_class: u32,
+            token_information: *mut c_void,
+            token_information_length: u32,
+            return_length: *mut u32,
+        ) -> i32;
+    }
+}
+
+fn query_process_token_u32(info_class: u32) -> Option<u32> {
+    let mut token: *mut core::ffi::c_void = core::ptr::null_mut();
+    let ok = unsafe {
+        token_ffi::OpenProcessToken(
+            token_ffi::GetCurrentProcess(),
+            token_ffi::TOKEN_QUERY,
+            &mut token,
+        )
+    };
+    if ok == 0 || token.is_null() {
+        return None;
+    }
+    let mut value: u32 = 0;
+    let mut ret_len: u32 = 0;
+    let queried = unsafe {
+        token_ffi::GetTokenInformation(
+            token,
+            info_class,
+            (&mut value as *mut u32).cast::<core::ffi::c_void>(),
+            core::mem::size_of::<u32>() as u32,
+            &mut ret_len,
+        )
+    };
+    unsafe {
+        let _ = token_ffi::CloseHandle(token);
+    }
+    (queried != 0).then_some(value)
+}
+
+/// Returns `true` when hosted inside a UWP / AppContainer sandbox (e.g. `SearchHost.exe`)
+/// where touching `%APPDATA%` can trigger virtualized file-system stalls.
+fn is_appcontainer_process() -> bool {
+    static CACHED: OnceLock<bool> = OnceLock::new();
+    *CACHED.get_or_init(|| {
+        query_process_token_u32(token_ffi::TOKEN_IS_APP_CONTAINER).is_some_and(|v| v != 0)
+    })
+}
+
+/// Returns `true` when hosted inside an elevated (UAC Administrator) process.
+fn is_elevated_process() -> bool {
+    static CACHED: OnceLock<bool> = OnceLock::new();
+    *CACHED.get_or_init(|| {
+        query_process_token_u32(token_ffi::TOKEN_ELEVATION).is_some_and(|v| v != 0)
+    })
+}
 
 fn detect_system_ui_languages() -> Vec<String> {
     let mut prefs = Vec::new();
@@ -137,7 +215,7 @@ fn system_uses_light_theme() -> bool {
 }
 
 fn detect_host_exe_name() -> String {
-    let mut buf = [0u16; 512];
+    let mut buf = vec![0u16; 512];
     let len = unsafe { GetModuleFileNameW(None, &mut buf) } as usize;
     if len == 0 || len >= buf.len() {
         return String::new();
@@ -184,6 +262,7 @@ enum PreparedEditRequest {
         client_id: u32,
         session: ITfEditSession,
         async_only: bool,
+        sync_or_terminate: Option<Rc<RefCell<Option<ActiveComposition>>>>,
     },
     DirectOnly {
         context: ITfContext,
@@ -244,8 +323,19 @@ fn execute_prepared_edit(req: PreparedEditRequest) {
             client_id,
             session,
             async_only,
+            sync_or_terminate,
         } => {
-            if async_only {
+            if let Some(comp_slot) = sync_or_terminate {
+                let ok = request_write_sync(&context, client_id, &session).is_ok();
+                if !ok
+                    && let Some(active) = comp_slot
+                        .try_borrow_mut()
+                        .ok()
+                        .and_then(|mut s| s.take())
+                {
+                    terminate_composition_direct(&active);
+                }
+            } else if async_only {
                 let _ = request_write_async_only(&context, client_id, &session);
             } else {
                 let _ = request_write_async_dont_care(&context, client_id, &session, None);
@@ -280,7 +370,7 @@ struct ProcessorState {
     ui_mgr: Option<ITfUIElementMgr>,
     client_id: u32,
     secure_mode: bool,
-    ui_element_only: bool,
+    ime_open: bool,
     thread_mgr_cookie: u32,
     focus_sink_cookie: u32,
     openclose_compartment: Option<ITfCompartment>,
@@ -293,10 +383,11 @@ struct ProcessorState {
     in_own_edit_session: Rc<Cell<bool>>,
     tsf_write_failed: Rc<Cell<bool>>,
     cached_pwd_scope: Option<(ITfContext, bool)>,
-    eaten_down_vks: [bool; 256],
+    eaten_down_vks: Box<[bool; 256]>,
 
     session: PluriKeysSession,
     ctrl_shift: CtrlShiftTracker,
+    last_ctrl_shift_test_key: Option<(u16, isize, bool)>,
     last_config_poll: Instant,
     last_tray_key: Option<(String, String, bool)>,
 
@@ -309,6 +400,7 @@ struct ProcessorState {
     pending_direct_advance: Option<(RECT, String)>,
     accumulated_advance_px: i32,
 
+    shared_text_engine: Option<Rc<RefCell<TextEngine>>>,
     candidate_popup: Option<Rc<RefCell<CandidatePopup>>>,
     preedit_popup: Option<Rc<RefCell<PreeditPopup>>>,
     hud_toast: Option<HudToast>,
@@ -320,16 +412,22 @@ struct ProcessorState {
 }
 
 impl ProcessorState {
+    #[inline(never)]
     fn new() -> Self {
-        let cfg = PluriKeysConfig::load();
         let prefs = detect_system_ui_languages();
-        let session = PluriKeysSession::new(cfg).with_system_preferences(prefs);
+        let session = if is_appcontainer_process() {
+            let cfg = PluriKeysConfig::load_registry_only().unwrap_or_default();
+            PluriKeysSession::new_sandboxed(cfg).with_system_preferences(prefs)
+        } else {
+            let cfg = PluriKeysConfig::load();
+            PluriKeysSession::new(cfg).with_system_preferences(prefs)
+        };
         Self {
             thread_mgr: None,
             ui_mgr: None,
             client_id: 0,
             secure_mode: false,
-            ui_element_only: false,
+            ime_open: true,
             thread_mgr_cookie: TF_INVALID_COOKIE,
             focus_sink_cookie: TF_INVALID_COOKIE,
             openclose_compartment: None,
@@ -342,9 +440,10 @@ impl ProcessorState {
             in_own_edit_session: Rc::new(Cell::new(false)),
             tsf_write_failed: Rc::new(Cell::new(false)),
             cached_pwd_scope: None,
-            eaten_down_vks: [false; 256],
+            eaten_down_vks: Box::new([false; 256]),
             session,
             ctrl_shift: CtrlShiftTracker::new(),
+            last_ctrl_shift_test_key: None,
             last_config_poll: Instant::now(),
             last_tray_key: None,
             composition: Rc::new(RefCell::new(None)),
@@ -355,6 +454,7 @@ impl ProcessorState {
             preedit_caret_jumped: Rc::new(Cell::new(false)),
             pending_direct_advance: None,
             accumulated_advance_px: 0,
+            shared_text_engine: None,
             candidate_popup: None,
             preedit_popup: None,
             hud_toast: None,
@@ -428,20 +528,22 @@ impl ProcessorState {
         [h_cand, h_preedit, h_hud]
     }
 
+    fn ensure_text_engine(&mut self) -> Option<Rc<RefCell<TextEngine>>> {
+        if self.shared_text_engine.is_none() {
+            let loc = self.session.effective_display_locale_id();
+            if let Ok(engine) = TextEngine::new(loc) {
+                self.shared_text_engine = Some(Rc::new(RefCell::new(engine)));
+            }
+        }
+        self.shared_text_engine.clone()
+    }
+
     fn update_overlay_locales(&mut self) {
         let loc = self.session.effective_display_locale_id();
-        if let Some(ref popup) = self.candidate_popup
-            && let Ok(mut p) = popup.try_borrow_mut()
+        if let Some(ref engine) = self.shared_text_engine
+            && let Ok(mut te) = engine.try_borrow_mut()
         {
-            p.set_locale(loc);
-        }
-        if let Some(ref preedit) = self.preedit_popup
-            && let Ok(mut p) = preedit.try_borrow_mut()
-        {
-            p.set_locale(loc);
-        }
-        if let Some(ref mut hud) = self.hud_toast {
-            hud.set_locale(loc);
+            te.set_locale(loc);
         }
     }
 
@@ -514,8 +616,12 @@ impl ProcessorState {
                 req = self.prepare_commit_boundary_on_context(ctx, sink, true);
             } else {
                 self.session.clear();
-                *self.composition.borrow_mut() = None;
-                *self.pending_comp.borrow_mut() = None;
+                if let Ok(mut c) = self.composition.try_borrow_mut() {
+                    *c = None;
+                }
+                if let Ok(mut p) = self.pending_comp.try_borrow_mut() {
+                    *p = None;
+                }
                 self.hide_candidate_ui();
             }
         }
@@ -536,7 +642,9 @@ impl ProcessorState {
         let decision = self.session.handle_key(DeliveredKey::Boundary);
         let req = if !decision.effects.is_empty() {
             self.prepare_flush_effects(context, sink, decision.effects, prefer_context_hwnd, None)
-        } else if self.composition.borrow().is_some() || self.session.is_composing() {
+        } else if self.composition.try_borrow().is_ok_and(|c| c.is_some())
+            || self.session.is_composing()
+        {
             self.prepare_end_active_composition(context, true, prefer_context_hwnd, false)
         } else {
             None
@@ -580,7 +688,8 @@ impl ProcessorState {
     fn refresh_caret_callback(&mut self) {
         let weak_cand = self.candidate_popup.as_ref().map(Rc::downgrade);
         let weak_preedit = self.preedit_popup.as_ref().map(Rc::downgrade);
-        *self.caret_callback.borrow_mut() = Some(Box::new(move |anchor: CaretAnchor| {
+        if let Ok(mut cb) = self.caret_callback.try_borrow_mut() {
+            *cb = Some(Box::new(move |anchor: CaretAnchor| {
             let mut preedit_handled = false;
             if let Some(ref wp) = weak_preedit
                 && let Some(p) = wp.upgrade()
@@ -597,7 +706,8 @@ impl ProcessorState {
             {
                 guard.schedule_reposition(anchor.rect, DockPlacement::Auto);
             }
-        }));
+            }));
+        }
     }
 
     fn ensure_candidate_popup(&mut self) {
@@ -609,15 +719,15 @@ impl ProcessorState {
         if dead {
             self.candidate_popup = None;
         }
-        if self.candidate_popup.is_none() {
-            let loc = self.session.effective_display_locale_id();
-            if let Ok(popup) = CandidatePopup::new(loc) {
-                let shared = Rc::new(RefCell::new(popup));
-                CandidatePopup::register_marquee_target(&shared);
-                self.candidate_popup = Some(shared);
-                self.refresh_caret_callback();
-                self.sync_preedit_callbacks();
-            }
+        if self.candidate_popup.is_none()
+            && let Some(text_engine) = self.ensure_text_engine()
+            && let Ok(popup) = CandidatePopup::new(text_engine)
+        {
+            let shared = Rc::new(RefCell::new(popup));
+            CandidatePopup::register_marquee_target(&shared);
+            self.candidate_popup = Some(shared);
+            self.refresh_caret_callback();
+            self.sync_preedit_callbacks();
         }
     }
 
@@ -630,15 +740,15 @@ impl ProcessorState {
         if dead {
             self.preedit_popup = None;
         }
-        if self.preedit_popup.is_none() {
-            let loc = self.session.effective_display_locale_id();
-            if let Ok(popup) = PreeditPopup::new(loc, self.preedit_caret_jumped.clone()) {
-                let shared = Rc::new(RefCell::new(popup));
-                PreeditPopup::register_target(&shared);
-                self.preedit_popup = Some(shared);
-                self.refresh_caret_callback();
-                self.sync_preedit_callbacks();
-            }
+        if self.preedit_popup.is_none()
+            && let Some(text_engine) = self.ensure_text_engine()
+            && let Ok(popup) = PreeditPopup::new(text_engine, self.preedit_caret_jumped.clone())
+        {
+            let shared = Rc::new(RefCell::new(popup));
+            PreeditPopup::register_target(&shared);
+            self.preedit_popup = Some(shared);
+            self.refresh_caret_callback();
+            self.sync_preedit_callbacks();
         }
     }
 
@@ -646,14 +756,14 @@ impl ProcessorState {
         if self.hud_toast.as_ref().is_some_and(|h| !h.is_hwnd_alive()) {
             self.hud_toast = None;
         }
-        if self.hud_toast.is_none() {
-            let loc = self.session.effective_display_locale_id();
-            self.hud_toast = HudToast::new(loc).ok();
+        if self.hud_toast.is_none()
+            && let Some(text_engine) = self.ensure_text_engine()
+        {
+            self.hud_toast = HudToast::new(text_engine).ok();
         }
     }
 
-    fn hide_candidate_ui(&mut self) {
-        CandidateUiElement::end(&self.ui_element, self.ui_mgr.as_ref());
+    fn hide_candidate_ui_local(&mut self) {
         self.cached_host_style = None;
         self.pending_direct_advance = None;
         self.accumulated_advance_px = 0;
@@ -667,6 +777,11 @@ impl ProcessorState {
         {
             p.hide();
         }
+    }
+
+    fn hide_candidate_ui(&mut self) {
+        CandidateUiElement::end(&self.ui_element, self.ui_mgr.as_ref());
+        self.hide_candidate_ui_local();
     }
 
     fn hide_hud(&self) {
@@ -716,7 +831,7 @@ impl ProcessorState {
         }
     }
 
-    fn sync_candidate_ui(&mut self, context: &ITfContext) {
+    fn sync_candidate_ui(&mut self, context: &ITfContext, skip_caret_refresh: bool) {
         let direct_mode = self.uses_direct_commit();
         let panel = self.session.panel_presentation();
         let preedit = if direct_mode {
@@ -726,31 +841,11 @@ impl ProcessorState {
         };
 
         if panel.is_none() && preedit.is_none() {
-            self.hide_candidate_ui();
+            self.hide_candidate_ui_local();
             return;
         }
 
-        let (uiless_items, uiless_sel) = match &panel {
-            Some(PanelPresentation::Standard(view)) => (
-                view.rows.iter().map(|r| r.glyph.clone()).collect(),
-                view.selected_index,
-            ),
-            Some(PanelPresentation::Extended(view)) => (
-                view.rows.iter().map(|r| r.glyph.clone()).collect(),
-                view.selected_index,
-            ),
-            None => (preedit.iter().cloned().collect(), 0),
-        };
-        let doc_mgr = unsafe { context.GetDocumentMgr().ok() };
-        CandidateUiElement::begin_or_update(
-            &self.ui_element,
-            self.ui_mgr.as_ref(),
-            doc_mgr,
-            uiless_items,
-            uiless_sel,
-        );
-
-        if self.ui_element_only || !self.ui_element.should_draw_own_popup() {
+        if !self.ui_element.should_draw_own_popup() {
             if let Some(ref popup) = self.candidate_popup
                 && let Ok(mut p) = popup.try_borrow_mut()
             {
@@ -764,7 +859,7 @@ impl ProcessorState {
             return;
         }
 
-        if direct_mode || self.caret_rect.borrow().is_none() {
+        if !skip_caret_refresh && (direct_mode || self.caret_rect.borrow().is_none()) {
             self.refresh_caret_rect(context);
         }
 
@@ -1004,8 +1099,7 @@ impl ProcessorState {
         let preedit = mark.unwrap_or_else(|| self.session.marked_text().unwrap_or_default());
         let commit_langid = self.active_commit_langid();
 
-        {
-            let mut slot = self.pending_comp.borrow_mut();
+        if let Ok(mut slot) = self.pending_comp.try_borrow_mut() {
             if let Some(existing) = slot.as_mut() {
                 existing.commit.push_str(&commit);
                 existing.preedit = preedit;
@@ -1060,6 +1154,21 @@ impl ProcessorState {
         })
     }
 
+    fn boundary_commit_text(&mut self) -> Option<String> {
+        let decision = self.session.handle_key(DeliveredKey::Boundary);
+        let mut committed: Option<String> = None;
+        for effect in decision.effects {
+            if let TextEffect::Commit(text) = effect {
+                match committed.as_mut() {
+                    Some(buf) => buf.push_str(&text),
+                    None => committed = Some(text),
+                }
+            }
+        }
+        self.session.clear();
+        committed
+    }
+
     fn prepare_end_active_composition(
         &mut self,
         context: &ITfContext,
@@ -1068,12 +1177,14 @@ impl ProcessorState {
         async_only: bool,
     ) -> Option<PreparedEditRequest> {
         let final_text = if commit_marked {
-            self.session.marked_text()
+            self.boundary_commit_text()
         } else {
+            self.session.clear();
             Some(String::new())
         };
-        self.session.clear();
-        *self.pending_comp.borrow_mut() = None;
+        if let Ok(mut p) = self.pending_comp.try_borrow_mut() {
+            *p = None;
+        }
         self.hide_candidate_ui();
         let prefer_wm_char = self.is_dedicated_direct_host() || prefer_context_hwnd;
         if self.uses_direct_commit() {
@@ -1111,6 +1222,7 @@ impl ProcessorState {
                 client_id: self.client_id,
                 session: edit_session,
                 async_only,
+                sync_or_terminate: None,
             });
         }
         None
@@ -1154,11 +1266,11 @@ impl ProcessorState {
                 self.refresh_tray_icon();
             }
             CMD_OPEN_SETTINGS => {
-                if !self.secure_mode {
+                if self.can_launch_settings() {
                     launch_settings_app();
                 }
             }
-            id if id >= CMD_LANG_BASE && id < CMD_EXTENDED_CHARS => {
+            id if (CMD_LANG_BASE..CMD_EXTENDED_CHARS).contains(&id) => {
                 let idx = (id - CMD_LANG_BASE) as usize;
                 if let Some(lang_id) = self.menu_lang_ids.get(idx).cloned() {
                     let _ = self.session.set_language(&lang_id);
@@ -1169,50 +1281,21 @@ impl ProcessorState {
         }
     }
 
-    fn show_tray_popup_menu(&mut self) {
-        let entries = self.build_menu();
-        let Ok(hmenu) = (unsafe { CreatePopupMenu() }) else {
-            return;
-        };
-        for entry in entries {
-            match entry {
-                MenuEntry::Separator => {
-                    let _ = unsafe { AppendMenuW(hmenu, MF_SEPARATOR, 0, PCWSTR::null()) };
-                }
-                MenuEntry::Item {
-                    id,
-                    label,
-                    checked,
-                    disabled,
-                } => {
-                    let mut flags = MF_STRING | if checked { MF_CHECKED } else { MF_UNCHECKED };
-                    if disabled {
-                        flags |= MF_GRAYED;
-                    }
-                    let text = HSTRING::from(label);
-                    let _ =
-                        unsafe { AppendMenuW(hmenu, flags, id as usize, PCWSTR(text.as_ptr())) };
-                }
-            }
+    fn can_launch_settings(&self) -> bool {
+        !self.secure_mode && !is_appcontainer_process() && !is_elevated_process()
+    }
+
+    fn pick_tray_menu_owner_hwnd(&self) -> HWND {
+        if let Some(hwnd) = self.overlay_hwnds().into_iter().next()
+            && !hwnd.is_invalid()
+        {
+            return hwnd;
         }
-        let mut pt = POINT::default();
-        let _ = unsafe { GetCursorPos(&mut pt) };
-        let owner = unsafe { GetFocus() };
-        let chosen = unsafe {
-            TrackPopupMenu(
-                hmenu,
-                TPM_LEFTALIGN | TPM_BOTTOMALIGN | TPM_LEFTBUTTON | TPM_RETURNCMD | TPM_NONOTIFY,
-                pt.x,
-                pt.y,
-                Some(0),
-                owner,
-                None,
-            )
-        };
-        let _ = unsafe { DestroyMenu(hmenu) };
-        if chosen.0 > 0 {
-            self.handle_command(chosen.0 as u32);
+        let fg = unsafe { GetForegroundWindow() };
+        if !fg.is_invalid() {
+            return fg;
         }
+        unsafe { GetFocus() }
     }
 
     fn build_menu(&mut self) -> Vec<MenuEntry> {
@@ -1284,7 +1367,7 @@ impl ProcessorState {
                 .ui_text(loc, "menu.settings", "PluriKeys Settings...")
                 .to_string(),
             checked: false,
-            disabled: false,
+            disabled: !self.can_launch_settings(),
         });
         entries.push(MenuEntry::Item {
             id: CMD_RELOAD_CONFIG,
@@ -1300,26 +1383,97 @@ impl ProcessorState {
     }
 }
 
+fn show_tray_popup_menu_modal(entries: Vec<MenuEntry>, owner: HWND) -> Option<u32> {
+    let Ok(hmenu) = (unsafe { CreatePopupMenu() }) else {
+        return None;
+    };
+    for entry in entries {
+        match entry {
+            MenuEntry::Separator => {
+                let _ = unsafe { AppendMenuW(hmenu, MF_SEPARATOR, 0, PCWSTR::null()) };
+            }
+            MenuEntry::Item {
+                id,
+                label,
+                checked,
+                disabled,
+            } => {
+                let mut flags = MF_STRING | if checked { MF_CHECKED } else { MF_UNCHECKED };
+                if disabled {
+                    flags |= MF_GRAYED;
+                }
+                let text = HSTRING::from(label);
+                let _ = unsafe { AppendMenuW(hmenu, flags, id as usize, PCWSTR(text.as_ptr())) };
+            }
+        }
+    }
+    let mut pt = POINT::default();
+    let _ = unsafe { GetCursorPos(&mut pt) };
+    if !owner.is_invalid() {
+        let _ = unsafe { SetForegroundWindow(owner) };
+    }
+    let chosen = unsafe {
+        TrackPopupMenu(
+            hmenu,
+            TPM_LEFTALIGN | TPM_BOTTOMALIGN | TPM_LEFTBUTTON | TPM_RETURNCMD | TPM_NONOTIFY,
+            pt.x,
+            pt.y,
+            Some(0),
+            owner,
+            None,
+        )
+    };
+    if !owner.is_invalid() {
+        let _ = unsafe { PostMessageW(Some(owner), WM_NULL, WPARAM(0), LPARAM(0)) };
+    }
+    let _ = unsafe { DestroyMenu(hmenu) };
+    (chosen.0 > 0).then_some(chosen.0 as u32)
+}
+
 struct SharedLangBarBridge {
-    state: Rc<RefCell<ProcessorState>>,
+    state: Weak<RefCell<ProcessorState>>,
+    deferred_deactivate: Rc<Cell<bool>>,
 }
 
 impl LangBarCallback for SharedLangBarBridge {
     fn on_click(&self, command_id: u32, right_click: bool) {
         ffi_guard((), || {
-            if let Ok(mut st) = self.state.try_borrow_mut() {
-                if right_click || command_id == CMD_OPEN_MENU {
-                    st.show_tray_popup_menu();
-                } else {
-                    st.handle_command(command_id);
+            let Some(state) = self.state.upgrade() else {
+                return;
+            };
+            if right_click || command_id == CMD_OPEN_MENU {
+                let menu_req = state
+                    .try_borrow_mut()
+                    .ok()
+                    .map(|mut st| (st.build_menu(), st.pick_tray_menu_owner_hwnd()));
+                let Some((entries, owner)) = menu_req else {
+                    return;
+                };
+                // Run the modal TrackPopupMenu loop strictly outside any RefCell borrow
+                // so TSF re-entrant callbacks (Deactivate, OnSetFocus, etc.) never stall.
+                let chosen = show_tray_popup_menu_modal(entries, owner);
+                if self.deferred_deactivate.replace(false) {
+                    if !deactivate_state_unlocked(&state) {
+                        self.deferred_deactivate.set(true);
+                    }
+                    return;
                 }
+                if let Some(cmd) = chosen
+                    && let Ok(mut st) = state.try_borrow_mut()
+                {
+                    st.handle_command(cmd);
+                }
+            } else if let Ok(mut st) = state.try_borrow_mut() {
+                st.handle_command(command_id);
             }
         });
     }
 
     fn on_menu_select(&self, command_id: u32) {
         ffi_guard((), || {
-            if let Ok(mut st) = self.state.try_borrow_mut() {
+            if let Some(state) = self.state.upgrade()
+                && let Ok(mut st) = state.try_borrow_mut()
+            {
                 st.handle_command(command_id);
             }
         });
@@ -1327,7 +1481,9 @@ impl LangBarCallback for SharedLangBarBridge {
 
     fn build_menu_entries(&self) -> Vec<MenuEntry> {
         ffi_guard(Vec::new(), || {
-            if let Ok(mut st) = self.state.try_borrow_mut() {
+            if let Some(state) = self.state.upgrade()
+                && let Ok(mut st) = state.try_borrow_mut()
+            {
                 st.build_menu()
             } else {
                 Vec::new()
@@ -1351,8 +1507,10 @@ impl LangBarCallback for SharedLangBarBridge {
 pub(crate) struct PluriKeysProcessor {
     state: Rc<RefCell<ProcessorState>>,
     key_busy: Cell<bool>,
-    deferred_comp_terminated: Cell<bool>,
-    deferred_deactivate: Cell<bool>,
+    deferred_comp_terminated: RefCell<Option<Option<ITfComposition>>>,
+    deferred_deactivate: Rc<Cell<bool>>,
+    deferred_focus_context: RefCell<Option<ITfContext>>,
+    deferred_focus_changed: Cell<bool>,
 }
 
 impl PluriKeysProcessor {
@@ -1361,83 +1519,141 @@ impl PluriKeysProcessor {
         Self {
             state: Rc::new(RefCell::new(ProcessorState::new())),
             key_busy: Cell::new(false),
-            deferred_comp_terminated: Cell::new(false),
-            deferred_deactivate: Cell::new(false),
+            deferred_comp_terminated: RefCell::new(None),
+            deferred_deactivate: Rc::new(Cell::new(false)),
+            deferred_focus_context: RefCell::new(None),
+            deferred_focus_changed: Cell::new(false),
         }
         .into()
     }
-
-    fn drain_deferred(&self) {
-        if self.deferred_deactivate.replace(false)
-            && let Ok(mut st) = self.state.try_borrow_mut()
-        {
-            perform_deactivate(&mut st);
-            return;
-        }
-        if self.deferred_comp_terminated.replace(false)
-            && let Ok(mut st) = self.state.try_borrow_mut()
-        {
-            *st.composition.borrow_mut() = None;
-            *st.pending_comp.borrow_mut() = None;
-            st.session.clear();
-            st.hide_candidate_ui();
-        }
-    }
 }
 
-fn perform_deactivate(st: &mut ProcessorState) {
-    st.hide_candidate_ui();
-    st.hide_hud();
-    st.unadvise_watched_context();
+/// Drains COM handles out of `ProcessorState` under a short `RefCell` borrow and
+/// executes all COM teardown (`TerminateComposition`, `EndUIElement`, `UnadviseSink`,
+/// `UnadviseKeyEventSink`, `RemoveItem`) strictly *outside* any `RefCell` borrow so
+/// synchronous host callbacks during deactivation can never collide.
+fn deactivate_state_unlocked(state: &Rc<RefCell<ProcessorState>>) -> bool {
+    let teardown = {
+        let Ok(mut st) = state.try_borrow_mut() else {
+            return false;
+        };
+        st.hide_candidate_ui_local();
+        st.hide_hud();
 
-    if let Some(comp) = st.openclose_compartment.take()
-        && st.openclose_sink_cookie != TF_INVALID_COOKIE
-    {
-        if let Ok(source) = comp.cast::<ITfSource>() {
-            let _ = unsafe { source.UnadviseSink(st.openclose_sink_cookie) };
+        let ui_mgr = st.ui_mgr.take();
+        let ui_elem_end_id = CandidateUiElement::stage_end(&st.ui_element);
+        let watched_ctx = st.watched_context.take();
+        let text_edit_cookie = std::mem::replace(&mut st.text_edit_cookie, TF_INVALID_COOKIE);
+        let text_layout_cookie = std::mem::replace(&mut st.text_layout_cookie, TF_INVALID_COOKIE);
+        let openclose_comp = st.openclose_compartment.take();
+        let openclose_cookie =
+            std::mem::replace(&mut st.openclose_sink_cookie, TF_INVALID_COOKIE);
+        let thread_mgr = st.thread_mgr.take();
+        let client_id = st.client_id;
+        let thread_mgr_cookie = std::mem::replace(&mut st.thread_mgr_cookie, TF_INVALID_COOKIE);
+        let focus_sink_cookie = std::mem::replace(&mut st.focus_sink_cookie, TF_INVALID_COOKIE);
+        st.mode_btn = None;
+        let langbar_items: Vec<ComObject<LangBarButton>> = std::mem::take(&mut st.langbar_items);
+
+        let active_comp = st
+            .composition
+            .try_borrow_mut()
+            .ok()
+            .and_then(|mut c| c.take());
+        if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+            *p = None;
         }
-        st.openclose_sink_cookie = TF_INVALID_COOKIE;
-    }
+        st.candidate_popup = None;
+        st.preedit_popup = None;
+        st.shared_text_engine = None;
+        st.cached_host_style = None;
+        st.cached_pwd_scope = None;
+        st.eaten_down_vks.fill(false);
+        st.last_ctrl_shift_test_key = None;
+        st.ctrl_shift.reset();
+        st.pending_direct_advance = None;
+        st.hud_toast = None;
+        st.secure_mode = false;
+        st.ime_open = true;
+        let sandboxed = is_appcontainer_process();
+        st.session.set_read_only_config(sandboxed);
+        st.session.set_registry_only_config(sandboxed);
+        st.session.clear();
 
-    st.mode_btn = None;
-    if let Some(thread_mgr) = st.thread_mgr.take() {
+        (
+            ui_mgr,
+            ui_elem_end_id,
+            watched_ctx,
+            text_edit_cookie,
+            text_layout_cookie,
+            openclose_comp,
+            openclose_cookie,
+            thread_mgr,
+            client_id,
+            thread_mgr_cookie,
+            focus_sink_cookie,
+            langbar_items,
+            active_comp,
+        )
+    };
+
+    let (
+        ui_mgr,
+        ui_elem_end_id,
+        watched_ctx,
+        text_edit_cookie,
+        text_layout_cookie,
+        openclose_comp,
+        openclose_cookie,
+        thread_mgr,
+        client_id,
+        thread_mgr_cookie,
+        focus_sink_cookie,
+        langbar_items,
+        active_comp,
+    ) = teardown;
+
+    clear_async_post_actions();
+    CandidateUiElement::notify_end_unlocked(ui_mgr.as_ref(), ui_elem_end_id);
+    if let Some(active) = active_comp {
+        terminate_composition_direct(&active);
+    }
+    if let Some(old_ctx) = watched_ctx
+        && let Ok(source) = old_ctx.cast::<ITfSource>()
+    {
+        if text_edit_cookie != TF_INVALID_COOKIE {
+            let _ = unsafe { source.UnadviseSink(text_edit_cookie) };
+        }
+        if text_layout_cookie != TF_INVALID_COOKIE {
+            let _ = unsafe { source.UnadviseSink(text_layout_cookie) };
+        }
+    }
+    if let Some(comp) = openclose_comp
+        && openclose_cookie != TF_INVALID_COOKIE
+        && let Ok(source) = comp.cast::<ITfSource>()
+    {
+        let _ = unsafe { source.UnadviseSink(openclose_cookie) };
+    }
+    if let Some(thread_mgr) = thread_mgr {
         if let Ok(key_mgr) = thread_mgr.cast::<ITfKeystrokeMgr>() {
-            let _ = unsafe { key_mgr.UnadviseKeyEventSink(st.client_id) };
+            let _ = unsafe { key_mgr.UnadviseKeyEventSink(client_id) };
         }
         if let Ok(source) = thread_mgr.cast::<ITfSource>() {
-            if st.thread_mgr_cookie != TF_INVALID_COOKIE {
-                let _ = unsafe { source.UnadviseSink(st.thread_mgr_cookie) };
-                st.thread_mgr_cookie = TF_INVALID_COOKIE;
+            if thread_mgr_cookie != TF_INVALID_COOKIE {
+                let _ = unsafe { source.UnadviseSink(thread_mgr_cookie) };
             }
-            if st.focus_sink_cookie != TF_INVALID_COOKIE {
-                let _ = unsafe { source.UnadviseSink(st.focus_sink_cookie) };
-                st.focus_sink_cookie = TF_INVALID_COOKIE;
+            if focus_sink_cookie != TF_INVALID_COOKIE {
+                let _ = unsafe { source.UnadviseSink(focus_sink_cookie) };
             }
         }
         if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
-            for btn in st.langbar_items.drain(..) {
+            for btn in langbar_items {
                 let item: ITfLangBarItem = btn.to_interface();
                 let _ = unsafe { lb_mgr.RemoveItem(&item) };
             }
         }
     }
-    st.ui_mgr = None;
-    st.candidate_popup = None;
-    st.preedit_popup = None;
-    st.cached_host_style = None;
-    st.cached_pwd_scope = None;
-    st.eaten_down_vks = [false; 256];
-    st.pending_direct_advance = None;
-    st.hud_toast = None;
-    st.secure_mode = false;
-    st.ui_element_only = false;
-    if let Ok(mut c) = st.composition.try_borrow_mut() {
-        *c = None;
-    }
-    if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
-        *p = None;
-    }
-    st.session.clear();
+    true
 }
 
 impl Drop for PluriKeysProcessor {
@@ -1509,14 +1725,18 @@ fn is_context_mutable_fast(context: &ITfContext, excluded_overlays: &[HWND]) -> 
 }
 
 /// Probes `GUID_PROP_INPUTSCOPE` once per `ITfContext` (outside any `RefCell` borrow).
-fn probe_password_input_scope(context: &ITfContext, client_id: u32) -> bool {
+/// Returns `None` if the read session could not run synchronously so transient lock
+/// contention is never permanently cached as a non-password field.
+fn probe_password_input_scope(context: &ITfContext, client_id: u32) -> Option<bool> {
     if client_id == 0 {
-        return false;
+        return None;
     }
     let is_pwd = Rc::new(Cell::new(false));
     let probe: ITfEditSession =
         PasswordScopeQuerySession::new(context.clone(), is_pwd.clone()).into_interface();
-    request_read_sync(context, client_id, &probe).is_ok() && is_pwd.get()
+    request_read_sync(context, client_id, &probe)
+        .ok()
+        .map(|()| is_pwd.get())
 }
 
 fn launch_settings_app() {
@@ -1526,13 +1746,14 @@ fn launch_settings_app() {
             root.join("x64").join("plurikeys_settings.exe"),
         ] {
             if candidate.is_file() {
-                let _ = Command::new(candidate).spawn();
+                let _ = Command::new(candidate)
+                    .stdin(Stdio::null())
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .spawn();
                 return;
             }
         }
-    }
-    if let Some(cfg_path) = PluriKeysConfig::config_path() {
-        let _ = Command::new("notepad.exe").arg(cfg_path).spawn();
     }
 }
 
@@ -1547,12 +1768,12 @@ impl PluriKeysProcessor_Impl {
         };
         if let Ok(source) = ctx.cast::<ITfSource>() {
             let edit_sink: ITfTextEditSink =
-                (&*self.as_interface::<ITfTextEditSink>()).clone();
+                (*self.as_interface::<ITfTextEditSink>()).clone();
             if let Ok(cookie) = unsafe { source.AdviseSink(&ITfTextEditSink::IID, &edit_sink) } {
                 st.text_edit_cookie = cookie;
             }
             let layout_sink: ITfTextLayoutSink =
-                (&*self.as_interface::<ITfTextLayoutSink>()).clone();
+                (*self.as_interface::<ITfTextLayoutSink>()).clone();
             if let Ok(cookie) =
                 unsafe { source.AdviseSink(&ITfTextLayoutSink::IID, &layout_sink) }
             {
@@ -1569,64 +1790,33 @@ impl PluriKeysProcessor_Impl {
 
         pin_dll_module();
 
-        let mut st = self
-            .state
-            .try_borrow_mut()
-            .map_err(|_| windows_core::Error::from(E_FAIL))?;
-        st.thread_mgr = Some(thread_mgr.clone());
-        st.client_id = tid;
-        st.secure_mode = (dwflags & TF_TMAE_SECUREMODE) != 0;
-        st.ui_element_only = (dwflags & TF_TMAE_UIELEMENTENABLEDONLY) != 0;
-        st.ui_mgr = thread_mgr.cast::<ITfUIElementMgr>().ok();
-        st.preedit_attr_atom = register_preedit_atom().ok();
+        // Phase 1: initialize local state and prepare Language Bar buttons under a short
+        // RefCell borrow, then release the borrow BEFORE calling TSF COM registration
+        // APIs so synchronous callbacks (OnSetFocus, GetIcon, OnChange) never collide.
+        let (mode_btn, lang_btn, menu_btn) = {
+            let mut st = self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| windows_core::Error::from(E_FAIL))?;
+            st.thread_mgr = Some(thread_mgr.clone());
+            st.client_id = tid;
+            st.secure_mode = (dwflags & TF_TMAE_SECUREMODE) != 0;
+            st.ime_open = true;
+            st.last_ctrl_shift_test_key = None;
+            if st.secure_mode || is_appcontainer_process() {
+                st.session.set_read_only_config(true);
+                st.session.set_registry_only_config(true);
+            }
+            st.ui_mgr = thread_mgr.cast::<ITfUIElementMgr>().ok();
+            st.preedit_attr_atom = register_preedit_atom().ok();
 
-        if let Ok(source) = thread_mgr.cast::<ITfSource>() {
-            let tm_sink: ITfThreadMgrEventSink =
-                (&*self.as_interface::<ITfThreadMgrEventSink>()).clone();
-            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadMgrEventSink::IID, &tm_sink) }
-            {
-                st.thread_mgr_cookie = cookie;
-            }
-            let focus_sink: ITfThreadFocusSink =
-                (&*self.as_interface::<ITfThreadFocusSink>()).clone();
-            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadFocusSink::IID, &focus_sink) }
-            {
-                st.focus_sink_cookie = cookie;
-            }
-        }
-
-        if let Ok(comp_mgr) = thread_mgr.cast::<ITfCompartmentMgr>() {
-            if let Ok(comp) =
-                unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }
-            {
-                let _ = unsafe { comp.SetValue(tid, &VARIANT::from(1i32)) };
-                if let Ok(comp_source) = comp.cast::<ITfSource>() {
-                    let comp_sink: ITfCompartmentEventSink =
-                        (&*self.as_interface::<ITfCompartmentEventSink>()).clone();
-                    if let Ok(cookie) =
-                        unsafe { comp_source.AdviseSink(&ITfCompartmentEventSink::IID, &comp_sink) }
-                    {
-                        st.openclose_sink_cookie = cookie;
-                        st.openclose_compartment = Some(comp);
-                    }
-                }
-            }
-            if let Ok(conv_comp) =
-                unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_INPUTMODE_CONVERSION) }
-            {
-                let _ = unsafe {
-                    conv_comp.SetValue(tid, &VARIANT::from(TF_CONVERSIONMODE_NATIVE as i32))
-                };
-            }
-        }
-
-        if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
             let bridge: Rc<dyn LangBarCallback> = Rc::new(SharedLangBarBridge {
-                state: self.state.clone(),
+                state: Rc::downgrade(&self.state),
+                deferred_deactivate: self.deferred_deactivate.clone(),
             });
-
             let light_theme = system_uses_light_theme();
-            let (mode_icon, mode_owned, mode_tooltip) = st.build_tray_icon_and_tooltip(light_theme);
+            let (mode_icon, mode_owned, mode_tooltip) =
+                st.build_tray_icon_and_tooltip(light_theme);
             st.last_tray_key = Some((
                 st.session.config().active_language.clone(),
                 st.session.effective_display_locale_id().to_string(),
@@ -1671,31 +1861,389 @@ impl PluriKeysProcessor_Impl {
                 true,
                 bridge,
             );
+            (mode_btn, lang_btn, menu_btn)
+        };
 
+        // Phase 2: perform all TSF COM AdviseSink / AddItem / AdviseKeyEventSink calls
+        // with zero active RefCell borrows.
+        let mut thread_mgr_cookie = TF_INVALID_COOKIE;
+        let mut focus_sink_cookie = TF_INVALID_COOKIE;
+        if let Ok(source) = thread_mgr.cast::<ITfSource>() {
+            let tm_sink: ITfThreadMgrEventSink =
+                (*self.as_interface::<ITfThreadMgrEventSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadMgrEventSink::IID, &tm_sink) }
+            {
+                thread_mgr_cookie = cookie;
+            }
+            let focus_sink: ITfThreadFocusSink =
+                (*self.as_interface::<ITfThreadFocusSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfThreadFocusSink::IID, &focus_sink) }
+            {
+                focus_sink_cookie = cookie;
+            }
+        }
+
+        let mut openclose_compartment: Option<ITfCompartment> = None;
+        let mut openclose_sink_cookie = TF_INVALID_COOKIE;
+        if let Ok(comp_mgr) = thread_mgr.cast::<ITfCompartmentMgr>() {
+            if let Ok(comp) =
+                unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_OPENCLOSE) }
+            {
+                let _ = unsafe { comp.SetValue(tid, &VARIANT::from(1i32)) };
+                if let Ok(comp_source) = comp.cast::<ITfSource>() {
+                    let comp_sink: ITfCompartmentEventSink =
+                        (*self.as_interface::<ITfCompartmentEventSink>()).clone();
+                    if let Ok(cookie) =
+                        unsafe { comp_source.AdviseSink(&ITfCompartmentEventSink::IID, &comp_sink) }
+                    {
+                        openclose_sink_cookie = cookie;
+                        openclose_compartment = Some(comp);
+                    }
+                }
+            }
+            if let Ok(conv_comp) =
+                unsafe { comp_mgr.GetCompartment(&GUID_COMPARTMENT_KEYBOARD_INPUTMODE_CONVERSION) }
+            {
+                let _ = unsafe {
+                    conv_comp.SetValue(tid, &VARIANT::from(TF_CONVERSIONMODE_NATIVE as i32))
+                };
+            }
+        }
+
+        let mut added_mode_btn: Option<ComObject<LangBarButton>> = None;
+        let mut added_langbar_items: Vec<ComObject<LangBarButton>> = Vec::new();
+        if let Ok(lb_mgr) = thread_mgr.cast::<ITfLangBarItemMgr>() {
             let mode_item: ITfLangBarItem = mode_btn.to_interface();
             if unsafe { lb_mgr.AddItem(&mode_item) }.is_ok() {
-                st.mode_btn = Some(mode_btn.clone());
-                st.langbar_items.push(mode_btn);
+                added_mode_btn = Some(mode_btn.clone());
+                added_langbar_items.push(mode_btn);
             }
             for btn in [lang_btn, menu_btn] {
                 let item: ITfLangBarItem = btn.to_interface();
                 if unsafe { lb_mgr.AddItem(&item) }.is_ok() {
-                    st.langbar_items.push(btn);
+                    added_langbar_items.push(btn);
                 }
             }
         }
 
+        let mut watched_context: Option<ITfContext> = None;
+        let mut text_edit_cookie = TF_INVALID_COOKIE;
+        let mut text_layout_cookie = TF_INVALID_COOKIE;
         if let Ok(focus_dm) = unsafe { thread_mgr.GetFocus() }
             && let Ok(top_ctx) = unsafe { focus_dm.GetTop() }
+            && let Ok(source) = top_ctx.cast::<ITfSource>()
         {
-            self.bind_context_sinks(&mut st, Some(&top_ctx));
+            let edit_sink: ITfTextEditSink = (*self.as_interface::<ITfTextEditSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfTextEditSink::IID, &edit_sink) } {
+                text_edit_cookie = cookie;
+            }
+            let layout_sink: ITfTextLayoutSink =
+                (*self.as_interface::<ITfTextLayoutSink>()).clone();
+            if let Ok(cookie) = unsafe { source.AdviseSink(&ITfTextLayoutSink::IID, &layout_sink) }
+            {
+                text_layout_cookie = cookie;
+            }
+            watched_context = Some(top_ctx);
         }
 
-        let key_mgr: ITfKeystrokeMgr = thread_mgr.cast()?;
-        let key_sink: ITfKeyEventSink = (&*self.as_interface::<ITfKeyEventSink>()).clone();
-        unsafe { key_mgr.AdviseKeyEventSink(tid, &key_sink, true)? };
+        // Phase 3: commit acquired cookies & handles before advising the key sink so
+        // rollback via `deactivate_state_unlocked` can cleanly tear down everything.
+        let mut redundant_ctx_sinks = None;
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            st.thread_mgr_cookie = thread_mgr_cookie;
+            st.focus_sink_cookie = focus_sink_cookie;
+            st.openclose_compartment = openclose_compartment;
+            st.openclose_sink_cookie = openclose_sink_cookie;
+            st.mode_btn = added_mode_btn;
+            st.langbar_items = added_langbar_items;
+            if st.watched_context.is_none() {
+                st.watched_context = watched_context;
+                st.text_edit_cookie = text_edit_cookie;
+                st.text_layout_cookie = text_layout_cookie;
+            } else {
+                redundant_ctx_sinks = Some((watched_context, text_edit_cookie, text_layout_cookie));
+            }
+        }
+        if let Some((Some(old_ctx), edit_cookie, layout_cookie)) = redundant_ctx_sinks
+            && let Ok(source) = old_ctx.cast::<ITfSource>()
+        {
+            if edit_cookie != TF_INVALID_COOKIE {
+                let _ = unsafe { source.UnadviseSink(edit_cookie) };
+            }
+            if layout_cookie != TF_INVALID_COOKIE {
+                let _ = unsafe { source.UnadviseSink(layout_cookie) };
+            }
+        }
+
+        let key_mgr: ITfKeystrokeMgr = match thread_mgr.cast() {
+            Ok(mgr) => mgr,
+            Err(err) => {
+                let _ = deactivate_state_unlocked(&self.state);
+                return Err(err);
+            }
+        };
+        let key_sink: ITfKeyEventSink = (*self.as_interface::<ITfKeyEventSink>()).clone();
+        if let Err(err) = unsafe { key_mgr.AdviseKeyEventSink(tid, &key_sink, true) } {
+            let _ = deactivate_state_unlocked(&self.state);
+            return Err(err);
+        }
 
         Ok(())
+    }
+
+    fn drain_deferred(&self) {
+        if self.deferred_deactivate.replace(false) {
+            self.deferred_focus_changed.set(false);
+            if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                *slot = None;
+            }
+            if let Ok(mut slot) = self.deferred_comp_terminated.try_borrow_mut() {
+                *slot = None;
+            }
+            if !deactivate_state_unlocked(&self.state) {
+                self.deferred_deactivate.set(true);
+            }
+            return;
+        }
+        if self.deferred_focus_changed.replace(false) {
+            let focus_ctx = self
+                .deferred_focus_context
+                .try_borrow_mut()
+                .ok()
+                .and_then(|mut slot| slot.take());
+            if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.cached_pwd_scope = None;
+                st.tsf_write_failed.set(false);
+                if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
+                    *cr = None;
+                }
+                self.bind_context_sinks(&mut st, focus_ctx.as_ref());
+            } else {
+                if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                    *slot = focus_ctx;
+                }
+                self.deferred_focus_changed.set(true);
+                return;
+            }
+        }
+        let terminated = self
+            .deferred_comp_terminated
+            .try_borrow_mut()
+            .ok()
+            .and_then(|mut slot| slot.take());
+        if let Some(terminated_comp) = terminated
+            && let Ok(mut st) = self.state.try_borrow_mut()
+        {
+            let matches_current = match terminated_comp {
+                Some(ref comp) => st
+                    .composition
+                    .try_borrow()
+                    .ok()
+                    .and_then(|c| c.as_ref().map(|a| a.comp == *comp))
+                    .unwrap_or(false),
+                None => true,
+            };
+            if matches_current {
+                if let Ok(mut c) = st.composition.try_borrow_mut() {
+                    *c = None;
+                }
+                if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                    *p = None;
+                }
+                st.session.clear();
+                st.hide_candidate_ui();
+            }
+        }
+    }
+
+    /// Probes external configuration changes (file/registry I/O) strictly *outside*
+    /// any `RefCell<ProcessorState>` borrow so slow sandbox or antivirus I/O cannot
+    /// collide with re-entrant TSF callbacks.
+    fn poll_config_unlocked(&self) {
+        let probe_args = {
+            let Ok(mut st) = self.state.try_borrow_mut() else {
+                return;
+            };
+            if st.session.is_composing() || st.last_config_poll.elapsed() < CONFIG_POLL_INTERVAL {
+                return;
+            }
+            st.last_config_poll = Instant::now();
+            (
+                st.session.is_registry_only_config(),
+                st.session.last_config_mtime(),
+            )
+        };
+        if let Some((loaded, mtime)) =
+            PluriKeysSession::probe_external_config(probe_args.0, probe_args.1)
+            && let Ok(mut st) = self.state.try_borrow_mut()
+            && st.session.apply_external_config(loaded, mtime)
+        {
+            st.update_overlay_locales();
+            st.refresh_tray_icon();
+        }
+    }
+
+    /// Probes UIless host status, caret geometry, and host preedit style strictly
+    /// *outside* any `RefCell<ProcessorState>` borrow before rendering UI.
+    fn sync_candidate_ui_unlocked(&self, context: &ITfContext) {
+        enum UiElementOp {
+            End {
+                ui_mgr: Option<ITfUIElementMgr>,
+                element_id: Option<u32>,
+            },
+            Notify {
+                ui_element: ComObject<CandidateUiElement>,
+                ui_mgr: Option<ITfUIElementMgr>,
+            },
+        }
+
+        let uiless_op = {
+            let Ok(st) = self.state.try_borrow() else {
+                return;
+            };
+            let direct_mode = st.uses_direct_commit();
+            let panel = st.session.panel_presentation();
+            let preedit = if direct_mode {
+                st.session.marked_text().filter(|s| !s.is_empty())
+            } else {
+                None
+            };
+            if panel.is_none() && preedit.is_none() {
+                UiElementOp::End {
+                    ui_mgr: st.ui_mgr.clone(),
+                    element_id: CandidateUiElement::stage_end(&st.ui_element),
+                }
+            } else {
+                let (uiless_items, uiless_sel) = match &panel {
+                    Some(PanelPresentation::Standard(view)) => (
+                        view.rows.iter().map(|r| r.glyph.clone()).collect(),
+                        view.selected_index,
+                    ),
+                    Some(PanelPresentation::Extended(view)) => (
+                        view.rows.iter().map(|r| r.glyph.clone()).collect(),
+                        view.selected_index,
+                    ),
+                    None => (preedit.iter().cloned().collect(), 0),
+                };
+                let doc_mgr = unsafe { context.GetDocumentMgr().ok() };
+                CandidateUiElement::stage_update(
+                    &st.ui_element,
+                    doc_mgr,
+                    uiless_items,
+                    uiless_sel,
+                );
+                UiElementOp::Notify {
+                    ui_element: st.ui_element.clone(),
+                    ui_mgr: st.ui_mgr.clone(),
+                }
+            }
+        };
+
+        match uiless_op {
+            UiElementOp::End { ui_mgr, element_id } => {
+                CandidateUiElement::notify_end_unlocked(ui_mgr.as_ref(), element_id);
+                if let Ok(mut st) = self.state.try_borrow_mut() {
+                    st.hide_candidate_ui_local();
+                }
+                return;
+            }
+            UiElementOp::Notify { ui_element, ui_mgr } => {
+                CandidateUiElement::notify_host_unlocked(&ui_element, ui_mgr.as_ref());
+            }
+        }
+
+        let probe_plan = {
+            let Ok(st) = self.state.try_borrow() else {
+                return;
+            };
+            let direct_mode = st.uses_direct_commit();
+            let has_panel = st.session.panel_presentation().is_some();
+            let has_preedit =
+                direct_mode && st.session.marked_text().is_some_and(|s| !s.is_empty());
+            let draws_own_popup = st.ui_element.should_draw_own_popup();
+            if (!has_panel && !has_preedit) || !draws_own_popup {
+                None
+            } else {
+                let current_caret = st.caret_rect.try_borrow().ok().and_then(|g| *g);
+                let need_caret = direct_mode || current_caret.is_none();
+                let need_host_style = has_preedit && st.cached_host_style.is_none();
+                if need_caret || need_host_style {
+                    Some((
+                        st.client_id,
+                        st.composition.clone(),
+                        st.overlay_hwnds(),
+                        current_caret,
+                        need_caret,
+                        need_host_style,
+                    ))
+                } else {
+                    None
+                }
+            }
+        };
+
+        let mut probed_caret: Option<CaretAnchor> = None;
+        let mut probed_style: Option<HostPreeditStyle> = None;
+
+        if let Some((
+            client_id,
+            composition,
+            excluded,
+            current_caret,
+            need_caret,
+            need_host_style,
+        )) = probe_plan
+        {
+            if need_caret {
+                let probe_out = Rc::new(RefCell::new(None));
+                let session: ITfEditSession =
+                    CaretQuerySession::new(context.clone(), composition, probe_out.clone())
+                        .into_interface();
+                if request_read_sync(context, client_id, &session).is_err()
+                    && let Some(rc) = query_win32_caret_rect()
+                    && let Ok(mut out) = probe_out.try_borrow_mut()
+                {
+                    *out = Some(CaretAnchor::exact(rc));
+                }
+                probed_caret = probe_out.try_borrow().ok().and_then(|g| *g);
+                if probed_caret.is_none()
+                    && let Some(rc) = query_cursor_or_view_fallback_rect(context, &excluded)
+                {
+                    probed_caret = Some(CaretAnchor::fallback(rc));
+                }
+            }
+
+            if need_host_style {
+                let anchor = probed_caret.or(current_caret).unwrap_or(CaretAnchor::fallback(
+                    RECT {
+                        left: 120,
+                        top: 120,
+                        right: 122,
+                        bottom: 144,
+                    },
+                ));
+                let target_hwnd = resolve_target_hwnd(Some(context), false, &excluded);
+                probed_style = Some(probe_host_preedit_style(
+                    Some(context),
+                    client_id,
+                    anchor.rect,
+                    anchor.quality == CaretQuality::ExactLine,
+                    target_hwnd,
+                ));
+            }
+        }
+
+        if let Ok(mut st) = self.state.try_borrow_mut() {
+            if let Some(anchor) = probed_caret
+                && let Ok(mut cr) = st.caret_rect.try_borrow_mut()
+            {
+                *cr = Some(anchor);
+            }
+            if let Some(style) = probed_style {
+                st.cached_host_style = Some(style);
+            }
+            st.sync_candidate_ui(context, true);
+        }
     }
 
     fn process_key_event(
@@ -1720,7 +2268,7 @@ impl PluriKeysProcessor_Impl {
 
         let raw = RawKeyEvent::from_tsf(wparam, lparam);
 
-        struct KeyBusyGuard<'a>(&'a PluriKeysProcessor);
+        struct KeyBusyGuard<'a>(&'a PluriKeysProcessor_Impl);
         impl Drop for KeyBusyGuard<'_> {
             fn drop(&mut self) {
                 self.0.key_busy.set(false);
@@ -1745,14 +2293,34 @@ impl PluriKeysProcessor_Impl {
             }
         }
 
-        // Check per-context cached PasswordScope; only probe once per ITfContext and
-        // strictly outside any RefCell<ProcessorState> borrow.
+        // Check IME open/close state, dynamic read-only/disabled/empty context, and
+        // per-context cached PasswordScope strictly outside any RefCell borrow for probes.
         let need_pwd_probe = {
-            let Ok(st) = self.state.try_borrow() else {
+            let Ok(mut st) = self.state.try_borrow_mut() else {
                 return Ok(BOOL::from(false));
             };
             let excluded = st.overlay_hwnds();
-            if !is_context_mutable_fast(context, &excluded) {
+            if !st.ime_open || !is_context_mutable_fast(context, &excluded) {
+                let mut stale_comp_to_terminate: Option<ActiveComposition> = None;
+                if st.session.is_composing()
+                    || st.session.panel_presentation().is_some()
+                    || st.composition.try_borrow().is_ok_and(|c| c.is_some())
+                {
+                    st.session.clear();
+                    if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                        *p = None;
+                    }
+                    stale_comp_to_terminate = st
+                        .composition
+                        .try_borrow_mut()
+                        .ok()
+                        .and_then(|mut c| c.take());
+                    st.hide_candidate_ui();
+                }
+                drop(st);
+                if let Some(active) = stale_comp_to_terminate {
+                    terminate_composition_direct(&active);
+                }
                 return Ok(BOOL::from(false));
             }
             match st.cached_pwd_scope.as_ref() {
@@ -1765,8 +2333,9 @@ impl PluriKeysProcessor_Impl {
             }
         };
 
-        if let Some(client_id) = need_pwd_probe {
-            let is_pwd = probe_password_input_scope(context, client_id);
+        if let Some(client_id) = need_pwd_probe
+            && let Some(is_pwd) = probe_password_input_scope(context, client_id)
+        {
             if let Ok(mut st) = self.state.try_borrow_mut() {
                 st.cached_pwd_scope = Some((context.clone(), is_pwd));
             }
@@ -1774,6 +2343,8 @@ impl PluriKeysProcessor_Impl {
                 return Ok(BOOL::from(false));
             }
         }
+
+        self.poll_config_unlocked();
 
         let mut pending_edit: Option<PreparedEditRequest> = None;
         let consumed_result: bool;
@@ -1795,9 +2366,22 @@ impl PluriKeysProcessor_Impl {
             if !is_test_only {
                 self.bind_context_sinks(&mut st, Some(context));
             }
-            st.poll_config();
 
             // 1. Ctrl+Shift tap cycling (poisoned by mouse buttons, European AltGr, or >650ms hold).
+            // Deduplicate `(vk, lparam, is_key_down)` across OnTestKey* / OnKey* so hosts that
+            // skip OnTestKeyDown/OnTestKeyUp still drive Ctrl+Shift cleanly without double-stepping.
+            let key_sig = (raw.vk, lparam.0, is_key_down);
+            let advance_ctrl_shift = if is_test_only {
+                st.last_ctrl_shift_test_key = Some(key_sig);
+                true
+            } else if st.last_ctrl_shift_test_key == Some(key_sig) {
+                st.last_ctrl_shift_test_key = None;
+                false
+            } else {
+                st.last_ctrl_shift_test_key = None;
+                true
+            };
+
             if !st.session.config().ctrl_shift_enabled || raw.any_mouse_down {
                 st.ctrl_shift.reset();
             } else if raw.is_altgr() {
@@ -1807,22 +2391,22 @@ impl PluriKeysProcessor_Impl {
                 }
             } else if is_key_down {
                 if raw.is_ctrl_vk() {
-                    if is_test_only {
+                    if advance_ctrl_shift {
                         st.ctrl_shift.on_ctrl_down();
                     }
                     return Ok(BOOL::from(false));
                 }
                 if raw.is_shift_vk() {
-                    if is_test_only {
+                    if advance_ctrl_shift {
                         st.ctrl_shift.on_shift_down();
                     }
                     return Ok(BOOL::from(false));
                 }
-                if is_test_only {
+                if advance_ctrl_shift {
                     st.ctrl_shift.on_other_key_down();
                 }
             } else {
-                if is_test_only && (raw.is_ctrl_vk() || raw.is_shift_vk()) {
+                if advance_ctrl_shift && (raw.is_ctrl_vk() || raw.is_shift_vk()) {
                     let ev = if raw.is_ctrl_vk() {
                         st.ctrl_shift.on_ctrl_up()
                     } else {
@@ -1892,8 +2476,20 @@ impl PluriKeysProcessor_Impl {
 
             // 3. Normal text & navigation keys -> PluriKeysSession.
             let Some(delivered) = raw.to_delivered_key() else {
-                // Non-text chord (e.g. Ctrl+S, Ctrl+C): stay strictly read-only in
-                // OnTestKeyDown and let the host handle the chord natively.
+                // Non-text chord (e.g. Ctrl+S, Ctrl+C, Ctrl+Z): if a composition or
+                // candidate panel is active, flush it asynchronously (cancel on Ctrl+Z,
+                // commit otherwise) and let the host handle the chord natively.
+                if !raw.is_modifier_vk()
+                    && (st.session.is_composing() || st.session.panel_presentation().is_some())
+                {
+                    let is_ctrl_z = raw.ctrl && !raw.alt && !raw.win && raw.vk == b'Z' as u16;
+                    pending_edit =
+                        st.prepare_end_active_composition(context, !is_ctrl_z, false, true);
+                    drop(st);
+                    if let Some(req) = pending_edit {
+                        execute_prepared_edit(req);
+                    }
+                }
                 return Ok(BOOL::from(false));
             };
 
@@ -1963,7 +2559,7 @@ impl PluriKeysProcessor_Impl {
 
             if !decision.effects.is_empty() || post_replay.is_some() {
                 let comp_sink: ITfCompositionSink =
-                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                    (*self.as_interface::<ITfCompositionSink>()).clone();
                 pending_edit = st.prepare_flush_effects(
                     context,
                     &comp_sink,
@@ -1979,9 +2575,7 @@ impl PluriKeysProcessor_Impl {
         if let Some(req) = pending_edit {
             execute_prepared_edit(req);
         }
-        if let Ok(mut st) = self.state.try_borrow_mut() {
-            st.sync_candidate_ui(context);
-        }
+        self.sync_candidate_ui_unlocked(context);
 
         Ok(BOOL::from(consumed_result))
     }
@@ -1994,9 +2588,7 @@ impl ITfTextInputProcessor_Impl for PluriKeysProcessor_Impl {
 
     fn Deactivate(&self) -> Result<()> {
         com_guard(|| {
-            if let Ok(mut st) = self.state.try_borrow_mut() {
-                perform_deactivate(&mut st);
-            } else {
+            if !deactivate_state_unlocked(&self.state) {
                 self.deferred_deactivate.set(true);
             }
             Ok(())
@@ -2026,11 +2618,21 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
     ) -> Result<()> {
         com_guard(|| {
             if self.key_busy.get() {
+                let focus_ctx = pdimfocus.as_ref().and_then(|d| unsafe { d.GetTop().ok() });
+                if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                    *slot = focus_ctx;
+                }
+                self.deferred_focus_changed.set(true);
                 return Ok(());
+            }
+            self.deferred_focus_changed.set(false);
+            if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                *slot = None;
             }
             let pending_edit = if let Ok(mut st) = self.state.try_borrow_mut() {
                 st.ctrl_shift.reset();
-                st.eaten_down_vks = [false; 256];
+                st.last_ctrl_shift_test_key = None;
+                st.eaten_down_vks.fill(false);
                 st.cached_pwd_scope = None;
                 if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
                     *cr = None;
@@ -2041,6 +2643,7 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
                 // outgoing text store. Clear local state cleanly and let the host's
                 // native OnCompositionTerminated handle outgoing compositions.
                 if pdimfocus.as_ref() != pdimprevfocus.as_ref() {
+                    clear_async_post_actions();
                     st.tsf_write_failed.set(false);
                     st.session.clear();
                     if let Ok(mut c) = st.composition.try_borrow_mut() {
@@ -2058,7 +2661,7 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
                 let focus_ctx = pdimfocus.as_ref().and_then(|d| unsafe { d.GetTop().ok() });
                 self.bind_context_sinks(&mut st, focus_ctx.as_ref());
                 let comp_sink: ITfCompositionSink =
-                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                    (*self.as_interface::<ITfCompositionSink>()).clone();
                 st.prepare_sync_config_with_commit(focus_ctx.as_ref(), &comp_sink)
             } else {
                 None
@@ -2066,15 +2669,25 @@ impl ITfThreadMgrEventSink_Impl for PluriKeysProcessor_Impl {
             if let Some(req) = pending_edit {
                 execute_prepared_edit(req);
             }
+            self.drain_deferred();
             Ok(())
         })
     }
 
     fn OnPushContext(&self, pic: Ref<ITfContext>) -> Result<()> {
         com_guard(|| {
-            if !self.key_busy.get()
-                && let Ok(mut st) = self.state.try_borrow_mut()
-            {
+            if self.key_busy.get() {
+                if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                    *slot = pic.as_ref().cloned();
+                }
+                self.deferred_focus_changed.set(true);
+                return Ok(());
+            }
+            self.deferred_focus_changed.set(false);
+            if let Ok(mut slot) = self.deferred_focus_context.try_borrow_mut() {
+                *slot = None;
+            }
+            if let Ok(mut st) = self.state.try_borrow_mut() {
                 self.bind_context_sinks(&mut st, pic.as_ref());
             }
             Ok(())
@@ -2113,6 +2726,7 @@ impl ITfKeyEventSink_Impl for PluriKeysProcessor_Impl {
                 && let Ok(mut st) = self.state.try_borrow_mut()
             {
                 st.ctrl_shift.reset();
+                st.last_ctrl_shift_test_key = None;
                 st.hide_candidate_ui();
                 st.hide_hud();
             }
@@ -2149,10 +2763,24 @@ impl ITfCompositionSink_Impl for PluriKeysProcessor_Impl {
     ) -> Result<()> {
         com_guard(|| {
             if self.key_busy.get() {
-                self.deferred_comp_terminated.set(true);
+                if let Ok(mut slot) = self.deferred_comp_terminated.try_borrow_mut() {
+                    *slot = Some(pcomposition.as_ref().cloned());
+                }
                 return Ok(());
             }
             if let Ok(mut st) = self.state.try_borrow_mut() {
+                let matches_current = match pcomposition.as_ref() {
+                    Some(comp) => st
+                        .composition
+                        .try_borrow()
+                        .ok()
+                        .and_then(|c| c.as_ref().map(|a| a.comp == *comp))
+                        .unwrap_or(false),
+                    None => true,
+                };
+                if !matches_current {
+                    return Ok(());
+                }
                 let owning_ctx = st
                     .composition
                     .try_borrow_mut()
@@ -2171,8 +2799,8 @@ impl ITfCompositionSink_Impl for PluriKeysProcessor_Impl {
                 }
                 st.session.clear();
                 st.hide_candidate_ui();
-            } else {
-                self.deferred_comp_terminated.set(true);
+            } else if let Ok(mut slot) = self.deferred_comp_terminated.try_borrow_mut() {
+                *slot = Some(pcomposition.as_ref().cloned());
             }
             Ok(())
         })
@@ -2249,6 +2877,7 @@ impl ITfTextEditSink_Impl for PluriKeysProcessor_Impl {
             if let Some(req) = pending_edit {
                 execute_prepared_edit(req);
             }
+            self.drain_deferred();
             Ok(())
         })
     }
@@ -2268,27 +2897,57 @@ impl ITfTextLayoutSink_Impl for PluriKeysProcessor_Impl {
             let Some(ctx) = pic.as_ref() else {
                 return Ok(());
             };
-            let Ok(mut st) = self.state.try_borrow_mut() else {
-                return Ok(());
+            let probe_ctx = {
+                let Ok(st) = self.state.try_borrow() else {
+                    return Ok(());
+                };
+                let cand_visible = st
+                    .candidate_popup
+                    .as_ref()
+                    .and_then(|p| p.try_borrow().ok())
+                    .is_some_and(|p| p.is_visible());
+                let preedit_visible = st
+                    .preedit_popup
+                    .as_ref()
+                    .and_then(|p| p.try_borrow().ok())
+                    .is_some_and(|p| p.is_visible());
+                if !cand_visible && !preedit_visible {
+                    return Ok(());
+                }
+                (st.client_id, st.composition.clone())
             };
-            let cand_visible = st
-                .candidate_popup
-                .as_ref()
-                .and_then(|p| p.try_borrow().ok())
-                .is_some_and(|p| p.is_visible());
-            let preedit_visible = st
-                .preedit_popup
-                .as_ref()
-                .and_then(|p| p.try_borrow().ok())
-                .is_some_and(|p| p.is_visible());
-            if !cand_visible && !preedit_visible {
-                return Ok(());
+
+            // Probe outside any RefCell<ProcessorState> borrow into a temporary slot so
+            // TSF re-entrancy never stalls and hosts like Firefox that temporarily return
+            // clipped/empty GetTextExt during wrap/scroll never wipe a valid ExactLine anchor.
+            let (client_id, composition) = probe_ctx;
+            let probe_out = Rc::new(RefCell::new(None));
+            let session: ITfEditSession =
+                CaretQuerySession::new(ctx.clone(), composition, probe_out.clone())
+                    .into_interface();
+            if request_read_sync(ctx, client_id, &session).is_err()
+                && let Some(rc) = query_win32_caret_rect()
+                && let Ok(mut out) = probe_out.try_borrow_mut()
+            {
+                *out = Some(CaretAnchor::exact(rc));
             }
-            if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
-                *cr = None;
-            }
-            st.refresh_caret_rect(ctx);
-            if let Some(anchor) = st.caret_rect.try_borrow().ok().and_then(|g| *g) {
+            let fresh_anchor = probe_out.try_borrow().ok().and_then(|g| *g);
+            if let Some(anchor) = fresh_anchor
+                && let Ok(st) = self.state.try_borrow()
+            {
+                if let Ok(mut cr) = st.caret_rect.try_borrow_mut() {
+                    *cr = Some(anchor);
+                }
+                let preedit_visible = st
+                    .preedit_popup
+                    .as_ref()
+                    .and_then(|p| p.try_borrow().ok())
+                    .is_some_and(|p| p.is_visible());
+                let cand_visible = st
+                    .candidate_popup
+                    .as_ref()
+                    .and_then(|p| p.try_borrow().ok())
+                    .is_some_and(|p| p.is_visible());
                 if preedit_visible {
                     if let Some(ref preedit) = st.preedit_popup
                         && let Ok(mut p) = preedit.try_borrow_mut()
@@ -2302,6 +2961,7 @@ impl ITfTextLayoutSink_Impl for PluriKeysProcessor_Impl {
                     p.schedule_reposition(anchor.rect, DockPlacement::Auto);
                 }
             }
+            self.drain_deferred();
             Ok(())
         })
     }
@@ -2324,6 +2984,9 @@ impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
     fn OnSetThreadFocus(&self) -> Result<()> {
         com_guard(|| {
             let pending_edit = if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.ctrl_shift.reset();
+                st.last_ctrl_shift_test_key = None;
+                st.eaten_down_vks.fill(false);
                 st.refresh_system_preferences();
                 let focus_ctx = st
                     .thread_mgr
@@ -2332,7 +2995,7 @@ impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
                     .and_then(|dm| unsafe { dm.GetTop().ok() });
                 self.bind_context_sinks(&mut st, focus_ctx.as_ref());
                 let comp_sink: ITfCompositionSink =
-                    (&*self.as_interface::<ITfCompositionSink>()).clone();
+                    (*self.as_interface::<ITfCompositionSink>()).clone();
                 st.prepare_sync_config_with_commit(focus_ctx.as_ref(), &comp_sink)
             } else {
                 None
@@ -2340,13 +3003,15 @@ impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
             if let Some(req) = pending_edit {
                 execute_prepared_edit(req);
             }
+            self.drain_deferred();
             Ok(())
         })
     }
 
     fn OnKillThreadFocus(&self) -> Result<()> {
         com_guard(|| {
-            let pending_edit = if let Ok(mut st) = self.state.try_borrow_mut() {
+            let (pending_edit, orphan_comp) = if let Ok(mut st) = self.state.try_borrow_mut() {
+                let mut orphan: Option<ActiveComposition> = None;
                 let req = if st.uses_direct_commit() && st.session.is_composing() {
                     let focus_ctx = st
                         .thread_mgr
@@ -2355,34 +3020,121 @@ impl ITfThreadFocusSink_Impl for PluriKeysProcessor_Impl {
                         .and_then(|dm| unsafe { dm.GetTop().ok() });
                     if let Some(ref ctx) = focus_ctx {
                         let comp_sink: ITfCompositionSink =
-                            (&*self.as_interface::<ITfCompositionSink>()).clone();
+                            (*self.as_interface::<ITfCompositionSink>()).clone();
                         st.prepare_commit_boundary_on_context(ctx, &comp_sink, true)
                     } else {
                         st.session.clear();
+                        None
+                    }
+                } else if st.session.is_composing()
+                    || st.composition.try_borrow().is_ok_and(|c| c.is_some())
+                {
+                    let active_ctx = st
+                        .composition
+                        .try_borrow()
+                        .ok()
+                        .and_then(|c| c.as_ref().map(|a| a.context.clone()));
+                    if let Some(ctx) = active_ctx {
+                        let final_text = st.boundary_commit_text();
+                        if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                            *p = None;
+                        }
+                        let edit_session: ITfEditSession = EndCompositionSession::new(
+                            ctx.clone(),
+                            st.composition.clone(),
+                            final_text,
+                            st.active_commit_langid(),
+                            st.in_own_edit_session.clone(),
+                        )
+                        .into_interface();
+                        Some(PreparedEditRequest::EndComposition {
+                            context: ctx,
+                            client_id: st.client_id,
+                            session: edit_session,
+                            async_only: false,
+                            sync_or_terminate: Some(st.composition.clone()),
+                        })
+                    } else {
+                        st.session.clear();
+                        if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                            *p = None;
+                        }
+                        orphan = st
+                            .composition
+                            .try_borrow_mut()
+                            .ok()
+                            .and_then(|mut c| c.take());
                         None
                     }
                 } else {
                     None
                 };
                 st.ctrl_shift.reset();
-                st.eaten_down_vks = [false; 256];
+                st.last_ctrl_shift_test_key = None;
+                st.eaten_down_vks.fill(false);
                 st.cached_pwd_scope = None;
                 st.hide_candidate_ui();
                 st.hide_hud();
-                req
+                (req, orphan)
             } else {
-                None
+                (None, None)
             };
             if let Some(req) = pending_edit {
                 execute_prepared_edit(req);
             }
+            if let Some(active) = orphan_comp {
+                terminate_composition_direct(&active);
+            }
+            self.drain_deferred();
             Ok(())
         })
     }
 }
 
 impl ITfCompartmentEventSink_Impl for PluriKeysProcessor_Impl {
-    fn OnChange(&self, _rguid: *const GUID) -> Result<()> {
-        com_guard(|| Ok(()))
+    fn OnChange(&self, rguid: *const GUID) -> Result<()> {
+        com_guard(|| {
+            if rguid.is_null() || unsafe { *rguid } != GUID_COMPARTMENT_KEYBOARD_OPENCLOSE {
+                return Ok(());
+            }
+            let comp = self
+                .state
+                .try_borrow()
+                .ok()
+                .and_then(|st| st.openclose_compartment.clone());
+            let Some(comp) = comp else {
+                return Ok(());
+            };
+            let is_open = unsafe { comp.GetValue().ok() }
+                .and_then(|var| i32::try_from(&var).ok())
+                .is_none_or(|v| v != 0);
+
+            let active_comp = if let Ok(mut st) = self.state.try_borrow_mut() {
+                st.ime_open = is_open;
+                if !is_open {
+                    st.ctrl_shift.reset();
+                    st.last_ctrl_shift_test_key = None;
+                    st.eaten_down_vks.fill(false);
+                    st.session.clear();
+                    if let Ok(mut p) = st.pending_comp.try_borrow_mut() {
+                        *p = None;
+                    }
+                    st.hide_candidate_ui();
+                    st.hide_hud();
+                    st.composition
+                        .try_borrow_mut()
+                        .ok()
+                        .and_then(|mut c| c.take())
+                } else {
+                    None
+                }
+            } else {
+                None
+            };
+            if let Some(active) = active_comp {
+                terminate_composition_direct(&active);
+            }
+            Ok(())
+        })
     }
 }

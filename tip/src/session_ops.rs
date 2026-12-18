@@ -24,7 +24,7 @@ use std::mem::ManuallyDrop;
 use std::rc::Rc;
 
 use windows::Win32::Foundation::{
-    E_ACCESSDENIED, E_FAIL, E_NOINTERFACE, E_NOTIMPL, E_UNEXPECTED, HWND, LPARAM, POINT, RECT,
+    E_ACCESSDENIED, E_NOINTERFACE, E_NOTIMPL, E_UNEXPECTED, HWND, LPARAM, POINT, RECT,
     WPARAM,
 };
 use windows::Win32::Graphics::Gdi::ClientToScreen;
@@ -36,9 +36,9 @@ use windows::Win32::UI::Input::KeyboardAndMouse::{
 };
 use windows::Win32::UI::TextServices::{
     GUID_PROP_ATTRIBUTE, GUID_PROP_INPUTSCOPE, GUID_PROP_LANGID, IS_ALPHANUMERIC_PIN,
-    IS_NUMERIC_PASSWORD, IS_NUMERIC_PIN, IS_PASSWORD, ITfComposition,
-    ITfCompositionSink,
-    ITfContext, ITfContextComposition, ITfEditSession, ITfEditSession_Impl, ITfInputScope,
+    IS_ALPHANUMERIC_PIN_SET, IS_NUMERIC_PASSWORD, IS_NUMERIC_PIN, IS_PASSWORD, IS_PRIVATE,
+    ITfComposition, ITfCompositionSink, ITfContext, ITfContextComposition,
+    ITfContextOwnerCompositionServices, ITfEditSession, ITfEditSession_Impl, ITfInputScope,
     ITfInsertAtSelection, ITfRange, InputScope, TF_AE_NONE, TF_ANCHOR_END, TF_ANCHOR_START,
     TF_DEFAULT_SELECTION, TF_ES_ASYNC, TF_ES_ASYNCDONTCARE, TF_ES_READ, TF_ES_READWRITE,
     TF_ES_SYNC, TF_IAS_QUERYONLY, TF_SELECTION, TF_SELECTIONSTYLE,
@@ -52,7 +52,7 @@ use windows_core::{BOOL, ComObject, Interface, Result, implement};
 
 use crate::factory::{add_async_callback_ref, release_async_callback_ref};
 use crate::fp_guard::{com_guard, ffi_guard};
-use crate::key_map::{PostCommitKeyReplay, replay_key_after_commit};
+use crate::key_map::{PLURIKEYS_SYNTH_EXTRA_INFO, PostCommitKeyReplay, replay_key_after_commit};
 
 pub(crate) type CaretCallback = Rc<RefCell<Option<Box<dyn Fn(CaretAnchor)>>>>;
 
@@ -183,7 +183,33 @@ fn schedule_async_post_actions(actions: Vec<PostSessionAction>) {
                     st.timer_id = tid;
                 }
             });
+        } else {
+            // Avoid leaking queued ITfContext COM references if timer creation fails.
+            ASYNC_POST_STATE.with(|cell| {
+                if let Ok(mut st) = cell.try_borrow_mut() {
+                    st.actions.clear();
+                }
+            });
         }
+    }
+}
+
+pub(crate) fn clear_async_post_actions() {
+    let had_timer = ASYNC_POST_STATE.with(|cell| {
+        let Ok(mut st) = cell.try_borrow_mut() else {
+            return false;
+        };
+        st.actions.clear();
+        let tid = std::mem::replace(&mut st.timer_id, 0);
+        if tid != 0 {
+            let _ = unsafe { KillTimer(None, tid) };
+            true
+        } else {
+            false
+        }
+    });
+    if had_timer {
+        release_async_callback_ref();
     }
 }
 
@@ -274,11 +300,9 @@ fn point_in_rect(pt: POINT, rc: &RECT) -> bool {
 /// (vs. a transient single-control rejection such as `maxlength` or busy state).
 pub(crate) fn is_structural_tsf_failure(err: &windows_core::Error) -> bool {
     let hr = err.code();
-    hr == E_NOTIMPL
-        || hr == E_NOINTERFACE
-        || hr == E_UNEXPECTED
-        || hr == E_ACCESSDENIED
-        || hr == E_FAIL
+    // Exclude generic E_FAIL so transient rejections in Microsoft Word / Excel
+    // (busy state, comments, formulas) never permanently flip the host into direct-commit.
+    hr == E_NOTIMPL || hr == E_NOINTERFACE || hr == E_UNEXPECTED || hr == E_ACCESSDENIED
 }
 
 /// Standard TSF write session request (`TF_ES_ASYNCDONTCARE | TF_ES_READWRITE`),
@@ -308,6 +332,25 @@ pub(crate) fn request_write_async_only(
     let hr_session =
         unsafe { context.RequestEditSession(client_id, session, TF_ES_ASYNC | TF_ES_READWRITE)? };
     hr_session.ok()
+}
+
+pub(crate) fn request_write_sync(
+    context: &ITfContext,
+    client_id: u32,
+    session: &ITfEditSession,
+) -> Result<()> {
+    let hr_session =
+        unsafe { context.RequestEditSession(client_id, session, TF_ES_SYNC | TF_ES_READWRITE)? };
+    hr_session.ok()
+}
+
+/// Requests the host to terminate an active `ITfComposition` outside an edit
+/// session (used during `Deactivate`, `OnKillThreadFocus`, or external IME
+/// disable when `client_id` is invalid or async edit sessions will not run).
+pub(crate) fn terminate_composition_direct(active: &ActiveComposition) {
+    if let Ok(services) = active.context.cast::<ITfContextOwnerCompositionServices>() {
+        let _ = unsafe { services.TerminateComposition(active.comp.cast::<windows::Win32::UI::TextServices::ITfCompositionView>().ok().as_ref()) };
+    }
 }
 
 pub(crate) fn request_read_sync(
@@ -505,6 +548,16 @@ fn start_new_composition(
     let ins: ITfInsertAtSelection = context.cast()?;
     let query_range =
         unsafe { ins.InsertTextAtSelection(ec, TF_IAS_QUERYONLY, com_utf16_slice(&[])) }?;
+    // If the user has an active non-empty selection (e.g. highlighted text in Word or
+    // Win11 Notepad), clear and collapse it before starting the composition so Esc or
+    // embedded read-only objects inside the selection never corrupt range boundaries.
+    let is_empty = unsafe { query_range.IsEmpty(ec) }
+        .map(|b| b.as_bool())
+        .unwrap_or(true);
+    if !is_empty {
+        let _ = unsafe { query_range.SetText(ec, 0, com_utf16_slice(&[])) };
+        let _ = unsafe { query_range.Collapse(ec, TF_ANCHOR_START) };
+    }
     let ctx_comp: ITfContextComposition = context.cast()?;
     let comp = unsafe { ctx_comp.StartComposition(ec, &query_range, sink) }?;
     let comp_range = unsafe { comp.GetRange() }?;
@@ -607,11 +660,12 @@ enum SendInputOutcome {
     Blocked,
 }
 
-fn send_message_with_timeout(
+fn send_message_with_timeout_ms(
     hwnd: HWND,
     msg: u32,
     wparam: WPARAM,
     lparam: LPARAM,
+    timeout_ms: u32,
 ) -> Option<usize> {
     let mut result: usize = 0;
     let ok = unsafe {
@@ -621,11 +675,20 @@ fn send_message_with_timeout(
             wparam,
             lparam,
             SMTO_ABORTIFHUNG,
-            DIRECT_SEND_TIMEOUT_MS,
+            timeout_ms,
             Some(&mut result),
         )
     };
     (ok.0 != 0).then_some(result)
+}
+
+fn send_message_with_timeout(
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+) -> Option<usize> {
+    send_message_with_timeout_ms(hwnd, msg, wparam, lparam, DIRECT_SEND_TIMEOUT_MS)
 }
 
 fn send_unicode_via_send_input(text: &str) -> SendInputOutcome {
@@ -643,7 +706,7 @@ fn send_unicode_via_send_input(text: &str) -> SendInputOutcome {
                     wScan: unit,
                     dwFlags: KEYEVENTF_UNICODE,
                     time: 0,
-                    dwExtraInfo: 0,
+                    dwExtraInfo: PLURIKEYS_SYNTH_EXTRA_INFO,
                 },
             },
         });
@@ -655,7 +718,7 @@ fn send_unicode_via_send_input(text: &str) -> SendInputOutcome {
                     wScan: unit,
                     dwFlags: KEYEVENTF_UNICODE | KEYEVENTF_KEYUP,
                     time: 0,
-                    dwExtraInfo: 0,
+                    dwExtraInfo: PLURIKEYS_SYNTH_EXTRA_INFO,
                 },
             },
         });
@@ -696,11 +759,24 @@ pub(crate) fn deliver_text_direct_win32(
     }
     if let Some(hwnd) = resolve_target_hwnd(context, prefer_context_hwnd, excluded_overlays) {
         if unsafe { IsWindowUnicode(hwnd).as_bool() } {
-            for unit in text.encode_utf16() {
-                if send_message_with_timeout(hwnd, WM_CHAR, WPARAM(unit as usize), LPARAM(1))
+            let mut buf = [0u16; 2];
+            for ch in text.chars() {
+                let encoded = ch.encode_utf16(&mut buf);
+                if send_message_with_timeout(hwnd, WM_CHAR, WPARAM(encoded[0] as usize), LPARAM(1))
                     .is_none()
                 {
                     break;
+                }
+                if encoded.len() == 2 {
+                    // Retry the trailing low surrogate with a wider timeout so a brief
+                    // host stall never leaves an unpaired high surrogate in the document.
+                    let low = WPARAM(encoded[1] as usize);
+                    if send_message_with_timeout(hwnd, WM_CHAR, low, LPARAM(1)).is_none()
+                        && send_message_with_timeout_ms(hwnd, WM_CHAR, low, LPARAM(1), 150)
+                            .is_none()
+                    {
+                        break;
+                    }
                 }
             }
             return;
@@ -1239,7 +1315,12 @@ impl ITfEditSession_Impl for PasswordScopeQuerySession_Impl {
                 if slice.iter().any(|s| {
                     matches!(
                         *s,
-                        IS_PASSWORD | IS_NUMERIC_PASSWORD | IS_NUMERIC_PIN | IS_ALPHANUMERIC_PIN
+                        IS_PASSWORD
+                            | IS_NUMERIC_PASSWORD
+                            | IS_NUMERIC_PIN
+                            | IS_ALPHANUMERIC_PIN
+                            | IS_ALPHANUMERIC_PIN_SET
+                            | IS_PRIVATE
                     )
                 }) {
                     self.is_password_out.set(true);

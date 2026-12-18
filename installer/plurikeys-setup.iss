@@ -3,7 +3,7 @@
 ; Copyright (c) 2026 PluriKeys Project
 
 #define MyAppName "PluriKeys"
-#define MyAppVersion "1.3.2"
+#define MyAppVersion "1.3.3"
 #define MyAppPublisher "PluriKeys Project"
 #define MyAppExeName "plurikeys_settings.exe"
 #define TipClsid "{{6D3A8F12-4E7B-4C91-9A2D-1F8B5C3E7A01}"
@@ -76,7 +76,7 @@ Name: "desktopicon"; Description: "{cm:DesktopShortcut}"; GroupDescription: "{cm
 ; 64-bit TSF TIP DLL, registration helper, Settings Center, and MIT license
 Source: "..\build\x64\plurikeys_tip.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "..\build\tsfreg.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\build\plurikeys_settings.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\build\plurikeys_settings.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace uninsrestartdelete
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 ; Bundled FiraGO / IBM Plex Sans TC & JP / Frex Sans GB / Noto Sans Math & Symbols fonts (loaded privately in-process)
 Source: "..\build\fonts\*"; DestDir: "{app}\fonts"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -102,7 +102,7 @@ Name: "{autodesktop}\{cm:SettingsShortcut}"; Filename: "{app}\{#MyAppExeName}"; 
 
 [Run]
 Filename: "{app}\tsfreg.exe"; Parameters: "register --profile-only --dll-path ""{app}\plurikeys_tip.dll"" --x86-dll-path ""{commonpf32}\{#MyAppName}\plurikeys_tip.dll"""; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated
-Filename: "{app}\tsfreg.exe"; Parameters: "enable"; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated
+Filename: "{app}\tsfreg.exe"; Parameters: "enable"; StatusMsg: "{cm:RegisteringTip}"; Flags: runhidden waituntilterminated runasoriginaluser
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchSettings}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [UninstallRun]
@@ -163,6 +163,24 @@ begin
   end;
 end;
 
+procedure CloseRunningSettingsWindow;
+var
+  Wnd: HWND;
+  Attempt: Integer;
+begin
+  Wnd := FindWindowByClassName('PluriKeysSettingsWindow');
+  if Wnd = 0 then
+    Exit;
+
+  PostMessage(Wnd, $0010, 0, 0); // WM_CLOSE
+  Attempt := 0;
+  while (FindWindowByClassName('PluriKeysSettingsWindow') <> 0) and (Attempt < 20) do
+  begin
+    Sleep(100);
+    Attempt := Attempt + 1;
+  end;
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   AppDir: String;
@@ -170,6 +188,7 @@ var
 begin
   if CurStep = ssInstall then
   begin
+    CloseRunningSettingsWindow;
     AppDir := ExpandConstant('{app}');
     AppDir32 := ExpandConstant('{commonpf32}\{#MyAppName}');
     CleanupOldTipDlls(AppDir);
@@ -177,4 +196,10 @@ begin
     StageLockedTipDll(AppDir + '\plurikeys_tip.dll');
     StageLockedTipDll(AppDir32 + '\plurikeys_tip.dll');
   end;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    CloseRunningSettingsWindow;
 end;

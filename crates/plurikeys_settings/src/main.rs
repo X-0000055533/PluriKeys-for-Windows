@@ -11,6 +11,9 @@ mod theme;
 use std::ffi::{OsStr, c_void};
 use std::os::windows::ffi::OsStrExt;
 use std::ptr::{null, null_mut};
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static CTX_FREED_IN_DESTROY: AtomicBool = AtomicBool::new(false);
 
 use anyhow::Result;
 use plurikeys_core::{
@@ -472,14 +475,20 @@ fn paint_client_area(raw_hwnd: *mut c_void, ctx: &mut WindowContext) {
     let dip_h = (px_h as f32) * 96.0 / ctx.dpi;
     let pal = ctx.palette;
 
-    if let Some(ref mut canvas) = ctx.canvas
-        && canvas.begin_frame(px_w, px_h, ctx.dpi, pal.window_bg).is_ok()
-    {
-        let _ = pages::paint_window(canvas, &mut ctx.state, &pal, dip_w, dip_h);
-        if canvas.end_frame().is_err() {
-            // Recreate swapchain/device on next WM_PAINT if DXGI device was reset
-            ctx.canvas = None;
+    let mut reset_canvas = false;
+    if let Some(ref mut canvas) = ctx.canvas {
+        if canvas.begin_frame(px_w, px_h, ctx.dpi, pal.window_bg).is_ok() {
+            let _ = pages::paint_window(canvas, &mut ctx.state, &pal, dip_w, dip_h);
+            if canvas.end_frame().is_err() {
+                reset_canvas = true;
+            }
+        } else {
+            reset_canvas = true;
         }
+    }
+    if reset_canvas {
+        // Recreate swapchain/device on next WM_PAINT if DXGI device was reset
+        ctx.canvas = None;
     }
 }
 
@@ -981,7 +990,7 @@ unsafe fn settings_wnd_proc_inner(
             {
                 let prev_cfg = ctx.state.config.clone();
                 let prev_loc = ctx.state.locale_id();
-                ctx.state.reload_if_changed_on_disk();
+                ctx.state.poll_config_if_changed();
                 if ctx.state.config != prev_cfg || ctx.state.locale_id() != prev_loc {
                     ctx.sync_window_title(raw_hwnd);
                     if ctx.state.windows_ui_locale() != ctx.last_win_ui_locale {
@@ -1583,14 +1592,15 @@ unsafe fn settings_wnd_proc_inner(
                             }
                             return 0;
                         }
-                        if vk == 0x0D && ctx.state.focused_index.is_none() {
-                            if let Some(c) = choices.get(sel_idx).cloned() {
-                                ctx.state.dispatch(UiAction::ActivateChoice(c));
-                                unsafe {
-                                    InvalidateRect(raw_hwnd, null(), 0);
-                                }
-                                return 0;
+                        if vk == 0x0D
+                            && ctx.state.focused_index.is_none()
+                            && let Some(c) = choices.get(sel_idx).cloned()
+                        {
+                            ctx.state.dispatch(UiAction::ActivateChoice(c));
+                            unsafe {
+                                InvalidateRect(raw_hwnd, null(), 0);
                             }
+                            return 0;
                         }
                     }
                 }
@@ -1700,6 +1710,7 @@ unsafe fn settings_wnd_proc_inner(
                 #[cfg(target_arch = "x86")]
                 SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0);
                 drop(Box::from_raw(ctx_ptr));
+                CTX_FREED_IN_DESTROY.store(true, Ordering::Release);
                 PostQuitMessage(0);
             }
             0
@@ -1768,6 +1779,7 @@ fn main() -> Result<()> {
 
     let title_wide = to_wide(&ctx_box.last_title);
     let ctx_raw = Box::into_raw(ctx_box);
+    CTX_FREED_IN_DESTROY.store(false, Ordering::Release);
 
     let raw_hwnd = unsafe {
         CreateWindowExW(
@@ -1788,7 +1800,9 @@ fn main() -> Result<()> {
 
     if raw_hwnd.is_null() {
         unsafe {
-            drop(Box::from_raw(ctx_raw));
+            if !CTX_FREED_IN_DESTROY.load(Ordering::Acquire) {
+                drop(Box::from_raw(ctx_raw));
+            }
             CoUninitialize();
         }
         anyhow::bail!("Failed to create PluriKeys Settings window");

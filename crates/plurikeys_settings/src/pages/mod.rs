@@ -158,7 +158,7 @@ fn paint_sidebar_status(
     pal: &SettingsPalette,
     sb_rect: RectF,
 ) -> Result<()> {
-    let box_h = 114.0;
+    let box_h = 134.0;
     let status_rc = RectF::new(
         sb_rect.left + 12.0,
         (sb_rect.bottom - box_h - 10.0).max(180.0),
@@ -220,6 +220,10 @@ fn paint_sidebar_status(
         (
             state.ui_text("settings.sidebar.greekShort", "Greek Letters"),
             !ext && state.config.greek_stem_enabled,
+        ),
+        (
+            state.ui_text("symbol.Roman", "Roman Numerals"),
+            !ext && state.config.roman_numerals_enabled,
         ),
     ];
 

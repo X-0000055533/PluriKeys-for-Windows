@@ -17,7 +17,7 @@ use std::time::Instant;
 
 use anyhow::Result;
 use plurikeys_core::{CandidatePanelView, ExtendedPanelView, PanelPresentation};
-use windows::Win32::Foundation::{HWND, POINT, RECT};
+use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::Graphics::Direct2D::Common::D2D_RECT_F;
 use windows::Win32::Graphics::Direct2D::{
     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_ROUNDED_RECT, ID2D1RenderTarget, ID2D1SolidColorBrush,
@@ -30,8 +30,8 @@ use windows::Win32::Graphics::DirectWrite::{
 use super::host_style::{OverlayPalette, OverlayTheme};
 use super::preview_symbol::{draw_preview_glyph, measure_preview_glyph};
 use super::{
-    DockPlacement, PopupSurface, TextEngine, TextStyle, clamp_popup_position_with_placement,
-    dpi_for_point,
+    DockPlacement, PopupSurface, TextEngine, TextStyle, caret_anchor_point,
+    clamp_popup_position_with_placement, dpi_for_point,
 };
 
 // Standard candidate panel 1:1 geometry
@@ -98,7 +98,7 @@ pub(crate) fn unregister_marquee_target(hwnd: HWND) {
 
 pub(crate) struct CandidatePopup {
     surface: PopupSurface,
-    text: TextEngine,
+    text: Rc<RefCell<TextEngine>>,
     font_family: String,
     font_size: f32,
     glyph_locale: Option<&'static str>,
@@ -113,10 +113,10 @@ pub(crate) struct CandidatePopup {
 }
 
 impl CandidatePopup {
-    pub(crate) fn new(locale: &str) -> Result<Self> {
+    pub(crate) fn new(text: Rc<RefCell<TextEngine>>) -> Result<Self> {
         Ok(Self {
             surface: PopupSurface::new()?,
-            text: TextEngine::new(locale)?,
+            text,
             font_family: "Segoe UI".to_string(),
             font_size: 16.0,
             glyph_locale: None,
@@ -153,8 +153,11 @@ impl CandidatePopup {
         self.surface.is_visible()
     }
 
+    #[allow(dead_code)]
     pub(crate) fn set_locale(&mut self, locale: &str) {
-        self.text.set_locale(locale);
+        if let Ok(mut t) = self.text.try_borrow_mut() {
+            t.set_locale(locale);
+        }
     }
 
     pub(crate) fn set_glyph_locale(&mut self, locale: Option<&'static str>) {
@@ -200,10 +203,7 @@ impl CandidatePopup {
             PanelPresentation::Standard(view) => self.measure_standard(view, &palette)?,
             PanelPresentation::Extended(view) => measure_extended_dimensions(view),
         };
-        let target_dpi = dpi_for_point(POINT {
-            x: anchor.left,
-            y: anchor.bottom,
-        });
+        let target_dpi = dpi_for_point(caret_anchor_point(anchor));
         let scale = target_dpi / 96.0;
         Ok((height_dip * scale).ceil() as i32)
     }
@@ -297,10 +297,7 @@ impl CandidatePopup {
             PanelPresentation::Extended(view) => measure_extended_dimensions(view),
         };
 
-        let target_dpi = dpi_for_point(POINT {
-            x: caret.left,
-            y: caret.bottom,
-        });
+        let target_dpi = dpi_for_point(caret_anchor_point(caret));
         let scale = target_dpi / 96.0;
         let width_px = (width_dip * scale).ceil() as i32;
         let height_px = (height_dip * scale).ceil() as i32;
@@ -316,7 +313,9 @@ impl CandidatePopup {
         let font_family = self.font_family.clone();
         let font_size = self.font_size;
         let glyph_locale = self.glyph_locale;
-        let text = &mut self.text;
+        let Ok(mut text) = self.text.try_borrow_mut() else {
+            return Ok(());
+        };
         self.surface.draw_and_show_with_dpi(
             x_px,
             y_px,
@@ -327,7 +326,7 @@ impl CandidatePopup {
                 PanelPresentation::Standard(view) => draw_standard(
                     dc,
                     brush,
-                    text,
+                    &mut text,
                     view,
                     &palette,
                     width_dip,
@@ -340,7 +339,7 @@ impl CandidatePopup {
                     let overflow = draw_extended(
                         dc,
                         brush,
-                        text,
+                        &mut text,
                         view,
                         &palette,
                         width_dip,
@@ -355,6 +354,7 @@ impl CandidatePopup {
             },
         )?;
 
+        drop(text);
         if needs_marquee {
             if !self.marquee_active {
                 self.surface.set_marquee_timer(MARQUEE_INTERVAL_MS);
@@ -398,11 +398,14 @@ impl CandidatePopup {
             color: palette.fg,
         };
 
+        let Ok(mut text) = self.text.try_borrow_mut() else {
+            return Ok((MIN_PANEL_WIDTH, 12.0 + row_h));
+        };
         let mut max_w = MIN_PANEL_WIDTH;
         if let Some(ref notice) = view.notice
             && view.rows.is_empty()
         {
-            let (nw, _) = self.text.measure_text(notice, &notice_style)?;
+            let (nw, _) = text.measure_text(notice, &notice_style)?;
             max_w = max_w.max(nw.min(MAX_PANEL_WIDTH - 32.0) + 32.0);
             let width = max_w.clamp(MIN_PANEL_WIDTH, MAX_PANEL_WIDTH);
             return Ok((width, 12.0 + row_h));
@@ -411,7 +414,7 @@ impl CandidatePopup {
         let (start, end) = standard_visible_window(view.rows.len(), view.selected_index);
         for row in &view.rows[start..end] {
             let (gw, _) = measure_preview_glyph(
-                &mut self.text,
+                &mut text,
                 &row.glyph,
                 row.preview_style,
                 &glyph_style,
@@ -421,14 +424,14 @@ impl CandidatePopup {
             if let Some(ref ann) = row.annotation
                 && !ann.is_empty()
             {
-                let (aw, _) = self.text.measure_text(ann, &ann_style)?;
+                let (aw, _) = text.measure_text(ann, &ann_style)?;
                 row_w += 8.0 + aw.min(460.0);
             }
             if let Some(ref hint) = row.hint
                 && !hint.is_empty()
             {
                 let bracketed = format!("[{hint}]");
-                let (hw, _) = self.text.measure_text(&bracketed, &hint_style)?;
+                let (hw, _) = text.measure_text(&bracketed, &hint_style)?;
                 row_w += 8.0 + hw;
             }
             max_w = max_w.max(row_w + 14.0);
@@ -443,7 +446,7 @@ impl CandidatePopup {
 }
 
 pub(crate) fn measure_extended_dimensions(view: &ExtendedPanelView) -> (f32, f32) {
-    let visible_rows = view.rows.len().min(EXT_MAX_ROWS).max(1);
+    let visible_rows = view.rows.len().clamp(1, EXT_MAX_ROWS);
     let right_h = EXT_HEADER_HEIGHT
         + 4.0
         + (visible_rows as f32) * EXT_ROW_HEIGHT
@@ -451,7 +454,7 @@ pub(crate) fn measure_extended_dimensions(view: &ExtendedPanelView) -> (f32, f32
         + EXT_FOOTER_HEIGHT;
 
     if let Some(ref cascade) = view.cascade {
-        let left_rows = cascade.categories.len().min(EXT_MAX_ROWS).max(1);
+        let left_rows = cascade.categories.len().clamp(1, EXT_MAX_ROWS);
         let left_h = 8.0 + (left_rows as f32) * EXT_ROW_HEIGHT + 6.0 + EXT_FOOTER_HEIGHT;
         (
             CASCADE_LEFT_WIDTH + CASCADE_GAP + EXTENDED_TABLE_WIDTH,

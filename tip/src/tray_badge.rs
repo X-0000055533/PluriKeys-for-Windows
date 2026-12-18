@@ -372,9 +372,9 @@ pub(crate) fn render_tray_badge(
     // composites antialiased edges cleanly without bright halos.
     for px in pixels.iter_mut() {
         let v = *px;
-        let b = (v & 0xFF) as u32;
-        let g = ((v >> 8) & 0xFF) as u32;
-        let r = ((v >> 16) & 0xFF) as u32;
+        let b = v & 0xFF;
+        let g = (v >> 8) & 0xFF;
+        let r = (v >> 16) & 0xFF;
         let lum = (r + g + b) / 3;
         let alpha = 255u32.saturating_sub(lum);
         if alpha == 0 {
@@ -389,7 +389,7 @@ pub(crate) fn render_tray_badge(
 
     // Explicitly zero-initialize the 1-bpp WORD-aligned AND mask so CreateBitmap
     // never leaves uninitialized mask bits.
-    let mask_stride = ((size as usize + 15) / 16) * 2;
+    let mask_stride = (size as usize).div_ceil(16) * 2;
     let mask_bits = vec![0u8; mask_stride * (size as usize)];
     let hbm_mask = unsafe {
         CreateBitmap(

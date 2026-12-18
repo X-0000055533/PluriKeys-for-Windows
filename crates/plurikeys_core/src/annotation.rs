@@ -1028,7 +1028,8 @@ pub fn quote_role(text: &str, profile_id: &str, entered_from_secondary_quote_key
         return "quote.apostrophe".to_string();
     }
 
-    let (primary_pairs, secondary_pairs): (&[(&str, &str)], &[(&str, &str)]) = match profile_id {
+    type QuotePairSlice<'a> = &'a [(&'a str, &'a str)];
+    let (primary_pairs, secondary_pairs): (QuotePairSlice<'_>, QuotePairSlice<'_>) = match profile_id {
         "nl" => (&[("“", "”"), ("„", "“")], &[("‘", "’"), ("‚", "‘")]),
         "be-Cyrl" => (&[("«", "»"), ("„", "“"), ("“", "”")], &[("‘", "’")]),
         "de" => (&[("„", "“"), ("»", "«")], &[("‚", "‘"), ("›", "‹")]),

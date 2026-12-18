@@ -21,7 +21,7 @@ use std::collections::HashMap;
 use std::rc::{Rc, Weak};
 
 use anyhow::Result;
-use windows::Win32::Foundation::{HWND, POINT, RECT};
+use windows::Win32::Foundation::{HWND, RECT};
 use windows::Win32::Graphics::Direct2D::Common::D2D_RECT_F;
 use windows::Win32::Graphics::Direct2D::{
     D2D1_ANTIALIAS_MODE_PER_PRIMITIVE, D2D1_ROUNDED_RECT,
@@ -34,7 +34,7 @@ use windows::Win32::UI::WindowsAndMessaging::{
 };
 
 use super::host_style::HostPreeditStyle;
-use super::{PopupSurface, TextEngine, TextStyle, dpi_for_point, monitor_work_area};
+use super::{PopupSurface, TextEngine, TextStyle, caret_anchor_point, dpi_for_point, monitor_work_area};
 use crate::session_ops::{CaretAnchor, CaretQuality, query_win32_caret_rect};
 
 const MIN_PREEDIT_WIDTH_DIP: f32 = 18.0;
@@ -309,7 +309,7 @@ pub(crate) fn has_caret_jumped(orig: RECT, current: RECT, scale: f32) -> bool {
 
 pub(crate) struct PreeditPopup {
     surface: PopupSurface,
-    text: TextEngine,
+    text: Rc<RefCell<TextEngine>>,
     glyph_locale: Option<&'static str>,
     last_preedit: Option<String>,
     last_anchor: Option<CaretAnchor>,
@@ -333,10 +333,13 @@ pub(crate) struct PreeditPopup {
 }
 
 impl PreeditPopup {
-    pub(crate) fn new(locale: &str, caret_jumped_flag: Rc<Cell<bool>>) -> Result<Self> {
+    pub(crate) fn new(
+        text: Rc<RefCell<TextEngine>>,
+        caret_jumped_flag: Rc<Cell<bool>>,
+    ) -> Result<Self> {
         Ok(Self {
             surface: PopupSurface::new()?,
-            text: TextEngine::new(locale)?,
+            text,
             glyph_locale: None,
             last_preedit: None,
             last_anchor: None,
@@ -391,8 +394,11 @@ impl PreeditPopup {
         self.surface.is_visible()
     }
 
+    #[allow(dead_code)]
     pub(crate) fn set_locale(&mut self, locale: &str) {
-        self.text.set_locale(locale);
+        if let Ok(mut t) = self.text.try_borrow_mut() {
+            t.set_locale(locale);
+        }
     }
 
     pub(crate) fn set_glyph_locale(&mut self, locale: Option<&'static str>) {
@@ -413,10 +419,7 @@ impl PreeditPopup {
         if sample_text.is_empty() {
             return 0;
         }
-        let target_dpi = dpi_for_point(POINT {
-            x: anchor.rect.left,
-            y: anchor.rect.bottom,
-        });
+        let target_dpi = dpi_for_point(caret_anchor_point(anchor.rect));
         let scale = target_dpi / 96.0;
         let font_family = host_style
             .and_then(|s| s.font_family.as_deref())
@@ -443,7 +446,9 @@ impl PreeditPopup {
         };
         let (tw, _) = self
             .text
-            .measure_text_in_locale(sample_text, &style, self.glyph_locale)
+            .try_borrow_mut()
+            .ok()
+            .and_then(|mut t| t.measure_text_in_locale(sample_text, &style, self.glyph_locale).ok())
             .unwrap_or((font_size * 0.6 * sample_text.chars().count() as f32, font_size));
         (tw * scale).round().max(1.0) as i32
     }
@@ -622,10 +627,7 @@ impl PreeditPopup {
             && let Some(orig) = self.initial_win32_caret
             && let Some(cur) = query_win32_caret_rect()
         {
-            let scale = dpi_for_point(POINT {
-                x: cur.left,
-                y: cur.bottom,
-            }) / 96.0;
+            let scale = dpi_for_point(caret_anchor_point(cur)) / 96.0;
             if has_caret_jumped(orig, cur, scale) {
                 self.dismiss_on_external_change();
                 return;
@@ -700,15 +702,10 @@ impl PreeditPopup {
         host_style: &HostPreeditStyle,
         extra_below_px: i32,
     ) -> Result<()> {
-        let target_dpi = dpi_for_point(POINT {
-            x: anchor.rect.left,
-            y: anchor.rect.bottom,
-        });
+        let anchor_pt = caret_anchor_point(anchor.rect);
+        let target_dpi = dpi_for_point(anchor_pt);
         let scale = target_dpi / 96.0;
-        let work = monitor_work_area(POINT {
-            x: anchor.rect.left,
-            y: anchor.rect.bottom,
-        });
+        let work = monitor_work_area(anchor_pt);
 
         let font_family = host_style
             .font_family
@@ -733,9 +730,12 @@ impl PreeditPopup {
             color: host_style.fg,
         };
 
-        let (tw, th) = self
-            .text
-            .measure_text_in_locale(preedit, &style, self.glyph_locale)?;
+        let (tw, th) = {
+            let Ok(mut t) = self.text.try_borrow_mut() else {
+                return Ok(());
+            };
+            t.measure_text_in_locale(preedit, &style, self.glyph_locale)?
+        };
         let layout = compute_preedit_layout(
             anchor,
             work,
@@ -758,7 +758,9 @@ impl PreeditPopup {
         };
         let underline = host_style.underline;
         let fg = host_style.fg;
-        let text = &mut self.text;
+        let Ok(mut text) = self.text.try_borrow_mut() else {
+            return Ok(());
+        };
 
         self.surface.draw_and_show_with_dpi(
             layout.x_px,

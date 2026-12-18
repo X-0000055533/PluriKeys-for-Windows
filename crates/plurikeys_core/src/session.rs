@@ -2,6 +2,8 @@
 // Copyright (c) 2026 PluriKeys Project
 
 use crate::annotation::{CandidateRowDisplay, LocalizationCatalog, QuotePreviewStyle};
+use std::sync::Arc;
+
 use crate::config::{EXTENDED_CHARACTERS_ID, PluriKeysConfig};
 use crate::extended::{ExtendedCharactersCatalog, ExtendedCharactersSession, ExtendedPanelView};
 use crate::profile::{InputCandidate, OutputUnicode, ProfileCatalog};
@@ -59,6 +61,7 @@ pub struct CandidatePanelView {
 
 /// Polymorphic candidate panel snapshot: 1-column Standard profile list or 5-column Extended table/cascade.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(clippy::large_enum_variant)]
 pub enum PanelPresentation {
     Standard(CandidatePanelView),
     Extended(ExtendedPanelView),
@@ -114,9 +117,11 @@ impl Pending {
 
 #[derive(Debug, Clone)]
 pub struct PluriKeysSession {
-    config: PluriKeysConfig,
-    system_preferences: Vec<String>,
+    config: Arc<PluriKeysConfig>,
+    system_preferences: Arc<[String]>,
     last_mtime: Option<std::time::SystemTime>,
+    read_only_config: bool,
+    registry_only_config: bool,
     pending: Option<Pending>,
     extended: ExtendedCharactersSession,
 }
@@ -125,21 +130,97 @@ impl PluriKeysSession {
     pub fn new(mut config: PluriKeysConfig) -> Self {
         config.normalize();
         Self {
-            config,
-            system_preferences: Vec::new(),
+            config: Arc::new(config),
+            system_preferences: Arc::from(Vec::<String>::new()),
             last_mtime: PluriKeysConfig::config_mtime(),
+            read_only_config: false,
+            registry_only_config: false,
             pending: None,
             extended: ExtendedCharactersSession::new(),
         }
     }
 
+    pub fn new_sandboxed(mut config: PluriKeysConfig) -> Self {
+        config.normalize();
+        Self {
+            config: Arc::new(config),
+            system_preferences: Arc::from(Vec::<String>::new()),
+            last_mtime: PluriKeysConfig::registry_mtime(),
+            read_only_config: true,
+            registry_only_config: true,
+            pending: None,
+            extended: ExtendedCharactersSession::new(),
+        }
+    }
+
+    pub fn set_read_only_config(&mut self, read_only: bool) {
+        self.read_only_config = read_only;
+    }
+
+    pub fn set_registry_only_config(&mut self, registry_only: bool) {
+        self.registry_only_config = registry_only;
+    }
+
+    pub fn is_registry_only_config(&self) -> bool {
+        self.registry_only_config
+    }
+
+    pub fn last_config_mtime(&self) -> Option<std::time::SystemTime> {
+        self.last_mtime
+    }
+
+    fn current_source_mtime(&self) -> Option<std::time::SystemTime> {
+        if self.registry_only_config {
+            PluriKeysConfig::registry_mtime()
+        } else {
+            PluriKeysConfig::config_mtime()
+        }
+    }
+
+    /// Pure external config probe suitable for running outside any UI/state lock.
+    pub fn probe_external_config(
+        registry_only: bool,
+        last_mtime: Option<std::time::SystemTime>,
+    ) -> Option<(PluriKeysConfig, Option<std::time::SystemTime>)> {
+        let current = if registry_only {
+            PluriKeysConfig::registry_mtime()
+        } else {
+            PluriKeysConfig::config_mtime()
+        };
+        if current.is_some() && current != last_mtime {
+            let loaded = if registry_only {
+                PluriKeysConfig::load_registry_only()?
+            } else {
+                PluriKeysConfig::load()
+            };
+            return Some((loaded, current));
+        }
+        None
+    }
+
+    pub fn apply_external_config(
+        &mut self,
+        loaded: PluriKeysConfig,
+        mtime: Option<std::time::SystemTime>,
+    ) -> bool {
+        if mtime.is_some() {
+            self.last_mtime = mtime;
+        }
+        if loaded != *self.config {
+            self.clear();
+            self.config = Arc::new(loaded);
+            return true;
+        }
+        false
+    }
+
     pub fn with_system_preferences(mut self, prefs: Vec<String>) -> Self {
-        self.system_preferences = prefs;
+        self.system_preferences = Arc::from(prefs);
         self
     }
 
     pub fn set_system_preferences(&mut self, prefs: Vec<String>) {
-        self.system_preferences = prefs;
+        self.system_preferences = Arc::from(prefs);
     }
 
     pub fn config(&self) -> &PluriKeysConfig {
@@ -180,23 +261,37 @@ impl PluriKeysSession {
 
     pub fn reload_config(&mut self) {
         self.clear();
-        self.config = PluriKeysConfig::load();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        if self.registry_only_config {
+            if let Some(loaded) = PluriKeysConfig::load_registry_only() {
+                self.config = Arc::new(loaded);
+            }
+            self.last_mtime = PluriKeysConfig::registry_mtime();
+        } else {
+            self.config = Arc::new(PluriKeysConfig::load());
+            self.last_mtime = PluriKeysConfig::config_mtime();
+        }
     }
 
     pub fn has_external_config_change(&self) -> bool {
-        let current = PluriKeysConfig::config_mtime();
+        let current = self.current_source_mtime();
         current.is_some() && current != self.last_mtime
     }
 
     pub fn sync_config_if_changed(&mut self) -> bool {
-        let current = PluriKeysConfig::config_mtime();
+        let current = self.current_source_mtime();
         if current.is_some() && current != self.last_mtime {
             self.last_mtime = current;
-            let loaded = PluriKeysConfig::load();
-            if loaded != self.config {
+            let loaded = if self.registry_only_config {
+                match PluriKeysConfig::load_registry_only() {
+                    Some(c) => c,
+                    None => return false,
+                }
+            } else {
+                PluriKeysConfig::load()
+            };
+            if loaded != *self.config {
                 self.clear();
-                self.config = loaded;
+                self.config = Arc::new(loaded);
                 return true;
             }
         }
@@ -237,78 +332,94 @@ impl PluriKeysSession {
             .map(|i| i as isize)
             .unwrap_or(0);
         let next_idx = (cur + step).rem_euclid(len) as usize;
-        self.config.active_language = cycle[next_idx].clone();
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
+        cfg.active_language = cycle[next_idx].clone();
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         Some(self.hud_banner())
     }
 
     pub fn set_language(&mut self, id: &str) -> String {
         self.clear();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
         if id == EXTENDED_CHARACTERS_ID {
-            self.config.extended_characters_enabled = true;
-            self.config.active_language = EXTENDED_CHARACTERS_ID.to_string();
+            cfg.extended_characters_enabled = true;
+            cfg.active_language = EXTENDED_CHARACTERS_ID.to_string();
         } else if ProfileCatalog::global().contains(id) {
-            if !self.config.enabled_languages.iter().any(|e| e == id) {
-                self.config.enabled_languages.push(id.to_string());
+            if !cfg.enabled_languages.iter().any(|e| e == id) {
+                cfg.enabled_languages.push(id.to_string());
             }
-            if self.config.extended_characters_hidden_fallback.as_deref() == Some(id) {
-                self.config.extended_characters_hidden_fallback = None;
+            if cfg.extended_characters_hidden_fallback.as_deref() == Some(id) {
+                cfg.extended_characters_hidden_fallback = None;
             }
-            self.config.active_language = id.to_string();
+            cfg.active_language = id.to_string();
         }
-        self.config.normalize();
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        cfg.normalize();
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         self.hud_banner()
     }
 
     pub fn toggle_special(&mut self) -> String {
         self.clear();
-        self.config.special_enabled = !self.config.special_enabled;
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
+        cfg.special_enabled = !cfg.special_enabled;
+        let enabled = cfg.special_enabled;
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         let loc = self.effective_display_locale_id();
-        LocalizationCatalog::global().hud_feature_banner(
-            "Special",
-            self.config.special_enabled,
-            loc,
-        )
+        LocalizationCatalog::global().hud_feature_banner("Special", enabled, loc)
     }
 
     pub fn toggle_math(&mut self) -> String {
         self.clear();
-        self.config.math_enabled = !self.config.math_enabled;
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
+        cfg.math_enabled = !cfg.math_enabled;
+        let enabled = cfg.math_enabled;
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         let loc = self.effective_display_locale_id();
-        LocalizationCatalog::global().hud_feature_banner("Math", self.config.math_enabled, loc)
+        LocalizationCatalog::global().hud_feature_banner("Math", enabled, loc)
     }
 
     pub fn toggle_greek_stem(&mut self) -> String {
         self.clear();
-        self.config.greek_stem_enabled = !self.config.greek_stem_enabled;
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
+        cfg.greek_stem_enabled = !cfg.greek_stem_enabled;
+        let enabled = cfg.greek_stem_enabled;
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         let loc = self.effective_display_locale_id();
-        LocalizationCatalog::global().hud_feature_banner(
-            "GreekSTEM",
-            self.config.greek_stem_enabled,
-            loc,
-        )
+        LocalizationCatalog::global().hud_feature_banner("GreekSTEM", enabled, loc)
     }
 
     pub fn toggle_roman_numerals(&mut self) -> String {
         self.clear();
-        self.config.roman_numerals_enabled = !self.config.roman_numerals_enabled;
-        let _ = self.config.save();
-        self.last_mtime = PluriKeysConfig::config_mtime();
+        let read_only = self.read_only_config;
+        let cfg = Arc::make_mut(&mut self.config);
+        cfg.roman_numerals_enabled = !cfg.roman_numerals_enabled;
+        let enabled = cfg.roman_numerals_enabled;
+        if !read_only {
+            let _ = cfg.save();
+            self.last_mtime = self.current_source_mtime();
+        }
         let loc = self.effective_display_locale_id();
-        LocalizationCatalog::global().hud_feature_banner(
-            "Roman",
-            self.config.roman_numerals_enabled,
-            loc,
-        )
+        LocalizationCatalog::global().hud_feature_banner("Roman", enabled, loc)
     }
 
     pub fn roman_candidates(val: u16) -> Vec<InputCandidate> {
@@ -732,6 +843,7 @@ impl PluriKeysSession {
 
                 // 0. Active Roman numeral `|...` continuation
                 if let Some(current) = self.pending.clone()
+                    && !current.explicitly_navigated
                     && let Backtrack::Roman(ref digits) = current.backtrack
                 {
                     let ch = input_text.chars().next();
@@ -950,7 +1062,11 @@ impl PluriKeysSession {
             }
 
             DeliveredKey::Space => {
-                let captured = self.pending.as_ref().is_some_and(|p| p.shows_panel() && !matches!(p.backtrack, Backtrack::Roman(ref d) if d.is_empty()));
+                let captured = self.pending.as_ref().is_some_and(|p| {
+                    p.shows_panel()
+                        && p.continuations.greek.as_deref() != Some("")
+                        && !matches!(p.backtrack, Backtrack::Roman(ref d) if d.is_empty())
+                });
                 InputDecision::new(captured, self.commit())
             }
 
@@ -1003,10 +1119,10 @@ impl PluriKeysSession {
                         }
                         let next_text = value.text().to_string();
                         self.pending = Some(value);
-                        return InputDecision::new(
+                        InputDecision::new(
                             true,
                             if old == next_text { Vec::new() } else { vec![TextEffect::Mark(next_text)] },
-                        );
+                        )
                     }
                     Backtrack::Greek(greek) => {
                         if greek.is_empty() {
@@ -1609,5 +1725,181 @@ mod tests {
         assert!(!boundary.consumed);
         assert_eq!(boundary.effects, vec![TextEffect::Commit(String::new())]);
         assert!(!session.is_composing());
+    }
+
+    #[test]
+    fn roman_selected_candidate_commits_before_next_digit() {
+        let mut session = PluriKeysSession::new(test_config("en"));
+        session.set_read_only_config(true);
+
+        // Bare `|` + Space passes Space through
+        let _ = session.handle_key(key_text("|"));
+        let d_space = session.handle_key(DeliveredKey::Space);
+        assert!(!d_space.consumed);
+        assert_eq!(d_space.effects, vec![TextEffect::Commit("|".to_string())]);
+
+        // Bare `\` + Space passes Space through
+        let _ = session.handle_key(key_text("\\"));
+        let d_gspace = session.handle_key(DeliveredKey::Space);
+        assert!(!d_gspace.consumed);
+        assert_eq!(d_gspace.effects, vec![TextEffect::Commit("\\".to_string())]);
+
+        // `|4` -> Down (`ⅳ`) -> `2` commits `ⅳ` and starts `2` instead of turning into `ⅩⅬⅡ`
+        let _ = session.handle_key(key_text("|"));
+        let _ = session.handle_key(key_text("4"));
+        let _ = session.handle_key(DeliveredKey::Down);
+        assert_eq!(session.marked_text().as_deref(), Some("ⅳ"));
+
+        let d_two = session.handle_key(key_text("2"));
+        assert!(
+            d_two.effects.contains(&TextEffect::Commit("ⅳ".to_string())),
+            "expected selected lowercase Roman numeral to commit before digit: {:?}",
+            d_two.effects
+        );
+    }
+
+    #[test]
+    fn session_randomized_state_machine_invariants() {
+        let mut cfg = test_config("de");
+        cfg.enabled_languages = vec![
+            "en".to_string(),
+            "de".to_string(),
+            "fr".to_string(),
+            "ru-Cyrl".to_string(),
+            "uk-Cyrl".to_string(),
+            "sr-Cyrl".to_string(),
+        ];
+        cfg.extended_characters_enabled = true;
+        cfg.special_enabled = true;
+        cfg.math_enabled = true;
+        cfg.greek_stem_enabled = true;
+        cfg.roman_numerals_enabled = true;
+
+        let mut session = PluriKeysSession::new(cfg);
+        session.set_read_only_config(true);
+
+        let keys: [&str; 27] = [
+            "a", "e", "o", "s", "z", "c", "h", "A", "S", "0", "1", "4", "9", "|", "\\", "~",
+            "\"", "'", "-", ".", "$", "`", "!", "?", "\u{0007}", "\u{200B}", "\u{0301}",
+        ];
+
+        let mut seed: u64 = 0x5EED_CAFE_1234_5678;
+        let mut next_u32 = || -> u32 {
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            (seed >> 32) as u32
+        };
+
+        for step in 0..5000usize {
+            let r = next_u32() % 100;
+            let decision = match r {
+                0..=59 => {
+                    let text = keys[(next_u32() as usize) % keys.len()];
+                    let uppercase = (next_u32() & 1) != 0;
+                    let caps_lock = (next_u32() & 7) == 0;
+                    session.handle_key(DeliveredKey::Text {
+                        text: text.to_string(),
+                        uppercase,
+                        symbol_key: None,
+                        caps_lock,
+                    })
+                }
+                60..=67 => session.handle_key(DeliveredKey::Down),
+                68..=73 => session.handle_key(DeliveredKey::Up),
+                74..=79 => session.handle_key(DeliveredKey::Space),
+                80..=84 => session.handle_key(DeliveredKey::Enter),
+                85..=89 => session.handle_key(DeliveredKey::Backspace),
+                90..=92 => {
+                    let d = session.handle_key(DeliveredKey::Escape);
+                    assert!(!session.is_composing(), "step {step}: Escape left composing state");
+                    d
+                }
+                93..=95 => {
+                    let d = session.handle_key(DeliveredKey::Boundary);
+                    assert!(!session.is_composing(), "step {step}: Boundary left composing state");
+                    d
+                }
+                96 => {
+                    let _ = session.cycle_language();
+                    InputDecision::new(false, Vec::new())
+                }
+                97 => {
+                    let _ = session.toggle_greek_stem();
+                    InputDecision::new(false, Vec::new())
+                }
+                98 => {
+                    let _ = session.toggle_roman_numerals();
+                    InputDecision::new(false, Vec::new())
+                }
+                _ => {
+                    let _ = session.toggle_special();
+                    let _ = session.toggle_math();
+                    InputDecision::new(false, Vec::new())
+                }
+            };
+
+            for effect in &decision.effects {
+                match effect {
+                    TextEffect::Commit(s) | TextEffect::Mark(s) if !s.is_empty() => {
+                        assert!(
+                            OutputUnicode::is_safe_output(s),
+                            "step {step}: unsafe output emitted: {s:?}"
+                        );
+                    }
+                    _ => {}
+                }
+            }
+
+            if !session.is_composing() {
+                assert!(
+                    session.panel_presentation().is_none(),
+                    "step {step}: panel visible while not composing"
+                );
+                assert!(
+                    session.marked_text().is_none(),
+                    "step {step}: marked_text present while not composing"
+                );
+            }
+
+            if let Some(panel) = session.panel_presentation() {
+                match panel {
+                    PanelPresentation::Standard(view) => {
+                        if !view.rows.is_empty() {
+                            assert!(
+                                view.selected_index < view.rows.len(),
+                                "step {step}: standard selected_index out of bounds"
+                            );
+                        }
+                    }
+                    PanelPresentation::Extended(view) => {
+                        if !view.rows.is_empty() {
+                            assert!(
+                                view.selected_index < view.rows.len(),
+                                "step {step}: extended selected_index out of bounds"
+                            );
+                        }
+                        assert!(
+                            view.first_visible <= view.rows.len(),
+                            "step {step}: extended first_visible out of bounds"
+                        );
+                    }
+                }
+            }
+
+            // Periodically verify repeated Backspace always drains composition cleanly
+            if step % 250 == 249 {
+                for _ in 0..32 {
+                    if !session.is_composing() {
+                        break;
+                    }
+                    let _ = session.handle_key(DeliveredKey::Backspace);
+                }
+                assert!(
+                    !session.is_composing(),
+                    "step {step}: 32 Backspaces failed to drain composition"
+                );
+            }
+        }
     }
 }

@@ -1,3 +1,4 @@
+#![allow(clippy::field_reassign_with_default)]
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 PluriKeys Project
 // Adapted from macOS CandidatePanelTests.swift (Tier 2) + Windows-specific plurikeys_core tests.

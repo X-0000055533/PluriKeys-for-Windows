@@ -120,6 +120,7 @@ pub(crate) struct RawKeyEvent {
     pub(crate) shift: bool,
     pub(crate) ctrl: bool,
     pub(crate) alt: bool,
+    pub(crate) altgr: bool,
     pub(crate) win: bool,
     pub(crate) caps_lock: bool,
     pub(crate) any_mouse_down: bool,
@@ -132,13 +133,12 @@ impl RawKeyEvent {
         let is_extended = (lparam.0 as usize & 0x0100_0000) != 0;
         let mut scan_code = ((lparam.0 as usize & 0x00FF_0000) >> 16) as u32;
         if scan_code == 0 {
-            // WPF, Touch Keyboard (TabTip), and OSK deliver 0 in lParam scan-code bits.
-            // First invert via the thread's active HKL, then fall back to static US VSCs
-            // without calling LoadKeyboardLayoutW (which would add stray taskbar entries).
-            scan_code = unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) };
-            if scan_code == 0 {
-                scan_code = us_vk_to_scan_code(vk).unwrap_or(0);
-            }
+            // WPF, Touch Keyboard (TabTip), OSK, and AutoHotkey/PowerToys synthetic
+            // keystrokes deliver 0 in lParam scan-code bits. Map logical VK directly
+            // to US VSC first so QWERTZ/AZERTY HKLs never scramble Y/Z or Q/A when
+            // fed into `scan_code_to_us_char`, falling back to `MapVirtualKeyW`.
+            scan_code = us_vk_to_scan_code(vk)
+                .unwrap_or_else(|| unsafe { MapVirtualKeyW(vk as u32, MAPVK_VK_TO_VSC) });
         }
 
         let mut key_state = [0u8; 256];
@@ -155,8 +155,13 @@ impl RawKeyEvent {
         };
         let async_down = |k: u16| (unsafe { GetAsyncKeyState(k as i32) } as u16 & 0x8000) != 0;
 
-        let ctrl = sync_down(VK_CONTROL.0) || sync_down(VK_LCONTROL.0) || sync_down(VK_RCONTROL.0);
-        let alt = sync_down(VK_MENU.0) || sync_down(VK_LMENU.0) || sync_down(VK_RMENU.0);
+        let lctrl = sync_down(VK_LCONTROL.0);
+        let ralt = sync_down(VK_RMENU.0);
+        let ctrl = sync_down(VK_CONTROL.0) || lctrl || sync_down(VK_RCONTROL.0);
+        let alt = sync_down(VK_MENU.0) || sync_down(VK_LMENU.0) || ralt;
+        let altgr = (lctrl && ralt)
+            || (vk == VK_RMENU.0 && lctrl)
+            || (vk == VK_MENU.0 && is_extended && lctrl);
         let win = sync_down(VK_LWIN.0) || sync_down(VK_RWIN.0);
 
         // On Windows 11 CoreInput / WinUI 3 hosts (Notepad, Terminal, UWP), thread
@@ -193,6 +198,7 @@ impl RawKeyEvent {
             shift,
             ctrl,
             alt,
+            altgr,
             win,
             caps_lock,
             any_mouse_down,
@@ -210,9 +216,7 @@ impl RawKeyEvent {
 
     /// Returns `true` when European `AltGr` (`VK_LCONTROL` + `VK_RMENU`) is active.
     pub(crate) fn is_altgr(&self) -> bool {
-        (self.ctrl && self.alt)
-            || (self.vk == VK_RMENU.0 && self.ctrl)
-            || (self.vk == VK_MENU.0 && self.is_extended && self.ctrl)
+        self.altgr || (self.ctrl && (self.vk == VK_RMENU.0 || (self.vk == VK_MENU.0 && self.is_extended)))
     }
 
     pub(crate) fn is_modifier_vk(&self) -> bool {
@@ -544,6 +548,7 @@ mod tests {
             shift,
             ctrl,
             alt,
+            altgr: false,
             win: false,
             caps_lock,
             any_mouse_down: false,
